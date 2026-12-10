@@ -1,7 +1,7 @@
 /**
   File: AudioPlayerTabs.tsx | Author: Chace Nielson
   Date Created: Oct 28, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 9, 2026
 
   Description:
   - Render the player, queue, playback, and close tabs beside the player frame.
@@ -15,7 +15,6 @@
 import { useTranslation } from 'react-i18next'
 import { Tooltip } from '@/components/shared/Tooltip'
 import { MusicNoteIcon } from '@/components/icons/MusicNoteIcon'
-import { requestMediaPlayerTutorialDismissalForPlayback } from '@/tutorials/specific-tutorials/media-player-tutorial/mediaPlayerTutorialEvents'
 import {
   CloseIcon,
   PauseIcon,
@@ -69,7 +68,6 @@ export function AudioPlayerTabs({
     setPanelOpen(true)
   }
   const handlePlaybackRequest = () => {
-    if (!isPlaying) requestMediaPlayerTutorialDismissalForPlayback()
     togglePlayback()
   }
   const playerTabLabel = t(
@@ -157,38 +155,33 @@ export function AudioPlayerTabs({
       {[
         {
           className: 'bottom-55',
-          tutorialAnchor: 'player-tabs',
           button: closeTab,
           label: t('audioPlayer.close'),
           showTooltip: false,
         },
         {
           className: 'bottom-38',
-          tutorialAnchor: undefined,
           button: playbackTab,
           label: playbackTabLabel,
           showTooltip: false,
         },
         {
           className: 'bottom-21',
-          tutorialAnchor: 'player-tab',
           button: playerTab,
           label: playerTabLabel,
           showTooltip: true,
         },
         {
           className: 'bottom-4',
-          tutorialAnchor: undefined,
           button: queueTab,
           label: queueTabLabel,
           showTooltip: true,
         },
-      ].map(({ className, tutorialAnchor, button, label, showTooltip }) => (
+      ].map(({ className, button, label, showTooltip }) => (
         <div
           key={className}
           inert={isFullscreen}
           aria-hidden={isFullscreen}
-          data-media-player-tutorial={tutorialAnchor}
           className={`audio-player-tab absolute ${className} left-full ${sideTabClass}`}
         >
           {isPanelOpen || !showTooltip ? (

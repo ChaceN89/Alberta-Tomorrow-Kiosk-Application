@@ -1,7 +1,7 @@
 /**
   File: AudioPlayerControls.tsx | Author: Chace Nielson
   Date Created: Oct 28, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 9, 2026
 
   Description:
   - Render media metadata, volume, seek, playback-rate, and transport controls.
@@ -15,7 +15,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Tooltip } from '@/components/shared/Tooltip'
-import { requestMediaPlayerTutorialDismissalForPlayback } from '@/tutorials/specific-tutorials/media-player-tutorial/mediaPlayerTutorialEvents'
 import {
   ExitFullscreenIcon,
   FastForwardIcon,
@@ -80,7 +79,6 @@ export function AudioPlayerControls({
   const isVolumeVisible = isVolumeOpen && !isClosing
   const handlePlaybackRequest = () => {
     setVolumeOpen(false)
-    if (!isPlaying) requestMediaPlayerTutorialDismissalForPlayback()
     togglePlayback()
   }
 
@@ -93,7 +91,6 @@ export function AudioPlayerControls({
             }`
           : 'justify-start gap-2 p-2'
       }`}
-      data-media-player-tutorial="player-controls"
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">

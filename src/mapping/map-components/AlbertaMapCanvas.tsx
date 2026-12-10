@@ -1,7 +1,7 @@
 /**
   File: AlbertaMapCanvas.tsx | Author: Chace Nielson
   Date Created: Nov 8, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 9, 2026
 
   Description:
   - Render the MapLibre canvas, POI layer, and map overlays.
@@ -38,13 +38,7 @@ type InitialMapView = {
   bearing: number
 }
 
-type AlbertaMapCanvasProps = Omit<
-  MapOverlayLayerProps,
-  | 'isPlaneTutorialActive'
-  | 'isPlaneTutorialControlsStep'
-  | 'onFinishPlaneTutorial'
-  | 'onPlaneTutorialControlsStepChange'
-> & {
+type AlbertaMapCanvasProps = MapOverlayLayerProps & {
   pois: readonly MapPoi[]
   ariaLabel: string
   isInteractive: boolean
@@ -69,10 +63,6 @@ type AlbertaMapCanvasProps = Omit<
     coordinates: [number, number],
     expansionZoom: number,
   ) => void
-  isPlaneTutorialActive: boolean
-  isPlaneTutorialControlsStep: boolean
-  onFinishPlaneTutorial: () => void
-  onPlaneTutorialControlsStepChange: (isControlsStep: boolean) => void
   children?: ReactNode
 }
 
@@ -98,10 +88,6 @@ export function AlbertaMapCanvas({
   pois,
   onPoiActivate,
   onClusterActivate,
-  isPlaneTutorialActive,
-  isPlaneTutorialControlsStep,
-  onFinishPlaneTutorial,
-  onPlaneTutorialControlsStepChange,
   ...overlayProps
 }: AlbertaMapCanvasProps) {
   return (
@@ -169,11 +155,6 @@ export function AlbertaMapCanvas({
         {...overlayProps}
         infoPoiId={infoPoiId}
         flightPositionRef={flightPositionRef}
-        isMapReady={overlayProps.isMapReady && isInteractive}
-        isPlaneTutorialActive={isPlaneTutorialActive}
-        isPlaneTutorialControlsStep={isPlaneTutorialControlsStep}
-        onFinishPlaneTutorial={onFinishPlaneTutorial}
-        onPlaneTutorialControlsStepChange={onPlaneTutorialControlsStepChange}
       />
     </div>
   )

@@ -15,10 +15,12 @@
 import type { CSSProperties, ReactNode, RefObject } from 'react'
 import { TutorialDialog } from './TutorialDialog'
 import type { TutorialPopoverPosition } from '../utils/tutorialPositioning'
+import type { TutorialTransitionType } from '../types'
 
 type TutorialPopoverBaseProps = {
   titleId: string
   descriptionId: string
+  transitionType: TutorialTransitionType
   position?: TutorialPopoverPosition | null
   showTail?: boolean
   isVisible?: boolean
@@ -45,6 +47,7 @@ export function TutorialPopover({
   popupRef,
   titleId,
   descriptionId,
+  transitionType,
   position,
   showTail = true,
   isVisible = true,
@@ -66,6 +69,7 @@ export function TutorialPopover({
   const popupClassName = [
     'tutorial-step-popup',
     modal ? 'tutorial-dialog' : 'tutorial-popover',
+    `tutorial-popup--${transitionType}`,
     className,
     isVisible ? 'tutorial-popup--visible' : '',
   ]
@@ -91,6 +95,7 @@ export function TutorialPopover({
         dialogRef={popupRef}
         ariaLabelledBy={titleId}
         ariaDescribedBy={descriptionId}
+        transitionType={transitionType}
         style={style}
         className={popupClassName}
         onEscape={onEscape}

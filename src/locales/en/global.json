@@ -9,10 +9,12 @@
   },
   "navigation": {
     "home": "Home",
+    "baseCamp": "Base Camp",
+    "profile": "Profile",
     "exploreMap": "Explore the base map",
     "flyoverMap": "Fly over Alberta",
     "returnHome": "Return home",
-    "startTutorial": "Start the introduction tour",
+    "startTutorial": "Start the Base Camp tutorial",
     "skip": "Skip to main content",
     "label": "Main navigation"
   },

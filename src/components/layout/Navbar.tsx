@@ -1,7 +1,7 @@
 /**
   File: Navbar.tsx | Author: Chace Nielson
   Date Created: Oct 28, 2026
-  Date Updated: Nov 8, 2026
+  Date Updated: Dec 9, 2026
 
   Description:
   - Render the app brand, navigation actions, language switcher, and module preload progress.
@@ -16,7 +16,7 @@
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'react-router-dom'
 import logo from '@/assets/expedition.svg'
-import { useIntroTutorial } from '@/tutorials/specific-tutorials/intro-tutorial/useIntroTutorial'
+import { useTutorial } from '@/tutorials/useTutorial'
 import { useJournal } from '@/journal/context/useJournal'
 import { useModulePreload } from '@/modules/useModulePreload'
 import { Dropdown } from '@/components/shared/Dropdown'
@@ -25,6 +25,7 @@ import { JournalIcon } from '@/components/icons/JournalIcon'
 import { MapIcon } from '@/components/icons/MapIcon'
 import { PlaneIcon } from '@/components/icons/PlaneIcon'
 import { Tooltip } from '@/components/shared/Tooltip'
+import { useAccountProfile } from '@/auth/useAccountProfile'
 
 export function Navbar() {
   const { t, i18n } = useTranslation('global')
@@ -32,7 +33,9 @@ export function Navbar() {
   const { pathname } = useLocation()
   const { state: preloadState } = useModulePreload()
   const { openJournal } = useJournal()
-  const { restartTutorial } = useIntroTutorial()
+  const { restartTutorial } = useTutorial()
+  const { avatarUrl, handleAvatarImageError } = useAccountProfile()
+  const isExperienceEntryRoute = ['/', '/login', '/register'].includes(pathname)
   const languages = [
     { id: 'en', label: t('language.en') },
     { id: 'fr', label: t('language.fr') },
@@ -41,7 +44,7 @@ export function Navbar() {
 
   return (
     <header className="border-b border-line bg-surface">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
+      <div className="mx-auto flex max-w-app flex-wrap items-center justify-between gap-4 px-6 py-4">
         <Link
           to="/"
           className="flex min-h-12 items-center gap-3 text-xl font-bold text-pine"
@@ -55,53 +58,72 @@ export function Navbar() {
             className="flex items-center gap-4"
           >
             <Link
-              to="/"
+              to="/base-camp"
               className="text-link"
-              aria-current={pathname === '/' ? 'page' : undefined}
+              aria-current={pathname === '/base-camp' ? 'page' : undefined}
             >
-              {t('navigation.home')}
+              {t('navigation.baseCamp')}
             </Link>
-            <Tooltip text={t('navigation.exploreMap')}>
-              <Link
-                to="/explore"
-                className="button-secondary size-12 shrink-0 p-0"
-                aria-label={t('navigation.exploreMap')}
-                aria-current={pathname === '/explore' ? 'page' : undefined}
-              >
-                <MapIcon />
-              </Link>
-            </Tooltip>
-            <Tooltip text={t('navigation.flyoverMap')}>
-              <Link
-                to="/explore?flyover=true"
-                className="button-secondary size-12 shrink-0 p-0"
-                aria-label={t('navigation.flyoverMap')}
-              >
-                <PlaneIcon />
-              </Link>
-            </Tooltip>
-            <button
-              type="button"
-              data-tutorial="journal-button"
-              className="button-secondary min-h-12 gap-2 px-4 py-2"
-              aria-label={tJournal('openLabel')}
-              onClick={() =>
-                openJournal(pathname.match(/^\/expeditions\/([^/]+)/)?.[1])
-              }
-            >
-              <JournalIcon />
-              {tJournal('open')}
-            </button>
-            {pathname === '/' && (
-              <button
-                type="button"
-                className="group inline-flex size-12 shrink-0 items-center justify-center rounded-full p-0 text-pine hover:text-pine-dark"
-                aria-label={t('navigation.startTutorial')}
-                onClick={restartTutorial}
-              >
-                <HelpIcon className="size-6 transition-transform duration-200 group-hover:scale-110 motion-reduce:transition-none" />
-              </button>
+            {!isExperienceEntryRoute && (
+              <>
+                <Tooltip text={t('navigation.exploreMap')}>
+                  <Link
+                    to="/explore"
+                    className="button-secondary size-12 shrink-0 p-0"
+                    aria-label={t('navigation.exploreMap')}
+                    aria-current={pathname === '/explore' ? 'page' : undefined}
+                  >
+                    <MapIcon />
+                  </Link>
+                </Tooltip>
+                <Tooltip text={t('navigation.flyoverMap')}>
+                  <Link
+                    to="/explore?flyover=true"
+                    className="button-secondary size-12 shrink-0 p-0"
+                    aria-label={t('navigation.flyoverMap')}
+                  >
+                    <PlaneIcon />
+                  </Link>
+                </Tooltip>
+                <button
+                  type="button"
+                  data-tutorial="journal-button"
+                  className="button-secondary min-h-12 gap-2 px-4 py-2"
+                  aria-label={tJournal('openLabel')}
+                  onClick={() =>
+                    openJournal(pathname.match(/^\/expeditions\/([^/]+)/)?.[1])
+                  }
+                >
+                  <JournalIcon />
+                  {tJournal('open')}
+                </button>
+                {pathname === '/base-camp' && (
+                  <button
+                    type="button"
+                    data-tutorial="help-button"
+                    className="group inline-flex size-12 shrink-0 items-center justify-center rounded-full p-0 text-pine hover:text-pine-dark"
+                    aria-label={t('navigation.startTutorial')}
+                    onClick={() => restartTutorial()}
+                  >
+                    <HelpIcon className="size-6 transition-transform duration-200 group-hover:scale-110 motion-reduce:transition-none" />
+                  </button>
+                )}
+              </>
             )}
+            <Link
+              to="/profile"
+              className="button-secondary size-12 shrink-0 overflow-hidden rounded-full p-0"
+              aria-label={t('navigation.profile')}
+              aria-current={pathname === '/profile' ? 'page' : undefined}
+            >
+              <img
+                src={avatarUrl}
+                alt=""
+                className="size-full object-cover"
+                onError={handleAvatarImageError}
+                referrerPolicy="no-referrer"
+              />
+            </Link>
           </nav>
           <Dropdown
             ariaLabel={t('language.label')}

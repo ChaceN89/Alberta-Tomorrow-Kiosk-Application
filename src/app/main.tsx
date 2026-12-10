@@ -24,6 +24,9 @@ import '@/styles/spashScreen.css'
 import '@/styles/tutorials.css'
 import './i18n'
 import { App } from './App'
+import { applySavedDarkMode } from './theme/appearance'
+
+applySavedDarkMode()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

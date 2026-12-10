@@ -99,14 +99,6 @@ export function AlbertaDiscoveriesProvider({
     [repository],
   )
 
-  const value = useMemo(
-    () => ({
-      discoveries,
-      isStorageAvailable,
-      recordVisit,
-    }),
-    [discoveries, isStorageAvailable, recordVisit],
-  )
   const resetDiscoveries = useCallback(async () => {
     try {
       await writes.current
@@ -124,6 +116,15 @@ export function AlbertaDiscoveriesProvider({
       return false
     }
   }, [repository])
+  const value = useMemo(
+    () => ({
+      discoveries,
+      isStorageAvailable,
+      recordVisit,
+      resetDiscoveries,
+    }),
+    [discoveries, isStorageAvailable, recordVisit, resetDiscoveries],
+  )
   const devTools = useMemo(() => ({ resetDiscoveries }), [resetDiscoveries])
 
   return (

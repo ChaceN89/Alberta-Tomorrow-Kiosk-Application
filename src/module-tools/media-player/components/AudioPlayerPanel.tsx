@@ -1,7 +1,7 @@
 /**
   File: AudioPlayerPanel.tsx | Author: Chace Nielson
   Date Created: Oct 28, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 9, 2026
 
   Description:
   - Shared audio and video player with a media queue and full-screen playback.
@@ -19,9 +19,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
-import { MediaPlayerTutorial } from '@/tutorials/specific-tutorials/media-player-tutorial/MediaPlayerTutorial'
 import { useModalFocusTrap } from '@/components/overlays/useModalFocusTrap'
-import '@/styles/AudioPlayer.css'
+import '@/styles/module-tool-styles/AudioPlayer.css'
 import { useAudioPlayer } from '../hooks/useAudioPlayer'
 import { useFullscreenScrollLock } from '../hooks/useFullscreenScrollLock'
 import { usePlayerClose } from '../hooks/usePlayerClose'
@@ -94,7 +93,6 @@ export function AudioPlayerPanel() {
         isFullscreenEntry ? 'audio-player-stage--fullscreen-enter' : ''
       }`}
     >
-      <MediaPlayerTutorial />
       <div
         className={`audio-player-frame ${
           isFullscreen ? 'audio-player-frame--fullscreen' : ''

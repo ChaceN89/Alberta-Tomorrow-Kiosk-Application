@@ -1,10 +1,11 @@
 /*
   File: tutorials.css | Author: Chace Nielson
   Date Created: Nov 5, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 9, 2026
 
   Description:
   - Style shared tutorial dialogs, step content, and coach-mark arrows.
+  - Keep the Base Camp dialog backdrop transparent so the spotlight stays visible.
 
   Usage:
   - Imported by src/app/main.tsx.
@@ -27,6 +28,7 @@
   left: 50%;
   z-index: var(--z-tutorial-dialog);
   max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
   margin: 0;
   overflow: visible;
   transform: translate(-50%, -50%);
@@ -43,7 +45,7 @@
   display: none;
 }
 
-.tutorial-dialog-backdrop--intro {
+.tutorial-dialog-backdrop--base-camp {
   background: transparent;
 }
 
@@ -55,12 +57,24 @@
   overflow: visible;
 }
 
-.tutorial-popup--visible {
-  animation: tutorial-popup-enter 300ms ease-out both;
+.tutorial-popup--visible.tutorial-popup--initial {
+  animation: tutorial-popup-enter var(--tutorial-initial-fade-duration) ease-out
+    both;
 }
 
-.tutorial-dialog-backdrop:not([hidden]) {
-  animation: tutorial-popup-backdrop-enter 300ms ease-out both;
+.tutorial-popup--visible.tutorial-popup--step {
+  animation: tutorial-popup-enter var(--tutorial-step-transition-duration)
+    ease-out both;
+}
+
+.tutorial-dialog-backdrop--initial:not([hidden]) {
+  animation: tutorial-popup-backdrop-enter var(--tutorial-initial-fade-duration)
+    ease-out both;
+}
+
+.tutorial-dialog-backdrop--step:not([hidden]) {
+  animation: tutorial-popup-backdrop-enter
+    var(--tutorial-step-transition-duration) ease-out both;
 }
 
 @keyframes tutorial-popup-enter {
@@ -108,11 +122,21 @@
   color: var(--color-pine-dark);
 }
 
-.tutorial-map-popover {
-  min-height: 0;
+.tutorial-step-image-group {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
 }
 
-.tutorial-map-popover > .tutorial-popover__content {
+.tutorial-step-image {
+  display: block;
+  width: 100%;
+  max-height: 14rem;
+  border-radius: 0.75rem;
+  object-fit: cover;
+}
+
+.tutorial-dialog > .tutorial-popover__content {
   max-height: calc(100dvh - 2rem - 2px);
   overflow-y: auto;
 }

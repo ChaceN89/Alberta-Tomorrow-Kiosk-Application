@@ -35,7 +35,7 @@ import type {
   ViewerOrigin,
 } from './types'
 import { measureOrigin } from '../utils/viewerOrigin'
-import '@/styles/MediaViewer.css'
+import '@/styles/module-tool-styles/MediaViewer.css'
 
 const CLOSE_DURATION_MS = 320
 

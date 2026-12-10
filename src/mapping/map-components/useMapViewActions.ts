@@ -1,7 +1,7 @@
 /**
   File: useMapViewActions.ts | Author: Chace Nielson
   Date Created: Nov 8, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 9, 2026
 
   Description:
   - Coordinate startup camera movement, reset requests, and startup flyovers.
@@ -42,7 +42,6 @@ type UseMapViewActionsOptions = {
   onMapError: (error: unknown) => void
   onResetComplete: () => void
   onResetMapSettings: () => Promise<boolean>
-  setIsPlaneTutorialControlsStep: (isControlsStep: boolean) => void
 }
 
 export function useMapViewActions({
@@ -59,7 +58,6 @@ export function useMapViewActions({
   onMapError,
   onResetComplete,
   onResetMapSettings,
-  setIsPlaneTutorialControlsStep,
 }: UseMapViewActionsOptions) {
   const pendingMapReset = useRef(false)
   const pendingMapResetExitRequested = useRef(false)
@@ -176,7 +174,6 @@ export function useMapViewActions({
     moduleStartupHasRun.current = true
     pendingMapReset.current = true
     setIsResettingMap(true)
-    setIsPlaneTutorialControlsStep(false)
     if (flyoverPhase === 'off') {
       void performReset()
       return
@@ -190,7 +187,6 @@ export function useMapViewActions({
     isTerrainTransitioning,
     onToggleFlyover,
     performReset,
-    setIsPlaneTutorialControlsStep,
   ])
 
   useEffect(() => {

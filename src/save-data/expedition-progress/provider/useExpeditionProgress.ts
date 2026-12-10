@@ -24,6 +24,7 @@ import type {
 export type ExpeditionProgressContextValue = {
   progress: ExpeditionProgressData
   isStorageAvailable: boolean
+  resetExpeditionProgress: () => Promise<boolean>
   subscribeToChanges: (
     listener: (change: ExpeditionProgressChange) => void,
   ) => () => void

@@ -1,7 +1,7 @@
 /**
   File: SiteFlagsPanel.tsx | Author: Chace Nielson
   Date Created: Oct 28, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 9, 2026
 
   Description:
   - Group developer actions that change saved site and module state.
@@ -38,6 +38,7 @@ export function SiteFlagsPanel({
 
   return (
     <DevPanel title={t('siteFlags')} onBack={onClose}>
+      <p className="mb-3 text-sm text-muted">{t('localOnlyActionsNotice')}</p>
       <div className="space-y-4">
         <section aria-labelledby="dev-reset-heading" className="space-y-2">
           <h3 id="dev-reset-heading" className="font-semibold text-muted">

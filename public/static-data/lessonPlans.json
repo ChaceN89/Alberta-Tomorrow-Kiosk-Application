@@ -1,0 +1,3489 @@
+[
+  {
+    "id": "climate-01-going-going-going-gone",
+    "themeId": "climate-change",
+    "title": {
+      "en": "Going Going Going Gone: Climate Change and the Columbia Icefield",
+      "fr": "Il recule, il recule, il disparaît – Les changements climatiques et le champ de glace Columbia"
+    },
+    "description": {
+      "en": "Students will explore how climate change has affected Alberta's glaciers and do some calculations to determine the loss of ice on the Athabasca Glacier.",
+      "fr": "Les élèves étudieront comment les glaciers de l’Alberta ont été touchés par les changements climatiques et ils feront des calculs pour déterminer la perte de glace sur le glacier Athabasca."
+    },
+    "approximateTime": {
+      "en": "60 min",
+      "fr": "60 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Going Going Going Gone: Lesson Plan",
+          "url": "https://docs.google.com/document/d/15qASYCif_kc-O_SiHLeJ2kiOvgMGQKP67lFBy4S12yw",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/A_ClimateChangeLessons/climate-01-going-going-going-gone/en-lesson_plan-going_going_going_gone_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Going Going Going Gone: Student Worksheet",
+          "url": "https://docs.google.com/document/d/1kBBQg6A3spHvJTk_EY8KlOV5jrXwpU9jEyPK_rW2ges",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/A_ClimateChangeLessons/climate-01-going-going-going-gone/en-student_worksheet-going_going_going_gone_student_worksheet.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "Climate Change: Truth and Misconceptions - Presentation Slides",
+          "url": "https://docs.google.com/presentation/d/1reQRVGi0VSEUcPAwk4SZ-NCiakFZNO3De-_0s9PehHk",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/A_ClimateChangeLessons/climate-01-going-going-going-gone/en-presentation_slides-climate_change_truth_and_misconceptions_presentation_slides.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Il recule, il recule, il disparaît : plan de leçon",
+          "url": "https://docs.google.com/document/d/1dKDeiQrZtuHi-hviP-o3QpE7bg8t7RWV0LJjIRcs59Q",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/A_ClimateChangeLessons/climate-01-going-going-going-gone/fr-lesson_plan-going_going_going_gone_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Il recule, il recule, il disparaît : feuille de travail de l’élève",
+          "url": "https://docs.google.com/document/d/1rZWhfvHwCP0WjLErp-mCvxomhBNeZdTHBs3Y9mULbLg",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/A_ClimateChangeLessons/climate-01-going-going-going-gone/fr-student_worksheet-going_going_going_gone_student_worksheet.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "Changements climatiques : vérités et idées fausses – présentation PowerPoint",
+          "url": "https://docs.google.com/presentation/d/17-5R62F8HKHMgR73L6VYdk74aj13nudr",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/A_ClimateChangeLessons/climate-01-going-going-going-gone/fr-presentation_slides-climate_change_truth_and_misconceptions_presentation_slides.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-2",
+      "grade-3",
+      "grade-5",
+      "grade-6",
+      "grade-7",
+      "grade-8",
+      "grade-10"
+    ],
+    "subjectIds": [
+      "science",
+      "biology",
+      "cts",
+      "outdoor-environmental-education"
+    ],
+    "searchTerms": {
+      "en": [
+        "glaciers",
+        "climate change",
+        "math",
+        "ice loss",
+        "calculations",
+        "water",
+        "Science 14",
+        "Science 20",
+        "Biology 20",
+        "Energy Flow in Global Systems",
+        "Environmental Stewardship",
+        "Physical Geography of Canada"
+      ],
+      "fr": [
+        "glaciers",
+        "changements climatiques",
+        "mathématiques",
+        "perte de glace",
+        "calculs",
+        "eau",
+        "Sciences 14",
+        "Sciences 20",
+        "Biologie 20",
+        "flux d’énergie dans les systèmes mondiaux",
+        "gérance de l’environnement",
+        "géographie physique du Canada"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Understand seasonal variation in glacier mass.",
+        "Understand the effect of climate change on glacier mass.",
+        "Calculate loss of glacier ice on the Athabasca Glacier over the next 10 years.",
+        "Determine the loss of ice volume in Rocky Mountain Glaciers."
+      ],
+      "fr": [
+        "Comprendre la variation saisonnière dans la masse des glaciers.",
+        "Comprendre l’effet des changements climatiques sur la masse des glaciers.",
+        "Calculer la perte de glace sur le glacier Athabasca au cours des 10 prochaines années.",
+        "Déterminer la perte de volume de glace dans les glaciers des montagnes Rocheuses."
+      ]
+    },
+    "videoIds": [
+      "env-06c-greenhouse-gases",
+      "landscape-01b-climate-change",
+      "goi-35g-why-are-alberta-glaciers-important",
+      "goi-22g-forest-fires-and-glaciers",
+      "oth-01z-oxygen-isotopes"
+    ],
+    "relatedResources": []
+  },
+  {
+    "id": "climate-02-climate-change-in-alberta-mild-med-hot",
+    "themeId": "climate-change",
+    "title": {
+      "en": "Climate Change in Alberta: Investigating Mild, Medium and Hot Climate Scenarios",
+      "fr": "Changements climatiques en Alberta : étude des scénarios climatiques doux, moyens et chauds"
+    },
+    "description": {
+      "en": "Students will use the Alberta Tomorrow simulator to investigate different climate change scenarios and see the consequences of different futures and the benefits of using beneficial management practices.",
+      "fr": "Les élèves utiliseront le simulateur d’Alberta Tomorrow pour étudier différents scénarios de changements climatiques et voir les répercussions des différents avenirs et les avantages d’appliquer les pratiques de gestion bénéfiques."
+    },
+    "approximateTime": {
+      "en": "90 min",
+      "fr": "90 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Climate Change in Alberta: Investigating Mild, Medium and Hot Climate Scenarios: Lesson Plan",
+          "url": "https://docs.google.com/document/d/1qqEs1OF0aOA3LMGzEz3RxxtgcTnONJqcp6lsOR2TWos",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/A_ClimateChangeLessons/climate-02-climate-change-in-alberta-mild-med-hot/en-lesson_plan-climate_change_in_alberta_investigating_mild_medium_and_hot_climate_scenarios_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Climate Change in Alberta: Using the Alberta Tomorrow Simulator: Investigating Mild, Medium and Hot Scenarios Student Worksheet",
+          "url": "https://docs.google.com/document/d/1B6_uFpROMBB6K7vVR4If3kGk85lpojVl1MPh-eimfxc",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/A_ClimateChangeLessons/climate-02-climate-change-in-alberta-mild-med-hot/en-student_worksheet-climate_change_in_alberta_using_the_alberta_tomorrow_simulator_investigating_mild_medium_and_hot_scenarios_student_worksheet.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "Climate Change: Truth and Misconceptions - Presentation Slides",
+          "url": "https://docs.google.com/presentation/d/1reQRVGi0VSEUcPAwk4SZ-NCiakFZNO3De-_0s9PehHk",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/A_ClimateChangeLessons/climate-02-climate-change-in-alberta-mild-med-hot/en-presentation_slides-climate_change_truth_and_misconceptions_presentation_slides.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Changements climatiques en Alberta : étudier les scénarios climatiques Doux, Moyen et Chaud : plan de leçon",
+          "url": "https://docs.google.com/document/d/1ehoihQjDPK0zIKBt_u-pZ8B2ffLFEAlObHFotqAgeqQ",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/A_ClimateChangeLessons/climate-02-climate-change-in-alberta-mild-med-hot/fr-lesson_plan-climate_change_in_alberta_investigating_mild_medium_and_hot_climate_scenarios_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Changements climatiques en Alberta : utiliser le simulateur d’Alberta Tomorrow : feuille de travail sur les scénarios doux, moyens et chauds",
+          "url": "https://docs.google.com/document/d/1C1EvmBENZXl4J3uYOHh305wCbwVogNPOW-Zmnncmfxg",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/A_ClimateChangeLessons/climate-02-climate-change-in-alberta-mild-med-hot/fr-student_worksheet-climate_change_in_alberta_using_the_alberta_tomorrow_simulator_investigating_mild_medium_and_hot_scenarios_student_worksheet.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "Changements climatiques : vérités et idées fausses – présentation PowerPoint",
+          "url": "https://docs.google.com/presentation/d/17-5R62F8HKHMgR73L6VYdk74aj13nudr",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/A_ClimateChangeLessons/climate-02-climate-change-in-alberta-mild-med-hot/fr-presentation_slides-climate_change_truth_and_misconceptions_presentation_slides.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-4",
+      "grade-5",
+      "grade-6",
+      "grade-7",
+      "grade-8",
+      "grade-9",
+      "grade-10",
+      "grade-11"
+    ],
+    "subjectIds": [
+      "social-studies",
+      "science",
+      "biology",
+      "cts",
+      "outdoor-environmental-education"
+    ],
+    "searchTerms": {
+      "en": [
+        "Science 14",
+        "Biology 20",
+        "A Sense of the Land",
+        "Wetland Ecosystems",
+        "Trees and Forests",
+        "Interactions and Ecosystems",
+        "Freshwater and Saltwater Ecosystems",
+        "Government Decision Making",
+        "Environmental Chemistry",
+        "Globalization",
+        "Energy and Matter in Chemical Change",
+        "The Changing Earth",
+        "Energy and Matter Exchange in the Biosphere",
+        "land use",
+        "wildlife",
+        "climate scenarios",
+        "RCPs",
+        "natural landscapes",
+        "shifting ecosystems",
+        "water quality",
+        "water consumption",
+        "alberta",
+        "economy",
+        "ecosystem services",
+        "beneficial management practices",
+        "business as usual",
+        "ghgs",
+        "climate change",
+        "biotic carbon storage",
+        "forestry",
+        "oil and gas production",
+        "agriculture",
+        "GDP",
+        "human population",
+        "fish health",
+        "future",
+        "land use planning",
+        "historical change",
+        "industrial activity"
+      ],
+      "fr": [
+        "Sciences 14",
+        "Biologie 20",
+        "territoire",
+        "écosystèmes des zones humides",
+        "arbres et forêts",
+        "interactions et écosystèmes",
+        "écosystèmes d’eau douce et d’eau salée",
+        "prise de décision gouvernementale",
+        "chimie environnementale",
+        "mondialisation",
+        "énergie et matière dans les changements chimiques",
+        "la Terre en évolution",
+        "échanges d’énergie et de matière dans la biosphère",
+        "utilisation des terres",
+        "faune",
+        "scénarios climatiques",
+        "RCPs",
+        "paysages naturels",
+        "écosystèmes changeants",
+        "qualité de l’eau",
+        "consommation d’eau",
+        "Alberta",
+        "économie",
+        "services écosystémiques",
+        "pratiques de gestion bénéfiques",
+        "maintien du statu quo",
+        "GES",
+        "changements climatiques",
+        "stockage biologique du carbone",
+        "foresterie",
+        "production de pétrole et de gaz",
+        "agriculture",
+        "PIB",
+        "population humaine",
+        "santé des poissons",
+        "avenir",
+        "planification de l’utilisation des terres",
+        "changement historique",
+        "activité industrielle"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Investigate the impact of climate change on Alberta's precipitation, climate",
+        "Investigate the impact of climate change on Alberta's natural regions",
+        "Investigate the impact of climate change on our environment and economy"
+      ],
+      "fr": [
+        "Étudier les effets des changements climatiques sur les précipitations et le climat en Alberta.",
+        "Étudier les effets des changements climatiques sur les régions naturelles de l’Alberta.",
+        "Étudier les effets des changements climatiques sur notre environnement et notre économie."
+      ]
+    },
+    "videoIds": [
+      "landscape-01b-climate-change"
+    ],
+    "relatedResources": []
+  },
+  {
+    "id": "web-02y-water-quality-climate-change-and-albertas-glaciers",
+    "themeId": "climate-change",
+    "title": {
+      "en": "Water Quality, Climate Change and Alberta's Glaciers",
+      "fr": "Qualité de l’eau, changements climatiques et glaciers de l’Alberta"
+    },
+    "description": {
+      "en": "This lesson plan accompanies the webinar recording found under the video section. The webinar was held on May 27, 2020 and features four prominent scientists discussing climate change, glacier melt, water policy, and water quality in Alberta.",
+      "fr": "Ce plan de leçon accompagne l’enregistrement du webinaire que vous trouverez dans la section Vidéos. Le webinaire a été enregistré le 27 mai 2020 et met en vedette quatre éminents scientifiques qui discutent des changements climatiques, de la fonte des glaciers, de la réglementation des eaux et de la qualité de l’eau en Alberta."
+    },
+    "approximateTime": {
+      "en": "180 min",
+      "fr": "180 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Water Quality, Climate Change and Alberta's Glaciers",
+          "url": "https://docs.google.com/document/d/1MjOnNaKi6lQFOL0m1NSMnsuDVB4lAAudYnvEKFd8rAQ",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/A_ClimateChangeLessons/web-02y-water-quality-climate-change-and-albertas-glaciers/en-lesson_plan-water_quality_climate_change_and_albertas_glaciers.pdf"
+        },
+        {
+          "fileType": "other-file-type",
+          "title": "Webinar Worksheet",
+          "url": "https://docs.google.com/document/d/13bOMHwW_JAi2y5mR6XzAv_I5oKgr6rxUNaP3QhypO5s",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/A_ClimateChangeLessons/web-02y-water-quality-climate-change-and-albertas-glaciers/en-other_file_type-webinar_worksheet.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "Glaciers in Alberta: Slide Show",
+          "url": "https://docs.google.com/presentation/d/1rBX6NS-xWfHD3HxAV341q1ZC4wZV5FvNaUdsLi94ptg",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/A_ClimateChangeLessons/web-02y-water-quality-climate-change-and-albertas-glaciers/en-presentation_slides-glaciers_in_alberta_slide_show.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Qualité de l'eau, changements climatiques et glaciers de l'Alberta : plan de leçon",
+          "url": "https://docs.google.com/document/d/1b687DrrAuzuItF7NjG60bzJAzJKKydgaYw5cC9ENM3k",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/A_ClimateChangeLessons/web-02y-water-quality-climate-change-and-albertas-glaciers/fr-lesson_plan-water_quality_climate_change_and_albertas_glaciers.pdf"
+        },
+        {
+          "fileType": "other-file-type",
+          "title": "Feuille de travail du webinaire",
+          "url": "https://docs.google.com/document/d/1CFqsV9zXHUhzednNzgazYYg4DMFPwX2jPb4wiytGU7c",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/A_ClimateChangeLessons/web-02y-water-quality-climate-change-and-albertas-glaciers/fr-other_file_type-webinar_worksheet.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "Les glaciers en Alberta : présentation PowerPoint",
+          "url": "https://docs.google.com/presentation/d/1UUs1xkGOnZ2nMDM42bccVAcw0AJaL-Li",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/A_ClimateChangeLessons/web-02y-water-quality-climate-change-and-albertas-glaciers/fr-presentation_slides-glaciers_in_alberta_slide_show.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-4",
+      "grade-5",
+      "grade-6",
+      "grade-7",
+      "grade-8",
+      "grade-9",
+      "grade-10",
+      "grade-11"
+    ],
+    "subjectIds": [
+      "science",
+      "social-studies"
+    ],
+    "searchTerms": {
+      "en": [
+        "water",
+        "water quality",
+        "water consumption",
+        "glaciers",
+        "glacier melt",
+        "climate change",
+        "ice coring",
+        "forest fires",
+        "water policy",
+        "persistent chemicals",
+        "cfcs",
+        "ddt",
+        "albedo"
+      ],
+      "fr": [
+        "eau",
+        "qualité de l’eau",
+        "consommation d’eau",
+        "glaciers",
+        "fonte des glaciers",
+        "changements climatiques",
+        "carottage glaciaire",
+        "feux de forêt",
+        "réglementation des eaux",
+        "produits chimiques persistants",
+        "CFC",
+        "DDT",
+        "albédo"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "learn about water quality in Alberta",
+        "identify what watershed you live within",
+        "understand basic glacier terminology",
+        "describe the effect of climate change on Alberta's glaciers",
+        "be introduced to the impact of forest fires on glaciers",
+        "become aware of the importance of water policy in dealing with the effects of climate change",
+        "consider the impact of our activities on climate change and Alberta's glaciers"
+      ],
+      "fr": [
+        "Apprendre des faits sur la qualité de l’eau en Alberta.",
+        "Déterminer près de quel bassin hydrographique l’élève habite.",
+        "Comprendre la terminologie de base sur les glaciers.",
+        "Décrire l’effet des changements climatiques sur les glaciers de l’Alberta.",
+        "Comprendre l’impact des feux de forêt sur les glaciers.",
+        "Prendre conscience de l’importance de la réglementation des eaux pour composer avec les effets des changements climatiques.",
+        "Examiner l’impact de nos activités sur les changements climatiques et les glaciers de l’Alberta."
+      ]
+    },
+    "videoIds": [
+      "web-02y-water-quality-climate-change-and-albertas-glaciers"
+    ],
+    "relatedResources": [
+      {
+        "title": "Guardians of the Ice",
+        "url": "https://guardiansoftheice.com/the-columbia-icefield/"
+      }
+    ]
+  },
+  {
+    "id": "climate-04-science-6-climate-change-in-alberta",
+    "themeId": "climate-change",
+    "title": {
+      "en": "Sc 6: Climate Change in Alberta",
+      "fr": "Sc 6 : Changements climatiques en Alberta"
+    },
+    "description": {
+      "en": "Students explore how climate change is affecting Alberta by analyzing historical temperature and precipitation trends, comparing mild and hot future scenarios, and testing land-use and management choices in the Alberta Tomorrow simulator to evaluate impacts on ecosystems, greenhouse gases, and communities.",
+      "fr": "Les élèves explorent les effets des changements climatiques en Alberta en analysant les tendances historiques de température et de précipitations, en comparant des scénarios futurs modéré et chaud, et en testant des choix d’aménagement du territoire et de pratiques de gestion dans le simulateur Alberta Tomorrow afin d’évaluer les impacts sur les écosystèmes, les gaz à effet de serre et les communautés."
+    },
+    "approximateTime": {
+      "en": "3 classes (45 min each)",
+      "fr": "3 cours (45 min chacun)"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Climate Change in Alberta: Lesson Plan (Sc 6)",
+          "url": "https://docs.google.com/document/d/1jUo6Qb2Da5G9-8MazsjDmMJKB1Dsk3Suq1RRIYmGt8I",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/A_ClimateChangeLessons/climate-04-science-6-climate-change-in-alberta/en-lesson_plan-climate_change_in_alberta_lesson_plan_sc_6.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Climate Change in Alberta: Student Worksheet",
+          "url": "https://docs.google.com/document/d/1f8ycWF6ZRYud7Sjp61jtPVo97fbmYUaXxLQYntgubRo",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/A_ClimateChangeLessons/climate-04-science-6-climate-change-in-alberta/en-student_worksheet-climate_change_in_alberta_student_worksheet.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "Energy Resources and Climate Change in Alberta - Presentation Slides",
+          "url": "https://docs.google.com/presentation/d/1RmQYHLOms6XnWvOTz0E0GW3dK6NdT53zE8AfozExhkY",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/A_ClimateChangeLessons/climate-04-science-6-climate-change-in-alberta/en-presentation_slides-energy_resources_and_climate_change_in_alberta_presentation_slides.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "Climate Change: Truth and Misconceptions - Presentation Slides",
+          "url": "https://docs.google.com/presentation/d/1reQRVGi0VSEUcPAwk4SZ-NCiakFZNO3De-_0s9PehHk",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/A_ClimateChangeLessons/climate-04-science-6-climate-change-in-alberta/en-presentation_slides-climate_change_truth_and_misconceptions_presentation_slides.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Changements climatiques en Alberta : plan de leçon (Sc 6)",
+          "url": "https://docs.google.com/document/d/1ZE2Jt5GIRnOgj3BNx0QRlergxKvyPacAeiiBUqEBxAQ",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/A_ClimateChangeLessons/climate-04-science-6-climate-change-in-alberta/fr-lesson_plan-climate_change_in_alberta_lesson_plan_sc_6.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Changements climatiques en Alberta : feuille de travail de l’élève",
+          "url": "https://docs.google.com/document/d/1ZDUDD3_f3tG7UVtZGH1j8XhUCvn5nfUw12zWLmbvnIE",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/A_ClimateChangeLessons/climate-04-science-6-climate-change-in-alberta/fr-student_worksheet-climate_change_in_alberta_student_worksheet.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "Ressources énergétiques et changements climatiques en Alberta – présentation PowerPoint",
+          "url": "https://docs.google.com/presentation/d/1Kpaehlq2ap2n6W_Q0X9lDVAh-t6zChAt",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/A_ClimateChangeLessons/climate-04-science-6-climate-change-in-alberta/fr-presentation_slides-energy_resources_and_climate_change_in_alberta_presentation_slides.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "Changements climatiques : vérités et idées fausses – présentation PowerPoint",
+          "url": "https://docs.google.com/presentation/d/17-5R62F8HKHMgR73L6VYdk74aj13nudr",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/A_ClimateChangeLessons/climate-04-science-6-climate-change-in-alberta/fr-presentation_slides-climate_change_truth_and_misconceptions_presentation_slides.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-6"
+    ],
+    "subjectIds": [
+      "science"
+    ],
+    "searchTerms": {
+      "en": [
+        "science 6",
+        "climate change",
+        "alberta",
+        "energy",
+        "future",
+        "simulator"
+      ],
+      "fr": [
+        "sciences 6",
+        "changements climatiques",
+        "Alberta",
+        "énergie",
+        "avenir",
+        "simulateur"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "ES 1.1 Students investigate climate, changes in climate and the impact of climate change on Earth.",
+        "ES 1.3 Students investigate climate, changes in climate, and the impact of climate change on Earth."
+      ],
+      "fr": [
+        "ES 1.1 Les élèves étudient le climat, les changements climatiques et l’effet des changements climatiques sur la Terre.",
+        "ES 1.3 Les élèves étudient le climat, les changements climatiques et l’effet des changements climatiques sur la Terre."
+      ]
+    },
+    "videoIds": [
+      "landscape-01b-climate-change",
+      "soc-03d-oil-and-gas-production"
+    ],
+    "relatedResources": []
+  },
+  {
+    "id": "glaciers-01b-intro-to-glaciers",
+    "themeId": "glaciers-and-watersheds",
+    "title": {
+      "en": "Introduction to Glaciers",
+      "fr": "Introduction aux glaciers"
+    },
+    "description": {
+      "en": "In this lesson students will be introduced to the glaciers of Alberta, glacier terminology, meet a glaciologist from the University of Alberta and identify the effects of human activity on glaciers.",
+      "fr": "Dans le cadre de cette leçon, les élèves apprendront des faits sur les glaciers de l’Alberta, le vocabulaire associé aux glaciers; ils rencontreront une glaciologue de l’Université de l’Alberta et découvriront les effets des activités humaines sur les glaciers."
+    },
+    "approximateTime": {
+      "en": "40 min",
+      "fr": "40 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Introduction to Glaciers: Lesson Plan",
+          "url": "https://docs.google.com/document/d/1TJMpAgj1CW2MqgWl0ElTnmoq78_uwL58nljrjU9Yx1E",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-01b-intro-to-glaciers/en-lesson_plan-introduction_to_glaciers_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Introduction to Glaciers: Student Worksheet",
+          "url": "https://docs.google.com/document/d/18boIwKo0x2dnJZof_hcD4mgBeq3sbObkH-tyQ4115Rk",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-01b-intro-to-glaciers/en-student_worksheet-introduction_to_glaciers_student_worksheet.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "Glaciers in Alberta: Slide Show",
+          "url": "https://docs.google.com/presentation/d/1rBX6NS-xWfHD3HxAV341q1ZC4wZV5FvNaUdsLi94ptg",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-01b-intro-to-glaciers/en-presentation_slides-glaciers_in_alberta_slide_show.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Introduction aux glaciers : plan de leçon",
+          "url": "https://docs.google.com/document/d/1AD6-NmeRvy9QBbHX0ZggTSnuxNgC-iIF3BuX7H89IO0",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-01b-intro-to-glaciers/fr-lesson_plan-introduction_to_glaciers_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Introduction aux glaciers : feuille de travail de l’élève",
+          "url": "https://docs.google.com/document/d/108HlM6axM8FMEZJDJGfa7GoWzJkRQ9qllyngnfY-5lY",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-01b-intro-to-glaciers/fr-student_worksheet-introduction_to_glaciers_student_worksheet.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "Les glaciers en Alberta : présentation PowerPoint",
+          "url": "https://docs.google.com/presentation/d/1UUs1xkGOnZ2nMDM42bccVAcw0AJaL-Li",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-01b-intro-to-glaciers/fr-presentation_slides-glaciers_in_alberta_slide_show.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-2",
+      "grade-3",
+      "grade-7",
+      "grade-8",
+      "grade-9",
+      "grade-10",
+      "grade-11"
+    ],
+    "subjectIds": [
+      "science",
+      "biology"
+    ],
+    "searchTerms": {
+      "en": [
+        "Wetland Ecosystems",
+        "Interactions and Ecosystems",
+        "Freshwater and Saltwater Systems",
+        "Environmental Chemistry",
+        "Energy Flow in Global Systems",
+        "Energy and Matter in the Biosphere",
+        "Investigating Matter and Energy",
+        "Biology 20",
+        "Science 14",
+        "water",
+        "wetland",
+        "glaciers",
+        "human activity",
+        "terminology"
+      ],
+      "fr": [
+        "glaciers",
+        "alberta",
+        "glaciologue",
+        "vocabulaire",
+        "activités humaines",
+        "eau"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Develop an understanding of what glaciologists do.",
+        "Identify glacier locations in Alberta.",
+        "Be introduced to glacier vocabulary.",
+        "Learn what Dr. Ali Criscitiello does at the Ice Core Lab.",
+        "Identify the effects of human activity on glaciers."
+      ],
+      "fr": [
+        "Comprendre ce que fait un glaciologue.",
+        "Trouver l’emplacement des glaciers de l’Alberta.",
+        "Apprendre le vocabulaire associé aux glaciers.",
+        "Apprendre ce que fait Ali Cristiciello, Ph. D., au Laboratoire canadien des carottes de glace.",
+        "Découvrir les effets des activités humaines sur les glaciers."
+      ]
+    },
+    "videoIds": [
+      "goi-20g-this-is-the-athabasca-glacier",
+      "goi-10g-where-do-glaciers-form",
+      "goi-16g-how-glaciers-move",
+      "goi-02g-colour-of-the-ice",
+      "goi-07g-seasonal-change-on-the-glacier",
+      "goi-09g-what-is-a-moraine",
+      "goi-42g-how-big-is-the-athabasca-glacier",
+      "goi-04g-how-crevasses-form",
+      "goi-08g-striations-on-the-rocks",
+      "goi-01g-are-people-affecting-the-glaciers",
+      "goi-24g-growth-and-attrition",
+      "goi-19g-why-should-we-protect-glaciers"
+    ],
+    "relatedResources": [
+      {
+        "title": "U of A Ice Core Lab",
+        "url": "https://www.ualberta.ca/science/research-and-teaching/research/ice-core-archive/index.html"
+      }
+    ]
+  },
+  {
+    "id": "glaciers-02b-love-it-or-lose-it",
+    "themeId": "glaciers-and-watersheds",
+    "title": {
+      "en": "Love It or Lose It: Alberta Glacier Edition",
+      "fr": "Aimez-les ou perdez-les : les glaciers de l’Alberta"
+    },
+    "description": {
+      "en": "Students investigate the location of glaciers in Alberta and observe how they have changed over time. Students learn about how climate change is affecting our glaciers and come up with an action plan to help prevent the further loss of our glaciers.",
+      "fr": "Les élèves chercheront l’emplacement des glaciers de l’Alberta et observeront comment ils ont changé au fil du temps. Les élèves apprendront l’effet des changements climatiques sur nos glaciers et prépareront un plan d’action pour contribuer à prévenir et à ralentir la perte de nos glaciers."
+    },
+    "approximateTime": {
+      "en": "30 min plus project time",
+      "fr": "30 min plus le temps du projet"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Love it or Lose it: Alberta Glacier Edition Lesson Plan",
+          "url": "https://docs.google.com/document/d/1dPrIMY8GokpgwawwHK1FmJIAUvVRdtV12UikMhgM5Oo",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-02b-love-it-or-lose-it/en-lesson_plan-love_it_or_lose_it_alberta_glacier_edition_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Love it or Lose it: Alberta Glacier Edition: Student Worksheet",
+          "url": "https://docs.google.com/document/d/1H4nGbVrV_k0a4_8UUcd_BYc17zL8fmZ-jZWvQR_VCw4",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-02b-love-it-or-lose-it/en-student_worksheet-love_it_or_lose_it_alberta_glacier_edition_student_worksheet.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "Glaciers in Alberta: Slide Show",
+          "url": "https://docs.google.com/presentation/d/1rBX6NS-xWfHD3HxAV341q1ZC4wZV5FvNaUdsLi94ptg",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-02b-love-it-or-lose-it/en-presentation_slides-glaciers_in_alberta_slide_show.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Aimez-les ou perdez-les : les glaciers de l'Alberta : plan de leçon",
+          "url": "https://docs.google.com/document/d/1RP-YVvvRaUzM3EBmzKU-ju8kMqTnIUUBGk2dOuqW7mU",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-02b-love-it-or-lose-it/fr-lesson_plan-love_it_or_lose_it_alberta_glacier_edition_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Aimez-les ou perdez-les : les glaciers de l'Alberta : feuille de travail de l'élève",
+          "url": "https://docs.google.com/document/d/1vEw9lopnyl7zjTBQlTycTQ5eyQfE9p0lv2RSKJvPt18",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-02b-love-it-or-lose-it/fr-student_worksheet-love_it_or_lose_it_alberta_glacier_edition_student_worksheet.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "Les glaciers en Alberta : présentation PowerPoint",
+          "url": "https://docs.google.com/presentation/d/1UUs1xkGOnZ2nMDM42bccVAcw0AJaL-Li",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-02b-love-it-or-lose-it/fr-presentation_slides-glaciers_in_alberta_slide_show.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-2",
+      "grade-3",
+      "grade-6",
+      "grade-7",
+      "grade-8",
+      "grade-9",
+      "grade-10",
+      "grade-11"
+    ],
+    "subjectIds": [
+      "science",
+      "biology"
+    ],
+    "searchTerms": {
+      "en": [
+        "A Sense of the Land",
+        "Physical Geography of Canada",
+        "Wetland Ecosystems",
+        "Interactions and Ecosystems",
+        "Freshwater and Saltwater Systems",
+        "Energy Flow in Global Systems",
+        "Energy and Matter Exchange",
+        "Grade 10 Science",
+        "Biology 20",
+        "glaciers",
+        "climate change",
+        "action plan",
+        "personal actions",
+        "glacier loss"
+      ],
+      "fr": [
+        "glaciers",
+        "changements climatiques",
+        "plan d’action",
+        "perte des glaciers"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Identify glacier location in Alberta.",
+        "Observe change in the glaciers over time.",
+        "Investigate how climate change is affecting Alberta's glaciers.",
+        "Develop an action plan of how they can help prevent further loss of the glaciers."
+      ],
+      "fr": [
+        "Trouver l’emplacement des glaciers de l’Alberta.",
+        "Observer comment les glaciers ont changé au fil du temps.",
+        "Étudier l’effet des changements climatiques sur les glaciers de l’Alberta.",
+        "Préparer un plan d’action pour contribuer à prévenir et à ralentir la perte des glaciers."
+      ]
+    },
+    "videoIds": [
+      "goi-43g-every-year-its-further-to-get-to-work",
+      "goi-14g-where-will-the-glacier-be-in-30-years",
+      "goi-24g-growth-and-attrition",
+      "goi-13g-where-was-the-glacier-in-1982",
+      "goi-12g-where-was-the-athabasca-glacier-in-2006",
+      "goi-19g-why-should-we-protect-glaciers",
+      "goi-01g-are-people-affecting-the-glaciers",
+      "goi-33g-what-can-we-do-to-protect-alberta"
+    ],
+    "relatedResources": [
+      {
+        "title": "Mountain Legacy Project",
+        "url": "http://mountainlegacy.ca/"
+      },
+      {
+        "title": "Guardians of the Ice",
+        "url": "https://guardiansoftheice.com/the-columbia-icefield/"
+      }
+    ]
+  },
+  {
+    "id": "glaciers-03b-ice-core-basics",
+    "themeId": "glaciers-and-watersheds",
+    "title": {
+      "en": "Ice Core Basics",
+      "fr": "Notions de base sur les carottes de glace"
+    },
+    "description": {
+      "en": "The students will watch videos of a glaciologist talking about how she analyzes the ice cores she collects from glaciers.",
+      "fr": "Les élèves regardent les vidéos d’une glaciologue qui parle de ses analyses des carottes de glace qu’elle prélève dans les glaciers."
+    },
+    "approximateTime": {
+      "en": "30 min",
+      "fr": "30 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Ice Core Basics: Lesson Plan",
+          "url": "https://docs.google.com/document/d/121ISJanAFOQeqpHB5OFInSIW0j79VaIVJ3eN-Jh8lYQ",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-03b-ice-core-basics/en-lesson_plan-ice_core_basics_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Ice Core Basics: Student Worksheet",
+          "url": "https://docs.google.com/document/d/1oOYm_vuK6JzAp9gSuI5TpkXijof1ruDt73ODTOY5Khc",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-03b-ice-core-basics/en-student_worksheet-ice_core_basics_student_worksheet.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Notions de base sur les carottes de glace : plan de leçon",
+          "url": "https://docs.google.com/document/d/10ubjZk5bRPVNnQlyGtLR6FGzbfk_NdPNqCdxjzDzLvo",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-03b-ice-core-basics/fr-lesson_plan-ice_core_basics_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Notions de base sur les carottes de glace : feuille de travail de l'élève",
+          "url": "https://docs.google.com/document/d/1VUUbxqT2qlNlnys6JgMIVVn6o9I0nDaaUB0IWnXAQ4Q",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-03b-ice-core-basics/fr-student_worksheet-ice_core_basics_student_worksheet.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-5",
+      "grade-7",
+      "grade-8",
+      "grade-9",
+      "grade-10",
+      "grade-11"
+    ],
+    "subjectIds": [
+      "science",
+      "biology"
+    ],
+    "searchTerms": {
+      "en": [
+        "Wetlands",
+        "Interactions and Ecosystems",
+        "Freshwater and Saltwater Systems",
+        "Environmental Chemistry",
+        "Energy Flow in Global Systems",
+        "Energy and Matter in Chemical Change",
+        "Energy and Matter in the Biosphere",
+        "Chemical Changes",
+        "Matter and Energy",
+        "Biology 20",
+        "Science 14",
+        "oxygen isotopes",
+        "climate change",
+        "glaciers",
+        "water quality",
+        "persistent chemicals",
+        "cfc's"
+      ],
+      "fr": [
+        "carottes de glace",
+        "glaciologue",
+        "isotopes",
+        "produits chimiques persistants"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Understand what we can learn from ice core analysis.",
+        "See how ice coring is done.",
+        "Understand what Persistent Chemicals and Endocrine Receptors are."
+      ],
+      "fr": [
+        "Comprendre ce que nous pouvons apprendre de l’analyse des carottes de glace.",
+        "Voir comment on procède au prélèvement des échantillons de glace (carottage).",
+        "Comprendre en quoi consistent les produits chimiques persistants et les récepteurs endocriniens."
+      ]
+    },
+    "videoIds": [
+      "oth-01z-oxygen-isotopes",
+      "soc-06d-water-consumption",
+      "env-05c-water-quality",
+      "goi-30g-what-is-the-picarro-machine",
+      "goi-28g-measuring-isotopes",
+      "goi-27g-ion-chromatography",
+      "goi-26g-how-do-chemicals-that-were-trapped",
+      "goi-21g-endocrine-disruptors"
+    ],
+    "relatedResources": []
+  },
+  {
+    "id": "glaciers-04b-follow-the-flow",
+    "themeId": "glaciers-and-watersheds",
+    "title": {
+      "en": "Follow the Flow: Water Quality and the Columbia Icefield",
+      "fr": "Suivre le flux : la qualité de l’eau et le champ de glace Columbia"
+    },
+    "description": {
+      "en": "Students will learn what a watershed is and identify what watershed they live within. Through watching some short video interviews students will understand how climate change is resulting in persistent chemicals, some banned in Canada, are being released into the rivers from which we get our drinking water from.",
+      "fr": "Les élèves apprennent ce qu’est un bassin hydrographique et dans quel bassin hydrographique ils vivent. En regardant de courtes vidéos d’entrevues, les élèves comprendront comment les changements climatiques font que des produits chimiques persistants, dont certains sont interdits au Canada, sont rejetés dans les rivières où nous puisons notre eau potable."
+    },
+    "approximateTime": {
+      "en": "60 min",
+      "fr": "60 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Follow the Flow: Lesson Plan",
+          "url": "https://docs.google.com/document/d/1g08ZooBartnidbSCKrS8q2yFTEN9OMdaiY2Id2ANCEg",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-04b-follow-the-flow/en-lesson_plan-follow_the_flow_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Follow the Flow: Student Worksheet",
+          "url": "https://docs.google.com/document/d/18OlZHxTlZPhjlEffrMXLcTtf3SeYkonQqEbhyM8Tdls",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-04b-follow-the-flow/en-student_worksheet-follow_the_flow_student_worksheet.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "Follow the Flow: Slide Show",
+          "url": "https://docs.google.com/presentation/d/12OrymNcfZXL8iWEIgtktG0Lkr0QsVZbCbdvhrtMJXr0",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-04b-follow-the-flow/en-presentation_slides-follow_the_flow_slide_show.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "Glaciers in Alberta: Slide Show",
+          "url": "https://docs.google.com/presentation/d/1rBX6NS-xWfHD3HxAV341q1ZC4wZV5FvNaUdsLi94ptg",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-04b-follow-the-flow/en-presentation_slides-glaciers_in_alberta_slide_show.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Suivre le flux : plan de leçon",
+          "url": "https://docs.google.com/document/d/1M0PgTLxo86dIpfLQG4KlCUbWri-e_iVn_5aAc4KKZDI",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-04b-follow-the-flow/fr-lesson_plan-follow_the_flow_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Suivre le flux : feuille de travail de l’élève",
+          "url": "https://docs.google.com/document/d/1rBChe1rbVhuQ9Xmu0fJit3d_SAYyqtKRP0-SakcDMT8",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-04b-follow-the-flow/fr-student_worksheet-follow_the_flow_student_worksheet.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "Suivre le flux : présentation PowerPoint",
+          "url": "https://docs.google.com/presentation/d/1rl9N4QY6T2q3J9QYrYFAuIO2GN5l8C_b",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-04b-follow-the-flow/fr-presentation_slides-follow_the_flow_slide_show.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "Les glaciers en Alberta : présentation PowerPoint",
+          "url": "https://docs.google.com/presentation/d/1UUs1xkGOnZ2nMDM42bccVAcw0AJaL-Li/",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-04b-follow-the-flow/fr-presentation_slides-glaciers_in_alberta_slide_show.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-5",
+      "grade-7",
+      "grade-8",
+      "grade-10",
+      "grade-11",
+      "grade-12"
+    ],
+    "subjectIds": [
+      "science",
+      "biology",
+      "outdoor-environmental-education",
+      "cts"
+    ],
+    "searchTerms": {
+      "en": [
+        "Science 14",
+        "Biology 20",
+        "Physical Geography of Canada",
+        "Wetlands Ecosystems",
+        "Interactions and Ecosystems",
+        "Freshwater and Saltwater Systems",
+        "Environmental Chemistry",
+        "Energy Flow in Global Systems",
+        "Climate Change",
+        "Persistent Chemicals",
+        "cfcs",
+        "water",
+        "watershed",
+        "glaciers",
+        "water source"
+      ],
+      "fr": [
+        "bassin hydrographique",
+        "qualité de l’eau",
+        "produits chimiques persistants",
+        "changements climatiques",
+        "champ de glace Columbia"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Identify their watershed and drainage basin.",
+        "Find the Columbia Icefield on the map.",
+        "Define persistent chemicals.",
+        "Investigate factors that contribute to water quality."
+      ],
+      "fr": [
+        "Identifier leur bassin hydrographique et leur bassin versant.",
+        "Trouver le champ de glace Columbia sur la carte.",
+        "Définir les produits chimiques persistants.",
+        "Étudier les facteurs qui ont un effet sur la qualité de l’eau."
+      ]
+    },
+    "videoIds": [
+      "goi-32g-watershed-great-divide",
+      "goi-11g-where-does-water-from-the-snowdome",
+      "goi-26g-how-do-chemicals-that-were-trapped",
+      "goi-29g-persistent-chemicals-in-alberta",
+      "goi-05g-how-do-forest-fires-affect-glaciers"
+    ],
+    "relatedResources": []
+  },
+  {
+    "id": "glaciers-05b-water-test-procedures",
+    "themeId": "glaciers-and-watersheds",
+    "title": {
+      "en": "Water Test Procedures",
+      "fr": "Procédures d’analyse de l’eau"
+    },
+    "description": {
+      "en": "Water test procedures guide.",
+      "fr": "Guide des procédures d’analyse de l’eau."
+    },
+    "approximateTime": {
+      "en": "90–120 minutes",
+      "fr": "90 à 120 minutes"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "other-file-type",
+          "title": "Water Test Procedures",
+          "url": "https://docs.google.com/document/d/1Q2g-nVZG0baudgqc1rcnBLc5f3ULJKNDOQxG7AcGYhQ",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-05b-water-test-procedures/en-other_file_type-water_test_procedures.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "Glaciers in Alberta: Slide Show",
+          "url": "https://docs.google.com/presentation/d/1rBX6NS-xWfHD3HxAV341q1ZC4wZV5FvNaUdsLi94ptg",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-05b-water-test-procedures/en-presentation_slides-glaciers_in_alberta_slide_show.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "other-file-type",
+          "title": "Procédures d’analyse de l’eau",
+          "url": "https://docs.google.com/document/d/1wy_mU3dHGB-o2sr0huKwkOqBl_KkTEpgSIZGkrd4UFU",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-05b-water-test-procedures/fr-other_file_type-water_test_procedures.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "Les glaciers en Alberta : présentation PowerPoint",
+          "url": "https://docs.google.com/presentation/d/1UUs1xkGOnZ2nMDM42bccVAcw0AJaL-Li/",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/B_GlaciersAndWatershedsLessons/glaciers-05b-water-test-procedures/fr-presentation_slides-glaciers_in_alberta_slide_show.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-4",
+      "grade-5",
+      "grade-6",
+      "grade-7",
+      "grade-8",
+      "grade-9",
+      "grade-10",
+      "grade-11"
+    ],
+    "subjectIds": [
+      "science",
+      "biology"
+    ],
+    "searchTerms": {
+      "en": [
+        "Science 14",
+        "Biology 20",
+        "Water",
+        "Water Quality",
+        "Water Consumption",
+        "Glaciers",
+        "Wetlands",
+        "Watershed"
+      ],
+      "fr": [
+        "Sciences 14",
+        "Biologie 20",
+        "eau",
+        "qualité de l’eau",
+        "consommation d’eau",
+        "glaciers",
+        "zones humides",
+        "bassin versant"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Follow procedures to test water for turbidity, nitrates, and dissolved oxygen, using equipment and handling reagents appropriately.",
+        "Record and interpret results using conversion charts, colour comparisons, and titration readings.",
+        "Explain how glaciers contribute to downstream water supplies."
+      ],
+      "fr": [
+        "Suivre les procédures d’analyse de la turbidité, des nitrates et de l’oxygène dissous dans l’eau, en utilisant le matériel et en manipulant les réactifs de manière appropriée.",
+        "Consigner et interpréter les résultats à l’aide de tableaux de conversion, de comparaisons de couleurs et de mesures de titrage.",
+        "Expliquer comment les glaciers contribuent à l’approvisionnement en eau en aval."
+      ]
+    },
+    "videoIds": [],
+    "relatedResources": []
+  },
+  {
+    "id": "landuse-01c-yesterday-today-tomorrow",
+    "themeId": "land-use",
+    "title": {
+      "en": "Yesterday, Today, and Tomorrow: Using the Alberta Tomorrow Simulator",
+      "fr": "Hier, aujourd’hui et demain : Utiliser le simulateur d’Alberta Tomorrow"
+    },
+    "description": {
+      "en": "Students will see how the landscape has changed since 1900 as a result of human activity. They will then investigate a business-as-usual future based on past development rates.",
+      "fr": "Les élèves verront comment le paysage a changé depuis les années 1900 en raison de l’activité humaine. Ils étudieront le futur prévu selon un scénario d’avenir de « maintien du statu quo » qui repose sur le taux de développement passé."
+    },
+    "approximateTime": {
+      "en": "90 min",
+      "fr": "90 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Yesterday, Today, and Tomorrow: Using the Alberta Tomorrow Simulator – Lesson Plan",
+          "url": "https://docs.google.com/document/d/1BeXdyFmB5N8-YULrpCXc3eHewXub1t4yOW7vxbn1dWE",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-01c-yesterday-today-tomorrow/en-lesson_plan-yesterday_today_and_tomorrow_using_the_alberta_tomorrow_simulator_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Yesterday, Today, and Tomorrow: Using the Alberta Tomorrow Simulator – Student Worksheet",
+          "url": "https://docs.google.com/document/d/12SL7VWLPtAmFmwuG_HOJeTm7eP8auD59QhGyw_OZ4wQ",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-01c-yesterday-today-tomorrow/en-student_worksheet-yesterday_today_and_tomorrow_using_the_alberta_tomorrow_simulator_student_worksheet.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Hier, aujourd’hui et demain : utiliser le simulateur d’Alberta Tomorrow – plan de leçon",
+          "url": "https://docs.google.com/document/d/15SUd9s83cUVQmTzbSna9xd3xwv-UmhIMJ4-R625EWb4",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-01c-yesterday-today-tomorrow/fr-lesson_plan-yesterday_today_and_tomorrow_using_the_alberta_tomorrow_simulator_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Hier, aujourd’hui et demain : utiliser le simulateur d’Alberta Tomorrow – fiche de travail de l’élève",
+          "url": "https://docs.google.com/document/d/1JQJsZ9KmWvpo-w44hgxg4lj4gxrNGmQP_oFhxPwL_Qw",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-01c-yesterday-today-tomorrow/fr-student_worksheet-yesterday_today_and_tomorrow_using_the_alberta_tomorrow_simulator_student_worksheet.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-4",
+      "grade-5",
+      "grade-6",
+      "grade-7",
+      "grade-8",
+      "grade-9",
+      "grade-10",
+      "grade-11"
+    ],
+    "subjectIds": [
+      "science",
+      "social-studies",
+      "outdoor-environmental-education",
+      "cts"
+    ],
+    "searchTerms": {
+      "en": [
+        "land use",
+        "historical change",
+        "ecosystem services",
+        "climate change",
+        "simulator"
+      ],
+      "fr": [
+        "utilisation des terres",
+        "changement historique",
+        "indicateurs environnementaux",
+        "simulateur"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Explore the province of Alberta on satellite imagery",
+        "Identify which watershed they live in",
+        "See how the landscape has changed and the effect on environmental indicators",
+        "Explore a projected 'business as usual' scenario"
+      ],
+      "fr": [
+        "Explorer la province de l’Alberta par les images satellite.",
+        "Trouver dans quel bassin hydrographique ils habitent.",
+        "Voir comment le paysage a changé par le passé et l’effet sur les indicateurs environnementaux.",
+        "Étudier un scénario de « maintien du statu quo »."
+      ]
+    },
+    "videoIds": [],
+    "relatedResources": []
+  },
+  {
+    "id": "landuse-02c-my-future-alberta",
+    "themeId": "land-use",
+    "title": {
+      "en": "My Future Alberta: Creating a Landuse Plan for 2050",
+      "fr": "Mon Alberta du futur : Créer un plan d’utilisation des terres pour 2050"
+    },
+    "description": {
+      "en": "Students use the Alberta Tomorrow simulator to create a land use plan for Alberta's future.",
+      "fr": "Les élèves utilisent le simulateur d’Alberta Tomorrow pour créer un plan d’utilisation des terres pour l’avenir de l’Alberta."
+    },
+    "approximateTime": {
+      "en": "90 min",
+      "fr": "90 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "My Future Alberta: Using the Alberta Tomorrow Simulator – Lesson Plan",
+          "url": "https://docs.google.com/document/d/1DSeh7sKtz0aPw2avwpJx9EX48MODMQOUeRI8G4_z1VQ",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-02c-my-future-alberta/en-lesson_plan-my_future_alberta_using_the_alberta_tomorrow_simulator_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "My Future Alberta: Using the Alberta Tomorrow Simulator – Student Worksheet",
+          "url": "https://docs.google.com/document/d/1gA2TKx2yU2bsoAR4i717oy_PWtAf-_MVkk8odDwiIlc",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-02c-my-future-alberta/en-student_worksheet-my_future_alberta_using_the_alberta_tomorrow_simulator_student_worksheet.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Mon Alberta du futur : utiliser le simulateur Alberta Tomorrow – plan de leçon",
+          "url": "https://docs.google.com/document/d/1-hFcrv0shTUIZbrvYmzlR59l5MlcuOuYPXgqvQCt7sI",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-02c-my-future-alberta/fr-lesson_plan-my_future_alberta_using_the_alberta_tomorrow_simulator_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Mon Alberta du futur : utiliser le simulateur Alberta Tomorrow – fiche de travail de l’élève",
+          "url": "https://docs.google.com/document/d/1UDRo6NxP8NWbfwsH_ggYj-rClTW_JEHaAWU2dEbPiEA",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-02c-my-future-alberta/fr-student_worksheet-my_future_alberta_using_the_alberta_tomorrow_simulator_student_worksheet.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-4",
+      "grade-5",
+      "grade-6",
+      "grade-7",
+      "grade-8",
+      "grade-9",
+      "grade-10",
+      "grade-11"
+    ],
+    "subjectIds": [
+      "science",
+      "social-studies",
+      "outdoor-environmental-education",
+      "cts"
+    ],
+    "searchTerms": {
+      "en": [
+        "land use",
+        "future planning",
+        "economy",
+        "ecosystem services"
+      ],
+      "fr": [
+        "plan d’utilisation des terres",
+        "avenir",
+        "alberta",
+        "simulateur"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Create a landuse plan for Alberta's future"
+      ],
+      "fr": [
+        "Créer un plan d’utilisation des terres pour l’avenir de l’Alberta."
+      ]
+    },
+    "videoIds": [],
+    "relatedResources": [
+      {
+        "title": "Alberta Landuse Framework",
+        "url": "https://landuse.alberta.ca/Pages/default.aspx"
+      }
+    ]
+  },
+  {
+    "id": "landuse-03c-biogeochemical-cycles",
+    "themeId": "land-use",
+    "title": {
+      "en": "Biogeochemical Cycles",
+      "fr": "Cycles biogéochimiques"
+    },
+    "description": {
+      "en": "Students explore the water, carbon, nitrogen, and phosphorus cycles and how landuse disrupts them. They use the simulator to explore scenarios and develop mitigation strategies.",
+      "fr": "Les élèves étudient les cycles biogéochimiques de l’eau, du carbone, de l’azote et du phosphore, et comment l’utilisation des terres perturbent ces derniers. Ils utilisent le simulateur pour explorer des scénarios et développer des stratégies d’atténuation."
+    },
+    "approximateTime": {
+      "en": "180 min",
+      "fr": "180 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Biogeochemical Cycles: Bio 20 Lesson Plan",
+          "url": "https://docs.google.com/document/d/1IM5oCd92ukJcRS2_7oc32dxNq6x3yArb3aEDWw4BcPU",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-03c-biogeochemical-cycles/en-lesson_plan-biogeochemical_cycles_bio_20_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Biogeochemical Cycles: Bio 20 Student Worksheet",
+          "url": "https://docs.google.com/document/d/1Knd-0RQaq0PIPQEFwbkz9DUS1DpzdXudDw9aoBKkS-4",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-03c-biogeochemical-cycles/en-student_worksheet-biogeochemical_cycles_bio_20_student_worksheet.pdf"
+        },
+        {
+          "fileType": "answer-key",
+          "title": "Biogeochemical Cycles: Bio 20 Answer Key",
+          "url": "https://docs.google.com/document/d/1Bw5a6xQoKQW8R8i3P76ymLw1btT6PGwD7ejJPC823TY",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-03c-biogeochemical-cycles/en-answer_key-biogeochemical_cycles_bio_20_answer_key.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Cycles biogéochimiques : Biologie 20 - plan de leçon",
+          "url": "https://docs.google.com/document/d/1NTmqATlG7Iv5swmk31QzWI41w9tYY883js_VDNeUBGU",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-03c-biogeochemical-cycles/fr-lesson_plan-biogeochemical_cycles_bio_20_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Cycles biogéochimiques : Biologie 20 - feuille de travail de l’élève",
+          "url": "https://docs.google.com/document/d/1gOt1x40DRKUGDR1igXeg_MnoFLz-Y46v_z6Woojc8YE",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-03c-biogeochemical-cycles/fr-student_worksheet-biogeochemical_cycles_bio_20_student_worksheet.pdf"
+        },
+        {
+          "fileType": "answer-key",
+          "title": "Cycles biogéochimiques : Biologie 20 - clé de correction",
+          "url": "https://docs.google.com/document/d/1s6XubMREQSbpAcJq6TUyN_RmycvVGPJTWmdnkWrVFV0",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-03c-biogeochemical-cycles/fr-answer_key-biogeochemical_cycles_bio_20_answer_key.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-11"
+    ],
+    "subjectIds": [
+      "biology",
+      "science"
+    ],
+    "searchTerms": {
+      "en": [
+        "biogeochemical cycles",
+        "nutrients",
+        "eutrophication",
+        "land use planning"
+      ],
+      "fr": [
+        "cycles biogéochimiques",
+        "éléments nutritifs",
+        "eutrophisation",
+        "utilisation des terres"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Define biogeochemical cycles",
+        "Investigate nutrient cycles and disruptions",
+        "Explore scenarios using the simulator",
+        "Develop a sustainable landuse plan"
+      ],
+      "fr": [
+        "Définir les cycles biogéochimiques.",
+        "Étudier les cycles des éléments nutritifs et les perturbations.",
+        "Explorer des scénarios en utilisant le simulateur.",
+        "Créer un plan durable d’utilisation des terres."
+      ]
+    },
+    "videoIds": [
+      "env-01c-natural-landscapes",
+      "env-02c-caribou-habitat",
+      "env-03c-grizzly-habitat",
+      "env-04c-fish-habitat",
+      "env-05c-water-quality",
+      "env-06c-greenhouse-gases",
+      "soc-01d-human-population",
+      "soc-02d-gdp",
+      "soc-03d-oil-and-gas-production",
+      "soc-04d-forestry",
+      "soc-05d-agriculture-production",
+      "soc-06d-water-consumption"
+    ],
+    "relatedResources": []
+  },
+  {
+    "id": "landuse-04c-governments-have-it-rough",
+    "themeId": "land-use",
+    "title": {
+      "en": "Governments Have it Rough! Can You Make Everyone Happy?",
+      "fr": "C’est difficile pour les gouvernements! Pouvez-vous rendre tout le monde heureux?"
+    },
+    "description": {
+      "en": "Students assume the role of government planners tasked with balancing the interests of various stakeholders in land-use decisions. Through the simulator, they explore the complexities of policy-making and the challenges of satisfying diverse community needs.",
+      "fr": "Les élèves jouent le rôle des planificateurs gouvernementaux responsables de trouver le juste équilibre entre les intérêts des divers intervenants dans leurs décisions sur l’utilisation des terres. Avec le simulateur, ils explorent la complexité de l’élaboration des politiques et les défis de répondre aux divers besoins de la communauté."
+    },
+    "approximateTime": {
+      "en": "120 min",
+      "fr": "120 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Governments Have it Rough!: Lesson Plan",
+          "url": "https://docs.google.com/document/d/1Q0AxHAvznQZVEiuoI_TEk9k1DBtT561Ho3hPI0oVOBo",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-04c-governments-have-it-rough/en-lesson_plan-governments_have_it_rough_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Governments Have it Rough: Student Worksheet",
+          "url": "https://docs.google.com/document/d/1u8VIqqBY9E_JYnyn3PRsPxt_A_U1cTrVwKpiwfk7IpU",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-04c-governments-have-it-rough/en-student_worksheet-governments_have_it_rough_student_worksheet.pdf"
+        },
+        {
+          "fileType": "answer-key",
+          "title": "Governments Have it Rough: Answer Key",
+          "url": "https://docs.google.com/document/d/14PC-uO4IuV9DOdz4aloCH708RadU-dq4ZntzLTuUdk4",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-04c-governments-have-it-rough/en-answer_key-governments_have_it_rough_answer_key.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "C’est difficile pour les gouvernements! : plan de leçon",
+          "url": "https://docs.google.com/document/d/1tFWbZP2zHLlSkwkL9UiercD6Mgq1iBgwz5Ww97hnXws",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-04c-governments-have-it-rough/fr-lesson_plan-governments_have_it_rough_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "C’est difficile pour les gouvernements! : feuille de travail de l’élève",
+          "url": "https://docs.google.com/document/d/1y5zXhx8UA_kLKkVBh52FQ1Do42aCy5sNyxV9zTOJExI",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-04c-governments-have-it-rough/fr-student_worksheet-governments_have_it_rough_student_worksheet.pdf"
+        },
+        {
+          "fileType": "answer-key",
+          "title": "C’est difficile pour les gouvernements! : clé de correction",
+          "url": "https://docs.google.com/document/d/17b6HD0_D6gTvDR9CFL-8MpoMs2j4b1A2Z4WQvoLAOrM",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-04c-governments-have-it-rough/fr-answer_key-governments_have_it_rough_answer_key.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-9"
+    ],
+    "subjectIds": [
+      "social-studies"
+    ],
+    "searchTerms": {
+      "en": [
+        "policy-making",
+        "stakeholder engagement",
+        "land-use planning",
+        "government roles"
+      ],
+      "fr": [
+        "gouvernements",
+        "intervenants",
+        "politiques",
+        "utilisation des terres"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Students will learn about the interaction between the economy and environmental indicators",
+        "Students will investigate multiple perspectives on appropriate land use",
+        "Students will role play different stakeholders",
+        "Students will develop a landuse plan that would be best for all Albertans"
+      ],
+      "fr": [
+        "Les élèves apprennent l’interaction entre l’économie et les indicateurs environnementaux.",
+        "Les élèves examinent des perspectives multiples sur l’utilisation des terres appropriée.",
+        "Les élèves jouent le rôle de différents intervenants.",
+        "Les élèves créent un plan d’utilisation des terres qui serait le plus profitable pour tous les Albertains."
+      ]
+    },
+    "videoIds": [
+      "env-01c-natural-landscapes",
+      "env-02c-caribou-habitat",
+      "env-03c-grizzly-habitat",
+      "env-04c-fish-habitat",
+      "env-05c-water-quality",
+      "env-06c-greenhouse-gases",
+      "soc-01d-human-population",
+      "soc-02d-gdp",
+      "soc-03d-oil-and-gas-production",
+      "soc-04d-forestry",
+      "soc-05d-agriculture-production",
+      "soc-06d-water-consumption"
+    ],
+    "relatedResources": []
+  },
+  {
+    "id": "landuse-05c-stakeholder-debate",
+    "themeId": "land-use",
+    "title": {
+      "en": "Stakeholder Debate",
+      "fr": "Débat d’intervenants"
+    },
+    "description": {
+      "en": "In this stakeholder debate, the class is divided into different stakeholder groups. Each group must create a landuse plan that achieves their goals as a company or organization. They present their proposals to the class or government, and in the end, a consensus landuse plan that meets the goals of society is decided upon.",
+      "fr": "Pour cette activité de débat, la classe est divisée en différents groupes d’intervenants. Chaque groupe doit créer un plan d’utilisation des terres qui permet de réaliser ses objectifs en tant que compagnie ou organisme. Les groupes présentent leurs propositions de plan d’utilisation des terres à la classe ou au gouvernement et, à la fin, ils doivent arriver à un consensus sur le plan à retenir qui répond aux objectifs de l’ensemble de la société."
+    },
+    "approximateTime": {
+      "en": "4 classes",
+      "fr": "4 cours"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "student-worksheet",
+          "title": "Stakeholder Debate - Student Worksheet",
+          "url": "https://docs.google.com/document/d/1IcVnBk-l8aMsQBDEGkxnglfq1MkegNtZ7kYErDIuhNg",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-05c-stakeholder-debate/en-student_worksheet-stakeholder_debate_student_worksheet.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "student-worksheet",
+          "title": "Débat d’intervenants : fiche de l’élève",
+          "url": "https://docs.google.com/document/d/1gXxjgcAKaAWQx8QE_8TCU8THVmKI-RgpMq_eaECdvR8",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-05c-stakeholder-debate/fr-student_worksheet-stakeholder_debate_student_worksheet.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-4",
+      "grade-5",
+      "grade-6",
+      "grade-7",
+      "grade-8",
+      "grade-9",
+      "grade-10",
+      "grade-11"
+    ],
+    "subjectIds": [
+      "science",
+      "social-studies",
+      "outdoor-environmental-education",
+      "cts"
+    ],
+    "searchTerms": {
+      "en": [
+        "stakeholder debate",
+        "land use planning",
+        "economy",
+        "environmental indicators"
+      ],
+      "fr": [
+        "débat",
+        "intervenants",
+        "utilisation des terres",
+        "consensus"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Students will learn about the interaction between the economy and environmental indicators",
+        "Students will investigate multiple perspectives on appropriate land use",
+        "Students will role play different stakeholders",
+        "Students will develop a landuse plan that would be best for all Albertans"
+      ],
+      "fr": [
+        "Les élèves apprennent l’interaction entre l’économie et les indicateurs environnementaux.",
+        "Les élèves examinent des perspectives multiples sur l’utilisation des terres appropriée.",
+        "Les élèves jouent le rôle de différents intervenants.",
+        "Les élèves créent un plan d’utilisation des terres qui serait le plus profitable pour tous les Albertains."
+      ]
+    },
+    "videoIds": [],
+    "relatedResources": []
+  },
+  {
+    "id": "landuse-06c-did-we-do-that",
+    "themeId": "land-use",
+    "title": {
+      "en": "Did WE Do That? The Relationship Between Humans and Their Environment",
+      "fr": "Avons-nous fait ça? Les rapports entre l’être humain et son environnement"
+    },
+    "description": {
+      "en": "Using the Alberta Tomorrow simulator, students investigate the unintended consequences of human activity on the environment. They are challenged to come up with a future landuse plan for their watershed that balances the economy with the environment.",
+      "fr": "À l’aide du simulateur d’Alberta Tomorrow, les élèves étudient les conséquences involontaires de l’activité humaine sur l’environnement. On les met au défi de préparer un plan d’utilisation des terres pour l’avenir, pour leur bassin hydrographique, qui assure l’équilibre entre l’économie et l’environnement."
+    },
+    "approximateTime": {
+      "en": "180 min",
+      "fr": "180 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Did we do that? Science 7 Lesson Plan",
+          "url": "https://docs.google.com/document/d/10p6C6eJ3lPhaPmNRSuVlnUyGUf3BFYUaheIJu3VnEaA",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-06c-did-we-do-that/en-lesson_plan-did_we_do_that_science_7_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Did we do that? Science 7 Student Worksheet",
+          "url": "https://docs.google.com/document/d/1JDrSJc6F1eKEdCffRUlunt2WlNzyxQCoJ7ap3YDPGVE",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-06c-did-we-do-that/en-student_worksheet-did_we_do_that_science_7_student_worksheet.pdf"
+        },
+        {
+          "fileType": "answer-key",
+          "title": "Did we do that? Science 7 Answer Sheet",
+          "url": "https://docs.google.com/document/d/1DzGEN3HZAd5ccluasenC99eXXFUOuwAC96tYsgzH6MA",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-06c-did-we-do-that/en-answer_key-did_we_do_that_science_7_answer_sheet.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Avons-nous fait ça? Sciences 7e année, plan de leçon",
+          "url": "https://docs.google.com/document/d/16ysldorbSif_4gs6lbNdiMzcQBUrgkjOqNv2ZjwKQW8",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-06c-did-we-do-that/fr-lesson_plan-did_we_do_that_science_7_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Avons-nous fait ça? Sciences 7e année, feuille de travail de l’élève",
+          "url": "https://docs.google.com/document/d/1G3Wv3s5nr9hBVIgW7_P77So45PNbcpAg-Upr0VvFuQM",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-06c-did-we-do-that/fr-student_worksheet-did_we_do_that_science_7_student_worksheet.pdf"
+        },
+        {
+          "fileType": "answer-key",
+          "title": "Avons-nous fait ça? Sciences 7e année, clé de correction",
+          "url": "https://docs.google.com/document/d/1DO_e6Lj5NNyrEDhPCVX_Y61UCYBxEiaLTD1DTUysoO8",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-06c-did-we-do-that/fr-answer_key-did_we_do_that_science_7_answer_sheet.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-7"
+    ],
+    "subjectIds": [
+      "science"
+    ],
+    "searchTerms": {
+      "en": [
+        "land use",
+        "quality of life",
+        "water quality",
+        "future planning",
+        "simulator"
+      ],
+      "fr": [
+        "conséquences involontaires",
+        "bassin hydrographique",
+        "équilibre",
+        "utilisation des terres"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Investigate past changes on the landscape",
+        "Investigate a possible future",
+        "Create their own landuse plan for the future"
+      ],
+      "fr": [
+        "Étudier les changements survenus dans le paysage dans le passé.",
+        "Étudier un futur possible.",
+        "Créer leur propre plan d’utilisation des terres pour l’avenir."
+      ]
+    },
+    "videoIds": [
+      "env-01c-natural-landscapes",
+      "env-02c-caribou-habitat",
+      "env-03c-grizzly-habitat",
+      "env-04c-fish-habitat",
+      "env-05c-water-quality",
+      "env-06c-greenhouse-gases",
+      "soc-01d-human-population",
+      "soc-02d-gdp",
+      "soc-03d-oil-and-gas-production",
+      "soc-04d-forestry",
+      "soc-05d-agriculture-production",
+      "soc-06d-water-consumption"
+    ],
+    "relatedResources": []
+  },
+  {
+    "id": "landuse-07c-landuse-field-trip",
+    "themeId": "land-use",
+    "title": {
+      "en": "Landuse Field Trip",
+      "fr": "Sortie éducative liée à l’utilisation des terres"
+    },
+    "description": {
+      "en": "This is a self-led guide for teachers to go on a field trip with their class that investigates at least 2 different areas: one more pristine and one affected by landuse (e.g., a city, golf course). The lesson includes student worksheets and water test procedures. Users must supply their own test kits.",
+      "fr": "Il s’agit d’un guide pour une sortie éducative autonome pour les enseignants avec leur classe afin d’étudier au moins deux régions différentes : un paysage relativement intact et un autre touché par l’utilisation des terres (p. ex., une ville, un terrain de golf). La leçon comprend les feuilles de travail de l’élève et les procédures d’analyse de l’eau. Les utilisateurs doivent fournir leurs propres trousses d’analyse."
+    },
+    "approximateTime": {
+      "en": "1/2 day - full day depending on travel time",
+      "fr": "Une demi-journée à une journée complète selon le déplacement"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "other-file-type",
+          "title": "Landuse Field Trip",
+          "url": "https://docs.google.com/document/d/12WGnD7f5R3WPF9qX6A822YZyZ7QWPy3Q6TXCp4qxVuQ",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-07c-landuse-field-trip/en-other_file_type-landuse_field_trip.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "other-file-type",
+          "title": "Sortie éducative liée à l’utilisation des terres",
+          "url": "https://docs.google.com/document/d/1RE3zGZvKcNrw3SrBYbJoR_FkAyKnlPqTVIoO5hNhEEk",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/C_LandUseLessons/landuse-07c-landuse-field-trip/fr-other_file_type-landuse_field_trip.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-4",
+      "grade-5",
+      "grade-6",
+      "grade-7",
+      "grade-8",
+      "grade-9",
+      "grade-10",
+      "grade-11"
+    ],
+    "subjectIds": [
+      "science",
+      "social-studies",
+      "outdoor-environmental-education",
+      "cts"
+    ],
+    "searchTerms": {
+      "en": [
+        "field trip",
+        "water quality",
+        "land use",
+        "watershed",
+        "outdoor learning"
+      ],
+      "fr": [
+        "sortie éducative",
+        "qualité de l’eau",
+        "utilisation des terres",
+        "bassin hydrographique"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Investigate and compare water quality in a relatively pristine area and compare to one that has been affected by landuse"
+      ],
+      "fr": [
+        "Examiner et comparer la qualité de l’eau dans un paysage relativement intact et dans un autre qui a été touché par l’utilisation des terres."
+      ]
+    },
+    "videoIds": [],
+    "relatedResources": []
+  },
+  {
+    "id": "abregions-01d-virtual-field-trips-ecoregions",
+    "themeId": "alberta-natural-regions-and-ecosystems",
+    "title": {
+      "en": "360 Virtual Field Trips to Alberta's 6 Ecoregions",
+      "fr": "Visites virtuelles à 360 degrés dans les six écorégions de l’Alberta."
+    },
+    "description": {
+      "en": "In this scavenger hunt lesson, students will learn what makes each of Alberta's 6 ecoregions unique by identifying icons for geography, geology, soils, landforms, climate, plants, animals, natural resource use, and interesting facts, including species at risk.",
+      "fr": "Dans le cadre de cette chasse au trésor, les élèves apprendront ce qui rend unique chacune des six écorégions de l’Alberta en repérant les icônes liées à la géographie, à la géologie, aux sols, au relief, au climat, aux plantes, aux animaux, à l’utilisation des ressources naturelles et à des faits intéressants, y compris les espèces en péril."
+    },
+    "approximateTime": {
+      "en": "60 min",
+      "fr": "60 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Alberta's Ecoregions - 360 Virtual Field Trips Lesson Plan",
+          "url": "https://docs.google.com/document/d/1ze-UZ4mdM1RNbJ5DOSOvH2ipuaNPs9xTYRQ4pObcBCM",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-01d-virtual-field-trips-ecoregions/en-lesson_plan-albertas_ecoregions_360_virtual_field_trips_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "360 Virtual Tours Scavenger Hunt Student Worksheet",
+          "url": "https://docs.google.com/document/d/1aoEfuEUAScdMMAPd0bWemjb-85tDLZxu",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-01d-virtual-field-trips-ecoregions/en-student_worksheet-360_virtual_tours_scavenger_hunt_student_worksheet.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "360 Virtual Tours Scavenger Hunt - Fillable Google Slides",
+          "url": "https://docs.google.com/presentation/d/17NmG5afAwCA12cb5tdobQO7XrcPzGxUSODk_rzsSAbE",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-01d-virtual-field-trips-ecoregions/en-presentation_slides-360_virtual_tours_scavenger_hunt_fillable_google_slides.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "360 Virtual Tours Scavenger Hunt Circle Student Worksheet",
+          "url": "https://docs.google.com/presentation/d/11u5AvTgymCbjn1yyrF-LwWoI8AfiPLQ8",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-01d-virtual-field-trips-ecoregions/en-student_worksheet-360_virtual_tours_scavenger_hunt_circle_student_worksheet.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Écorégions de l’Alberta – visites virtuelles à 360 degrés : plan de leçon",
+          "url": "https://docs.google.com/document/d/1JgmkAJbdESzjzme8EqM1gKfWdf6JMyWDSpautiEGxXk",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-01d-virtual-field-trips-ecoregions/fr-lesson_plan-albertas_ecoregions_360_virtual_field_trips_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Visites virtuelles à 360 degrés et chasse au trésor : feuille de travail de l’élève",
+          "url": "https://docs.google.com/document/d/11Vtx-IC7qg7tGE9hHtA3jWpKKMHcVEHv",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-01d-virtual-field-trips-ecoregions/fr-student_worksheet-360_virtual_tours_scavenger_hunt_student_worksheet.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "Visites virtuelles à 360 degrés et chasse au trésor : diapositives Google à remplir",
+          "url": "https://docs.google.com/presentation/d/1iz0b3BOVfKQYd-wDOzuWlUTe6eCpalgS",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-01d-virtual-field-trips-ecoregions/fr-presentation_slides-360_virtual_tours_scavenger_hunt_fillable_google_slides.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Visites virtuelles à 360 degrés et chasse au trésor : feuille de travail de l’élève (encercler)",
+          "url": "https://docs.google.com/presentation/d/1AHJmMQBpcaRVFxCR5-Q24Jsk_VSTo_I0",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-01d-virtual-field-trips-ecoregions/fr-student_worksheet-360_virtual_tours_scavenger_hunt_circle_student_worksheet.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-4",
+      "grade-8",
+      "grade-9"
+    ],
+    "subjectIds": [
+      "social-studies",
+      "science",
+      "biology"
+    ],
+    "searchTerms": {
+      "en": [
+        "alberta",
+        "ecoregions",
+        "virtual field trips",
+        "scavenger hunt",
+        "species at risk",
+        "geography",
+        "geology",
+        "climate",
+        "plants",
+        "animals"
+      ],
+      "fr": [
+        "alberta",
+        "écorégions",
+        "visites virtuelles",
+        "chasse au trésor",
+        "espèces en péril",
+        "géographie",
+        "géologie",
+        "climat",
+        "plantes",
+        "animaux"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Demonstrate an understanding and appreciation of how geography, climate, soils, geology, plants, and animals define a natural ecoregion.",
+        "Identify species at risk in each ecoregion."
+      ],
+      "fr": [
+        "Faire la démonstration de leur compréhension et de leur appréciation de la manière dont la géographie, le climat, les sols, la géologie, les plantes et les animaux définissent une écorégion naturelle.",
+        "Identifier les espèces en péril dans chaque écorégion."
+      ]
+    },
+    "videoIds": [],
+    "relatedResources": []
+  },
+  {
+    "id": "abregions-02d-ecosystem-diversity",
+    "themeId": "alberta-natural-regions-and-ecosystems",
+    "title": {
+      "en": "Alberta's Ecosystem Diversity",
+      "fr": "Diversité des écosystèmes de l’Alberta"
+    },
+    "description": {
+      "en": "In this activity, students explore Alberta's ecosystems using 360 Virtual Tours to identify and compare abiotic and biotic components. They will analyze how ecosystem characteristics influence plant and animal diversity.",
+      "fr": "Dans le cadre de cette activité, les élèves étudient les écosystèmes de l’Alberta en effectuant des visites virtuelles à 360 degrés pour repérer et comparer les composants abiotiques et biotiques. Ils analyseront comment les caractéristiques de l’écosystème influence la diversité des plantes et des animaux."
+    },
+    "approximateTime": {
+      "en": "60 min",
+      "fr": "60 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Ecosystems in Alberta: Lesson Plan",
+          "url": "https://docs.google.com/document/d/1GWB1yWcrgStwDGfjLjrYDBitg7oXBcb7Z-VUcSGFFFM",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-02d-ecosystem-diversity/en-lesson_plan-ecosystems_in_alberta_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "360 Virtual Tours Scavenger Hunt - Fillable Google Slides",
+          "url": "https://docs.google.com/presentation/d/17NmG5afAwCA12cb5tdobQO7XrcPzGxUSODk_rzsSAbE",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-02d-ecosystem-diversity/en-student_worksheet-360_virtual_tours_scavenger_hunt_fillable_google_slides.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Écosystèmes en Alberta : plan de leçon",
+          "url": "https://docs.google.com/document/d/1GFr1Jz7EOqUl4CE9-Rr6ihL0piyh74QNA6XhNCV6M8M",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-02d-ecosystem-diversity/fr-lesson_plan-ecosystems_in_alberta_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Chasse au trésor dans les écosystèmes de l’Alberta",
+          "url": "https://docs.google.com/presentation/d/1iz0b3BOVfKQYd-wDOzuWlUTe6eCpalgS",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-02d-ecosystem-diversity/fr-student_worksheet-360_virtual_tours_scavenger_hunt_fillable_google_slides.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-6"
+    ],
+    "subjectIds": [
+      "science"
+    ],
+    "searchTerms": {
+      "en": [
+        "ecosystem diversity",
+        "abiotic",
+        "biotic",
+        "plants",
+        "animals",
+        "alberta"
+      ],
+      "fr": [
+        "diversité des écosystèmes",
+        "abiotique",
+        "biotique",
+        "plantes",
+        "animaux",
+        "alberta"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Compare the characteristics of two Alberta ecosystems.",
+        "Describe the role of abiotic and biotic factors in ecosystems.",
+        "Identify factors that influence plant and animal diversity.",
+        "Understand how ecosystems interact with greenhouse gases and carbon storage."
+      ],
+      "fr": [
+        "Comparer les caractéristiques de deux écosystèmes de l’Alberta.",
+        "Décrire le rôle écologique des facteurs abiotiques et biotiques dans les écosystèmes.",
+        "Trouver les facteurs qui influencent la diversité des plantes et des animaux.",
+        "Comprendre comment les écosystèmes interagissent avec les gaz à effet de serre et le stockage du carbone."
+      ]
+    },
+    "videoIds": [],
+    "relatedResources": []
+  },
+  {
+    "id": "abregions-03d-plant-animal-adaptations",
+    "themeId": "alberta-natural-regions-and-ecosystems",
+    "title": {
+      "en": "Plant and Animal Adaptations - Using the 360 Virtual Field Trips",
+      "fr": "Adaptations des plantes et des animaux – visites virtuelles à 360 degrés"
+    },
+    "description": {
+      "en": "In this lesson students will explore the plants and animals in all 6 ecoregions within Alberta, learn how they are specially adapted to living there, what human activities affect their survival and which species are at risk in each ecoregion.",
+      "fr": "Au cours de cette leçon, les élèves étudieront les plantes et les animaux dans les six écorégions en Alberta; ils apprendront comment ils sont spécialement adaptés pour vivre à cet endroit, les activités humaines qui nuisent à leur survie et les espèces qui sont en péril dans chaque écorégion."
+    },
+    "approximateTime": {
+      "en": "60 min",
+      "fr": "60 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Grade 9 Science Adaptations and the 360 Virtual Field Trips",
+          "url": "https://docs.google.com/document/d/1c25mjGzSDABg3f8ybelwybJEKp1DefdvRAwnPIgD3IE",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-03d-plant-animal-adaptations/en-lesson_plan-grade_9_science_adaptations_and_the_360_virtual_field_trips.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Grade 9 Plant and Animal Adaptations Student Worksheet - Fillable Google Slides",
+          "url": "https://docs.google.com/presentation/d/1b_EosZ3fXr638ZeakaiqvjUYDMXGrXiwV7Yw3o04w8E",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-03d-plant-animal-adaptations/en-student_worksheet-grade_9_plant_and_animal_adaptations_student_worksheet_fillable_google_slides.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "9e année, Sciences : Adaptations et visites virtuelles à 360 degrés",
+          "url": "https://docs.google.com/document/d/1g0YcqfNO8JdXqg61DrmEdTNWm-RhBBRunOINcbYjVq4",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-03d-plant-animal-adaptations/fr-lesson_plan-grade_9_science_adaptations_and_the_360_virtual_field_trips.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "9e année, Adaptations des plantes et des animaux – feuille de travail de l’élève – diapositives Google à remplir",
+          "url": "https://docs.google.com/presentation/d/1b_EosZ3fXr638ZeakaiqvjUYDMXGrXiwV7Yw3o04w8E",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-03d-plant-animal-adaptations/fr-student_worksheet-grade_9_plant_and_animal_adaptations_student_worksheet_fillable_google_slides.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-9"
+    ],
+    "subjectIds": [
+      "science"
+    ],
+    "searchTerms": {
+      "en": [
+        "adaptations",
+        "plants",
+        "animals",
+        "ecoregions",
+        "alberta",
+        "species at risk"
+      ],
+      "fr": [
+        "adaptations",
+        "plantes",
+        "animaux",
+        "écorégions",
+        "alberta",
+        "espèces en péril"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Students will describe how plants and animals are adapted to life in each natural ecoregion of Alberta.",
+        "Students will identify risks to species survival in each ecoregion.",
+        "Students will identify species at risk in each region."
+      ],
+      "fr": [
+        "Les élèves décriront comment les plantes et les animaux se sont adaptés à la vie dans chacune des écorégions de l’Alberta.",
+        "Les élèves identifieront les risques pour la survie des espèces dans chaque écorégion.",
+        "Les élèves identifieront les espèces en péril dans chaque région."
+      ]
+    },
+    "videoIds": [],
+    "relatedResources": [
+      {
+        "title": "A Framework for Alberta's Parks",
+        "url": "https://www.albertaparks.ca/media/6256258/natural-regionssubregions-of-alberta-aframework-for-albertas-parksbooklet.pdf"
+      }
+    ]
+  },
+  {
+    "id": "abregions-04d-natural-resources",
+    "themeId": "alberta-natural-regions-and-ecosystems",
+    "title": {
+      "en": "Alberta's Natural Resources",
+      "fr": "Ressources naturelles de l’Alberta"
+    },
+    "description": {
+      "en": "Students will investigate where different natural resources are located in Alberta and how they have influenced settlement, the environment and economy since 1910 to present, and how they may influence the province in the future.",
+      "fr": "Les élèves font des recherches sur l’emplacement des différentes ressources naturelles en Alberta et comment elles ont influencé le peuplement, l’environnement et l’économie, de 1910 à nos jours, et l’influence qu’elles peuvent avoir sur la province dans le futur."
+    },
+    "approximateTime": {
+      "en": "60 min",
+      "fr": "60 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Alberta's Natural Resources: Lesson Plan",
+          "url": "https://docs.google.com/document/d/1Ch0-B2ktR8U7xp1T5b1QLqCeweCU6hYn-fN4EiXvNpI",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-04d-natural-resources/en-lesson_plan-albertas_natural_resources_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Alberta's Natural Resources: Student Worksheet",
+          "url": "https://docs.google.com/document/d/19lq3XZjIB1SfQyb2viT3o210ptFGHvoE_h671A4rr3Q",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-04d-natural-resources/en-student_worksheet-albertas_natural_resources_student_worksheet.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Ressources naturelles de l’Alberta : plan de leçon",
+          "url": "https://docs.google.com/document/d/1FGFRfY0Hc7pCooG5uLU5m2IORxueCWbehXTj_c-y2l8",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-04d-natural-resources/fr-lesson_plan-albertas_natural_resources_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Ressources naturelles de l’Alberta : feuille de travail de l’élève",
+          "url": "https://docs.google.com/document/d/1JqCHgUXp_kuqI3U0-zguDebLiXxHBdXlhIl5m641g6M",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-04d-natural-resources/fr-student_worksheet-albertas_natural_resources_student_worksheet.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-3"
+    ],
+    "subjectIds": [
+      "social-studies"
+    ],
+    "searchTerms": {
+      "en": [
+        "natural resources",
+        "alberta",
+        "settlement",
+        "economy",
+        "environment"
+      ],
+      "fr": [
+        "ressources naturelles",
+        "alberta",
+        "peuplement",
+        "économie",
+        "environnement"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Understand the difference between renewable and non-renewable resources",
+        "Explore how Alberta's geography affects the location and availability of natural resources",
+        "Analyze how natural resources have shaped Alberta's economic development and settlement patterns",
+        "Use satellite imagery and simulations to observe environmental and socio-economic changes over time",
+        "Predict and propose sustainable land use strategies for Alberta's future"
+      ],
+      "fr": [
+        "Comprendre les différences entre ressources renouvelables et non renouvelables.",
+        "Étudier quel effet la géographie de l’Alberta a sur l’emplacement et la disponibilité des ressources naturelles.",
+        "Analysez comment les ressources naturelles ont façonné le développement économique et les modèles d’établissement de l’Alberta.",
+        "Utiliser les images satellite et les simulations pour observer les changements des indicateurs environnementaux et socioéconomiques au fil du temps.",
+        "Prédire et proposer des stratégies d’utilisation durable des terres pour l’avenir de l’Alberta."
+      ]
+    },
+    "videoIds": [],
+    "relatedResources": []
+  },
+  {
+    "id": "abregions-05d-alberta-natural-regions",
+    "themeId": "alberta-natural-regions-and-ecosystems",
+    "title": {
+      "en": "Alberta's Natural Regions",
+      "fr": "Régions naturelles de l’Alberta"
+    },
+    "description": {
+      "en": "In this activity, students will research and construct maps of Alberta's Natural Regions.",
+      "fr": "Dans le cadre de cette activité, les élèves font des recherches et créent des cartes des régions naturelles de l’Alberta."
+    },
+    "approximateTime": {
+      "en": "60 min",
+      "fr": "60 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Alberta's Natural Regions",
+          "url": "https://docs.google.com/document/d/1WH7W7SBn_UjYTJtAW9IsRdMWwnY95e-MZpydWW3vINY",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-05d-alberta-natural-regions/en-lesson_plan-albertas_natural_regions.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "360 Virtual Tours Scavenger Hunt Student Worksheet",
+          "url": "https://docs.google.com/document/d/1aoEfuEUAScdMMAPd0bWemjb-85tDLZxu",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-05d-alberta-natural-regions/en-student_worksheet-360_virtual_tours_scavenger_hunt_student_worksheet.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "360 Virtual Tours Scavenger Hunt - Fillable Google Slides",
+          "url": "https://docs.google.com/presentation/d/1cqF8G4yz8O23Jg65PTvcoe-juJLizHjjP8vPkZY1H4k",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-05d-alberta-natural-regions/en-presentation_slides-360_virtual_tours_scavenger_hunt_fillable_google_slides.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "360 Virtual Tours Scavenger Hunt Circle Student Worksheet",
+          "url": "https://docs.google.com/presentation/d/11u5AvTgymCbjn1yyrF-LwWoI8AfiPLQ8",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-05d-alberta-natural-regions/en-student_worksheet-360_virtual_tours_scavenger_hunt_circle_student_worksheet.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Régions naturelles de l’Alberta",
+          "url": "https://docs.google.com/document/d/1HxmejJCoHTjUgrICzgRYVvsfWoDA75UjO9zrAEkSPSM",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-05d-alberta-natural-regions/fr-lesson_plan-albertas_natural_regions.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Visites virtuelles à 360 degrés et chasse au trésor : feuille de travail de l’élève",
+          "url": "https://docs.google.com/document/d/11Vtx-IC7qg7tGE9hHtA3jWpKKMHcVEHv",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-05d-alberta-natural-regions/fr-student_worksheet-360_virtual_tours_scavenger_hunt_student_worksheet.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "Visites virtuelles à 360 degrés et chasse au trésor : diapositives Google à remplir",
+          "url": "https://docs.google.com/presentation/d/1FrvTy8G4cR0kKAunb0rwjshiy56Uykg4",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-05d-alberta-natural-regions/fr-presentation_slides-360_virtual_tours_scavenger_hunt_fillable_google_slides.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Visites virtuelles à 360 degrés et chasse au trésor : feuille de travail de l’élève (encercler)",
+          "url": "https://docs.google.com/presentation/d/1AHJmMQBpcaRVFxCR5-Q24Jsk_VSTo_I0",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/D_AlbertaNaturalRegionsAndEcosystemsLessons/abregions-05d-alberta-natural-regions/fr-student_worksheet-360_virtual_tours_scavenger_hunt_circle_student_worksheet.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-3"
+    ],
+    "subjectIds": [
+      "social-studies"
+    ],
+    "searchTerms": {
+      "en": [
+        "natural regions",
+        "alberta",
+        "maps",
+        "geography",
+        "physical regions"
+      ],
+      "fr": [
+        "régions naturelles",
+        "alberta",
+        "cartes",
+        "géographie",
+        "régions physiques"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Distinguish between Alberta's natural regions based on physical geography",
+        "Describe key natural features such as landforms, vegetation, and climate",
+        "Identify the relationship between natural resources and regional geography",
+        "Construct and annotate maps showing Alberta's physical regions"
+      ],
+      "fr": [
+        "Faire la distinction entre les régions naturelles de l’Alberta en fonction de la géographie physique.",
+        "Décrire les caractéristiques naturelles principales, comme les reliefs, la végétation et le climat.",
+        "Indiquer la relation entre les ressources naturelles et la géographie physique.",
+        "Créer et annoter des cartes montrant les régions physiques de l’Alberta."
+      ]
+    },
+    "videoIds": [],
+    "relatedResources": []
+  },
+  {
+    "id": "indigenous-01e-where-is-my-home",
+    "themeId": "indigenous-voices",
+    "title": {
+      "en": "Where is my Home? Using the Indigenous Map Overlays",
+      "fr": "Où est ma maison? Utiliser les superpositions cartographiques autochtones."
+    },
+    "description": {
+      "en": "A step-by-step lesson plan for using the Indigenous Map Overlays.",
+      "fr": "Un plan de leçon étape par étape pour utiliser les superpositions cartographiques autochtones."
+    },
+    "approximateTime": {
+      "en": "60 min",
+      "fr": "60 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Where is my Home? Using the Indigenous Map Layers: Lesson Plan",
+          "url": "https://docs.google.com/document/d/1N29LfRlHfZ4SIklxj32MfhDfW3TBS250PAo9GibpwKA",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/E_IndigenousVoicesLessons/indigenous-01e-where-is-my-home/en-lesson_plan-where_is_my_home_using_the_indigenous_map_layers_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Where is my Home? Using the Indigenous Map Layers: Student Worksheet",
+          "url": "https://docs.google.com/document/d/1BvCBPAJOSGBhtpgX2y8M_FUQzc0FdIEXa5nynS5JSt0",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/E_IndigenousVoicesLessons/indigenous-01e-where-is-my-home/en-student_worksheet-where_is_my_home_using_the_indigenous_map_layers_student_worksheet.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Où est ma maison? Utiliser les superpositions cartographiques autochtones : plan de leçon",
+          "url": "https://docs.google.com/document/d/1bja_KxsUMc5S4XH0lHKCdzz4_sfo88biLECQRxZnSHQ",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/E_IndigenousVoicesLessons/indigenous-01e-where-is-my-home/fr-lesson_plan-where_is_my_home_using_the_indigenous_map_layers_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Où est ma maison? Utiliser les superpositions cartographiques autochtones : feuille de travail de l’élève",
+          "url": "https://docs.google.com/document/d/16BKH_B0hc1HMGosns7oPfGSIPxP9M92m9kBHk9mQC_k",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/E_IndigenousVoicesLessons/indigenous-01e-where-is-my-home/fr-student_worksheet-where_is_my_home_using_the_indigenous_map_layers_student_worksheet.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-4",
+      "grade-5",
+      "grade-6",
+      "grade-7",
+      "grade-8",
+      "grade-9"
+    ],
+    "subjectIds": [
+      "social-studies",
+      "indigenous-studies"
+    ],
+    "searchTerms": {
+      "en": [
+        "indigenous map overlays",
+        "home",
+        "community",
+        "treaty",
+        "reserves",
+        "settlements"
+      ],
+      "fr": [
+        "superpositions cartographiques autochtones",
+        "territoire",
+        "communauté",
+        "traité",
+        "réserves",
+        "établissements"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Students will locate their home, school and community on the satellite imagery using the Indigenous map layers, see their location in relation to treaty area, Indigenous territory, traditional languages, reserves and settlements, Métis regions, and residential school locations.",
+        "Students will compare sizes of Indigenous territories to reserves and settlements."
+      ],
+      "fr": [
+        "Les élèves trouvent leur maison, leur école et leur communauté sur l’image satellite à l’aide des superpositions cartographiques autochtones pour voir leur emplacement par rapport aux régions visées par un traité, aux territoires et aux langues autochtones, aux réserves et aux établissements, aux régions métisses et aux emplacements des pensionnats.",
+        "Comparer la taille des territoires autochtones par rapport à celle des réserves et des établissements."
+      ]
+    },
+    "videoIds": [],
+    "relatedResources": []
+  },
+  {
+    "id": "indigenous-02e-exploring-collective-rights",
+    "themeId": "indigenous-voices",
+    "title": {
+      "en": "Exploring Collective Rights Using the Indigenous Voices Module in Alberta Tomorrow",
+      "fr": "Étudier les droits collectifs à l’aide du module Voix autochtones dans Alberta Tomorrow."
+    },
+    "description": {
+      "en": "A lesson plan where students learn about Indigenous Rights and Treaty 7, and explore the geography of Indigenous peoples in Alberta through the Alberta Tomorrow Indigenous Voices Module.",
+      "fr": "Un plan de leçon dans lequel les élèves apprennent les droits des Autochtones en vertu du Traité 7, et étudient la géographie des peuples autochtones en Alberta avec le module Voix autochtones d’Alberta Tomorrow."
+    },
+    "approximateTime": {
+      "en": "60 min",
+      "fr": "60 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Exploring Collective Rights: Lesson Plan",
+          "url": "https://docs.google.com/document/d/1GZIktBUz44DUbUCcn9adkCXrirLj6k3gGvCT709QyYM",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/E_IndigenousVoicesLessons/indigenous-02e-exploring-collective-rights/en-lesson_plan-exploring_collective_rights_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Exploring Collective Rights: Student Worksheet",
+          "url": "https://docs.google.com/document/d/1Esz-RIi9Mr8ozfZylmN4x2GZcPnN-X1DL41AJLHCreE",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/E_IndigenousVoicesLessons/indigenous-02e-exploring-collective-rights/en-student_worksheet-exploring_collective_rights_student_worksheet.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Étudier les droits collectifs : plan de leçon",
+          "url": "https://docs.google.com/document/d/1TYwtfb1qDUtbxb2RCX-S1RE_aKr5m4TY_1pIrnk0TWc",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/E_IndigenousVoicesLessons/indigenous-02e-exploring-collective-rights/fr-lesson_plan-exploring_collective_rights_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Étudier les droits collectifs : feuille de travail de l’élève",
+          "url": "https://docs.google.com/document/d/1jybV0ETNrHUkUy3_DPdlbw3LJxz9BK3zLeZJQne-rsE",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/E_IndigenousVoicesLessons/indigenous-02e-exploring-collective-rights/fr-student_worksheet-exploring_collective_rights_student_worksheet.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-9"
+    ],
+    "subjectIds": [
+      "social-studies"
+    ],
+    "searchTerms": {
+      "en": [
+        "collective rights",
+        "treaty 7",
+        "indigenous rights",
+        "alberta"
+      ],
+      "fr": [
+        "droits collectifs",
+        "traité 7",
+        "droits des autochtones",
+        "alberta"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Students will explore the geography of Indigenous peoples in Alberta and learn about the relationship between the Canadian Charter of Rights and Freedoms and Indigenous Rights.",
+        "Students will critically assess how collective rights have impacted Indigenous communities and whether treaty rights are being honored."
+      ],
+      "fr": [
+        "Les élèves étudient la géographie des peuples autochtones en Alberta et apprennent la relation entre la Charte canadienne des droits et libertés et les droits des Autochtones.",
+        "Les élèves explorent d’un œil critique l’effet qu’ont eu les droits collectifs sur les communautés autochtones et ils évaluent si les droits issus de traités sont respectés."
+      ]
+    },
+    "videoIds": [],
+    "relatedResources": []
+  },
+  {
+    "id": "indigenous-03e-mapping-indigenous-areas",
+    "themeId": "indigenous-voices",
+    "title": {
+      "en": "Mapping Indigenous Areas",
+      "fr": "Cartographier les régions autochtones"
+    },
+    "description": {
+      "en": "Students will construct maps of traditional territories and treaty areas in Alberta using www.albertatomorrow.ca. They will begin by looking at the Stoney Nakoda people in greater detail.",
+      "fr": "Les élèves créent des cartes des territoires traditionnels et des régions visées par un traité en Alberta en se servant du simulateur à www.albertatomorrow.ca. Ils commencent par étudier en détail la nation Stoney Nakoda."
+    },
+    "approximateTime": {
+      "en": "60 min",
+      "fr": "60 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Mapping Indigenous Areas: Lesson Plan",
+          "url": "https://docs.google.com/document/d/1bkD4p2APWVAP-HQb6Ev-X9KlRUfW5nT5DHpn5ffpIqs",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/E_IndigenousVoicesLessons/indigenous-03e-mapping-indigenous-areas/en-lesson_plan-mapping_indigenous_areas_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Mapping Indigenous Mapping Template: Student Worksheet",
+          "url": "https://drive.google.com/file/d/1TD5lTrUbYJPh1OxBeEULOzkZ_q1L5xXv",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/E_IndigenousVoicesLessons/indigenous-03e-mapping-indigenous-areas/en-student_worksheet-mapping_indigenous_mapping_template_student_worksheet.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Mapping Indigenous Areas: Student Worksheet",
+          "url": "https://docs.google.com/document/d/15AMB_hQyBNP-CKO2eMNdnhVc2jvztlLx-Jk_DAxQJgc",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/E_IndigenousVoicesLessons/indigenous-03e-mapping-indigenous-areas/en-student_worksheet-mapping_indigenous_areas_student_worksheet.pdf"
+        },
+        {
+          "fileType": "answer-key",
+          "title": "Mapping Indigenous Areas: Answer Sheet",
+          "url": "https://drive.google.com/file/d/1iv-eAK8aW24oybt-9kOSeA3h4rZengJv",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/E_IndigenousVoicesLessons/indigenous-03e-mapping-indigenous-areas/en-answer_key-mapping_indigenous_areas_answer_sheet.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Cartographier les régions autochtones : plan de leçon",
+          "url": "https://docs.google.com/document/d/189YLL7CavIUgwALI0e4WROVS7frtAbGkS1wH0E4kG8Y",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/E_IndigenousVoicesLessons/indigenous-03e-mapping-indigenous-areas/fr-lesson_plan-mapping_indigenous_areas_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Modèle de carte des régions autochtones : fiche de travail de l’élève",
+          "url": "https://docs.google.com/document/d/1tmkUtOZkroEhYl56TmhyVM-Zmj0nfzZ0",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/E_IndigenousVoicesLessons/indigenous-03e-mapping-indigenous-areas/fr-student_worksheet-mapping_indigenous_mapping_template_student_worksheet.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Cartographier les régions autochtones : fiche de travail de l’élève",
+          "url": "https://docs.google.com/document/d/14jLgwLjvyA7A3rYZ1RmY9eKZ9zE1mkGYnn4XMnJU_mk",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/E_IndigenousVoicesLessons/indigenous-03e-mapping-indigenous-areas/fr-student_worksheet-mapping_indigenous_areas_student_worksheet.pdf"
+        },
+        {
+          "fileType": "answer-key",
+          "title": "Cartographier les régions autochtones : corrigé",
+          "url": "https://docs.google.com/document/d/1rpoEDqWvW12B7_B-Ycv73uYoHuZIABiu",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/E_IndigenousVoicesLessons/indigenous-03e-mapping-indigenous-areas/fr-answer_key-mapping_indigenous_areas_answer_sheet.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-3"
+    ],
+    "subjectIds": [
+      "social-studies"
+    ],
+    "searchTerms": {
+      "en": [
+        "indigenous areas",
+        "traditional territories",
+        "treaty areas",
+        "alberta"
+      ],
+      "fr": [
+        "régions autochtones",
+        "territoires traditionnels",
+        "régions visées par un traité",
+        "alberta"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Recognize Alberta as traditional territory of many Indigenous groups since time immemorial.",
+        "Identify the 5 numbered Treaty Areas in Alberta and the reasons they were signed.",
+        "Differentiate Traditional Territories, Treaty Areas, and Métis Settlements on a map.",
+        "Use Alberta Tomorrow map layers to explore overlap between Indigenous territories.",
+        "Develop respect for Indigenous contributions to Alberta's identity and land use history."
+      ],
+      "fr": [
+        "Reconnaître que l’Alberta est le territoire traditionnel de plusieurs Premières Nations depuis des temps immémoriaux.",
+        "Trouver les cinq zones des traités numérotés en Alberta et les raisons pour lesquelles ils ont été signés.",
+        "Distinguer sur une carte les territoires traditionnels, les régions visées par un traité et les établissements métis.",
+        "Utiliser les superpositions cartographiques d’Alberta Tomorrow pour examiner les chevauchements entre les territoires autochtones.",
+        "Inciter au respect pour les contributions des peuples autochtones à l’identité de l’Alberta et à l’histoire de l’utilisation des terres dans la province."
+      ]
+    },
+    "videoIds": [],
+    "relatedResources": []
+  },
+  {
+    "id": "brbc-01f-isotopes-and-climate-change",
+    "themeId": "bow-river-watershed",
+    "title": {
+      "en": "Isotopes and Climate Change",
+      "fr": "Isotopes et changements climatiques"
+    },
+    "description": {
+      "en": "We can track climate changes by looking at what types of isotopes are in the water.",
+      "fr": "Nous pouvons étudier les changements climatiques en examinant les types d’isotopes présents dans l’eau."
+    },
+    "approximateTime": {
+      "en": "60 min",
+      "fr": "60 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Isotopes and Climate Change - Google Doc",
+          "url": "https://docs.google.com/document/d/1PcI2jRXdspNZqIkJeppDro2Ub0wXz9bi/",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/F_BowRiverWatershedLessons/brbc-01f-isotopes-and-climate-change/en-lesson_plan-isotopes_and_climate_change_google_doc.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Isotopes et changements climatiques – document Google",
+          "url": "https://docs.google.com/document/d/1PcI2jRXdspNZqIkJeppDro2Ub0wXz9bi/",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/F_BowRiverWatershedLessons/brbc-01f-isotopes-and-climate-change/fr-lesson_plan-isotopes_and_climate_change_google_doc.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-7",
+      "grade-8",
+      "grade-9"
+    ],
+    "subjectIds": [
+      "science",
+      "biology"
+    ],
+    "searchTerms": {
+      "en": [
+        "isotopes",
+        "climate change",
+        "water"
+      ],
+      "fr": [
+        "isotopes",
+        "changements climatiques",
+        "eau"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Examine the use of isotope tracking",
+        "Investigate the consequences of climate change",
+        "Examine the negative impact of climate change"
+      ],
+      "fr": [
+        "Examiner le recours à l’analyse des isotopes.",
+        "Étudier les répercussions des changements climatiques.",
+        "Examiner l’effet négatif des changements climatiques."
+      ]
+    },
+    "videoIds": [],
+    "relatedResources": []
+  },
+  {
+    "id": "brbc-02f-glenmore-dam-water-services",
+    "themeId": "bow-river-watershed",
+    "title": {
+      "en": "Glenmore Dam and Reservoir: Water Services",
+      "fr": "Barrage et réservoir de Glenmore : services d’approvisionnement en eau"
+    },
+    "description": {
+      "en": "In this activity you will learn about the movement and management of water within the city of Calgary, along with the history of the Glenmore Reservoir and Dam.",
+      "fr": "Dans le cadre de cette activité, vous apprendrez des faits sur la circulation et la gestion de l’eau dans la Ville de Calgary, ainsi que l’histoire du réservoir et du barrage de Glenmore."
+    },
+    "approximateTime": {
+      "en": "60 min",
+      "fr": "60 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Glenmore Dam and Reservoir: Water Services - Google Doc",
+          "url": "https://docs.google.com/document/d/1X8bXoEl8IDyHjAtW5nSc5mtB-jVN8DU0/",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/F_BowRiverWatershedLessons/brbc-02f-glenmore-dam-water-services/en-lesson_plan-glenmore_dam_and_reservoir_water_services_google_doc.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Barrage et réservoir de Glenmore : services d’approvisionnement en eau – document Google",
+          "url": "https://docs.google.com/document/d/1X8bXoEl8IDyHjAtW5nSc5mtB-jVN8DU0/",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/F_BowRiverWatershedLessons/brbc-02f-glenmore-dam-water-services/fr-lesson_plan-glenmore_dam_and_reservoir_water_services_google_doc.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-6",
+      "grade-7",
+      "grade-8"
+    ],
+    "subjectIds": [
+      "social-studies",
+      "science"
+    ],
+    "searchTerms": {
+      "en": [
+        "glenmore dam",
+        "water services",
+        "calgary"
+      ],
+      "fr": [
+        "barrage de glenmore",
+        "services d’eau",
+        "calgary"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Understand water movement and management in Calgary"
+      ],
+      "fr": [
+        "Comprendre la circulation et la gestion de l’eau à Calgary"
+      ]
+    },
+    "videoIds": [],
+    "relatedResources": []
+  },
+  {
+    "id": "brbc-03f-water-quality-treatment",
+    "themeId": "bow-river-watershed",
+    "title": {
+      "en": "Water Quality: Water Treatment",
+      "fr": "Qualité de l’eau : traitement des eaux"
+    },
+    "description": {
+      "en": "In this activity you will learn about the process of cleaning water to meet drinking standards within the City of Calgary.",
+      "fr": "Dans le cadre de cette activité, vous apprendrez des faits sur le processus d’épuration de l’eau pour répondre aux normes sur l’eau potable de la Ville de Calgary."
+    },
+    "approximateTime": {
+      "en": "60 min",
+      "fr": "60 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Water Quality: Water Treatment - Google Doc",
+          "url": "https://docs.google.com/document/d/1unCOQUIHRLS5YZJ3J5ekBFurcbr9zaL7/",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/F_BowRiverWatershedLessons/brbc-03f-water-quality-treatment/en-lesson_plan-water_quality_water_treatment_google_doc.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Qualité de l’eau : traitement des eaux – document Google",
+          "url": "https://docs.google.com/document/d/1unCOQUIHRLS5YZJ3J5ekBFurcbr9zaL7/",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/F_BowRiverWatershedLessons/brbc-03f-water-quality-treatment/fr-lesson_plan-water_quality_water_treatment_google_doc.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-6",
+      "grade-7",
+      "grade-8"
+    ],
+    "subjectIds": [
+      "science"
+    ],
+    "searchTerms": {
+      "en": [
+        "water quality",
+        "water treatment",
+        "calgary"
+      ],
+      "fr": [
+        "qualité de l’eau",
+        "traitement des eaux",
+        "calgary"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Investigate the stages of water treatment"
+      ],
+      "fr": [
+        "Étudier les étapes de traitement des eaux."
+      ]
+    },
+    "videoIds": [],
+    "relatedResources": []
+  },
+  {
+    "id": "brbc-04f-constructed-wetlands-stormwater",
+    "themeId": "bow-river-watershed",
+    "title": {
+      "en": "Constructed Wetlands and Stormwater",
+      "fr": "Marais artificiels et eau pluviale"
+    },
+    "description": {
+      "en": "In this activity you will learn about stormwater and how wetlands are constructed to manage it.",
+      "fr": "Dans le cadre de cette activité, vous apprendrez des faits sur l’eau de pluie et sur la construction de marais artificiels pour la contenir."
+    },
+    "approximateTime": {
+      "en": "60 min",
+      "fr": "60 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Constructed Wetlands and Stormwater - Google Doc",
+          "url": "https://docs.google.com/document/d/1GrkDcND2Fflt_-S-R6DyNrJL8lwalLG_/",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/F_BowRiverWatershedLessons/brbc-04f-constructed-wetlands-stormwater/en-lesson_plan-constructed_wetlands_and_stormwater_google_doc.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Marais artificiels et eau pluviale – document Google",
+          "url": "https://docs.google.com/document/d/1GrkDcND2Fflt_-S-R6DyNrJL8lwalLG_/",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/F_BowRiverWatershedLessons/brbc-04f-constructed-wetlands-stormwater/fr-lesson_plan-constructed_wetlands_and_stormwater_google_doc.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-6",
+      "grade-7",
+      "grade-8"
+    ],
+    "subjectIds": [
+      "science",
+      "social-studies"
+    ],
+    "searchTerms": {
+      "en": [
+        "wetlands",
+        "stormwater",
+        "water management"
+      ],
+      "fr": [
+        "zones humides",
+        "eau pluviale",
+        "gestion de l’eau"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Examine stormwater functions and the role of wetlands in water management and quality",
+        "Investigate the consequences of resource production, urbanization, and economic growth on wetlands and water quality",
+        "Examine the negative environmental impact of disruption of the watershed as a result of resource use"
+      ],
+      "fr": [
+        "Examiner les fonctions de l’eau pluviale et le rôle des marais dans la gestion et la qualité de l’eau.",
+        "Étudier les répercussions de la production des ressources, de l’urbanisation et de la croissance économique sur les marais et la qualité de l’eau.",
+        "Examiner les effets négatifs sur l’environnement de la perturbation des bassins hydrographiques à la suite de l’utilisation des ressources."
+      ]
+    },
+    "videoIds": [],
+    "relatedResources": []
+  },
+  {
+    "id": "brbc-05f-aquifers",
+    "themeId": "bow-river-watershed",
+    "title": {
+      "en": "Aquifers",
+      "fr": "Aquifères"
+    },
+    "description": {
+      "en": "In this activity you will learn about the aquifer and groundwater within the Elbow River sub basin.",
+      "fr": "Dans le cadre de cette activité, vous apprendrez des faits sur l’aquifère et l’eau souterraine dans le sous-bassin de la rivière Elbow."
+    },
+    "approximateTime": {
+      "en": "60 min",
+      "fr": "60 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Aquifers - Google Doc",
+          "url": "https://docs.google.com/document/d/1GBnAfLDry3L8DEJTw1hqczlE5lSD0r5O/",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/F_BowRiverWatershedLessons/brbc-05f-aquifers/en-lesson_plan-aquifers_google_doc.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Aquifères – document Google",
+          "url": "https://docs.google.com/document/d/1GBnAfLDry3L8DEJTw1hqczlE5lSD0r5O/",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/F_BowRiverWatershedLessons/brbc-05f-aquifers/fr-lesson_plan-aquifers_google_doc.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-6",
+      "grade-7",
+      "grade-8"
+    ],
+    "subjectIds": [
+      "science"
+    ],
+    "searchTerms": {
+      "en": [
+        "aquifers",
+        "groundwater",
+        "elbow river"
+      ],
+      "fr": [
+        "aquifères",
+        "eau souterraine",
+        "rivière elbow"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Examine the landscape and compare them to what the geology below could look like",
+        "Investigate the consequences of resource production, urbanization, and economic growth on aquifers and groundwater"
+      ],
+      "fr": [
+        "Examiner le paysage et le comparer à ce à quoi la géologie sous-jacente pourrait ressembler.",
+        "Étudier les répercussions de la production des ressources, de l’urbanisation et de la croissance économique sur les aquifères et l’eau souterraine."
+      ]
+    },
+    "videoIds": [],
+    "relatedResources": []
+  },
+  {
+    "id": "brbc-06f-the-watershed",
+    "themeId": "bow-river-watershed",
+    "title": {
+      "en": "The Watershed",
+      "fr": "Le bassin hydrographique"
+    },
+    "description": {
+      "en": "In this activity you will learn about how land use changes impact how water moves through the landscape and how that changes our interactions with it.",
+      "fr": "Dans le cadre de cette activité, vous apprendrez l’effet des changements d’utilisation des terres sur la circulation de l’eau dans le paysage et comment cela change nos interactions avec l’eau."
+    },
+    "approximateTime": {
+      "en": "60 min",
+      "fr": "60 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "The Watershed - Google Doc",
+          "url": "https://docs.google.com/document/d/1IJGMeGkcj1MlH58Ch4MnEmQOQ92UcrPz",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/F_BowRiverWatershedLessons/brbc-06f-the-watershed/en-lesson_plan-the_watershed_google_doc.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Le bassin hydrographique – document Google",
+          "url": "https://docs.google.com/document/d/1IJGMeGkcj1MlH58Ch4MnEmQOQ92UcrPz",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/F_BowRiverWatershedLessons/brbc-06f-the-watershed/fr-lesson_plan-the_watershed_google_doc.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-6",
+      "grade-7",
+      "grade-8"
+    ],
+    "subjectIds": [
+      "science",
+      "social-studies"
+    ],
+    "searchTerms": {
+      "en": [
+        "watershed",
+        "water movement",
+        "land use"
+      ],
+      "fr": [
+        "bassin hydrographique",
+        "circulation de l’eau",
+        "utilisation des terres"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Examine the land and spaces where water exists",
+        "Investigate the different ways that people can interact with the rivers and water",
+        "Examine the need for water in our lives"
+      ],
+      "fr": [
+        "Examiner les terres et les espaces où l’eau est présente.",
+        "Étudier les différents moyens par lesquels les gens peuvent interagir avec les rivières et l’eau.",
+        "Étudier la nécessité de l’eau dans nos vies."
+      ]
+    },
+    "videoIds": [],
+    "relatedResources": []
+  },
+  {
+    "id": "brbc-07f-hydrology-land-development",
+    "themeId": "bow-river-watershed",
+    "title": {
+      "en": "Hydrology and Land Development",
+      "fr": "Hydrologie et aménagement du territoire"
+    },
+    "description": {
+      "en": "In this activity you will learn about how land use changes impact how water moves through the landscape and how that changes our interactions with it.",
+      "fr": "Dans le cadre de cette activité, vous apprendrez l’effet des changements d’utilisation des terres sur la circulation de l’eau dans le paysage et comment cela change nos interactions avec l’eau."
+    },
+    "approximateTime": {
+      "en": "60 min",
+      "fr": "60 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Hydrology and Land Development - Google Doc",
+          "url": "https://docs.google.com/document/d/1d4mr6hIi_J3jNzJVj77lyBNeCW_jGhWq",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/F_BowRiverWatershedLessons/brbc-07f-hydrology-land-development/en-lesson_plan-hydrology_and_land_development_google_doc.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Hydrologie et aménagement du territoire – document Google",
+          "url": "https://docs.google.com/document/d/1d4mr6hIi_J3jNzJVj77lyBNeCW_jGhWq",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/F_BowRiverWatershedLessons/brbc-07f-hydrology-land-development/fr-lesson_plan-hydrology_and_land_development_google_doc.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-6",
+      "grade-7",
+      "grade-8"
+    ],
+    "subjectIds": [
+      "science",
+      "social-studies"
+    ],
+    "searchTerms": {
+      "en": [
+        "hydrology",
+        "land development",
+        "watershed"
+      ],
+      "fr": [
+        "hydrologie",
+        "aménagement du territoire",
+        "bassin hydrographique"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Examine the watershed and hydrological practices",
+        "Investigate how a watershed functions"
+      ],
+      "fr": [
+        "Examiner les pratiques hydrologiques et relatives aux bassins hydrographiques.",
+        "Étudier le fonctionnement d’un bassin hydrographique."
+      ]
+    },
+    "videoIds": [],
+    "relatedResources": []
+  },
+  {
+    "id": "brbc-08f-watersheds-hydrology",
+    "themeId": "bow-river-watershed",
+    "title": {
+      "en": "Watersheds and Hydrology",
+      "fr": "Bassins hydrographiques et hydrologie"
+    },
+    "description": {
+      "en": "In this activity you will learn about the basic functions of a watershed, and the hydrology that is involved.",
+      "fr": "Dans le cadre de cette activité, vous apprendrez les fonctions de base d’un bassin hydrographique, et l’hydrologie que cela implique."
+    },
+    "approximateTime": {
+      "en": "60 min",
+      "fr": "60 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Watersheds and Hydrology - Google Doc",
+          "url": "https://docs.google.com/document/d/1pluUXun-r0TxsYWRj8b5X__UlWWcJMcW",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/F_BowRiverWatershedLessons/brbc-08f-watersheds-hydrology/en-lesson_plan-watersheds_and_hydrology_google_doc.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Bassins hydrographiques et hydrologie – document Google",
+          "url": "https://docs.google.com/document/d/1pluUXun-r0TxsYWRj8b5X__UlWWcJMcW",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/F_BowRiverWatershedLessons/brbc-08f-watersheds-hydrology/fr-lesson_plan-watersheds_and_hydrology_google_doc.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-6",
+      "grade-7",
+      "grade-8"
+    ],
+    "subjectIds": [
+      "science"
+    ],
+    "searchTerms": {
+      "en": [
+        "watersheds",
+        "hydrology",
+        "functions"
+      ],
+      "fr": [
+        "bassins hydrographiques",
+        "hydrologie",
+        "fonctions"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Examine the stage of the watershed",
+        "Investigate watershed functions"
+      ],
+      "fr": [
+        "Examiner les étapes relatives au bassin hydrographique.",
+        "Étudier les fonctions d’un bassin hydrographique."
+      ]
+    },
+    "videoIds": [],
+    "relatedResources": []
+  },
+  {
+    "id": "brbc-09f-hydrology-climate-change",
+    "themeId": "bow-river-watershed",
+    "title": {
+      "en": "Hydrology and Climate Change",
+      "fr": "Hydrologie et changements climatiques"
+    },
+    "description": {
+      "en": "In this activity you will learn about how to monitor climate change and hydrologic functions within a watershed.",
+      "fr": "Dans le cadre de cette activité, vous apprendrez comment surveiller les changements climatiques et les fonctions hydrologiques dans un bassin hydrographique."
+    },
+    "approximateTime": {
+      "en": "60 min",
+      "fr": "60 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Hydrology and Climate Change - Google Doc",
+          "url": "https://docs.google.com/document/d/1RgpNqFu8Muak1gNkwCZbaxPoFc6qzXM4",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/F_BowRiverWatershedLessons/brbc-09f-hydrology-climate-change/en-lesson_plan-hydrology_and_climate_change_google_doc.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Hydrologie et changements climatiques – document Google",
+          "url": "https://docs.google.com/document/d/1RgpNqFu8Muak1gNkwCZbaxPoFc6qzXM4",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/F_BowRiverWatershedLessons/brbc-09f-hydrology-climate-change/fr-lesson_plan-hydrology_and_climate_change_google_doc.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-6",
+      "grade-7",
+      "grade-8"
+    ],
+    "subjectIds": [
+      "science"
+    ],
+    "searchTerms": {
+      "en": [
+        "hydrology",
+        "climate change",
+        "watershed"
+      ],
+      "fr": [
+        "hydrologie",
+        "changements climatiques",
+        "bassin hydrographique"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Examine the effects of climate change on the water cycle and hydrology"
+      ],
+      "fr": [
+        "Examiner les effets des changements climatiques sur le cycle de l’eau et l’hydrologie."
+      ]
+    },
+    "videoIds": [],
+    "relatedResources": []
+  },
+  {
+    "id": "brbc-10f-invasive-species-control",
+    "themeId": "bow-river-watershed",
+    "title": {
+      "en": "Invasive Species and Control",
+      "fr": "Espèces envahissantes et mesures de contrôle"
+    },
+    "description": {
+      "en": "In this activity you will learn about invasive species found in Alberta, along with methods to control them.",
+      "fr": "Dans le cadre de cette activité, vous apprendrez des faits sur les espèces envahissantes présentes en Alberta, ainsi que sur les méthodes visant à les contrôler."
+    },
+    "approximateTime": {
+      "en": "60 min",
+      "fr": "60 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Invasive Species and Control - Google Doc",
+          "url": "https://docs.google.com/document/d/1qqVuwjHNtqhLvMsjksYxXIQTULxbah9S/",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/F_BowRiverWatershedLessons/brbc-10f-invasive-species-control/en-lesson_plan-invasive_species_and_control_google_doc.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Espèces envahissantes et mesures de contrôle – document Google",
+          "url": "https://docs.google.com/document/d/1qqVuwjHNtqhLvMsjksYxXIQTULxbah9S/",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/F_BowRiverWatershedLessons/brbc-10f-invasive-species-control/fr-lesson_plan-invasive_species_and_control_google_doc.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-6",
+      "grade-7",
+      "grade-8"
+    ],
+    "subjectIds": [
+      "science",
+      "biology"
+    ],
+    "searchTerms": {
+      "en": [
+        "invasive species",
+        "control",
+        "biodiversity"
+      ],
+      "fr": [
+        "espèces envahissantes",
+        "contrôle",
+        "biodiversité"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Examine the role of invasive, introduced, and threatened species",
+        "Investigate the methods of addressing the management of invasive species",
+        "Observe spaces that native and introduced species are seen to examine the role of biodiversity"
+      ],
+      "fr": [
+        "Examiner le rôle des espèces envahissantes, introduites et menacées.",
+        "Étudier les méthodes employées pour gérer les espèces envahissantes.",
+        "Observer les endroits où ont été vues les espèces indigènes et introduites pour étudier le rôle de la biodiversité."
+      ]
+    },
+    "videoIds": [],
+    "relatedResources": []
+  },
+  {
+    "id": "brbc-11f-native-prairies-plants",
+    "themeId": "bow-river-watershed",
+    "title": {
+      "en": "Native Prairies and Plants",
+      "fr": "Prairies et plantes indigènes"
+    },
+    "description": {
+      "en": "In this activity, you will learn about the biodiversity of the native prairies, and the many different types of functions native plants have roles in, as well as the importance of bees and other pollinators.",
+      "fr": "Dans le cadre de cette activité, vous apprendrez des faits sur la biodiversité des prairies indigènes, et sur les nombreux types différents de fonctions dans lesquelles les plantes indigènes ont des rôles à jouer, ainsi que l’importance des abeilles et des autres pollinisateurs."
+    },
+    "approximateTime": {
+      "en": "60 min",
+      "fr": "60 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Native Prairies and Plants - Google Doc",
+          "url": "https://docs.google.com/document/d/1uTt5BFsG986N8SgW9H4nNCfXDPj5Wta7/",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/F_BowRiverWatershedLessons/brbc-11f-native-prairies-plants/en-lesson_plan-native_prairies_and_plants_google_doc.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Prairies et plantes indigènes – document Google",
+          "url": "https://docs.google.com/document/d/1uTt5BFsG986N8SgW9H4nNCfXDPj5Wta7/",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/F_BowRiverWatershedLessons/brbc-11f-native-prairies-plants/fr-lesson_plan-native_prairies_and_plants_google_doc.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-6",
+      "grade-7",
+      "grade-8"
+    ],
+    "subjectIds": [
+      "science",
+      "biology"
+    ],
+    "searchTerms": {
+      "en": [
+        "native prairies",
+        "plants",
+        "pollinators"
+      ],
+      "fr": [
+        "prairies indigènes",
+        "plantes",
+        "pollinisateurs"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Examine the ecological roles of plants in the prairies",
+        "Investigate the methods of addressing threatened native species",
+        "Observe spaces that native and introduced species are seen to examine the role of biodiversity"
+      ],
+      "fr": [
+        "Étudier les rôles écologiques des plantes dans les prairies.",
+        "Étudier les méthodes employées pour protéger les espèces indigènes menacées.",
+        "Observer les endroits où ont été vues les espèces indigènes et introduites pour étudier le rôle de la biodiversité."
+      ]
+    },
+    "videoIds": [],
+    "relatedResources": []
+  },
+  {
+    "id": "energy-01g-renewable-vs-nonrenewable",
+    "themeId": "energy",
+    "title": {
+      "en": "Renewable vs Non-Renewable Resources",
+      "fr": "Ressources renouvelables ou non renouvelables"
+    },
+    "description": {
+      "en": "In this activity, students will compare renewable and non-renewable energy resources, exploring how they are used across Canada and how Alberta relies on both to meet its energy needs.",
+      "fr": "Dans le cadre de cette activité, les élèves comparent les ressources énergétiques renouvelables et non renouvelables, explorent leur utilisation au Canada et étudient comment l’Alberta dépend de ces deux types de ressources pour répondre à ses besoins en énergie."
+    },
+    "approximateTime": {
+      "en": "60 min",
+      "fr": "60 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Renewable vs Non-Renewable Resources - Lesson Plan",
+          "url": "https://docs.google.com/document/d/1wxVZL1i10wQAlxhno7HUqqlM5qnngG3xHMKHPbjzlME",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/G_EnergyLessons/energy-01g-renewable-vs-nonrenewable/en-lesson_plan-renewable_vs_non_renewable_resources_lesson_plan.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "Renewable and Non-Renewable Sources of Energy - Presentation Slides",
+          "url": "https://docs.google.com/presentation/d/1ZeVKUKvxdKaTkf24aXG_xr29TvKWb4hX3bKAFThe-Cg",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/G_EnergyLessons/energy-01g-renewable-vs-nonrenewable/en-presentation_slides-renewable_and_non_renewable_sources_of_energy_presentation_slides.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Renewable vs Non-Renewable Resources - Student Worksheet",
+          "url": "https://docs.google.com/document/d/1hUZUVthmYSWUTbQL_9kqrt3ZNyoeSjnSIlYtNt99hk0",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/G_EnergyLessons/energy-01g-renewable-vs-nonrenewable/en-student_worksheet-renewable_vs_non_renewable_resources_student_worksheet.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Ressources renouvelables ou non renouvelables : plan de leçon",
+          "url": "https://docs.google.com/document/d/1fp2_C7Ms3a_OVGswmcgc3c-HQUNm87H-Kn_xApSuR5M",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/G_EnergyLessons/energy-01g-renewable-vs-nonrenewable/fr-lesson_plan-renewable_vs_non_renewable_resources_lesson_plan.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "Sources d’énergie renouvelables et non renouvelables : présentation PowerPoint",
+          "url": "https://docs.google.com/presentation/d/1kJBQH2n6TLF00_PLb1h--GYlEvwP-gD7",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/G_EnergyLessons/energy-01g-renewable-vs-nonrenewable/fr-presentation_slides-renewable_and_non_renewable_sources_of_energy_presentation_slides.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Ressources renouvelables ou non renouvelables : feuille de travail de l’élève",
+          "url": "https://docs.google.com/document/d/1VIEqDcHM50rTOQyY95Qca4lHVeEDbkieBCu7tFjKm6M",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/G_EnergyLessons/energy-01g-renewable-vs-nonrenewable/fr-student_worksheet-renewable_vs_non_renewable_resources_student_worksheet.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-5"
+    ],
+    "subjectIds": [
+      "science"
+    ],
+    "searchTerms": {
+      "en": [
+        "renewable energy",
+        "non-renewable resources",
+        "energy use",
+        "alberta"
+      ],
+      "fr": [
+        "énergie renouvelable",
+        "ressources non renouvelables",
+        "utilisation de l’énergie",
+        "alberta"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Compare renewable and non-renewable energy resources.",
+        "Discuss the advantages and disadvantages of different energy sources.",
+        "Examine how provinces and territories fulfill energy needs.",
+        "Understand Alberta's reliance on both renewable and non-renewable energy resources."
+      ],
+      "fr": [
+        "Comparer les ressources énergétiques renouvelables et non renouvelables.",
+        "Discuter des avantages et des inconvénients des différentes sources d’énergie.",
+        "Examiner comment les provinces et les territoires satisfont leurs besoins en énergie.",
+        "Comprendre la dépendance de l’Alberta à la fois aux ressources énergétiques renouvelables et non renouvelables."
+      ]
+    },
+    "videoIds": [],
+    "relatedResources": []
+  },
+  {
+    "id": "energy-02g-factors-affecting-use",
+    "themeId": "energy",
+    "title": {
+      "en": "Factors that Influence the type of Energy Used",
+      "fr": "Facteurs qui influencent le type d’énergie utilisée"
+    },
+    "description": {
+      "en": "In this lesson, students explore how energy choices are shaped by availability, accessibility, societal needs, economic considerations, and environmental impact. Using Alberta Tomorrow's simulation tools, students investigate past, present, and future scenarios around Alberta's energy use.",
+      "fr": "Dans le cadre de cette leçon, les élèves explorent comment les choix énergétiques sont déterminés par la disponibilité, l’accessibilité, les besoins de la société, les considérations économiques et l’impact environnemental. À l’aide des outils de simulation d’Alberta Tomorrow, les élèves étudient les scénarios passés, présents et futurs entourant l’utilisation de l’énergie en Alberta."
+    },
+    "approximateTime": {
+      "en": "60 min",
+      "fr": "60 min"
+    },
+    "files": {
+      "en": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Factors that Influence the type of Energy Used: Lesson Plan",
+          "url": "https://docs.google.com/document/d/18RLxTQsMeTcf_ZhC9z4dSJKae1NyGZC8YK85ZefIU2M",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/G_EnergyLessons/energy-02g-factors-affecting-use/en-lesson_plan-factors_that_influence_the_type_of_energy_used_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Factors that Influence the type of Energy Used: Student Worksheet",
+          "url": "https://docs.google.com/document/d/1IZqlFyV7Yxi-6eoiC5s9bC0ThH6yx-YjaUX1hfQsKJ4",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/G_EnergyLessons/energy-02g-factors-affecting-use/en-student_worksheet-factors_that_influence_the_type_of_energy_used_student_worksheet.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "Energy Resources and Climate Change in Alberta - Presentation Slides",
+          "url": "https://docs.google.com/presentation/d/1RmQYHLOms6XnWvOTz0E0GW3dK6NdT53zE8AfozExhkY",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/G_EnergyLessons/energy-02g-factors-affecting-use/en-presentation_slides-energy_resources_and_climate_change_in_alberta_presentation_slides.pdf"
+        }
+      ],
+      "fr": [
+        {
+          "fileType": "lesson-plan",
+          "title": "Facteurs qui influencent le type d’énergie utilisée : plan de leçon",
+          "url": "https://docs.google.com/document/d/1lpeFyWLKRsEV8Qeie3U1N1HPqVlVmdFSQnqX3rJ7wqM",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/G_EnergyLessons/energy-02g-factors-affecting-use/fr-lesson_plan-factors_that_influence_the_type_of_energy_used_lesson_plan.pdf"
+        },
+        {
+          "fileType": "student-worksheet",
+          "title": "Facteurs qui influencent le type d’énergie utilisée : feuille de travail de l’élève",
+          "url": "https://docs.google.com/document/d/1v9B64m8oQhGFp3lhFjER7-eB8nygEmJJnY9qVaWSF2E",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/G_EnergyLessons/energy-02g-factors-affecting-use/fr-student_worksheet-factors_that_influence_the_type_of_energy_used_student_worksheet.pdf"
+        },
+        {
+          "fileType": "presentation-slides",
+          "title": "Ressources énergétiques et changements climatiques en Alberta – présentation PowerPoint",
+          "url": "https://docs.google.com/presentation/d/1Kpaehlq2ap2n6W_Q0X9lDVAh-t6zChAt",
+          "pdfUrl": "https://d2qcvmovr4fv.cloudfront.net/lesson-plan-pdfs/G_EnergyLessons/energy-02g-factors-affecting-use/fr-presentation_slides-energy_resources_and_climate_change_in_alberta_presentation_slides.pdf"
+        }
+      ]
+    },
+    "gradeIds": [
+      "grade-6"
+    ],
+    "subjectIds": [
+      "science"
+    ],
+    "searchTerms": {
+      "en": [
+        "energy use",
+        "factors",
+        "simulations",
+        "alberta"
+      ],
+      "fr": [
+        "utilisation de l’énergie",
+        "facteurs",
+        "simulations",
+        "alberta"
+      ]
+    },
+    "learningOutcomes": {
+      "en": [
+        "Investigate factors that influence the selection of energy resources.",
+        "Explain how Alberta's energy use has changed over time and may change in the future.",
+        "Distinguish between societal, economic, and environmental impacts on energy choices.",
+        "Use simulations to analyze land use impacts on energy and sustainability."
+      ],
+      "fr": [
+        "Étudier les facteurs qui influencent la sélection des ressources énergétiques.",
+        "Expliquer comment l’utilisation de l’énergie en Alberta a changé au fil du temps et pourrait encore changer dans l’avenir.",
+        "Faire la différence entre les impacts sociaux, économiques et environnementaux sur les choix énergétiques.",
+        "Utiliser les simulations pour analyser les effets de l’utilisation des terres sur l’énergie et le développement durable."
+      ]
+    },
+    "videoIds": [],
+    "relatedResources": []
+  }
+]

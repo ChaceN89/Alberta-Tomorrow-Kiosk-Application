@@ -1,7 +1,7 @@
 /*
   File: global.css | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 9, 2026
 
   Description:
   - Tailwind entry point, centralized theme, and shared touch-friendly UI.
@@ -15,6 +15,7 @@
 @import 'tailwindcss';
 
 @theme {
+  --container-app: 90rem;
   --color-pine: #175443;
   --color-pine-dark: #103c30;
   --color-canvas: #f5f7f3;
@@ -60,6 +61,7 @@
   --z-media-player: 70;
   --z-media-player-fullscreen: 80;
   --z-tooltip: 90;
+  --z-tutorial-spotlight: 89;
   --z-tutorial-backdrop: 94;
   --z-tutorial-dialog: 95;
   --z-state-preview: 1015;
@@ -75,10 +77,41 @@
   --z-player-dialog: 4;
 }
 
+[data-target-highlight='error'] {
+  outline: 3px solid #b91c1c;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgb(185 28 28 / 18%);
+}
+
+[data-target-highlight='tutorial'] {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+  box-shadow:
+    0 0 0 5px var(--color-surface),
+    0 0 0 7px var(--color-ink);
+}
+
+.target-spotlight__outline rect {
+  transition:
+    x var(--tutorial-spotlight-transition-duration) ease,
+    y var(--tutorial-spotlight-transition-duration) ease,
+    width var(--tutorial-spotlight-transition-duration) ease,
+    height var(--tutorial-spotlight-transition-duration) ease,
+    rx var(--tutorial-spotlight-transition-duration) ease,
+    ry var(--tutorial-spotlight-transition-duration) ease;
+}
+
+.target-spotlight__backdrop {
+  fill: rgb(12 27 22 / 80%);
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --map-overlay-width: min(32rem, calc(100vw - 2rem));
+  --tutorial-initial-fade-duration: 450ms;
+  --tutorial-step-transition-duration: 400ms;
+  --tutorial-spotlight-transition-duration: 100ms;
 }
 
 html {
@@ -199,7 +232,9 @@ html.dark {
 }
 
 html.dark .button,
-html.dark .button-secondary[aria-pressed='true'] {
+html.dark .button-secondary[aria-pressed='true'],
+html.dark .button-secondary:hover:not(:disabled),
+html.dark .button-secondary:active:not(:disabled) {
   color: #14211c;
 }
 
@@ -235,16 +270,35 @@ html.dark .button-secondary[aria-pressed='true'] {
     @apply rounded-2xl border border-line bg-surface p-6 md:p-8;
   }
 
+  .confirmation-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(28rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    overflow-y: auto;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    padding: 0;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    box-shadow: 0 1.5rem 4rem rgb(23 46 41 / 28%);
+  }
+
+  .confirmation-dialog::backdrop {
+    background: rgb(23 46 41 / 60%);
+  }
+
   .button {
-    @apply inline-flex min-h-12 items-center justify-center rounded-xl bg-pine px-5 py-3 text-center font-semibold text-white transition-colors hover:bg-pine-dark disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none;
+    @apply inline-flex min-h-12 items-center justify-center rounded-xl bg-pine px-5 py-3 text-center font-semibold text-white transition-colors hover:bg-pine-dark active:bg-pine-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none;
   }
 
   .button-secondary {
-    @apply inline-flex min-h-12 items-center justify-center rounded-xl border-2 border-pine bg-surface px-5 py-3 text-center font-semibold text-pine transition-colors hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-50 aria-pressed:bg-pine aria-pressed:text-white motion-reduce:transition-none;
+    @apply inline-flex min-h-12 items-center justify-center rounded-xl border-2 border-pine bg-surface px-5 py-3 text-center font-semibold text-pine transition-colors hover:border-pine hover:bg-pine hover:text-white active:border-pine-dark active:bg-pine-dark active:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50 aria-pressed:bg-pine aria-pressed:text-white motion-reduce:transition-none;
   }
 
   .button-danger {
-    @apply inline-flex min-h-12 items-center justify-center rounded-xl bg-red-700 px-5 py-3 text-center font-semibold text-white transition-colors hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none;
+    @apply inline-flex min-h-12 items-center justify-center rounded-xl bg-red-700 px-5 py-3 text-center font-semibold text-white transition-colors hover:bg-red-800 active:bg-red-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none;
   }
 
   .dev-module-button {

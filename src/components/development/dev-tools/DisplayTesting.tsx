@@ -1,7 +1,7 @@
 /**
   File: DisplayTesting.tsx | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 9, 2026
 
   Description:
   - Provide the development menu and set the document title and language.
@@ -16,37 +16,38 @@ import { useEffect, useState } from 'react'
 import { toast } from 'react-hot-toast'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
+import { useAuth } from '@/auth/useAuth'
 import { NOTIFICATION_TOASTER_ID } from '@/components/toasts/toasterIds'
 import { useExpeditionProgressDevTools } from '@/save-data/expedition-progress/development/useExpeditionProgressDevTools'
 import { useModulePreload } from '@/modules/useModulePreload'
-import { useIntroTutorial } from '@/tutorials/specific-tutorials/intro-tutorial/useIntroTutorial'
-import { requestMediaPlayerTutorialFinish } from '@/tutorials/specific-tutorials/media-player-tutorial/mediaPlayerTutorialEvents'
-import { markMediaPlayerTutorialCompleted } from '@/save-data/tutorial-progress/mediaPlayerTutorialStorage'
-import { markIntroToMapTutorialCompleted } from '@/save-data/tutorial-progress/introToMapTutorialStorage'
-import { markPlaneTutorialCompleted } from '@/save-data/tutorial-progress/planeTutorialStorage'
+import { useTutorial } from '@/tutorials/useTutorial'
+import { markBaseCampTutorialCompleted } from '@/save-data/tutorial-progress/baseCampTutorialStorage'
 import { ApplicationStatePanel } from '../panels/ApplicationStatePanel'
+import { ProfileDataPanel } from '../panels/ProfileDataPanel'
 import { TutorialsPanel } from '../panels/TutorialsPanel'
 import { ModuleStatusPanel } from '../panels/ModuleStatusPanel'
 import { ResetConfirmPanel } from '../panels/ResetConfirmPanel'
 import { SiteFlagsPanel } from '../panels/SiteFlagsPanel'
+import { DeveloperIdentity } from './DeveloperIdentity'
 import { DarkModeTestingToggle } from './DarkModeTestingToggle'
 import { TailwindBreakPoints } from './TailwindBreakPoints'
 import { getCurrentBreakpoint, getTailwindBreakpoints } from './breakpoints'
-import { resetSite, resetSiteTutorialFlags } from './resetSite'
+import { resetSite } from './resetSite'
 import { useAlbertaDiscoveriesDevTools } from '@/save-data/alberta-discoveries/development/useAlbertaDiscoveriesDevTools'
 
-type ActivePanel = 'modules' | 'states' | 'tutorials' | 'site' | null
+type ActivePanel =
+  'modules' | 'states' | 'tutorials' | 'site' | 'profileData' | null
 type PendingReset = 'journal' | 'baseMap' | 'site' | null
 type BreakpointMode = 'off' | 'guides' | 'indicator'
 
 export function DisplayTesting() {
   const isDevelopment = import.meta.env.VITE_ENVIRONMENT === 'development'
   const { t } = useTranslation('development')
-  const { t: tJournal } = useTranslation('journal')
   const { resetDiscoveries } = useAlbertaDiscoveriesDevTools()
   const { t: tGlobal, i18n } = useTranslation('global')
+  const { user, isLoading: isAuthLoading } = useAuth()
   const { state: preloadState } = useModulePreload()
-  const { finish: finishIntroTutorial } = useIntroTutorial()
+  const { finish: finishBaseCampTutorial } = useTutorial()
   const {
     completeAllModules,
     progressAllNextCheckpoints,
@@ -155,26 +156,19 @@ export function DisplayTesting() {
       if (await resetDiscoveries()) {
         toast(t('baseMapReset'), { toasterId: NOTIFICATION_TOASTER_ID })
       } else {
-        toast.error(tJournal('storageUnavailable'), {
+        toast.error(t('storageUnavailable'), {
           toasterId: NOTIFICATION_TOASTER_ID,
         })
       }
     } else if (pendingReset === 'site') {
       if (!(await resetSite(resetExpeditionProgress, resetDiscoveries))) {
-        toast.error(tJournal('storageUnavailable'), {
+        toast.error(t('storageUnavailable'), {
           toasterId: NOTIFICATION_TOASTER_ID,
         })
       }
     }
 
     setPendingReset(null)
-  }
-
-  const handleResetTutorialFlags = () => {
-    resetSiteTutorialFlags()
-    toast(t('tutorialFlagsReset'), {
-      toasterId: NOTIFICATION_TOASTER_ID,
-    })
   }
 
   const handleCompleteAllModules = () => {
@@ -194,13 +188,10 @@ export function DisplayTesting() {
     )
   }
 
-  const handleCompleteAllTutorials = () => {
-    finishIntroTutorial()
-    markMediaPlayerTutorialCompleted()
-    markIntroToMapTutorialCompleted()
-    markPlaneTutorialCompleted()
-    requestMediaPlayerTutorialFinish()
-    toast(t('allTutorialsComplete'), {
+  const handleCompleteBaseCampTutorial = () => {
+    finishBaseCampTutorial()
+    markBaseCampTutorialCompleted()
+    toast(t('baseCampTutorialComplete'), {
       toasterId: NOTIFICATION_TOASTER_ID,
     })
   }
@@ -241,6 +232,34 @@ export function DisplayTesting() {
             <p className="px-2 pb-1 text-sm font-semibold text-muted">
               {t('tools')}
             </p>
+            <DeveloperIdentity />
+            <button
+              type="button"
+              className="dev-tool-menu-button"
+              onClick={() => openPanel('profileData')}
+            >
+              <span aria-hidden="true">▤</span>
+              {t('profileData.title')}
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              className="dev-tool-menu-button disabled:cursor-not-allowed disabled:opacity-50"
+              disabled={isAuthLoading || !user}
+              title={
+                user
+                  ? t('saveBackendUnavailable')
+                  : t('saveBackendRequiresLogin')
+              }
+              onClick={() =>
+                toast(t('saveBackendUnavailable'), {
+                  toasterId: NOTIFICATION_TOASTER_ID,
+                })
+              }
+            >
+              <span aria-hidden="true">⬆</span>
+              {t('saveBackend')}
+            </button>
             <button
               type="button"
               className="dev-tool-menu-button"
@@ -345,6 +364,9 @@ export function DisplayTesting() {
       />
       {(activePanel || pendingReset) && (
         <div className="pointer-events-auto fixed top-20 right-4 z-(--z-dev-tools) w-[min(28rem,calc(100vw-2rem))] animate-[development-menu-enter_180ms_ease-out_both] motion-reduce:animate-none">
+          {activePanel === 'profileData' && (
+            <ProfileDataPanel onClose={closePanel} />
+          )}
           {activePanel === 'modules' && (
             <ModuleStatusPanel
               preloadState={preloadState}
@@ -358,8 +380,7 @@ export function DisplayTesting() {
             <TutorialsPanel
               onClose={closePanel}
               onTutorialStarted={closeAllTools}
-              onResetAllTutorialFlags={handleResetTutorialFlags}
-              onCompleteAllTutorials={handleCompleteAllTutorials}
+              onCompleteBaseCampTutorial={handleCompleteBaseCampTutorial}
             />
           )}
           {activePanel === 'site' && (

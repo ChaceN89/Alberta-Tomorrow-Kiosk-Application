@@ -1,7 +1,7 @@
 /**
   File: FlyoverControlPanel.tsx | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 9, 2026
 
   Description:
   - Show flight controls in a vertically centered, collapsible map panel.
@@ -15,11 +15,6 @@
 import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { GloveIcon } from '@/components/icons/GloveIcon'
-
-type FlyoverControlPanelProps = {
-  isTutorialActive: boolean
-  isTutorialControlsStep: boolean
-}
 
 const CONTROLS = [
   { key: 'W', labelKey: 'flyover.controls.descend' },
@@ -35,16 +30,11 @@ const CONTROLS = [
   { key: 'escape', labelKey: 'flyover.controls.exit' },
 ] as const
 
-export function FlyoverControlPanel({
-  isTutorialActive,
-  isTutorialControlsStep,
-}: FlyoverControlPanelProps) {
+export function FlyoverControlPanel() {
   const { t } = useTranslation('mapping')
   const controlsId = useId()
   const [isManuallyExpanded, setIsManuallyExpanded] = useState(false)
-  const isExpanded = isTutorialControlsStep || isManuallyExpanded
-
-  if (isTutorialActive && !isTutorialControlsStep) return null
+  const isExpanded = isManuallyExpanded
 
   const getKeyLabel = (key: (typeof CONTROLS)[number]['key']) => {
     switch (key) {
@@ -71,7 +61,6 @@ export function FlyoverControlPanel({
 
   return (
     <section
-      data-plane-controls="true"
       className={`mapping-flyover-panel ${
         isExpanded ? '' : 'mapping-flyover-panel--collapsed'
       }`}

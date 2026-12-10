@@ -1,7 +1,7 @@
 /**
   File: Footer.tsx | Author: Chace Nielson
   Date Created: Oct 28, 2026
-  Date Updated: Nov 8, 2026
+  Date Updated: Dec 9, 2026
 
   Description:
   - Display the application footer and link to Alberta Tomorrow.
@@ -20,7 +20,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-line bg-surface">
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-5 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto flex max-w-app flex-col gap-2 px-6 py-5 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
         <p>
           <Trans
             i18nKey="footer.credit"

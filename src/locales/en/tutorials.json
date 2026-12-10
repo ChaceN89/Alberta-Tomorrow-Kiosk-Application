@@ -1,7 +1,9 @@
 {
   "tutorialStepCount": "Step {{current}} of {{total}}",
+  "previous": "Previous",
   "next": "Next",
   "skip": "Skip tour",
+  "preferenceSaveError": "The automatic tutorial setting couldn't be saved in this browser.",
   "welcome": {
     "title": "Welcome to Alberta Expeditions",
     "description": "Alberta Expeditions is part of Alberta Tomorrow's educational platform. Each expedition is a short, hands-on journey into a different part of Alberta's wildlife, landscapes, geology, or history.",
@@ -10,6 +12,8 @@
       "Start an expedition to add its page to your journal.",
       "Complete checkpoints to record field notes and plant a flag on the summit."
     ],
+    "disableAutoStart": "Turn off automatic tutorial popups",
+    "autoStartDisabled": "Automatic tutorial popups are off. You can still start this tour with the Help button.",
     "start": "Take the tour"
   },
   "expeditions": {
@@ -20,48 +24,13 @@
     "title": "Your expedition journal",
     "description": "Pick an expedition card to begin. Every expedition you start gets its own page in your journal, filled with field notes about what you discover."
   },
+  "help": {
+    "title": "Get help when you need it",
+    "description": "Whenever you see this question-mark icon, select it for help with the current page."
+  },
   "finish": {
     "title": "You're ready to explore!",
     "description": "Good luck out there, and have fun discovering Alberta.",
     "start": "Start exploring"
-  },
-  "exploreMap": {
-    "title": "Explore the Alberta map",
-    "description": "This is the map. Select a point of interest to learn about places across Alberta.",
-    "viewToggle": {
-      "title": "Switch between 2D and 3D",
-      "description": "Use this button to switch between the flat map and a raised 3D terrain view. You can change views any time."
-    },
-    "flyPlane": {
-      "title": "Take off with Fly Plane",
-      "description": "Choose Fly Plane or press P to explore Alberta from above. During flight, P pauses or resumes the plane. Your first flight includes a short guide to choosing destinations and using the flight controls."
-    },
-    "done": "Explore the map"
-  },
-  "plane": {
-    "explore": {
-      "title": "Explore Alberta",
-      "description": "Use the point-of-interest selector along the bottom to fly toward a place. Enter a blue cylinder for a base-map place or a gray cylinder for an expedition place to pause and open its information. Completed expedition cylinders are green. Closing the information resumes flight. Continue to see the flight controls."
-    },
-    "controls": {
-      "title": "Your flight controls",
-      "description": "The flight controls are open beside this tip. Take a look, then continue to tuck them away. You can reopen them any time with the button on the left."
-    },
-    "done": "Start flying"
-  },
-  "mediaPlayer": {
-    "done": "Got it",
-    "player": {
-      "title": "Your media player",
-      "description": "Playback is paused during this tour and resumes when you finish or skip. Use the side buttons to open or collapse the player, pause playback, or close it. The rest of the page is blurred so you can focus on these controls."
-    },
-    "open": {
-      "title": "Open the player",
-      "description": "Select the music-note button to open the full player. Try it now, or skip the tour."
-    },
-    "controls": {
-      "title": "Keep control of your media",
-      "description": "Pause or adjust playback here. Collapse the player to keep listening as you explore, close it to stop, or queue media from any expedition to play next."
-    }
   }
 }

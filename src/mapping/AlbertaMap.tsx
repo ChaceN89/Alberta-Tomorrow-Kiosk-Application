@@ -1,7 +1,7 @@
 /**
   File: AlbertaMap.tsx | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 9, 2026
 
   Description:
   - Coordinate map state, POI navigation, and the map-specific helper layers.
@@ -37,7 +37,6 @@ import { useMapAttributionCollapse } from './map-components/useMapAttributionCol
 import { useMapPoiData } from './map-components/useMapPoiData'
 import { useMapViewActions } from './map-components/useMapViewActions'
 import { useMapViewport } from './map-components/useMapViewport'
-import { usePlaneTutorialState } from './map-components/usePlaneTutorialState'
 import { useFlyoverPoiVisits } from './flyover/hooks/useFlyoverPoiVisits'
 import { usePlaneLaunchShortcut } from './flyover/hooks/usePlaneLaunchShortcut'
 import { getNextFlightPoi } from './flyover/utils/flightPoiNavigation'
@@ -158,16 +157,7 @@ function AlbertaMapScene({
     })
   }, [infoPoi, updatePanel])
 
-  // Plane tutorial state for managing the tutorial overlay and controls
-  const planeTutorial = usePlaneTutorialState({
-    flyoverPhase: flyover.phase,
-    isMapReady: controls.isMapReady && isInteractive,
-    isStyleLoading: controls.isStyleLoading,
-    onStartFlyover: controls.onStartFlyover,
-    onSetFlyoverPaused: controls.onSetFlyoverPaused,
-  })
-
-  // Map view actions for handling map resets, flyover controls, and tutorial steps
+  // Map view actions for handling map resets and flyover controls
   const { onResetMapView, isResettingMap, isPreparingFlyover } =
     useMapViewActions({
       moduleId,
@@ -188,8 +178,6 @@ function AlbertaMapScene({
         poiData.resetPoiSettings()
         return resetMapSettings()
       },
-      setIsPlaneTutorialControlsStep:
-        planeTutorial.setIsPlaneTutorialControlsStep,
     })
 
   const startup = useMapStartup({
@@ -240,8 +228,7 @@ function AlbertaMapScene({
       !isInteractive ||
       isJournalOpen ||
       isResettingMap ||
-      controls.isStyleLoading ||
-      planeTutorial.isPlaneTutorialActive,
+      controls.isStyleLoading,
     isPanelOpen: isInfoPanelOpen,
     flightPositionRef: flyover.positionRef,
     getFlightElevation: flyover.getFlightElevation,
@@ -285,7 +272,7 @@ function AlbertaMapScene({
 
   const launchPlane = () => {
     closePanel({ restoreFocus: false })
-    controls.onStartFlyover(!planeTutorial.hasCompletedPlaneTour)
+    controls.onStartFlyover(false)
   }
   const autoLaunchHasRun = useRef(false)
   const autoLaunchPlane = useEffectEvent(launchPlane)
@@ -425,7 +412,6 @@ function AlbertaMapScene({
     isResettingMap,
     onToggleFlyover: () => {
       if (controls.isFlyoverEnabled) {
-        planeTutorial.setIsPlaneTutorialControlsStep(false)
         controls.onToggleFlyover()
       } else {
         launchPlane()
@@ -502,16 +488,6 @@ function AlbertaMapScene({
             mapViewport.mapViewport?.center[0] ?? initialMapView.longitude
           }
           visualRef={flyover.visualRef}
-          isPlaneTutorialActive={planeTutorial.isPlaneTutorialActive}
-          isPlaneTutorialControlsStep={
-            planeTutorial.isPlaneTutorialControlsStep
-          }
-          isMapReady={controls.isMapReady}
-          onFinishPlaneTutorial={planeTutorial.finishPlaneTutorial}
-          onSetFlyoverPaused={controls.onSetFlyoverPaused}
-          onPlaneTutorialControlsStepChange={
-            planeTutorial.setIsPlaneTutorialControlsStep
-          }
         >
           {children}
         </AlbertaMapCanvas>

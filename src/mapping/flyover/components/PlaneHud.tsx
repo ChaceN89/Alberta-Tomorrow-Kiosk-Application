@@ -1,7 +1,7 @@
 /**
   File: PlaneHud.tsx | Author: Chace Nielson
   Date Created: Nov 5, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 9, 2026
 
   Description:
   - Keep map telemetry visible while limiting the controls panel to flyover mode.
@@ -26,8 +26,6 @@ type PlaneHudProps = {
   speedMetersPerSecond: number
   latitude: number
   longitude: number
-  isTutorialActive: boolean
-  isTutorialControlsStep: boolean
   activePoi?: MapPoi
   isCompassVisible: boolean
   flightPositionRef: RefObject<FlightState | null>
@@ -40,8 +38,6 @@ export function PlaneHud({
   speedMetersPerSecond,
   latitude,
   longitude,
-  isTutorialActive,
-  isTutorialControlsStep,
   activePoi,
   isCompassVisible,
   flightPositionRef,
@@ -68,10 +64,7 @@ export function PlaneHud({
         aria-hidden={!isActive}
         inert={!isActive}
       >
-        <FlyoverControlPanel
-          isTutorialActive={isTutorialActive}
-          isTutorialControlsStep={isTutorialControlsStep}
-        />
+        <FlyoverControlPanel />
       </div>
     </>
   )

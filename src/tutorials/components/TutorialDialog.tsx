@@ -1,7 +1,7 @@
 /**
   File: TutorialDialog.tsx | Author: Chace Nielson
   Date Created: Nov 5, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 9, 2026
 
   Description:
   - Present an accessible app-managed modal step for first-use tutorials.
@@ -19,12 +19,14 @@ import {
   type RefObject,
 } from 'react'
 import { useModalFocusTrap } from '@/components/overlays/useModalFocusTrap'
+import type { TutorialTransitionType } from '../types'
 
 type TutorialDialogProps = {
   children: ReactNode
   ariaLabelledBy: string
   ariaDescribedBy: string
   className: string
+  transitionType: TutorialTransitionType
   style?: CSSProperties
   dialogRef?: RefObject<HTMLDialogElement | null>
   onEscape?: () => void
@@ -35,6 +37,7 @@ export function TutorialDialog({
   ariaLabelledBy,
   ariaDescribedBy,
   className,
+  transitionType,
   style,
   dialogRef,
   onEscape,
@@ -42,9 +45,9 @@ export function TutorialDialog({
   const internalDialogRef = useRef<HTMLDialogElement>(null)
   const activeDialogRef = dialogRef ?? internalDialogRef
   const isVisible = style?.visibility !== 'hidden'
-  const isIntroDialog = className
+  const isBaseCampDialog = className
     .split(/\s+/)
-    .includes('tutorial-dialog--intro')
+    .includes('tutorial-dialog--base-camp')
 
   useModalFocusTrap(activeDialogRef, isVisible)
 
@@ -52,8 +55,8 @@ export function TutorialDialog({
     <>
       <div
         className={`tutorial-dialog-backdrop ${
-          isIntroDialog ? 'tutorial-dialog-backdrop--intro' : ''
-        }`}
+          isBaseCampDialog ? 'tutorial-dialog-backdrop--base-camp' : ''
+        } tutorial-dialog-backdrop--${transitionType}`}
         hidden={!isVisible}
         aria-hidden="true"
       />

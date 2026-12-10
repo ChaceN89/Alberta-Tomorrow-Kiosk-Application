@@ -1,7 +1,7 @@
 /**
   File: MapActionControls.tsx | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 9, 2026
 
   Description:
   - Render terrain and flyover mode switches for the explore map.
@@ -14,7 +14,6 @@
  */
 import { useTranslation } from 'react-i18next'
 import { MapIcon } from '@/components/icons/MapIcon'
-import { EXPLORE_MAP_TUTORIAL_FINISH_REQUEST } from '@/tutorials/specific-tutorials/explore-map/exploreMapTutorialEvents'
 import { useMapControls } from './MapControlsContext'
 
 export function MapActionControls() {
@@ -52,7 +51,6 @@ export function MapActionControls() {
         <button
           type="button"
           className="mapping-actions__button mapping-actions__mode"
-          data-tutorial="map-view-toggle"
           disabled={isDisabled}
           aria-label={switchLabel}
           aria-pressed={isTerrainEnabled}
@@ -80,14 +78,10 @@ export function MapActionControls() {
       <button
         type="button"
         className="mapping-actions__button mapping-actions__mode mapping-actions__flyover"
-        data-tutorial="fly-plane"
         disabled={isFlyoverDisabled}
         aria-label={flyoverLabel}
         aria-pressed={isFlyoverEnabled}
-        onClick={() => {
-          window.dispatchEvent(new Event(EXPLORE_MAP_TUTORIAL_FINISH_REQUEST))
-          onToggleFlyover()
-        }}
+        onClick={onToggleFlyover}
       >
         {isFlyoverEnabled ? (
           <MapIcon className="mapping-actions__icon" />

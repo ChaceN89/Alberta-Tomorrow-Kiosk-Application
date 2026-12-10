@@ -12,16 +12,10 @@
   Notes:
   - Expedition progress is cleared through the provider's configured repository.
  */
-import { resetIntroTutorial } from '@/save-data/tutorial-progress/introTutorialStorage'
-import { resetMediaPlayerTutorial } from '@/save-data/tutorial-progress/mediaPlayerTutorialStorage'
-import { resetIntroToMapTutorial } from '@/save-data/tutorial-progress/introToMapTutorialStorage'
-import { resetPlaneTutorial } from '@/save-data/tutorial-progress/planeTutorialStorage'
+import { resetTutorialProgress } from '@/save-data/tutorial-progress/resetTutorialProgress'
 
 export function resetSiteTutorialFlags() {
-  resetIntroTutorial()
-  resetMediaPlayerTutorial()
-  resetIntroToMapTutorial()
-  resetPlaneTutorial()
+  resetTutorialProgress()
 }
 
 export async function resetSite(
@@ -31,6 +25,6 @@ export async function resetSite(
   if (!(await resetDiscoveries())) return false
   await resetExpeditionProgress()
   resetSiteTutorialFlags()
-  window.location.assign('/')
+  window.location.assign('/base-camp')
   return true
 }

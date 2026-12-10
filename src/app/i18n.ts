@@ -1,7 +1,7 @@
 /**
   File: i18n.ts | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Nov 8, 2026
+  Date Updated: Dec 9, 2026
 
   Description:
   - Register bundled English and French resources with typed keys.
@@ -18,6 +18,7 @@ import { initReactI18next } from 'react-i18next'
 // English resources
 import enDevelopment from '@/locales/en/development.json'
 import enGlobal from '@/locales/en/global.json'
+import enAccount from '@/locales/en/account.json'
 import enFunfacts from '@/locales/en/funfacts.json'
 import enHome from '@/locales/en/home.json'
 import enAcknowledgements from '@/locales/en/acknowledgements.json'
@@ -31,8 +32,8 @@ import enResidentialSchool from '@/locales/en/module.residentialSchools.json'
 import enWildlifeFinder from '@/locales/en/module.wildlifeFinder.json'
 
 //french resources
-import frDevelopment from '@/locales/fr/development.json'
 import frGlobal from '@/locales/fr/global.json'
+import frAccount from '@/locales/fr/account.json'
 import frFunfacts from '@/locales/fr/funfacts.json'
 import frHome from '@/locales/fr/home.json'
 import frAcknowledgements from '@/locales/fr/acknowledgements.json'
@@ -52,6 +53,7 @@ declare module 'i18next' {
     resources: {
       development: typeof enDevelopment // Add a trailing comment to indicate the type is for English development resources.
       global: typeof enGlobal // English global resources
+      account: typeof enAccount
       funfacts: typeof enFunfacts // English funfacts resources
       frankSlide: typeof enFrankSlide // English Frank Slide module resources
       geology: typeof enGeology // English geology module resources
@@ -73,6 +75,7 @@ void i18n.use(initReactI18next).init({
     en: {
       development: enDevelopment,
       global: enGlobal,
+      account: enAccount,
       funfacts: enFunfacts,
       frankSlide: enFrankSlide,
       geology: enGeology,
@@ -86,8 +89,10 @@ void i18n.use(initReactI18next).init({
       wildlifeFinder: enWildlifeFinder,
     },
     fr: {
-      development: frDevelopment,
+      // Developer tools intentionally stay English while the app is in French.
+      development: enDevelopment,
       global: frGlobal,
+      account: frAccount,
       funfacts: frFunfacts,
       frankSlide: frFrankSlide,
       geology: frGeology,
@@ -104,6 +109,7 @@ void i18n.use(initReactI18next).init({
   ns: [
     'development',
     'global',
+    'account',
     'home',
     'acknowledgements',
     'tutorials',

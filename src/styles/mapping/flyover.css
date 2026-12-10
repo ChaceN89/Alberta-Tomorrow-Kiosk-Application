@@ -4,7 +4,7 @@
   Date Updated: Nov 9, 2026
 
   Description:
-  - Style the plane HUD, flyover controls, and map tutorials.
+  - Style the flyover HUD and controls.
 
   Usage:
   - Imported by src/app/main.tsx.
@@ -343,20 +343,6 @@
   .mapping-flyover-panel__toggle:hover
   .mapping-flyover-panel__tooltip {
   opacity: 1;
-}
-
-.plane-tutorial {
-  width: min(32rem, calc(100vw - 2rem));
-}
-
-.plane-tutorial--intro {
-  top: 18%;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.plane-tutorial--anchored {
-  max-width: min(32rem, calc(100vw - 2rem));
 }
 
 .mapping-flyover-panel__badge {

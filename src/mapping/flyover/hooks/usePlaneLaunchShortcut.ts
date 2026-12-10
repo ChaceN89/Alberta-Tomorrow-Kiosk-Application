@@ -1,7 +1,7 @@
 /**
   File: usePlaneLaunchShortcut.ts | Author: Chace Nielson
   Date Created: Nov 9, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 9, 2026
 
   Description:
   - Launch flyover with P while the map is not in flight.
@@ -13,7 +13,6 @@
   - Typing, modified shortcuts, and modal dialogs retain their keyboard input.
  */
 import { useEffect, useRef } from 'react'
-import { EXPLORE_MAP_TUTORIAL_FINISH_REQUEST } from '@/tutorials/specific-tutorials/explore-map/exploreMapTutorialEvents'
 import { isFlightShortcutIgnored } from '../utils/flightKeyboard'
 
 export function usePlaneLaunchShortcut({
@@ -38,7 +37,6 @@ export function usePlaneLaunchShortcut({
       )
         return
       event.preventDefault()
-      window.dispatchEvent(new Event(EXPLORE_MAP_TUTORIAL_FINISH_REQUEST))
       launch.current()
     }
     window.addEventListener('keydown', handleKeyDown, true)

@@ -20,6 +20,7 @@ export type AlbertaDiscoveriesContextValue = {
   discoveries: AlbertaDiscoveryData
   isStorageAvailable: boolean
   recordVisit: (poiId: BasePoiId) => void
+  resetDiscoveries: () => Promise<boolean>
 }
 
 export const AlbertaDiscoveriesContext =

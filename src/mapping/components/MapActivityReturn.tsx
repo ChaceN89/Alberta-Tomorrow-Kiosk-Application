@@ -138,6 +138,7 @@ function ActivityReturnLink({
           popupRef={popupRef}
           titleId={titleId}
           descriptionId={descriptionId}
+          transitionType="initial"
           position={position}
           isVisible={isVisible}
           className="mapping-activity-reminder"

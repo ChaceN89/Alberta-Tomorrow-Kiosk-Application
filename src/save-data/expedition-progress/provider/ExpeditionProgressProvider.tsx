@@ -189,30 +189,6 @@ export function ExpeditionProgressProvider({
     [progress],
   )
 
-  // Memoize the state and action interface exposed to consumers.
-  const contextValue = useMemo<ExpeditionProgressContextValue>(
-    () => ({
-      progress,
-      isStorageAvailable,
-      subscribeToChanges,
-      startExpedition,
-      completeCheckpoint,
-      isCheckpointComplete,
-      getCompletedCheckpoints,
-      getExpeditionProgress,
-    }),
-    [
-      progress,
-      isStorageAvailable,
-      subscribeToChanges,
-      startExpedition,
-      completeCheckpoint,
-      isCheckpointComplete,
-      getCompletedCheckpoints,
-      getExpeditionProgress,
-    ],
-  )
-
   const clearProgress = useCallback(async () => {
     try {
       await writeQueueRef.current
@@ -229,6 +205,38 @@ export function ExpeditionProgressProvider({
     setProgress({})
     setIsStorageAvailable(available)
   }, [])
+
+  const resetExpeditionProgress = useCallback(async () => {
+    const available = await clearProgress()
+    resetProgress(available)
+    return available
+  }, [clearProgress, resetProgress])
+
+  // Memoize the state and action interface exposed to consumers.
+  const contextValue = useMemo<ExpeditionProgressContextValue>(
+    () => ({
+      progress,
+      isStorageAvailable,
+      resetExpeditionProgress,
+      subscribeToChanges,
+      startExpedition,
+      completeCheckpoint,
+      isCheckpointComplete,
+      getCompletedCheckpoints,
+      getExpeditionProgress,
+    }),
+    [
+      progress,
+      isStorageAvailable,
+      resetExpeditionProgress,
+      subscribeToChanges,
+      startExpedition,
+      completeCheckpoint,
+      isCheckpointComplete,
+      getCompletedCheckpoints,
+      getExpeditionProgress,
+    ],
+  )
 
   const devToolsContextValue = useExpeditionProgressDevToolsActions({
     progressRef,

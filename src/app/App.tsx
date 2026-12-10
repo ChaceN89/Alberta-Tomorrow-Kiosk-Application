@@ -1,21 +1,18 @@
 /**
   File: App.tsx | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 9, 2026
 
   Description:
-  - Compose the route tree under BrowserRouter, enabling client-side navigation and deep links.
-  - ExpeditionProgressProvider shares saved module progress; JournalProvider controls its UI;
-  - AlbertaDiscoveriesProvider independently saves base-map visits;
-  - IntroTutorialProvider manages onboarding;
-  - ModulePreloadProvider tracks activity loading for each of the different module pages/module data.
-  - Maps own scene loading; global overlays mount after app startup is ready.
+  - Compose the browser router, app-wide providers, route pages, and global overlays.
+  - Share account, progress, discovery, tutorial, and media state across navigation.
+  - Load map and developer pages on demand; mount global overlays after startup.
 
   Usage:
-  - Rendered by main.tsx as the root of the routed application.
+  - Mounted by main.tsx as the root of the routed application.
 
   Notes:
-  - None.
+  - Route content becomes inert while the journal, media viewer, or fullscreen player is active.
  */
 import { lazy, Suspense } from 'react'
 import type { ReactNode } from 'react'
@@ -28,6 +25,10 @@ import { SplashScreen } from '@/components/app-states/SplashScreen'
 import { GlobalOverlayLayer } from '@/components/toasts/GlobalOverlayLayer'
 import { JournalModal } from '@/journal/journal-ui/JournalModal'
 import { HomePage } from './pages/HomePage'
+import { ExperienceHomePage } from './pages/ExperienceHomePage'
+import { LoginPage } from './pages/LoginPage'
+import { ProfilePage } from './pages/ProfilePage'
+import { RegisterPage } from './pages/RegisterPage'
 import { ModulePage } from './pages/ModulePage'
 import { AcknowledgementsPage } from './pages/AcknowledgementsPage'
 import { AudioPlayerPanel } from '@/module-tools/media-player/components/AudioPlayerPanel'
@@ -37,12 +38,14 @@ import { JournalProvider } from '@/journal/context/JournalProvider'
 import { AlbertaDiscoveriesProvider } from '@/save-data/alberta-discoveries/AlbertaDiscoveriesProvider'
 import { useJournal } from '@/journal/context/useJournal'
 import { ExpeditionProgressProvider } from '@/save-data/expedition-progress'
-import { IntroTutorialProvider } from '@/tutorials/specific-tutorials/intro-tutorial/IntroTutorialProvider'
+import { TutorialProvider } from '@/tutorials/TutorialProvider'
 import { AudioPlayerProvider } from '@/module-tools/media-player/provider/AudioPlayerProvider'
 import { useAudioPlayer } from '@/module-tools/media-player/hooks/useAudioPlayer'
 import { MediaViewerProvider } from '@/module-tools/media-viewer/provider/MediaViewerProvider'
 import { useMediaViewer } from '@/module-tools/media-viewer/hooks/useMediaViewer'
 import { MapInfoPanelProvider } from '@/module-tools/map-info-panel/provider/MapInfoPanelProvider'
+import { AuthProvider } from '@/auth/AuthProvider'
+import { AccountProfileProvider } from '@/auth/AccountProfileProvider'
 
 const ExploreMap = lazy(() =>
   import('./pages/ExploreMap').then(({ ExploreMap }) => ({
@@ -56,6 +59,7 @@ const DeveloperPage = lazy(() =>
   ),
 )
 
+// Keep map code out of the initial bundle and show the shared loading state while it loads.
 function ExploreMapRoute() {
   return (
     <Suspense fallback={<Loading />}>
@@ -64,6 +68,7 @@ function ExploreMapRoute() {
   )
 }
 
+// Prevent background page interaction while a blocking or fullscreen feature is active.
 function AppRouteContent({ children }: { children: ReactNode }) {
   const { isOpen: isJournalOpen } = useJournal()
   const { isOpen: isMediaViewerOpen } = useMediaViewer()
@@ -76,84 +81,117 @@ function AppRouteContent({ children }: { children: ReactNode }) {
   )
 }
 
+// Place shared state providers above routes so pages can safely reuse them during navigation.
 export function App() {
   return (
     <BrowserRouter>
-      <ExpeditionProgressProvider fallback={<SplashScreen isExiting={false} />}>
-        <AlbertaDiscoveriesProvider
+      {/* Keep the current account session available to every route. */}
+      <AuthProvider>
+        {/* Load expedition progress before rendering pages that depend on it. */}
+        <ExpeditionProgressProvider
           fallback={<SplashScreen isExiting={false} />}
         >
-          <JournalProvider>
-            <IntroTutorialProvider>
-              <ModulePreloadProvider>
-                {/* Above the routes so media keeps playing while learners navigate */}
-                <AudioPlayerProvider>
-                  <MediaViewerProvider>
-                    <ErrorBoundary>
-                      <MapInfoPanelProvider>
-                        <AppStartup
-                          overlays={
-                            <GlobalOverlayLayer
-                              mediaPlayer={<AudioPlayerPanel />}
-                            />
-                          }
-                        >
-                          <AppRouteContent>
-                            <Routes>
-                              <Route
-                                path="explore"
-                                element={<ExploreMapRoute />}
-                              />
-                              <Route
-                                path="expeditions/:moduleId/explore"
-                                element={<ExploreMapRoute />}
-                              />
-                              <Route
-                                path="expeditions/:moduleId/activity/explore"
-                                element={<ExploreMapRoute />}
-                              />
-                              <Route element={<Layout />}>
-                                <Route index element={<HomePage />} />
-                                <Route
-                                  path="credits"
-                                  element={<AcknowledgementsPage />}
+          {/* Base-map discoveries are stored separately from expedition progress. */}
+          <AlbertaDiscoveriesProvider
+            fallback={<SplashScreen isExiting={false} />}
+          >
+            <JournalProvider>
+              <TutorialProvider>
+                <ModulePreloadProvider>
+                  {/* Keep playback state alive while learners move between routes. */}
+                  <AudioPlayerProvider>
+                    <MediaViewerProvider>
+                      {/* Contain rendering errors within the application shell. */}
+                      <ErrorBoundary>
+                        <MapInfoPanelProvider>
+                          <AccountProfileProvider>
+                            <AppStartup
+                              overlays={
+                                // Mount persistent overlays only after app startup is ready.
+                                <GlobalOverlayLayer
+                                  mediaPlayer={<AudioPlayerPanel />}
                                 />
-                                <Route
-                                  path="developer-page"
-                                  element={
-                                    import.meta.env.VITE_ENVIRONMENT ===
-                                    'development' ? (
-                                      <Suspense fallback={<Loading />}>
-                                        <DeveloperPage />
-                                      </Suspense>
-                                    ) : (
-                                      <NotFound />
-                                    )
-                                  }
-                                />
-                                <Route
-                                  path="expeditions/modules/*"
-                                  element={<NotFound />}
-                                />
-                                <Route
-                                  path="expeditions/:moduleId/*"
-                                  element={<ModulePage />}
-                                />
-                                <Route path="*" element={<NotFound />} />
-                              </Route>
-                            </Routes>
-                          </AppRouteContent>
-                        </AppStartup>
-                      </MapInfoPanelProvider>
-                    </ErrorBoundary>
-                    <JournalModal />
-                  </MediaViewerProvider>
-                </AudioPlayerProvider>
-              </ModulePreloadProvider>
-            </IntroTutorialProvider>
-          </JournalProvider>
-        </AlbertaDiscoveriesProvider>
-      </ExpeditionProgressProvider>
+                              }
+                            >
+                              <AppRouteContent>
+                                <Routes>
+                                  <Route element={<Layout />}>
+                                    <Route
+                                      index
+                                      element={<ExperienceHomePage />}
+                                    />
+                                    <Route
+                                      path="login"
+                                      element={<LoginPage />}
+                                    />
+                                    <Route
+                                      path="register"
+                                      element={<RegisterPage />}
+                                    />
+                                    <Route
+                                      path="profile"
+                                      element={<ProfilePage />}
+                                    />
+                                    <Route
+                                      path="base-camp"
+                                      element={<HomePage />}
+                                    />
+                                    <Route
+                                      path="credits"
+                                      element={<AcknowledgementsPage />}
+                                    />
+                                  </Route>
+                                  <Route
+                                    path="explore"
+                                    element={<ExploreMapRoute />}
+                                  />
+                                  <Route
+                                    path="expeditions/:moduleId/explore"
+                                    element={<ExploreMapRoute />}
+                                  />
+                                  <Route
+                                    path="expeditions/:moduleId/activity/explore"
+                                    element={<ExploreMapRoute />}
+                                  />
+                                  <Route element={<Layout />}>
+                                    <Route
+                                      path="developer-page"
+                                      element={
+                                        import.meta.env.VITE_ENVIRONMENT ===
+                                        'development' ? (
+                                          <Suspense fallback={<Loading />}>
+                                            <DeveloperPage />
+                                          </Suspense>
+                                        ) : (
+                                          <NotFound />
+                                        )
+                                      }
+                                    />
+                                    <Route
+                                      path="expeditions/modules/*"
+                                      element={<NotFound />}
+                                    />
+                                    <Route
+                                      path="expeditions/:moduleId/*"
+                                      element={<ModulePage />}
+                                    />
+                                    <Route path="*" element={<NotFound />} />
+                                  </Route>
+                                </Routes>
+                              </AppRouteContent>
+                            </AppStartup>
+                          </AccountProfileProvider>
+                        </MapInfoPanelProvider>
+                      </ErrorBoundary>
+                      <JournalModal />
+                    </MediaViewerProvider>
+                  </AudioPlayerProvider>
+                </ModulePreloadProvider>
+              </TutorialProvider>
+            </JournalProvider>
+          </AlbertaDiscoveriesProvider>
+        </ExpeditionProgressProvider>
+      </AuthProvider>
     </BrowserRouter>
   )
 }

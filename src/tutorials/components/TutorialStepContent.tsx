@@ -31,6 +31,7 @@ type TutorialStepContentProps = {
   descriptionClassName?: string
   leadingContent?: ReactNode
   children?: ReactNode
+  previousAction?: TutorialAction
   skipAction?: TutorialAction
   nextAction?: TutorialAction
   className?: string
@@ -47,6 +48,7 @@ export function TutorialStepContent({
   descriptionClassName = 'text-muted',
   leadingContent,
   children,
+  previousAction,
   skipAction,
   nextAction,
   className = '',
@@ -66,23 +68,32 @@ export function TutorialStepContent({
         {description}
       </p>
       {children}
-      {(skipAction || nextAction) && (
+      {(previousAction || skipAction || nextAction) && (
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-          {skipAction && (
-            <button
-              type="button"
-              className="text-link tutorial-step-action tutorial-step-content__skip"
-              onClick={skipAction.onClick}
-            >
-              {skipAction.label}
-            </button>
-          )}
+          <div className="flex flex-wrap items-center gap-4">
+            {previousAction && (
+              <button
+                type="button"
+                className="text-link tutorial-step-action tutorial-step-content__skip"
+                onClick={previousAction.onClick}
+              >
+                {previousAction.label}
+              </button>
+            )}
+            {skipAction && (
+              <button
+                type="button"
+                className="text-link tutorial-step-action tutorial-step-content__skip"
+                onClick={skipAction.onClick}
+              >
+                {skipAction.label}
+              </button>
+            )}
+          </div>
           {nextAction && (
             <button
               type="button"
-              className={`button tutorial-step-action ${
-                skipAction ? '' : 'ml-auto'
-              }`}
+              className="button tutorial-step-action ml-auto"
               autoFocus={nextAction.autoFocus}
               onClick={nextAction.onClick}
             >

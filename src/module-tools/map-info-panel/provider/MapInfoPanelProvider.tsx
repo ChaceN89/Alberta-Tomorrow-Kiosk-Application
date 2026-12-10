@@ -28,7 +28,7 @@ import type {
   MapInfoPanelContent,
   MapInfoPanelOpenOptions,
 } from './types'
-import '@/styles/MapInfoPanel.css'
+import '@/styles/module-tool-styles/MapInfoPanel.css'
 
 type MapInfoPanelProviderProps = {
   children: ReactNode
