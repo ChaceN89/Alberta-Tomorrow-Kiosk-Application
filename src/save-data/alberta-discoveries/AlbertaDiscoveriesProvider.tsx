@@ -1,7 +1,7 @@
 /**
   File: AlbertaDiscoveriesProvider.tsx | Author: Chace Nielson
   Date Created: Nov 9, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Hydrate and serialize independent Alberta POI discovery progress.
@@ -20,7 +20,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import type { BasePoiId } from '@/mapping/POIs/BasePOIList'
+import { BASE_POI_LIST, type BasePoiId } from '@/mapping/POIs/BasePOIList'
 import {
   localStorageAlbertaDiscoveryRepository,
   type AlbertaDiscoveryData,
@@ -116,6 +116,33 @@ export function AlbertaDiscoveriesProvider({
       return false
     }
   }, [repository])
+  const markAllBasePoisDiscovered = useCallback(async () => {
+    const now = new Date().toISOString()
+    const next = { ...snapshot.current }
+
+    for (const poi of BASE_POI_LIST) {
+      next[poi.id] ??= { firstVisitedAt: now }
+    }
+
+    snapshot.current = next
+    setDiscoveries(next)
+    const writeSequence = ++sequence.current
+    const write = writes.current.then(() => repository.save(next))
+    writes.current = write.then(
+      () => undefined,
+      () => undefined,
+    )
+
+    try {
+      const available = await write
+      if (sequence.current === writeSequence) setIsStorageAvailable(available)
+      return available
+    } catch (error) {
+      console.error('Failed to mark all base POIs as discovered.', error)
+      if (sequence.current === writeSequence) setIsStorageAvailable(false)
+      return false
+    }
+  }, [repository])
   const value = useMemo(
     () => ({
       discoveries,
@@ -125,7 +152,10 @@ export function AlbertaDiscoveriesProvider({
     }),
     [discoveries, isStorageAvailable, recordVisit, resetDiscoveries],
   )
-  const devTools = useMemo(() => ({ resetDiscoveries }), [resetDiscoveries])
+  const devTools = useMemo(
+    () => ({ resetDiscoveries, markAllBasePoisDiscovered }),
+    [markAllBasePoisDiscovered, resetDiscoveries],
+  )
 
   return (
     <AlbertaDiscoveriesContext.Provider value={value}>

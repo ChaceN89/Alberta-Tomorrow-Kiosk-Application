@@ -1,7 +1,7 @@
 /**
   File: ViewerExamples.tsx | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Demonstrate message and image content in the shared media viewer.
@@ -43,7 +43,7 @@ export function ViewerExamples({ completeCheckpoint }: ViewerExamplesProps) {
         <article className="panel flex flex-col items-start gap-4 p-5 md:p-6">
           <div className="space-y-2">
             <h3 className="text-xl font-semibold">
-              {t(foxFieldMessage.title)}
+              {t(foxFieldMessage.content.title)}
             </h3>
             <p className="text-muted">{t('viewer.message.preview')}</p>
           </div>
@@ -53,9 +53,11 @@ export function ViewerExamples({ completeCheckpoint }: ViewerExamplesProps) {
             onClick={(event) =>
               openMessage(
                 {
-                  title: t(foxFieldMessage.title),
-                  subtitle: t(foxFieldMessage.subtitle),
-                  message: t(foxFieldMessage.message),
+                  title: t(foxFieldMessage.content.title),
+                  subtitle: foxFieldMessage.content.subtitle
+                    ? t(foxFieldMessage.content.subtitle)
+                    : undefined,
+                  message: t(foxFieldMessage.content.message),
                 },
                 {
                   onOpen: () => completeCheckpoint(foxFieldMessageCheckpoint),
@@ -69,7 +71,9 @@ export function ViewerExamples({ completeCheckpoint }: ViewerExamplesProps) {
         </article>
         <article className="panel flex flex-col items-start gap-4 p-5 md:p-6">
           <div className="space-y-2">
-            <h3 className="text-xl font-semibold">{t(foxFieldList.title)}</h3>
+            <h3 className="text-xl font-semibold">
+              {t(foxFieldList.content.title)}
+            </h3>
             <p className="text-muted">{t('viewer.list.preview')}</p>
           </div>
           <button
@@ -78,13 +82,16 @@ export function ViewerExamples({ completeCheckpoint }: ViewerExamplesProps) {
             onClick={(event) =>
               openMessage(
                 {
-                  title: t(foxFieldList.title),
-                  subtitle: t(foxFieldList.subtitle),
-                  message: t(foxFieldList.message),
-                  images: foxFieldList.images.map((image) => ({
-                    src: image.src,
-                    alt: t(image.alt),
-                  })),
+                  title: t(foxFieldList.content.title),
+                  subtitle: foxFieldList.content.subtitle
+                    ? t(foxFieldList.content.subtitle)
+                    : undefined,
+                  message: t(foxFieldList.content.message),
+                  images:
+                    foxFieldList.content.images?.map((image) => ({
+                      src: image.src,
+                      alt: t(image.alt),
+                    })) ?? [],
                 },
                 {
                   onOpen: () => completeCheckpoint(foxFieldListCheckpoint),
@@ -98,7 +105,9 @@ export function ViewerExamples({ completeCheckpoint }: ViewerExamplesProps) {
         </article>
         <article className="panel flex flex-col items-start gap-4 p-5 md:p-6">
           <div className="space-y-2">
-            <h3 className="text-xl font-semibold">{t(foxFamilyImage.title)}</h3>
+            <h3 className="text-xl font-semibold">
+              {t(foxFamilyImage.viewer.title)}
+            </h3>
             <p className="text-muted">{t('viewer.image.preview')}</p>
           </div>
           <button
@@ -107,9 +116,9 @@ export function ViewerExamples({ completeCheckpoint }: ViewerExamplesProps) {
             onClick={(event) =>
               openImage(
                 {
-                  title: t(foxFamilyImage.title),
-                  description: t(foxFamilyImage.description),
-                  alt: t(foxFamilyImage.alt),
+                  title: t(foxFamilyImage.viewer.title),
+                  description: t(foxFamilyImage.viewer.description),
+                  alt: t(foxFamilyImage.viewer.alt),
                   src: foxFamilyImage.src,
                 },
                 {

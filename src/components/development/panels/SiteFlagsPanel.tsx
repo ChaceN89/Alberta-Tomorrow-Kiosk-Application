@@ -1,7 +1,7 @@
 /**
   File: SiteFlagsPanel.tsx | Author: Chace Nielson
   Date Created: Oct 28, 2026
-  Date Updated: Dec 9, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Group developer actions that change saved site and module state.
@@ -23,6 +23,7 @@ type SiteFlagsPanelProps = {
   onStartAllExpeditions: () => void
   onProgressAllNextCheckpoints: () => void
   onCompleteAllModules: () => void
+  onMarkAllBasePoisDiscovered: () => void
 }
 
 export function SiteFlagsPanel({
@@ -33,6 +34,7 @@ export function SiteFlagsPanel({
   onStartAllExpeditions,
   onProgressAllNextCheckpoints,
   onCompleteAllModules,
+  onMarkAllBasePoisDiscovered,
 }: SiteFlagsPanelProps) {
   const { t } = useTranslation('development')
 
@@ -93,6 +95,13 @@ export function SiteFlagsPanel({
               onClick={onCompleteAllModules}
             >
               {t('setAllModulesComplete')}
+            </button>
+            <button
+              type="button"
+              className="button-secondary w-full"
+              onClick={onMarkAllBasePoisDiscovered}
+            >
+              {t('markAllBasePoisDiscovered')}
             </button>
           </div>
         </section>

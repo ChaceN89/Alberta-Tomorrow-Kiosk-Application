@@ -1,13 +1,13 @@
 /**
-  File: StatePreview.tsx | Author: Chace Nielson
+  File: ApplicationPreview.tsx | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
-  - Show a contained, dismissible preview of a startup or activity state.
+  - Show a contained, dismissible preview of a startup or activity screen.
 
   Usage:
-  - Rendered by ApplicationStatePanel when a preview is selected.
+  - Rendered by ApplicationPreviewsPanel when a preview is selected.
 
   Notes:
   - The preview stays in the global developer-tools host and below global toasts.
@@ -18,11 +18,11 @@ import logo from '@/assets/expedition.svg'
 import { Loading } from '@/components/app-states/Loading'
 import { useModalFocusTrap } from '@/components/overlays/useModalFocusTrap'
 
-export type PreviewState =
+export type ApplicationPreviewKind =
   'startupLoading' | 'startupError' | 'activityLoading' | 'activityError'
 
-type StatePreviewProps = {
-  state: PreviewState
+type ApplicationPreviewProps = {
+  kind: ApplicationPreviewKind
   onClose: () => void
 }
 
@@ -31,14 +31,14 @@ const previewTitleKeys = {
   startupError: 'previewStartupError',
   activityLoading: 'previewActivityLoading',
   activityError: 'previewActivityError',
-} as const satisfies Record<PreviewState, string>
+} as const satisfies Record<ApplicationPreviewKind, string>
 
-export function StatePreview({ state, onClose }: StatePreviewProps) {
+export function ApplicationPreview({ kind, onClose }: ApplicationPreviewProps) {
   const { t: tGlobal } = useTranslation('global')
   const { t } = useTranslation('development')
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
-  const isLoading = state === 'startupLoading' || state === 'activityLoading'
+  const isLoading = kind === 'startupLoading' || kind === 'activityLoading'
 
   useModalFocusTrap(dialogRef, true)
 
@@ -48,7 +48,7 @@ export function StatePreview({ state, onClose }: StatePreviewProps) {
 
   return (
     <div
-      className="pointer-events-auto fixed inset-0 z-(--z-state-preview) grid place-items-center bg-ink/60 p-4"
+      className="pointer-events-auto fixed inset-0 z-(--z-application-preview) grid place-items-center bg-ink/60 p-4"
       onClick={(event) => {
         if (event.target === event.currentTarget) closePreview()
       }}
@@ -71,7 +71,7 @@ export function StatePreview({ state, onClose }: StatePreviewProps) {
         <div className="flex h-full flex-col">
           <header className="flex shrink-0 items-center justify-between gap-3 border-b border-line px-4 py-3 sm:px-6">
             <h2 id={titleId} className="text-lg">
-              {t(previewTitleKeys[state])}
+              {t(previewTitleKeys[kind])}
             </h2>
             <button
               type="button"
@@ -83,7 +83,7 @@ export function StatePreview({ state, onClose }: StatePreviewProps) {
             </button>
           </header>
           <div className="grid min-h-0 flex-1 place-items-center overflow-y-auto bg-canvas p-4 sm:p-6">
-            {state === 'startupLoading' ? (
+            {kind === 'startupLoading' ? (
               <div className="flex flex-col items-center px-4 text-center">
                 <img src={logo} alt="" className="mb-4 size-14" />
                 <h1 className="text-2xl font-bold text-pine">
@@ -99,12 +99,12 @@ export function StatePreview({ state, onClose }: StatePreviewProps) {
                 className="w-full max-w-lg rounded-2xl border border-line bg-surface p-5 text-center sm:p-8"
               >
                 <h1 className="text-2xl">
-                  {state === 'startupError'
+                  {kind === 'startupError'
                     ? tGlobal('app.startupErrorTitle')
                     : tGlobal('preload.errorTitle')}
                 </h1>
                 <p className="my-4 text-muted">
-                  {state === 'startupError'
+                  {kind === 'startupError'
                     ? tGlobal('app.startupErrorDescription')
                     : tGlobal('preload.errorDescription')}
                 </p>

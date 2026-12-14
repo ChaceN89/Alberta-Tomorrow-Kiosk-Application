@@ -1,7 +1,7 @@
 /**
   File: calgary.tsx | Author: Chace Nielson
   Date Created: Nov 7, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Define the Calgary base-map POI and its video information content.
@@ -14,9 +14,11 @@
  */
 import calgaryVideoSrc from '@/mapping/assets/calgary-downtown.mp4?url'
 import calgaryVideoPoster from '@/mapping/assets/calgary-peace-bridge-poster.jpg'
-import type { VideoTrack } from '@/module-tools/media-player/provider/types'
 import { BasePoiInfoContent } from '../poi-components/BasePoiInfoContent'
-import type { MapPoiDefinition } from '@/modules/types'
+import type {
+  MapPoiDefinition,
+  TrackMediaAssetDefinition,
+} from '@/modules/types'
 
 export const calgaryPoi = {
   id: 'calgary',
@@ -33,25 +35,28 @@ export const calgaryPoi = {
   infoContent: CalgaryInfoContent,
 } as const satisfies MapPoiDefinition
 
-export const calgaryDirectVideoTrack = {
-  type: 'video',
-  id: 'default-poi-calgary-video',
-  src: calgaryVideoSrc,
-  coverArt: calgaryVideoPoster,
-  title: 'Downtown Calgary',
-  subtitle: 'Calgary, Alberta',
-  translation: {
-    namespace: 'mapping',
-    titleKey: 'view.defaultPoiVideos.calgary.title',
-    subtitleKey: 'view.defaultPoiVideos.calgary.subtitle',
+export const calgaryDirectVideoAsset = {
+  type: 'track',
+  track: {
+    type: 'video',
+    id: 'default-poi-calgary-video',
+    src: calgaryVideoSrc,
+    coverArt: calgaryVideoPoster,
+    title: 'Downtown Calgary',
+    subtitle: 'Calgary, Alberta',
+    translation: {
+      namespace: 'mapping',
+      titleKey: 'view.defaultPoiVideos.calgary.title',
+      subtitleKey: 'view.defaultPoiVideos.calgary.subtitle',
+    },
   },
-} satisfies VideoTrack
+} satisfies TrackMediaAssetDefinition
 
 function CalgaryInfoContent() {
   return (
     <BasePoiInfoContent
       descriptionKey="view.defaultPoiInfo.calgary.description"
-      videoTrack={calgaryDirectVideoTrack}
+      videoTrack={calgaryDirectVideoAsset}
     />
   )
 }

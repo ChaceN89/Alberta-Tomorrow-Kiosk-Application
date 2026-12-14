@@ -1,7 +1,7 @@
 /**
   File: StMarysBloodPoi.tsx | Author: Chace Nielson
   Date Created: Nov 6, 2026
-  Date Updated: Nov 7, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Render St. Mary's school details, audio, and the supplied image viewer.
@@ -17,9 +17,11 @@ import { useTranslation } from 'react-i18next'
 import { TrackPlayButton } from '@/module-tools/media-player/components/TrackPlayButton'
 import { useMediaViewer } from '@/module-tools/media-viewer/hooks/useMediaViewer'
 import type { MapPoiInfoContentProps } from '@/modules/types'
-import { bloodSchoolAudioTrack } from '../../data/audio'
-import bloodSchoolChildrenPhoto from '../../assets/blood-school-children.png'
-import stMarysLandscape from '../../assets/st-marys-landscape.jpg'
+import { bloodSchoolAudioAsset } from '../../data/audio'
+import {
+  bloodSchoolChildrenPhoto,
+  bloodSchoolLandscape,
+} from '../../data/images'
 import { ResidentialSchoolPoiDetails } from './ResidentialSchoolPoiDetails'
 import { useResidentialSchool } from './useResidentialSchool'
 
@@ -30,13 +32,16 @@ export function StMarysBloodPoi({ onInteraction }: MapPoiInfoContentProps) {
   const headingId = useId()
 
   return (
-    <ResidentialSchoolPoiDetails school={school} image={stMarysLandscape}>
+    <ResidentialSchoolPoiDetails
+      school={school}
+      image={bloodSchoolLandscape.src}
+    >
       <section className="space-y-3" aria-labelledby={headingId}>
         <h3 id={headingId} className="font-semibold">
           {t('activity.media.heading')}
         </h3>
         <TrackPlayButton
-          track={bloodSchoolAudioTrack}
+          track={bloodSchoolAudioAsset.track}
           onEnd={() => onInteraction?.('audioFinished')}
         />
         <button
@@ -45,10 +50,10 @@ export function StMarysBloodPoi({ onInteraction }: MapPoiInfoContentProps) {
           onClick={(event) =>
             openImage(
               {
-                title: t('activity.media.bloodPhoto.title'),
-                description: t('activity.media.bloodPhoto.description'),
-                alt: t('activity.media.bloodPhoto.alt'),
-                src: bloodSchoolChildrenPhoto,
+                title: t(bloodSchoolChildrenPhoto.viewer.title),
+                description: t(bloodSchoolChildrenPhoto.viewer.description),
+                alt: t(bloodSchoolChildrenPhoto.viewer.alt),
+                src: bloodSchoolChildrenPhoto.src,
               },
               {
                 onOpen: () => onInteraction?.('photoViewed'),

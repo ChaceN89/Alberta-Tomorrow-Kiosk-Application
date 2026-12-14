@@ -1,7 +1,7 @@
 /**
   File: entries.ts | Author: Chace Nielson
   Date Created: Nov 6, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Configure every residential-schools checkpoint's journal media attachments.
@@ -24,71 +24,42 @@ import {
   stMarysBloodSchoolPhotoViewedCheckpoint,
   stMarysBloodSchoolPoiSelectedCheckpoint,
 } from './checkpoints'
-import { bloodSchoolAudioTrack, lesserSlaveLakeAudioTrack } from '../data/audio'
+import { bloodSchoolAudioAsset, lesserSlaveLakeAudioAsset } from '../data/audio'
 import { stAlbertSampleMessage } from '../data/messages'
 import { stAlbertYouTubeThumbnail, stAlbertYouTubeTrack } from '../data/videos'
-import bloodSchoolLandscape from '../assets/st-marys-landscape.jpg'
-import stAlbertRiverValley from '../assets/st-albert-river-valley.jpg'
-import lesserSlaveLakeLandscape from '../assets/lesser-slave-lake.jpg'
-import bloodSchoolChildrenPhoto from '../assets/blood-school-children.png'
-import stAlbertSchoolPhoto from '../assets/st-albert-school-photo.png'
-import lesserSlaveLakeAudioCover from '../assets/lesser-slave-lake-audio-cover.jpg'
+import {
+  bloodSchoolChildrenPhoto,
+  bloodSchoolLandscape,
+  lesserSlaveLakeAudioCover,
+  lesserSlaveLakeLandscape,
+  stAlbertRiverValley,
+} from '../data/images'
 
 export const residentialSchoolJournalEntries = {
   // checkpoint for St. Mary's Blood POI - visit the POI location to unlock
   [stMarysBloodSchoolPoiSelectedCheckpoint]: {
-    media: [{ type: 'image', src: bloodSchoolLandscape }],
+    media: [bloodSchoolLandscape],
   },
   [stMarysBloodSchoolPhotoViewedCheckpoint]: {
-    media: [
-      {
-        type: 'image',
-        src: bloodSchoolChildrenPhoto,
-        viewer: {
-          title: 'activity.media.bloodPhoto.title',
-          description: 'activity.media.bloodPhoto.description',
-          alt: 'activity.media.bloodPhoto.alt',
-        },
-      },
-    ],
+    media: [bloodSchoolChildrenPhoto],
   },
   [stMarysBloodSchoolAudioFinishedCheckpoint]: {
-    media: [{ type: 'track', track: bloodSchoolAudioTrack }],
+    media: [bloodSchoolAudioAsset],
   },
   [stAlbertYouvilleSchoolPoiSelectedCheckpoint]: {
-    media: [{ type: 'image', src: stAlbertRiverValley }],
+    media: [stAlbertRiverValley],
   },
   [stAlbertYouvilleVideoFinishedCheckpoint]: {
-    media: [
-      { type: 'track', track: stAlbertYouTubeTrack },
-      {
-        type: 'image',
-        src: stAlbertYouTubeThumbnail,
-        thumbnail: stAlbertYouTubeThumbnail,
-      },
-    ],
+    media: [stAlbertYouTubeTrack, stAlbertYouTubeThumbnail],
   },
   [stAlbertYouvilleMessageOpenedCheckpoint]: {
-    media: [
-      {
-        type: 'message',
-        content: stAlbertSampleMessage,
-        thumbnail: stAlbertSchoolPhoto,
-      },
-    ],
+    media: [stAlbertSampleMessage],
   },
   [lesserSlaveLakeSchoolPoiSelectedCheckpoint]: {
-    media: [{ type: 'image', src: lesserSlaveLakeLandscape }],
+    media: [lesserSlaveLakeLandscape],
   },
   [lesserSlaveLakeAudioFinishedCheckpoint]: {
-    media: [
-      { type: 'track', track: lesserSlaveLakeAudioTrack },
-      {
-        type: 'image',
-        src: lesserSlaveLakeAudioCover,
-        thumbnail: lesserSlaveLakeAudioCover,
-      },
-    ],
+    media: [lesserSlaveLakeAudioAsset, lesserSlaveLakeAudioCover],
   },
 } satisfies Record<
   (typeof residentialSchoolCheckpoints)[number],

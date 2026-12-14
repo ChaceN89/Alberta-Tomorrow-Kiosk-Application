@@ -1,7 +1,7 @@
 /**
   File: LundbreckFallsPoi.tsx | Author: Chace Nielson
   Date Created: Nov 9, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Present Lundbreck Falls and the supplied waterfall photograph.
@@ -14,7 +14,7 @@
  */
 import { useTranslation } from 'react-i18next'
 import { PoiInfoImage } from '@/mapping/POIs/poi-components/PoiInfoImage'
-import lundbreckFalls from '../../assets/lundbreck-falls.png'
+import { lundbreckFalls } from '../../data/images'
 
 export function LundbreckFallsPoi() {
   const { t } = useTranslation('frankSlide')
@@ -24,10 +24,10 @@ export function LundbreckFallsPoi() {
       <p>{t('poi.lundbreckFalls.description')}</p>
       <PoiInfoImage
         image={{
-          src: lundbreckFalls,
-          alt: t('poi.lundbreckFalls.imageAlt'),
-          title: t('poi.lundbreckFalls.title'),
-          description: t('poi.lundbreckFalls.description'),
+          src: lundbreckFalls.src,
+          alt: t(lundbreckFalls.viewer.alt),
+          title: t(lundbreckFalls.viewer.title),
+          description: t(lundbreckFalls.viewer.description),
         }}
       />
     </div>

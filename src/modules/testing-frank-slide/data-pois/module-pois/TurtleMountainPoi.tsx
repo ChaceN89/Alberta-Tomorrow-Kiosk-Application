@@ -1,7 +1,7 @@
 /**
   File: TurtleMountainPoi.tsx | Author: Chace Nielson
   Date Created: Nov 6, 2026
-  Date Updated: Nov 8, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Present Turtle Mountain's history, summit, trail, and monitoring context.
@@ -15,7 +15,7 @@
 import { useTranslation } from 'react-i18next'
 import { useMediaViewer } from '@/module-tools/media-viewer/hooks/useMediaViewer'
 import type { MapPoiInfoContentProps } from '@/modules/types'
-import turtleMountainRockslide from '../../assets/turtle-mountain-rockslide.png'
+import { turtleMountainRockslide } from '../../data/images'
 
 export function TurtleMountainPoi({ onInteraction }: MapPoiInfoContentProps) {
   const { t } = useTranslation('frankSlide')
@@ -36,10 +36,10 @@ export function TurtleMountainPoi({ onInteraction }: MapPoiInfoContentProps) {
           onClick={(event) =>
             openImage(
               {
-                title: t('poi.turtleMountain.image.title'),
-                description: t('poi.turtleMountain.image.description'),
-                alt: t('poi.turtleMountain.image.alt'),
-                src: turtleMountainRockslide,
+                title: t(turtleMountainRockslide.viewer.title),
+                description: t(turtleMountainRockslide.viewer.description),
+                alt: t(turtleMountainRockslide.viewer.alt),
+                src: turtleMountainRockslide.src,
               },
               {
                 onOpen: () => onInteraction?.('rockslidePhotoViewed'),
@@ -49,8 +49,8 @@ export function TurtleMountainPoi({ onInteraction }: MapPoiInfoContentProps) {
           }
         >
           <img
-            src={turtleMountainRockslide}
-            alt={t('poi.turtleMountain.image.alt')}
+            src={turtleMountainRockslide.src}
+            alt={t(turtleMountainRockslide.viewer.alt)}
             className="mapping-poi-info-image"
           />
         </button>

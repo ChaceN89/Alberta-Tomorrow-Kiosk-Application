@@ -1,7 +1,7 @@
 /**
   File: preload.ts | Author: Chace Nielson
   Date Created: Oct 28, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Download and cache all local audio used by the Alberta foxes test module.
@@ -21,7 +21,9 @@ export async function preloadFoxesOfAlberta({
   signal,
   onProgress,
 }: ModulePreloadContext): Promise<void> {
-  const sources = [...new Set(foxesOfAlbertaTracks.map((track) => track.src))]
+  const sources = [
+    ...new Set(foxesOfAlbertaTracks.map((track) => track.asset.track.src)),
+  ]
   const assets: { source: string; blob: Blob }[] = []
 
   for (const [index, source] of sources.entries()) {

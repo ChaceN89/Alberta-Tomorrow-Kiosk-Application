@@ -7,7 +7,7 @@
   - Preview status and notification toasts using their normal default durations.
 
   Usage:
-  - Rendered by ApplicationStatePanel.
+  - Rendered by ApplicationPreviewsPanel.
 
   Notes:
   - None.

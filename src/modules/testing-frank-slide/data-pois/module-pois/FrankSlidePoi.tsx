@@ -1,7 +1,7 @@
 /**
   File: FrankSlidePoi.tsx | Author: Chace Nielson
   Date Created: Nov 7, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Present the expedition-only Frank Slide archival-photo content.
@@ -16,24 +16,20 @@
 import { useTranslation } from 'react-i18next'
 import { useMediaViewer } from '@/module-tools/media-viewer/hooks/useMediaViewer'
 import type { MapPoiInfoContentProps } from '@/modules/types'
-import frankSlideMountainArchive from '@/mapping/assets/frank-slide/frank-slide-mountain-archive.png'
-import frankSlideStreetArchive from '@/mapping/assets/frank-slide/frank-slide-street-archive.png'
+import {
+  frankSlideMountainArchive,
+  frankSlideStreetArchive,
+} from '../../data/images'
 
 const archiveImages = [
   {
     id: 'mountain',
-    src: frankSlideMountainArchive,
-    altKey: 'poi.images.mountainAlt',
-    titleKey: 'poi.images.mountainTitle',
-    descriptionKey: 'poi.images.mountainDescription',
+    asset: frankSlideMountainArchive,
     openKey: 'poi.images.openMountain',
   },
   {
     id: 'street',
-    src: frankSlideStreetArchive,
-    altKey: 'poi.images.streetAlt',
-    titleKey: 'poi.images.streetTitle',
-    descriptionKey: 'poi.images.streetDescription',
+    asset: frankSlideStreetArchive,
     openKey: 'poi.images.openStreet',
   },
 ] as const
@@ -48,38 +44,36 @@ export function FrankSlideInfoContent({
     <div className="space-y-4">
       <p>{t('poi.description')}</p>
       <ul className="grid gap-3 sm:grid-cols-2">
-        {archiveImages.map(
-          ({ id, src, altKey, titleKey, descriptionKey, openKey }) => (
-            <li key={id}>
-              <button
-                type="button"
-                className="block w-full rounded-lg"
-                aria-label={t(openKey)}
-                title={t(openKey)}
-                onClick={(event) =>
-                  openImage(
-                    {
-                      title: t(titleKey),
-                      description: t(descriptionKey),
-                      alt: t(altKey),
-                      src,
-                    },
-                    {
-                      onOpen: () => onInteraction?.(id),
-                      origin: event.currentTarget,
-                    },
-                  )
-                }
-              >
-                <img
-                  src={src}
-                  alt={t(altKey)}
-                  className="mapping-poi-info-image"
-                />
-              </button>
-            </li>
-          ),
-        )}
+        {archiveImages.map(({ id, asset, openKey }) => (
+          <li key={id}>
+            <button
+              type="button"
+              className="block w-full rounded-lg"
+              aria-label={t(openKey)}
+              title={t(openKey)}
+              onClick={(event) =>
+                openImage(
+                  {
+                    title: t(asset.viewer.title),
+                    description: t(asset.viewer.description),
+                    alt: t(asset.viewer.alt),
+                    src: asset.src,
+                  },
+                  {
+                    onOpen: () => onInteraction?.(id),
+                    origin: event.currentTarget,
+                  },
+                )
+              }
+            >
+              <img
+                src={asset.src}
+                alt={t(asset.viewer.alt)}
+                className="mapping-poi-info-image"
+              />
+            </button>
+          </li>
+        ))}
       </ul>
       <p className="text-sm text-muted">{t('poi.imageSourceNote')}</p>
     </div>

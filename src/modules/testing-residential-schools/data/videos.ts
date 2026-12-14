@@ -1,7 +1,7 @@
 /**
   File: videos.ts | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Oct 30, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Define the YouTube video shown from the St. Albert map information panel.
@@ -12,21 +12,34 @@
   Notes:
   - The thumbnail uses YouTube's standard hqdefault image endpoint.
  */
-import type { YouTubeTrack } from '@/module-tools/media-player/provider/types'
+import type {
+  ImageMediaAssetDefinition,
+  TrackMediaAssetDefinition,
+} from '@/modules/types'
 
-export const stAlbertYouTubeThumbnail =
+const stAlbertYouTubeThumbnailSrc =
   'https://img.youtube.com/vi/CEmbcJ_2oPA/hqdefault.jpg'
 
+// YouTube video associated with the St. Albert location.
 export const stAlbertYouTubeTrack = {
-  type: 'youtube',
-  id: 'residential-schools-st-albert-video',
-  videoId: 'CEmbcJ_2oPA',
-  title: 'Residential school video',
-  subtitle: 'Residential schools in Alberta',
-  coverArt: stAlbertYouTubeThumbnail,
-  translation: {
-    namespace: 'residentialSchool',
-    titleKey: 'activity.media.stAlbertVideo.title',
-    subtitleKey: 'title',
+  type: 'track',
+  track: {
+    type: 'youtube',
+    id: 'residential-schools-st-albert-video',
+    videoId: 'CEmbcJ_2oPA',
+    title: 'Residential school video',
+    subtitle: 'Residential schools in Alberta',
+    coverArt: stAlbertYouTubeThumbnailSrc,
+    translation: {
+      namespace: 'residentialSchool',
+      titleKey: 'activity.media.stAlbertVideo.title',
+      subtitleKey: 'title',
+    },
   },
-} satisfies YouTubeTrack
+} satisfies TrackMediaAssetDefinition
+
+// YouTube thumbnail shared as image media in the St. Albert location content.
+export const stAlbertYouTubeThumbnail = {
+  type: 'image',
+  src: stAlbertYouTubeThumbnailSrc,
+} satisfies ImageMediaAssetDefinition

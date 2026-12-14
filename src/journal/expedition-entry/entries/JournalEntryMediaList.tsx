@@ -1,7 +1,7 @@
 /**
   File: JournalEntryMediaList.tsx | Author: Chace Nielson
   Date Created: Nov 6, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Render a journal entry's configured tracks and viewer attachments.
@@ -17,14 +17,14 @@ import { MusicNoteIcon } from '@/components/icons/MusicNoteIcon'
 import { VideoIcon } from '@/components/icons/VideoIcon'
 import { TrackPlayButton } from '@/module-tools/media-player/components/TrackPlayButton'
 import { useMediaViewer } from '@/module-tools/media-viewer/hooks/useMediaViewer'
-import type { JournalEntryMedia } from '@/modules/types'
+import type { MediaAssetDefinition } from '@/modules/types'
 import type { LearningModule } from '@/modules/types'
 import { PaperclipFrame } from '../PaperclipFrame'
 import type { JournalEntry } from './types'
 
 type JournalEntryMediaListProps = {
   entry: JournalEntry
-  media: readonly JournalEntryMedia[]
+  media: readonly MediaAssetDefinition[]
   module: LearningModule
   alignment: 'left' | 'right'
   className?: string
@@ -42,7 +42,7 @@ export function JournalEntryMediaList({
   const translate = (key: string) =>
     i18n.t(key, { ns: module.translationNamespace, defaultValue: key })
   const getViewerLabel = (
-    media: Exclude<JournalEntryMedia, { type: 'track' }>,
+    media: Exclude<MediaAssetDefinition, { type: 'track' }>,
   ) => {
     if (media.type === 'message') {
       return tJournal('openMessage', { title: entry.title })
@@ -56,7 +56,7 @@ export function JournalEntryMediaList({
   }
 
   const openViewer = (
-    media: Exclude<JournalEntryMedia, { type: 'track' }>,
+    media: Exclude<MediaAssetDefinition, { type: 'track' }>,
     origin: Element,
   ) => {
     if (media.type === 'image') {
@@ -71,7 +71,7 @@ export function JournalEntryMediaList({
           : {
               title: entry.title,
               description: entry.summary,
-              alt: entry.imageAlt ?? '',
+              alt: media.alt ? translate(media.alt) : (entry.imageAlt ?? ''),
               src: media.src,
             },
         { origin },

@@ -1,7 +1,7 @@
 /**
   File: DisplayTesting.tsx | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Dec 9, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Provide the development menu and set the document title and language.
@@ -22,7 +22,7 @@ import { useExpeditionProgressDevTools } from '@/save-data/expedition-progress/d
 import { useModulePreload } from '@/modules/useModulePreload'
 import { useTutorial } from '@/tutorials/useTutorial'
 import { markBaseCampTutorialCompleted } from '@/save-data/tutorial-progress/baseCampTutorialStorage'
-import { ApplicationStatePanel } from '../panels/ApplicationStatePanel'
+import { ApplicationPreviewsPanel } from '../panels/ApplicationPreviewsPanel'
 import { ProfileDataPanel } from '../panels/ProfileDataPanel'
 import { TutorialsPanel } from '../panels/TutorialsPanel'
 import { ModuleStatusPanel } from '../panels/ModuleStatusPanel'
@@ -36,14 +36,15 @@ import { resetSite } from './resetSite'
 import { useAlbertaDiscoveriesDevTools } from '@/save-data/alberta-discoveries/development/useAlbertaDiscoveriesDevTools'
 
 type ActivePanel =
-  'modules' | 'states' | 'tutorials' | 'site' | 'profileData' | null
+  'modules' | 'previews' | 'tutorials' | 'site' | 'profileData' | null
 type PendingReset = 'journal' | 'baseMap' | 'site' | null
 type BreakpointMode = 'off' | 'guides' | 'indicator'
 
 export function DisplayTesting() {
   const isDevelopment = import.meta.env.VITE_ENVIRONMENT === 'development'
   const { t } = useTranslation('development')
-  const { resetDiscoveries } = useAlbertaDiscoveriesDevTools()
+  const { resetDiscoveries, markAllBasePoisDiscovered } =
+    useAlbertaDiscoveriesDevTools()
   const { t: tGlobal, i18n } = useTranslation('global')
   const { user, isLoading: isAuthLoading } = useAuth()
   const { state: preloadState } = useModulePreload()
@@ -178,6 +179,18 @@ export function DisplayTesting() {
     })
   }
 
+  const handleMarkAllBasePoisDiscovered = async () => {
+    if (await markAllBasePoisDiscovered()) {
+      toast(t('allBasePoisDiscovered'), {
+        toasterId: NOTIFICATION_TOASTER_ID,
+      })
+    } else {
+      toast.error(t('storageUnavailable'), {
+        toasterId: NOTIFICATION_TOASTER_ID,
+      })
+    }
+  }
+
   const handleProgressAllNextCheckpoints = () => {
     const progressed = progressAllNextCheckpoints()
     toast(
@@ -289,10 +302,10 @@ export function DisplayTesting() {
               type="button"
               role="menuitem"
               className="dev-tool-menu-button"
-              onClick={() => openPanel('states')}
+              onClick={() => openPanel('previews')}
             >
               <span aria-hidden="true">▶</span>
-              {t('applicationStates')}
+              {t('applicationPreviews')}
             </button>
             <Link
               to="/developer-page"
@@ -373,8 +386,8 @@ export function DisplayTesting() {
               onClose={closePanel}
             />
           )}
-          {activePanel === 'states' && (
-            <ApplicationStatePanel onClose={closePanel} />
+          {activePanel === 'previews' && (
+            <ApplicationPreviewsPanel onClose={closePanel} />
           )}
           {activePanel === 'tutorials' && (
             <TutorialsPanel
@@ -392,6 +405,7 @@ export function DisplayTesting() {
               onStartAllExpeditions={handleStartAllExpeditions}
               onProgressAllNextCheckpoints={handleProgressAllNextCheckpoints}
               onCompleteAllModules={handleCompleteAllModules}
+              onMarkAllBasePoisDiscovered={handleMarkAllBasePoisDiscovered}
             />
           )}
           {pendingReset && (

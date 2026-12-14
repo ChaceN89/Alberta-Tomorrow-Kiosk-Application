@@ -1,7 +1,7 @@
 /**
   File: preload.ts | Author: Chace Nielson
   Date Created: Nov 6, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Decode the archival photographs before the Frank Slide activity is shown.
@@ -13,10 +13,15 @@
   - Preloading errors are surfaced through the shared module loading state.
  */
 import type { ModulePreloadContext } from '@/modules/types'
-import frankSlideMountainArchive from '@/mapping/assets/frank-slide/frank-slide-mountain-archive.png'
-import frankSlideStreetArchive from '@/mapping/assets/frank-slide/frank-slide-street-archive.png'
+import {
+  frankSlideMountainArchive,
+  frankSlideStreetArchive,
+} from '../data/images'
 
-const frankSlideImages = [frankSlideMountainArchive, frankSlideStreetArchive]
+const frankSlideImages = [
+  frankSlideMountainArchive.src,
+  frankSlideStreetArchive.src,
+]
 
 export async function preloadFrankSlide({
   signal,

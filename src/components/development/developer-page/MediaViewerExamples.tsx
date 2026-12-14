@@ -1,7 +1,7 @@
 /**
   File: MediaViewerExamples.tsx | Author: Chace Nielson
   Date Created: Nov 6, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Exercise message, image, and 3D model content in the shared media viewer.
@@ -14,8 +14,8 @@
  */
 import { useTranslation } from 'react-i18next'
 import { useMediaViewer } from '@/module-tools/media-viewer/hooks/useMediaViewer'
-import { oilBarrelModelAssets } from '@/modules/testing-geology/data/models'
-import foxFamilyImage from '@/modules/testing-foxes-of-alberta/assets/fox-family.png'
+import { oilBarrelModelAsset } from '@/modules/testing-geology/data/models'
+import { foxFamilyImage } from '@/modules/testing-foxes-of-alberta/data/images'
 
 export function MediaViewerExamples() {
   const { t } = useTranslation('development')
@@ -55,7 +55,7 @@ export function MediaViewerExamples() {
               {
                 title: t('viewerImageTitle'),
                 description: t('viewerImageDescription'),
-                src: foxFamilyImage,
+                src: foxFamilyImage.src,
                 alt: t('viewerImageAlt'),
               },
               { origin: event.currentTarget },
@@ -70,7 +70,7 @@ export function MediaViewerExamples() {
           onClick={(event) =>
             openModel(
               {
-                ...oilBarrelModelAssets,
+                ...oilBarrelModelAsset.content,
                 title: t('viewerModelTitle'),
                 description: t('viewerModelDescription'),
               },

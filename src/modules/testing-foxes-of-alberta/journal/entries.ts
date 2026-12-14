@@ -1,7 +1,7 @@
 /**
   File: entries.ts | Author: Chace Nielson
   Date Created: Nov 6, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Configure every wildlife checkpoint's journal media attachments.
@@ -12,7 +12,6 @@
   Notes:
   - An empty media array means the journal entry contains text only.
  */
-import type { AudioTrack } from '@/module-tools/media-player/provider/types'
 import type { JournalEntryDefinition } from '@/modules/types'
 import {
   foxFamilyImageCheckpoint,
@@ -28,95 +27,39 @@ import {
   redFoxSoundQuizQuestionCheckpoint,
   swiftFoxHabitatQuizQuestionCheckpoint,
 } from './checkpoints'
-import { getPreloadedFoxAudioSource } from '../loading/audioCache'
-import { foxesOfAlbertaTracks } from '../data/audio'
+import {
+  foxNarrationAsset,
+  foxSongAsset,
+  redFoxSoundAsset,
+} from '../data/audio'
 import { foxesOfAlbertaVideo } from '../data/videos'
 import { foxFamilyImage } from '../data/images'
 import { foxFieldList, foxFieldMessage } from '../data/messages'
-import foxFieldNoteJournalImage from '../assets/field-note.svg'
-
-function createAudioTrack(
-  track: (typeof foxesOfAlbertaTracks)[number],
-): AudioTrack {
-  return {
-    type: 'audio',
-    id: track.id,
-    src: getPreloadedFoxAudioSource(track.src),
-    title: track.key,
-    subtitle: 'Foxes of Alberta',
-    coverArt: track.coverArt,
-    translation: {
-      namespace: 'wildlifeFinder',
-      titleKey: `listen.tracks.${track.key}.title`,
-      subtitleKey: 'title',
-    },
-  }
-}
-
-const foxSongTrack = createAudioTrack(foxesOfAlbertaTracks[0])
-const foxNarrationTrack = createAudioTrack(foxesOfAlbertaTracks[1])
-const redFoxSoundTrack = createAudioTrack(foxesOfAlbertaTracks[2])
 
 export const foxesJournalEntries = {
   [foxSongStartedCheckpoint]: {
-    media: [{ type: 'track', track: foxSongTrack }],
+    media: [foxSongAsset],
   },
   [foxSongFinishedCheckpoint]: {
-    media: [{ type: 'track', track: foxSongTrack }],
+    media: [foxSongAsset],
   },
   [foxNarrationFinishedCheckpoint]: {
-    media: [{ type: 'track', track: foxNarrationTrack }],
+    media: [foxNarrationAsset],
   },
   [foxRedFoxSoundStartedCheckpoint]: {
-    media: [{ type: 'track', track: redFoxSoundTrack }],
+    media: [redFoxSoundAsset],
   },
   [foxesVideoFinishedCheckpoint]: {
-    media: [
-      {
-        type: 'track',
-        track: {
-          ...foxesOfAlbertaVideo,
-          title: 'Foxes of Alberta',
-          subtitle: 'Alberta Tomorrow',
-          translation: {
-            namespace: 'wildlifeFinder',
-            titleKey: 'listen.videoTitle',
-            subtitleKey: 'title',
-          },
-        },
-      },
-    ],
+    media: [foxesOfAlbertaVideo],
   },
   [foxFieldMessageCheckpoint]: {
-    media: [
-      {
-        type: 'message',
-        content: foxFieldMessage,
-        thumbnail: foxFieldNoteJournalImage,
-      },
-    ],
+    media: [foxFieldMessage],
   },
   [foxFieldListCheckpoint]: {
-    media: [
-      {
-        type: 'message',
-        content: foxFieldList,
-        thumbnail: foxFieldNoteJournalImage,
-      },
-    ],
+    media: [foxFieldList],
   },
   [foxFamilyImageCheckpoint]: {
-    media: [
-      {
-        type: 'image',
-        src: foxFamilyImage.src,
-        viewer: {
-          title: foxFamilyImage.title,
-          description: foxFamilyImage.description,
-          alt: foxFamilyImage.alt,
-        },
-      },
-    ],
+    media: [foxFamilyImage],
   },
   [swiftFoxHabitatQuizQuestionCheckpoint]: { media: [] },
   [redFoxDietQuizQuestionCheckpoint]: { media: [] },

@@ -1,7 +1,7 @@
 /**
   File: BasePoiInfoContent.tsx | Author: Chace Nielson
   Date Created: Nov 7, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Render the standard description, optional image, and optional video for a base-map POI.
@@ -17,16 +17,20 @@
 import { useTranslation } from 'react-i18next'
 import type { ParseKeys } from 'i18next'
 import { TrackPlayButton } from '@/module-tools/media-player/components/TrackPlayButton'
-import type { VideoTrack } from '@/module-tools/media-player/provider/types'
+import type {
+  ImageMediaAssetDefinition,
+  TrackMediaAssetDefinition,
+} from '@/modules/types'
 import { PoiInfoImage } from './PoiInfoImage'
+
+type BasePoiImageAssetDefinition = ImageMediaAssetDefinition & {
+  viewer: NonNullable<ImageMediaAssetDefinition['viewer']>
+}
 
 type BasePoiInfoContentProps = {
   descriptionKey?: ParseKeys<'mapping'>
-  image?: {
-    src: string
-    altKey: ParseKeys<'mapping'>
-  }
-  videoTrack?: VideoTrack
+  image?: BasePoiImageAssetDefinition
+  videoTrack?: TrackMediaAssetDefinition
 }
 
 export function BasePoiInfoContent({
@@ -34,7 +38,9 @@ export function BasePoiInfoContent({
   image,
   videoTrack,
 }: BasePoiInfoContentProps) {
-  const { t } = useTranslation('mapping')
+  const { t, i18n } = useTranslation('mapping')
+  const translate = (key: string) =>
+    i18n.t(key, { ns: 'mapping', defaultValue: key })
 
   return (
     <div className="space-y-4">
@@ -42,16 +48,14 @@ export function BasePoiInfoContent({
         <PoiInfoImage
           image={{
             src: image.src,
-            alt: t(image.altKey),
-            title: t(image.altKey),
-            description: t(
-              descriptionKey ?? 'view.defaultPoiInfo.genericDescription',
-            ),
+            alt: translate(image.viewer.alt),
+            title: translate(image.viewer.title),
+            description: translate(image.viewer.description),
           }}
         />
       )}
       <p>{t(descriptionKey ?? 'view.defaultPoiInfo.genericDescription')}</p>
-      {videoTrack && <TrackPlayButton track={videoTrack} />}
+      {videoTrack && <TrackPlayButton track={videoTrack.track} />}
     </div>
   )
 }

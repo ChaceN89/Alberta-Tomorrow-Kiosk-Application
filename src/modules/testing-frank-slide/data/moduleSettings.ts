@@ -1,7 +1,7 @@
 /**
   File: moduleSettings.ts | Author: Chace Nielson
   Date Created: Nov 6, 2026
-  Date Updated: Nov 8, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Define the Frank Slide module metadata and launch settings.
@@ -14,7 +14,7 @@
  */
 import type { ModuleSettings } from '@/modules/types'
 import { FrankSlideModuleIcon } from '@/components/icons/module-icons'
-import frankSlideJournalImage from '@/mapping/assets/frank-slide/frank-slide-mountain-archive.png'
+import { frankSlideMountainArchive } from './images'
 
 export const frankSlideSettings: ModuleSettings = {
   icon: FrankSlideModuleIcon,
@@ -23,5 +23,5 @@ export const frankSlideSettings: ModuleSettings = {
   descriptionKey: 'description',
   estimatedMinutes: 5,
   startDestination: 'activity',
-  journalImage: frankSlideJournalImage,
+  journalImage: frankSlideMountainArchive.src,
 }

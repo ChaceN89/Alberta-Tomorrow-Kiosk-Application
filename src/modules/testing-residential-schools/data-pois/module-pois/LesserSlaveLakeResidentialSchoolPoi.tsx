@@ -1,7 +1,7 @@
 /**
   File: LesserSlaveLakeResidentialSchoolPoi.tsx | Author: Chace Nielson
   Date Created: Nov 6, 2026
-  Date Updated: Nov 7, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Render Lesser Slave Lake school details and its audio track.
@@ -16,8 +16,8 @@ import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { TrackPlayButton } from '@/module-tools/media-player/components/TrackPlayButton'
 import type { MapPoiInfoContentProps } from '@/modules/types'
-import { lesserSlaveLakeAudioTrack } from '../../data/audio'
-import lesserSlaveLakeLandscape from '../../assets/lesser-slave-lake.jpg'
+import { lesserSlaveLakeAudioAsset } from '../../data/audio'
+import { lesserSlaveLakeLandscape } from '../../data/images'
 import { ResidentialSchoolPoiDetails } from './ResidentialSchoolPoiDetails'
 import { useResidentialSchool } from './useResidentialSchool'
 
@@ -31,14 +31,14 @@ export function LesserSlaveLakeResidentialSchoolPoi({
   return (
     <ResidentialSchoolPoiDetails
       school={school}
-      image={lesserSlaveLakeLandscape}
+      image={lesserSlaveLakeLandscape.src}
     >
       <section className="space-y-3" aria-labelledby={headingId}>
         <h3 id={headingId} className="font-semibold">
           {t('activity.media.heading')}
         </h3>
         <TrackPlayButton
-          track={lesserSlaveLakeAudioTrack}
+          track={lesserSlaveLakeAudioAsset.track}
           onEnd={() => onInteraction?.('audioFinished')}
         />
       </section>

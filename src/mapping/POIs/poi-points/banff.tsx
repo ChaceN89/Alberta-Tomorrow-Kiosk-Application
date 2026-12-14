@@ -1,7 +1,7 @@
 /**
   File: banff.tsx | Author: Chace Nielson
   Date Created: Nov 7, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Define the Banff base-map POI and its image and video information content.
@@ -12,12 +12,15 @@
   Notes:
   - Coordinates use longitude, latitude order.
  */
-import banffLandscape from '@/mapping/assets/banff-landscape.jpg'
+import banffLandscapeSrc from '@/mapping/assets/banff-landscape.jpg'
 import banffVideoSrc from '@/mapping/assets/banff-bow-falls.mp4?url'
 import banffVideoPoster from '@/mapping/assets/banff-bow-falls-poster.jpg'
-import type { VideoTrack } from '@/module-tools/media-player/provider/types'
 import { BasePoiInfoContent } from '../poi-components/BasePoiInfoContent'
-import type { MapPoiDefinition } from '@/modules/types'
+import type {
+  ImageMediaAssetDefinition,
+  MapPoiDefinition,
+  TrackMediaAssetDefinition,
+} from '@/modules/types'
 
 //The POI Content
 export const banffPoi = {
@@ -36,19 +39,32 @@ export const banffPoi = {
 } as const satisfies MapPoiDefinition
 
 // Specific Video tracj for this POI
-export const banffDirectVideoTrack = {
-  type: 'video',
-  id: 'default-poi-banff-video',
-  src: banffVideoSrc,
-  coverArt: banffVideoPoster,
-  title: 'Bow Falls',
-  subtitle: 'Banff, Alberta',
-  translation: {
-    namespace: 'mapping',
-    titleKey: 'view.defaultPoiVideos.banff.title',
-    subtitleKey: 'view.defaultPoiVideos.banff.subtitle',
+export const banffLandscape = {
+  type: 'image',
+  src: banffLandscapeSrc,
+  viewer: {
+    title: 'view.defaultPoiInfo.banff.imageAlt',
+    description: 'view.defaultPoiInfo.banff.description',
+    alt: 'view.defaultPoiInfo.banff.imageAlt',
   },
-} satisfies VideoTrack
+} as const satisfies ImageMediaAssetDefinition
+
+export const banffDirectVideoAsset = {
+  type: 'track',
+  track: {
+    type: 'video',
+    id: 'default-poi-banff-video',
+    src: banffVideoSrc,
+    coverArt: banffVideoPoster,
+    title: 'Bow Falls',
+    subtitle: 'Banff, Alberta',
+    translation: {
+      namespace: 'mapping',
+      titleKey: 'view.defaultPoiVideos.banff.title',
+      subtitleKey: 'view.defaultPoiVideos.banff.subtitle',
+    },
+  },
+} satisfies TrackMediaAssetDefinition
 
 // the content component for the Banff POI - displays i nthe map info popup
 // can be specialized for thei sPOI instead of using the generic BasePoiInfoContent component
@@ -56,11 +72,8 @@ function BanffInfoContent() {
   return (
     <BasePoiInfoContent
       descriptionKey="view.defaultPoiInfo.banff.description"
-      image={{
-        src: banffLandscape,
-        altKey: 'view.defaultPoiInfo.banff.imageAlt',
-      }}
-      videoTrack={banffDirectVideoTrack}
+      image={banffLandscape}
+      videoTrack={banffDirectVideoAsset}
     />
   )
 }

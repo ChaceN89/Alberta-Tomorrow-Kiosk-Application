@@ -1,7 +1,7 @@
 /**
   File: entries.ts | Author: Chace Nielson
   Date Created: Nov 6, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Configure journal media for every Frank Slide checkpoint.
@@ -28,84 +28,33 @@ import {
   frankSlideTurtleMountainPoiOpenedCheckpoint,
   frankSlideTurtleMountainRockslidePhotoViewedCheckpoint,
 } from './checkpoints'
-import frankSlideMountainArchive from '@/mapping/assets/frank-slide/frank-slide-mountain-archive.png'
-import frankSlideStreetArchive from '@/mapping/assets/frank-slide/frank-slide-street-archive.png'
-import turtleMountainRockslide from '../assets/turtle-mountain-rockslide.png'
-import lundbreckFalls from '../assets/lundbreck-falls.png'
-import crowsnestPass from '../assets/crowsnest-pass.png'
+import {
+  crowsnestPass,
+  frankSlideMountainArchive,
+  frankSlideStreetArchive,
+  lundbreckFalls,
+  turtleMountainRockslide,
+} from '../data/images'
 
 export const frankSlideJournalEntries = {
   [frankSlideCrowsnestPassPoiOpenedCheckpoint]: {
-    media: [
-      {
-        type: 'image',
-        src: crowsnestPass,
-        viewer: {
-          title: 'poi.crowsnestPass.title',
-          description: 'poi.crowsnestPass.description',
-          alt: 'poi.crowsnestPass.imageAlt',
-        },
-      },
-    ],
+    media: [crowsnestPass],
   },
   [frankSlideLundbreckFallsPoiOpenedCheckpoint]: {
-    media: [
-      {
-        type: 'image',
-        src: lundbreckFalls,
-        viewer: {
-          title: 'poi.lundbreckFalls.title',
-          description: 'poi.lundbreckFalls.description',
-          alt: 'poi.lundbreckFalls.imageAlt',
-        },
-      },
-    ],
+    media: [lundbreckFalls],
   },
   [frankSlidePoiSelectedCheckpoint]: {
-    media: [
-      { type: 'image', src: frankSlideMountainArchive },
-      { type: 'image', src: frankSlideStreetArchive },
-    ],
+    media: [frankSlideMountainArchive, frankSlideStreetArchive],
   },
   [frankSlideTurtleMountainPoiOpenedCheckpoint]: { media: [] },
   [frankSlideTurtleMountainRockslidePhotoViewedCheckpoint]: {
-    media: [
-      {
-        type: 'image',
-        src: turtleMountainRockslide,
-        viewer: {
-          title: 'poi.turtleMountain.image.title',
-          description: 'poi.turtleMountain.image.description',
-          alt: 'poi.turtleMountain.image.alt',
-        },
-      },
-    ],
+    media: [turtleMountainRockslide],
   },
   [frankSlideMountainPhotoViewedCheckpoint]: {
-    media: [
-      {
-        type: 'image',
-        src: frankSlideMountainArchive,
-        viewer: {
-          title: 'poi.images.mountainTitle',
-          description: 'poi.images.mountainDescription',
-          alt: 'poi.images.mountainAlt',
-        },
-      },
-    ],
+    media: [frankSlideMountainArchive],
   },
   [frankSlideStreetPhotoViewedCheckpoint]: {
-    media: [
-      {
-        type: 'image',
-        src: frankSlideStreetArchive,
-        viewer: {
-          title: 'poi.images.streetTitle',
-          description: 'poi.images.streetDescription',
-          alt: 'poi.images.streetAlt',
-        },
-      },
-    ],
+    media: [frankSlideStreetArchive],
   },
   [frankSlideEventQuizCheckpoint]: { media: [] },
   [frankSlideMountainQuizCheckpoint]: { media: [] },

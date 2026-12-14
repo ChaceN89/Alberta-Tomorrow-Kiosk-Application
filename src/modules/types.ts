@@ -89,27 +89,39 @@ export type ModulePreloadContext = {
 
 export type ModulePreloader = (context: ModulePreloadContext) => Promise<void>
 
-export type JournalEntryMedia =
-  | { type: 'track'; track: MediaTrack }
-  | {
-      type: 'image'
-      src: string
-      viewer?: Omit<ImageViewerContent, 'src'>
-      thumbnail?: string
-    }
-  | {
-      type: 'message'
-      content: MessageViewerContent
-      thumbnail?: string
-    }
-  | {
-      type: 'model'
-      content: ModelViewerContent
-      thumbnail?: string
-    }
+export type TrackMediaAssetDefinition = {
+  type: 'track'
+  track: MediaTrack
+}
+
+export type ImageMediaAssetDefinition = {
+  type: 'image'
+  src: string
+  alt?: string
+  viewer?: Omit<ImageViewerContent, 'src'>
+  thumbnail?: string
+}
+
+export type MessageMediaAssetDefinition = {
+  type: 'message'
+  content: MessageViewerContent
+  thumbnail?: string
+}
+
+export type ModelMediaAssetDefinition = {
+  type: 'model'
+  content: ModelViewerContent
+  thumbnail?: string
+}
+
+export type MediaAssetDefinition =
+  | TrackMediaAssetDefinition
+  | ImageMediaAssetDefinition
+  | MessageMediaAssetDefinition
+  | ModelMediaAssetDefinition
 
 export type JournalEntryDefinition = {
-  media: readonly JournalEntryMedia[]
+  media: readonly MediaAssetDefinition[]
 }
 
 export type ModuleMapPoi = MapPoiDefinition & {

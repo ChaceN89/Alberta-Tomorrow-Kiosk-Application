@@ -1,7 +1,7 @@
 /**
-  File: ApplicationStatePanel.tsx | Author: Chace Nielson
+  File: ApplicationPreviewsPanel.tsx | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Oct 29, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Preview startup and activity loading/error screens on demand.
@@ -16,23 +16,30 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useJournal } from '@/journal/context/useJournal'
 import { DevPanel } from './DevPanel'
-import { StatePreview, type PreviewState } from './StatePreview'
+import {
+  ApplicationPreview,
+  type ApplicationPreviewKind,
+} from './ApplicationPreview'
 import { ToastPreviewGroups } from './ToastPreviewGroups'
 
-type ApplicationStatePanelProps = {
+type ApplicationPreviewsPanelProps = {
   onClose: () => void
 }
 
-export function ApplicationStatePanel({ onClose }: ApplicationStatePanelProps) {
+export function ApplicationPreviewsPanel({
+  onClose,
+}: ApplicationPreviewsPanelProps) {
   const { t } = useTranslation('development')
   const { openJournal } = useJournal()
-  const [previewState, setPreviewState] = useState<PreviewState | null>(null)
+  const [previewKind, setPreviewKind] = useState<ApplicationPreviewKind | null>(
+    null,
+  )
 
   return (
     <>
-      <DevPanel title={t('applicationStates')} onBack={onClose}>
+      <DevPanel title={t('applicationPreviews')} onBack={onClose}>
         <p className="mb-3 text-sm text-muted">
-          {t('applicationStatesDescription')}
+          {t('applicationPreviewsDescription')}
         </p>
         <section aria-labelledby="dev-startup-previews" className="space-y-2">
           <h3 id="dev-startup-previews" className="font-semibold text-muted">
@@ -42,14 +49,14 @@ export function ApplicationStatePanel({ onClose }: ApplicationStatePanelProps) {
             <button
               type="button"
               className="button-secondary w-full"
-              onClick={() => setPreviewState('startupLoading')}
+              onClick={() => setPreviewKind('startupLoading')}
             >
               {t('previewStartupLoading')}
             </button>
             <button
               type="button"
               className="button-secondary w-full"
-              onClick={() => setPreviewState('startupError')}
+              onClick={() => setPreviewKind('startupError')}
             >
               {t('previewStartupError')}
             </button>
@@ -66,14 +73,14 @@ export function ApplicationStatePanel({ onClose }: ApplicationStatePanelProps) {
             <button
               type="button"
               className="button-secondary w-full"
-              onClick={() => setPreviewState('activityLoading')}
+              onClick={() => setPreviewKind('activityLoading')}
             >
               {t('previewActivityLoading')}
             </button>
             <button
               type="button"
               className="button-secondary w-full"
-              onClick={() => setPreviewState('activityError')}
+              onClick={() => setPreviewKind('activityError')}
             >
               {t('previewActivityError')}
             </button>
@@ -81,10 +88,10 @@ export function ApplicationStatePanel({ onClose }: ApplicationStatePanelProps) {
         </section>
         <ToastPreviewGroups openJournal={openJournal} />
       </DevPanel>
-      {previewState && (
-        <StatePreview
-          state={previewState}
-          onClose={() => setPreviewState(null)}
+      {previewKind && (
+        <ApplicationPreview
+          kind={previewKind}
+          onClose={() => setPreviewKind(null)}
         />
       )}
     </>

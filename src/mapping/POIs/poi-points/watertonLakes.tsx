@@ -1,7 +1,7 @@
 /**
   File: watertonLakes.tsx | Author: Chace Nielson
   Date Created: Nov 7, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Define Waterton Lakes and its image information content.
@@ -12,9 +12,12 @@
   Notes:
   - Coordinates use longitude, latitude order.
  */
-import watertonLakes from '@/mapping/assets/waterton-lakes.jpg'
+import watertonLakesSrc from '@/mapping/assets/waterton-lakes.jpg'
 import { BasePoiInfoContent } from '../poi-components/BasePoiInfoContent'
-import type { MapPoiDefinition } from '@/modules/types'
+import type {
+  ImageMediaAssetDefinition,
+  MapPoiDefinition,
+} from '@/modules/types'
 
 export const watertonLakesPoi = {
   id: 'watertonLakes',
@@ -31,14 +34,21 @@ export const watertonLakesPoi = {
   infoContent: WatertonLakesInfoContent,
 } as const satisfies MapPoiDefinition
 
+export const watertonLakesImage = {
+  type: 'image',
+  src: watertonLakesSrc,
+  viewer: {
+    title: 'view.defaultPoiInfo.watertonLakes.imageAlt',
+    description: 'view.defaultPoiInfo.watertonLakes.description',
+    alt: 'view.defaultPoiInfo.watertonLakes.imageAlt',
+  },
+} as const satisfies ImageMediaAssetDefinition
+
 function WatertonLakesInfoContent() {
   return (
     <BasePoiInfoContent
       descriptionKey="view.defaultPoiInfo.watertonLakes.description"
-      image={{
-        src: watertonLakes,
-        altKey: 'view.defaultPoiInfo.watertonLakes.imageAlt',
-      }}
+      image={watertonLakesImage}
     />
   )
 }

@@ -1,7 +1,7 @@
 /**
   File: MediaPlayerExamples.tsx | Author: Chace Nielson
   Date Created: Nov 6, 2026
-  Date Updated: Nov 7, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Exercise queued audio, YouTube, and direct-video tracks from the developer page.
@@ -15,9 +15,9 @@
 import { useTranslation } from 'react-i18next'
 import { TrackPlayButton } from '@/module-tools/media-player/components/TrackPlayButton'
 import { geologyVideos } from '@/modules/testing-geology/data/videos'
-import { bloodSchoolAudioTrack } from '@/modules/testing-residential-schools/data/audio'
-import { banffDirectVideoTrack } from '@/mapping/POIs/poi-points/banff'
-import { calgaryDirectVideoTrack } from '@/mapping/POIs/poi-points/calgary'
+import { bloodSchoolAudioAsset } from '@/modules/testing-residential-schools/data/audio'
+import { banffDirectVideoAsset } from '@/mapping/POIs/poi-points/banff'
+import { calgaryDirectVideoAsset } from '@/mapping/POIs/poi-points/calgary'
 
 export function MediaPlayerExamples() {
   const { t } = useTranslation('development')
@@ -33,21 +33,21 @@ export function MediaPlayerExamples() {
       <div className="grid gap-4 md:grid-cols-2">
         <article className="panel space-y-3 p-5 md:p-6">
           <h3 className="font-semibold">{t('playAudioSample')}</h3>
-          <TrackPlayButton track={bloodSchoolAudioTrack} />
+          <TrackPlayButton track={bloodSchoolAudioAsset.track} />
         </article>
         {geologyVideos.map((video) => (
-          <article key={video.id} className="panel space-y-3 p-5 md:p-6">
+          <article key={video.track.id} className="panel space-y-3 p-5 md:p-6">
             <h3 className="font-semibold">{t('playYoutubeSample')}</h3>
-            <TrackPlayButton track={video} />
+            <TrackPlayButton track={video.track} />
           </article>
         ))}
         <article className="panel space-y-3 p-5 md:p-6">
           <h3 className="font-semibold">{t('verticalVideoSample')}</h3>
-          <TrackPlayButton track={banffDirectVideoTrack} />
+          <TrackPlayButton track={banffDirectVideoAsset.track} />
         </article>
         <article className="panel space-y-3 p-5 md:p-6">
           <h3 className="font-semibold">{t('horizontalVideoSample')}</h3>
-          <TrackPlayButton track={calgaryDirectVideoTrack} />
+          <TrackPlayButton track={calgaryDirectVideoAsset.track} />
         </article>
       </div>
     </section>

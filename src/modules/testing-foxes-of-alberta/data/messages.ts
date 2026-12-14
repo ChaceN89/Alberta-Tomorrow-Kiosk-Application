@@ -1,7 +1,7 @@
 /**
   File: messages.ts | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Identify localized reading content used by the Alberta foxes expedition.
@@ -13,21 +13,31 @@
   - The message wording is stored in both module locale files.
   - A message can carry small doodle images, drawn side by side at the bottom of its note.
  */
-import foxDenImageSrc from '../assets/fox-den.png'
-import foxTracksImageSrc from '../assets/fox-tracks.png'
+import type { MessageMediaAssetDefinition } from '@/modules/types'
+import { foxDenImage, foxFieldNoteImage, foxTracksImage } from './images'
 
+// Localized field note about young fox kits exploring their home.
 export const foxFieldMessage = {
-  title: 'viewer.message.title',
-  subtitle: 'viewer.message.subtitle',
-  message: 'viewer.message.body',
-} as const
+  type: 'message',
+  content: {
+    title: 'viewer.message.title',
+    subtitle: 'viewer.message.subtitle',
+    message: 'viewer.message.body',
+  },
+  thumbnail: foxFieldNoteImage.src,
+} as const satisfies MessageMediaAssetDefinition
 
+// Localized checklist of fox signs, with den and track illustrations.
 export const foxFieldList = {
-  title: 'viewer.list.title',
-  subtitle: 'viewer.list.subtitle',
-  message: 'viewer.list.body',
-  images: [
-    { src: foxTracksImageSrc, alt: 'viewer.list.tracksImageAlt' },
-    { src: foxDenImageSrc, alt: 'viewer.list.denImageAlt' },
-  ],
-} as const
+  type: 'message',
+  content: {
+    title: 'viewer.list.title',
+    subtitle: 'viewer.list.subtitle',
+    message: 'viewer.list.body',
+    images: [
+      { src: foxTracksImage.src, alt: foxTracksImage.alt ?? '' },
+      { src: foxDenImage.src, alt: foxDenImage.alt ?? '' },
+    ],
+  },
+  thumbnail: foxFieldNoteImage.src,
+} as const satisfies MessageMediaAssetDefinition

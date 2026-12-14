@@ -1,7 +1,7 @@
 /**
   File: ListenSection.tsx | Author: Chace Nielson
   Date Created: Oct 28, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Show the wildlife expedition's listening clips with play buttons and checkpoint status.
@@ -45,7 +45,10 @@ export function ListenSection({
           ]
 
           return (
-            <li key={track.id} className="panel flex flex-col gap-4 p-5 md:p-6">
+            <li
+              key={track.asset.track.id}
+              className="panel flex flex-col gap-4 p-5 md:p-6"
+            >
               <div className="space-y-1">
                 <h3 className="text-xl font-semibold">
                   {t(`listen.tracks.${track.key}.title`)}
@@ -79,17 +82,10 @@ export function ListenSection({
               <div>
                 <TrackPlayButton
                   track={{
-                    type: 'audio',
-                    id: track.id,
-                    src: getPreloadedFoxAudioSource(track.src),
-                    coverArt: track.coverArt,
+                    ...track.asset.track,
+                    src: getPreloadedFoxAudioSource(track.asset.track.src),
                     title: t(`listen.tracks.${track.key}.title`),
                     subtitle: t('title'),
-                    translation: {
-                      namespace: 'wildlifeFinder',
-                      titleKey: `listen.tracks.${track.key}.title`,
-                      subtitleKey: 'title',
-                    },
                   }}
                   onStart={
                     'startCheckpoint' in track
@@ -111,7 +107,11 @@ export function ListenSection({
         <h3 className="text-xl font-semibold">{t('listen.videoHeading')}</h3>
         <article className="panel flex flex-col gap-4 p-5 md:p-6">
           <img
-            src={foxesOfAlbertaVideo.coverArt}
+            src={
+              foxesOfAlbertaVideo.track.type === 'youtube'
+                ? foxesOfAlbertaVideo.track.coverArt
+                : undefined
+            }
             alt=""
             className="aspect-video w-full rounded-lg object-cover"
           />
@@ -143,16 +143,7 @@ export function ListenSection({
             </li>
           </ul>
           <TrackPlayButton
-            track={{
-              ...foxesOfAlbertaVideo,
-              title: t('listen.videoTitle'),
-              subtitle: t('title'),
-              translation: {
-                namespace: 'wildlifeFinder',
-                titleKey: 'listen.videoTitle',
-                subtitleKey: 'title',
-              },
-            }}
+            track={foxesOfAlbertaVideo.track}
             onEnd={() => completeCheckpoint(foxesVideoFinishedCheckpoint)}
           />
         </article>

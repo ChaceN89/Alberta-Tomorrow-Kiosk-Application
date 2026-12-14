@@ -1,7 +1,7 @@
 /**
   File: HabitatQuiz.tsx | Author: Chace Nielson
   Date Created: Oct 28, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Wildlife expedition quiz view built on the shared quiz system.
@@ -34,6 +34,7 @@ export function HabitatQuiz({
 }: HabitatQuizProps) {
   const { t } = useTranslation('wildlifeFinder')
   const redFoxTrack = foxesOfAlbertaTracks[2]
+  const redFoxAudioTrack = redFoxTrack.asset.track
 
   const questions = buildQuizQuestions(
     foxesOfAlbertaQuizQuestions,
@@ -42,17 +43,10 @@ export function HabitatQuiz({
       [redFoxSoundQuizQuestionCheckpoint]: (
         <TrackPlayButton
           track={{
-            type: 'audio',
-            id: redFoxTrack.id,
-            src: getPreloadedFoxAudioSource(redFoxTrack.src),
-            coverArt: redFoxTrack.coverArt,
+            ...redFoxAudioTrack,
+            src: getPreloadedFoxAudioSource(redFoxAudioTrack.src),
             title: t('listen.tracks.redFoxSound.title'),
             subtitle: t('title'),
-            translation: {
-              namespace: 'wildlifeFinder',
-              titleKey: 'listen.tracks.redFoxSound.title',
-              subtitleKey: 'title',
-            },
           }}
           onStart={() => completeCheckpoint(redFoxTrack.startCheckpoint)}
         />

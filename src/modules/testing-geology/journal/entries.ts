@@ -1,7 +1,7 @@
 /**
   File: entries.ts | Author: Chace Nielson
   Date Created: Nov 6, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Configure every geology checkpoint's journal media attachments.
@@ -23,43 +23,18 @@ import {
   oilSandsQuizQuestionCheckpoint,
 } from './checkpoints'
 import { geologyVideos } from '../data/videos'
-import {
-  oilBarrelModelAssets,
-  oilBarrelTexturePreviewUrl,
-} from '../data/models'
-import geologyLandscapeJournalImage from '../assets/natural-landscapes-journal.jpg'
-
-const geologyVideoTrack = {
-  ...geologyVideos[0],
-  translation: {
-    namespace: 'geology',
-    titleKey: 'activity.media.videoTitle',
-    subtitleKey: 'title',
-  },
-}
+import { oilBarrelModelAsset } from '../data/models'
+import { geologyLandscapeJournalImage } from '../data/images'
 
 export const geologyJournalEntries = {
   [geologyOilBarrelModelViewedCheckpoint]: {
-    media: [
-      {
-        type: 'model',
-        content: {
-          ...oilBarrelModelAssets,
-          title: 'activity.media.oilBarrelTitle',
-          description: 'activity.media.oilBarrelDescription',
-        },
-        thumbnail: oilBarrelTexturePreviewUrl,
-      },
-    ],
+    media: [oilBarrelModelAsset],
   },
   [geologyNaturalLandscapesVideoStartedCheckpoint]: {
-    media: [
-      { type: 'track', track: geologyVideoTrack },
-      { type: 'image', src: geologyLandscapeJournalImage },
-    ],
+    media: [geologyVideos[0], geologyLandscapeJournalImage],
   },
   [geologyQuizCompletedCheckpoint]: {
-    media: [{ type: 'image', src: geologyLandscapeJournalImage }],
+    media: [geologyLandscapeJournalImage],
   },
   [badlandsQuizQuestionCheckpoint]: { media: [] },
   [glacialBoulderQuizQuestionCheckpoint]: { media: [] },

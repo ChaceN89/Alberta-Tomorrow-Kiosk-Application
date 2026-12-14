@@ -1,7 +1,7 @@
 /**
   File: moduleSettings.ts | Author: Chace Nielson
   Date Created: Nov 6, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Define the geology module's metadata and launch settings.
@@ -14,7 +14,7 @@
  */
 import type { ModuleSettings } from '@/modules/types'
 import { GeologyModuleIcon } from '@/components/icons/module-icons'
-import geologyJournalImage from '../assets/natural-landscapes-journal.jpg'
+import { geologyLandscapeJournalImage } from './images'
 
 export const geologySettings: ModuleSettings = {
   icon: GeologyModuleIcon,
@@ -23,5 +23,5 @@ export const geologySettings: ModuleSettings = {
   descriptionKey: 'description',
   estimatedMinutes: 4,
   startDestination: 'activity',
-  journalImage: geologyJournalImage,
+  journalImage: geologyLandscapeJournalImage.src,
 }

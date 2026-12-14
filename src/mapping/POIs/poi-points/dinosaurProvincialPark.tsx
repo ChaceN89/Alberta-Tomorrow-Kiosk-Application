@@ -1,7 +1,7 @@
 /**
   File: dinosaurProvincialPark.tsx | Author: Chace Nielson
   Date Created: Nov 7, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Define Dinosaur Provincial Park and its image information content.
@@ -12,9 +12,12 @@
   Notes:
   - Coordinates use longitude, latitude order.
  */
-import dinosaurBadlands from '@/mapping/assets/dinosaur-badlands.jpg'
+import dinosaurBadlandsSrc from '@/mapping/assets/dinosaur-badlands.jpg'
 import { BasePoiInfoContent } from '../poi-components/BasePoiInfoContent'
-import type { MapPoiDefinition } from '@/modules/types'
+import type {
+  ImageMediaAssetDefinition,
+  MapPoiDefinition,
+} from '@/modules/types'
 
 export const dinosaurProvincialParkPoi = {
   id: 'dinosaurProvincialPark',
@@ -31,14 +34,21 @@ export const dinosaurProvincialParkPoi = {
   infoContent: DinosaurProvincialParkInfoContent,
 } as const satisfies MapPoiDefinition
 
+export const dinosaurBadlandsImage = {
+  type: 'image',
+  src: dinosaurBadlandsSrc,
+  viewer: {
+    title: 'view.defaultPoiInfo.dinosaurProvincialPark.imageAlt',
+    description: 'view.defaultPoiInfo.dinosaurProvincialPark.description',
+    alt: 'view.defaultPoiInfo.dinosaurProvincialPark.imageAlt',
+  },
+} as const satisfies ImageMediaAssetDefinition
+
 function DinosaurProvincialParkInfoContent() {
   return (
     <BasePoiInfoContent
       descriptionKey="view.defaultPoiInfo.dinosaurProvincialPark.description"
-      image={{
-        src: dinosaurBadlands,
-        altKey: 'view.defaultPoiInfo.dinosaurProvincialPark.imageAlt',
-      }}
+      image={dinosaurBadlandsImage}
     />
   )
 }

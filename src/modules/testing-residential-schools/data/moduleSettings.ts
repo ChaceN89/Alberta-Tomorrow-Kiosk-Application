@@ -1,7 +1,7 @@
 /**
   File: moduleSettings.ts | Author: Chace Nielson
   Date Created: Nov 6, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Define the residential-schools module's metadata and launch settings.
@@ -14,7 +14,7 @@
  */
 import type { ModuleSettings } from '@/modules/types'
 import { ResidentialSchoolsModuleIcon } from '@/components/icons/module-icons'
-import residentialSchoolsJournalImage from '../assets/st-albert-school-photo.png'
+import { stAlbertSchoolPhoto } from './images'
 
 export const residentialSchoolsSettings: ModuleSettings = {
   icon: ResidentialSchoolsModuleIcon,
@@ -23,5 +23,5 @@ export const residentialSchoolsSettings: ModuleSettings = {
   descriptionKey: 'description',
   estimatedMinutes: 3,
   startDestination: 'map',
-  journalImage: residentialSchoolsJournalImage,
+  journalImage: stAlbertSchoolPhoto.src,
 }

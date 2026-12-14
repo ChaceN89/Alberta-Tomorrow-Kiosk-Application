@@ -1,7 +1,7 @@
 /**
   File: ActivityPage.tsx | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Geology activity with a shared 3D oil barrel viewer and a checkpointed quiz.
@@ -21,14 +21,10 @@ import { buildQuizQuestions } from '@/module-tools/quiz-system/buildQuizQuestion
 import { Quiz } from '@/module-tools/quiz-system/Quiz'
 import { TrackPlayButton } from '@/module-tools/media-player/components/TrackPlayButton'
 import { useMediaViewer } from '@/module-tools/media-viewer/hooks/useMediaViewer'
-import type { ModelViewerContent } from '@/module-tools/media-viewer/provider/types'
 import type { ModuleActivityProps } from '@/modules/types'
 import { geologyVideos } from '../data/videos'
 import { geologyQuizQuestions } from '../data/quiz'
-import {
-  oilBarrelActivityPreviewUrl,
-  oilBarrelModelAssets,
-} from '../data/models'
+import { oilBarrelActivityPreview, oilBarrelModelAsset } from '../data/models'
 import {
   geologyQuizCompletedCheckpoint,
   geologyOilBarrelModelViewedCheckpoint,
@@ -80,10 +76,10 @@ export default function Geology({
 }: ModuleActivityProps) {
   const { t } = useTranslation('geology')
   const { openModel } = useMediaViewer()
-  const oilBarrelModel: ModelViewerContent = {
-    ...oilBarrelModelAssets,
-    title: t('activity.media.oilBarrelTitle'),
-    description: t('activity.media.oilBarrelDescription'),
+  const oilBarrelModel = {
+    ...oilBarrelModelAsset.content,
+    title: t(oilBarrelModelAsset.content.title),
+    description: t(oilBarrelModelAsset.content.description ?? ''),
   }
 
   // Each question id doubles as its journal checkpoint id.
@@ -103,10 +99,13 @@ export default function Geology({
           <p className="text-muted">{t('activity.media.description')}</p>
         </div>
         <ul className="grid gap-4 md:grid-cols-2">
-          {geologyVideos.map((video) => (
-            <li key={video.id} className="panel flex flex-col gap-4 p-5 md:p-6">
+          {geologyVideos.map((videoAsset) => (
+            <li
+              key={videoAsset.track.id}
+              className="panel flex flex-col gap-4 p-5 md:p-6"
+            >
               <img
-                src={video.coverArt}
+                src={videoAsset.track.coverArt}
                 alt=""
                 className="aspect-video w-full rounded-lg object-cover"
               />
@@ -119,16 +118,7 @@ export default function Geology({
                 </p>
               </div>
               <TrackPlayButton
-                track={{
-                  ...video,
-                  title: t('activity.media.videoTitle'),
-                  subtitle: t('title'),
-                  translation: {
-                    namespace: 'geology',
-                    titleKey: 'activity.media.videoTitle',
-                    subtitleKey: 'title',
-                  },
-                }}
+                track={videoAsset.track}
                 onStart={() =>
                   completeCheckpoint(
                     geologyNaturalLandscapesVideoStartedCheckpoint,
@@ -151,7 +141,7 @@ export default function Geology({
               }
             >
               <img
-                src={oilBarrelActivityPreviewUrl}
+                src={oilBarrelActivityPreview.src}
                 alt=""
                 className="aspect-video w-full rounded-lg object-contain"
               />

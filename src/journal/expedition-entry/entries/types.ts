@@ -1,7 +1,7 @@
 /**
   File: types.ts | Author: Chace Nielson
   Date Created: Nov 5, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Define the shared data shape used to render a translated journal entry.
@@ -12,7 +12,7 @@
   Notes:
   - IDs match checkpoints; section and image alt text are optional locale fields.
  */
-import type { JournalEntryMedia } from '@/modules/types'
+import type { MediaAssetDefinition } from '@/modules/types'
 
 export type JournalEntry = {
   id: string
@@ -20,5 +20,5 @@ export type JournalEntry = {
   summary: string
   section?: string
   imageAlt?: string
-  media: readonly JournalEntryMedia[]
+  media: readonly MediaAssetDefinition[]
 }
