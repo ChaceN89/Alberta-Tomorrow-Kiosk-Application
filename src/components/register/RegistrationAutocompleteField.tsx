@@ -1,7 +1,7 @@
 /**
   File: RegistrationAutocompleteField.tsx | Author: Chace Nielson
   Date Created: Dec 9, 2026
-  Date Updated: Dec 9, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Provide an accessible text field with filtered registration suggestions.
@@ -164,7 +164,7 @@ export function RegistrationAutocompleteField({
             setShowAllOnFocus(false)
           }}
           onKeyDown={handleKeyDown}
-          className="min-h-12 w-full rounded-lg border border-line bg-surface px-3 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:bg-canvas disabled:text-muted"
+          className="form-control disabled:cursor-not-allowed disabled:bg-canvas disabled:text-muted"
         />
         {showOptions && (
           <ul

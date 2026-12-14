@@ -1,7 +1,7 @@
 /*
   File: global.css | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Dec 9, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Tailwind entry point, centralized theme, and shared touch-friendly UI.
@@ -270,6 +270,10 @@ html.dark .button-secondary:active:not(:disabled) {
     @apply rounded-2xl border border-line bg-surface p-6 md:p-8;
   }
 
+  .form-control {
+    @apply min-h-12 w-full rounded-lg border border-line bg-surface px-3 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+  }
+
   .confirmation-dialog {
     position: fixed;
     inset: 0;
@@ -315,6 +319,10 @@ html.dark .button-secondary:active:not(:disabled) {
 
   .text-link {
     @apply inline-flex min-h-12 items-center font-semibold text-pine underline decoration-2 underline-offset-4;
+  }
+
+  .text-link--compact {
+    @apply underline-offset-2;
   }
 
   .skip-link {

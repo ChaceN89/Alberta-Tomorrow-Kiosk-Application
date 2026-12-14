@@ -1,7 +1,7 @@
 /**
   File: ViewerHeader.tsx | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Oct 29, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Show the viewer's title and close button.
@@ -13,6 +13,7 @@
   - The title element's id labels the dialog.
  */
 import { useTranslation } from 'react-i18next'
+import { CloseButton } from '@/components/shared/CloseButton'
 
 type ViewerHeaderProps = {
   title: string
@@ -28,14 +29,7 @@ export function ViewerHeader({ title, titleId, onClose }: ViewerHeaderProps) {
       <h2 id={titleId} className="text-xl">
         {title}
       </h2>
-      <button
-        type="button"
-        className="flex size-12 shrink-0 items-center justify-center rounded-xl text-2xl text-muted hover:bg-canvas"
-        aria-label={t('mediaViewer.close')}
-        onClick={onClose}
-      >
-        <span aria-hidden="true">×</span>
-      </button>
+      <CloseButton label={t('mediaViewer.close')} onClick={onClose} />
     </header>
   )
 }

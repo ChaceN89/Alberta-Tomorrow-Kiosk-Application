@@ -1,7 +1,7 @@
 /**
   File: LoginForm.tsx | Author: Chace Nielson
   Date Created: Dec 9, 2026
-  Date Updated: Dec 9, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Collect credentials and handle the shared Alberta Tomorrow login flow.
@@ -81,7 +81,7 @@ export function LoginForm() {
             required
             value={username}
             onChange={(event) => setUsername(event.target.value)}
-            className="min-h-12 w-full rounded-lg border border-line bg-surface px-3 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            className="form-control"
           />
         </div>
         <PasswordField

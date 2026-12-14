@@ -1,7 +1,7 @@
 /**
   File: AcknowledgementsPage.tsx | Author: Chace Nielson
   Date Created: Nov 8, 2026
-  Date Updated: Nov 8, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Credit the map, imagery, terrain, and mapping-library sources currently used.
@@ -37,7 +37,7 @@ export function AcknowledgementsPage() {
           <ul className="list-disc space-y-2 pl-5">
             <li>
               <a
-                className="text-link underline underline-offset-2"
+                className="text-link text-link--compact"
                 href="https://openfreemap.org/"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -47,7 +47,7 @@ export function AcknowledgementsPage() {
             </li>
             <li>
               <a
-                className="text-link underline underline-offset-2"
+                className="text-link text-link--compact"
                 href="https://openmaptiles.org/"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -57,7 +57,7 @@ export function AcknowledgementsPage() {
             </li>
             <li>
               <a
-                className="text-link underline underline-offset-2"
+                className="text-link text-link--compact"
                 href="https://www.openstreetmap.org/copyright"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -75,7 +75,7 @@ export function AcknowledgementsPage() {
           <h2 id="imagery-credits-title">{t('sources.imagery.title')}</h2>
           <p className="text-muted">{t('sources.imagery.description')}</p>
           <a
-            className="text-link underline underline-offset-2"
+            className="text-link text-link--compact"
             href="https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
             target="_blank"
             rel="noopener noreferrer"
@@ -91,7 +91,7 @@ export function AcknowledgementsPage() {
           <h2 id="terrain-credits-title">{t('sources.terrain.title')}</h2>
           <p className="text-muted">{t('sources.terrain.description')}</p>
           <a
-            className="text-link underline underline-offset-2"
+            className="text-link text-link--compact"
             href="https://mapterhorn.com/attribution"
             target="_blank"
             rel="noopener noreferrer"
@@ -111,7 +111,7 @@ export function AcknowledgementsPage() {
             {t('sources.mappingLibrary.description')}
           </p>
           <a
-            className="text-link underline underline-offset-2"
+            className="text-link text-link--compact"
             href="https://maplibre.org/"
             target="_blank"
             rel="noopener noreferrer"

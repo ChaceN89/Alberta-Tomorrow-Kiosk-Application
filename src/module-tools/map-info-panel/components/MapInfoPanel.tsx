@@ -1,7 +1,7 @@
 /**
   File: MapInfoPanel.tsx | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Render titled, authored map location content in an anchored panel.
@@ -13,6 +13,7 @@
   - Content is rendered as React nodes instead of raw HTML.
  */
 import { useTranslation } from 'react-i18next'
+import { CloseButton } from '@/components/shared/CloseButton'
 import type { MapInfoPanelContent } from '../provider/types'
 
 type MapInfoPanelProps = {
@@ -43,14 +44,7 @@ export function MapInfoPanel({ content, isOpen, onClose }: MapInfoPanelProps) {
             </span>
           )}
         </h2>
-        <button
-          type="button"
-          className="flex size-12 shrink-0 items-center justify-center rounded-xl text-2xl text-muted hover:bg-canvas"
-          aria-label={t('mapInfoPanel.close')}
-          onClick={onClose}
-        >
-          <span aria-hidden="true">×</span>
-        </button>
+        <CloseButton label={t('mapInfoPanel.close')} onClick={onClose} />
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto p-5 md:p-6">
         {content.content}

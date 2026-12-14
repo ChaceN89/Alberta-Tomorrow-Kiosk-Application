@@ -1,7 +1,7 @@
 /**
   File: JournalModal.tsx | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Show the journal overlay and coordinate its active page.
@@ -20,6 +20,7 @@ import { useMediaViewer } from '@/module-tools/media-viewer/hooks/useMediaViewer
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
 import { visibleModules } from '@/modules/registry'
 import { useModalFocusTrap } from '@/components/overlays/useModalFocusTrap'
+import { CloseButton } from '@/components/shared/CloseButton'
 import { ExpeditionEntry } from '../expedition-entry/ExpeditionEntry'
 import { JournalPageSwitcher } from './JournalPageSwitcher'
 import { JournalTitlePage } from '@/journal/title-page/JournalTitlePage'
@@ -143,14 +144,7 @@ export function JournalModal() {
             <h2 id={titleId} className="text-xl">
               {t('titleWithCount', { count: entryCount + 1 })}
             </h2>
-            <button
-              type="button"
-              className="flex size-12 shrink-0 items-center justify-center rounded-xl text-2xl text-muted hover:bg-canvas"
-              aria-label={t('close')}
-              onClick={handleClose}
-            >
-              <span aria-hidden="true">×</span>
-            </button>
+            <CloseButton label={t('close')} onClick={handleClose} />
           </header>
           {isOpen && (
             <JournalPageSwitcher

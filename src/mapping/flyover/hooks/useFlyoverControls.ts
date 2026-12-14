@@ -1,7 +1,7 @@
 /**
   File: useFlyoverControls.ts | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Run flyover mode: spawn the plane, fly it, and drive the map camera behind it.
@@ -26,78 +26,50 @@ import type { Map as MapLibreMap } from 'maplibre-gl'
 import {
   FLYOVER_CAMERA_PITCH,
   FLYOVER_DEFAULT_SPEED,
-  FLYOVER_ENTER_DURATION,
-  FLYOVER_BASE_MAP_RELOCATION_DURATION,
-  FLYOVER_EXIT_CAMERA_DURATION,
-  FLYOVER_EXIT_DURATION,
   FLYOVER_EXIT_PITCH,
   FLYOVER_EXIT_ZOOM,
   FLYOVER_MAX_ALTITUDE_METERS,
-  FLYOVER_MAX_FRAME_SECONDS,
   FLYOVER_MIN_ALTITUDE_METERS,
   FLYOVER_MAX_SPEED,
   FLYOVER_MIN_SPEED,
   FLYOVER_POI_ARRIVAL_VIEW_SCALE,
   FLYOVER_POI_ARRIVAL_SPEED,
   FLYOVER_POI_PEAK_ALTITUDE_RATIO,
-  FLYOVER_POI_TRAVEL_DURATION,
   FLYOVER_START_ALTITUDE_METERS,
   FLYOVER_LINK_START_ALTITUDE_METERS,
   FLYOVER_START_BACKUP_SCALE,
-  FLYOVER_TERRAIN_FALL_RESPONSE,
-  FLYOVER_TERRAIN_RISE_RESPONSE,
-  FLYOVER_TERRAIN_SAMPLE_INTERVAL,
   FLYOVER_FOV_DEFAULT,
-  FLYOVER_LOOK_RESPONSE,
-  FLYOVER_LOOK_RETURN_RESPONSE,
 } from '../../map-settings/flyoverSettings'
 import { MAX_CAMERA_PITCH } from '../../map-settings/terrainSettings'
-import { getAnimationDuration } from '../../map-functions/mapAnimationFunctions'
 import type {
   FlightCamera,
-  FlightInput,
   FlightRuntime,
   FlightState,
   FlyoverPhase,
 } from '../types'
 import {
-  blendCameras,
-  blendEntryCameras,
-  getEntryFlightProgress,
-  getFlightCamera,
   getPoiFreeLookAngles,
   getPoiFreeLookFov,
-  updateFlightCameraAnchor,
   type FlightCameraAnchor,
 } from '../utils/flightCamera'
 import {
-  advanceFlight,
-  approach,
   clamp,
   degreesToRadians,
-  easeInOutCubic,
   getAltitudeSpeedMultiplier,
   getBearingDegrees,
   getDistanceMeters,
   getThrottleForSpeed,
-  IDLE_FLIGHT_INPUT,
   lerp,
   moveAlongHeading,
   normalizeDegrees,
   shortestAngleDelta,
 } from '../utils/flightMath'
-import {
-  applyEnterVisual,
-  applyExitVisual,
-  createFlightVisualState,
-  updateFlightVisual,
-} from '../utils/flightVisual'
+import { createFlightVisualState } from '../utils/flightVisual'
 import { preloadFlightPlane } from '../utils/preloadFlightPlane'
 import { sampleGroundElevation } from '../utils/terrainSampler'
 import { useFlightDrag } from './useFlightDrag'
 import { useFlightInput } from './useFlightInput'
-
-const READOUT_PUBLISH_INTERVAL = 100 // milliseconds between altitude and speed readouts
+import { useFlyoverAnimation } from './useFlyoverAnimation'
 
 type UseFlyoverControlsOptions = {
   isStartupBlocked?: boolean
@@ -111,18 +83,6 @@ type UseFlyoverControlsOptions = {
     FlightState,
     'longitude' | 'latitude' | 'headingDegrees'
   > | null
-}
-
-// Function: Fraction of a transition completed, finishing at once for reduced motion.
-function getTransitionProgress(
-  now: number,
-  startedAt: number,
-  duration: number,
-) {
-  const animatedDuration = getAnimationDuration(duration)
-  return animatedDuration <= 0
-    ? 1
-    : clamp((now - startedAt) / animatedDuration, 0, 1)
 }
 
 // Function: Read the map camera as a flight camera.
@@ -536,283 +496,25 @@ export function useFlyoverControls({
     }
   }, [isActive, mapRef])
 
-  // The frame loop: step the flight, then move the map camera and pose the plane.
-  useEffect(() => {
-    if (phase === 'off') return
-
-    const map = mapRef.current?.getMap()
-    const runtime = runtimeRef.current
-    if (!map || !runtime) return
-
-    const visual = visualRef.current
-    const cameraAnchor = {
-      longitude: runtime.flight.longitude,
-      latitude: runtime.flight.latitude,
-      altitudeMeters: runtime.flight.altitudeMeters,
-      groundElevation: runtime.groundElevation,
-    }
-    cameraAnchorRef.current = cameraAnchor
-    let frameId = 0
-    let lastTime = performance.now()
-    let lastReadoutPublish = 0
-    let stabilization = 0
-    const flightInput: FlightInput = { turn: 0, climb: 0, throttle: 0 }
-
-    // Function: Stop flying after an error so the map is not left locked.
-    const abortFlight = (error: unknown) => {
-      window.cancelAnimationFrame(frameId)
-      visual.isVisible = false
-      reportErrorRef.current(error)
-      changePhase('off')
-    }
-
-    // Function: Ease the ground level toward the terrain sampled around the plane.
-    const updateGround = (now: number, seconds: number) => {
-      if (
-        now - runtime.lastTerrainSampleAt >=
-        FLYOVER_TERRAIN_SAMPLE_INTERVAL
-      ) {
-        runtime.lastTerrainSampleAt = now
-        const ground = sampleGroundElevation(
-          map,
-          runtime.flight.longitude,
-          runtime.flight.latitude,
-        )
-        if (ground !== null) runtime.targetGroundElevation = ground
-      }
-
-      runtime.groundElevation = approach(
-        runtime.groundElevation,
-        runtime.targetGroundElevation,
-        runtime.targetGroundElevation > runtime.groundElevation
-          ? FLYOVER_TERRAIN_RISE_RESPONSE
-          : FLYOVER_TERRAIN_FALL_RESPONSE,
-        seconds,
-      )
-    }
-
-    // Function: Place the plane along its trip toward a marker, climbing and then
-    // returning to its starting altitude and easing down to the arrival speed.
-    const advanceTravel = (
-      now: number,
-      seconds: number,
-      previousAltitude: number,
-    ) => {
-      const { travel, flight } = runtime
-      if (!travel) return
-
-      const progress = getTransitionProgress(
-        now,
-        travel.startedAt,
-        FLYOVER_POI_TRAVEL_DURATION,
-      )
-      const eased = easeInOutCubic(progress)
-      flight.longitude = lerp(travel.from[0], travel.to[0], eased)
-      flight.latitude = lerp(travel.from[1], travel.to[1], eased)
-      flight.headingDegrees = normalizeDegrees(
-        travel.fromHeading + travel.headingChange * eased,
-      )
-      flight.altitudeMeters = lerp(
-        travel.startAltitude,
-        travel.peakAltitude,
-        Math.sin(Math.PI * progress),
-      )
-      runtime.climbRate =
-        seconds > 0 ? (flight.altitudeMeters - previousAltitude) / seconds : 0
-      if (progress >= 1) {
-        runtime.travel = null
-        runtime.throttle = Math.min(
-          runtime.throttle,
-          getThrottleForSpeed(FLYOVER_POI_ARRIVAL_SPEED),
-        )
-        runtime.climbRate = 0
-      }
-    }
-
-    const tick = (now: number) => {
-      frameId = window.requestAnimationFrame(tick)
-      const seconds = clamp(
-        (now - lastTime) / 1000,
-        0,
-        FLYOVER_MAX_FRAME_SECONDS,
-      )
-      lastTime = now
-
-      try {
-        const viewportHeight = map.getCanvas().clientHeight
-        const fov = map.getVerticalFieldOfView()
-
-        if (phase === 'entering') {
-          const progress = getTransitionProgress(
-            now,
-            runtime.transitionStartedAt,
-            FLYOVER_ENTER_DURATION +
-              (runtime.hasDistantStart
-                ? FLYOVER_BASE_MAP_RELOCATION_DURATION
-                : 0),
-          )
-          const flightProgress = getEntryFlightProgress(
-            progress,
-            runtime.hasDistantStart,
-          )
-          if (
-            !startupBlockedRef.current &&
-            (!runtime.hasDistantStart || flightProgress > 0)
-          )
-            advanceFlight(runtime, IDLE_FLIGHT_INPUT, seconds)
-          updateGround(now, seconds)
-          map.jumpTo(
-            blendEntryCameras(
-              runtime.startCamera,
-              getFlightCamera(runtime, viewportHeight, fov),
-              progress,
-              runtime.hasDistantStart,
-            ),
-          )
-          updateFlightVisual(visual, runtime)
-          applyEnterVisual(visual, flightProgress)
-          visual.isVisible = !runtime.hasDistantStart || flightProgress > 0
-          if (progress >= 1) {
-            changePhase('flying')
-            if (pauseAfterEntryRef.current) {
-              pauseAfterEntryRef.current = false
-              pausedAtRef.current = now
-              isPausedRef.current = true
-              setIsPaused(true)
-            }
-          }
-        } else if (phase === 'flying') {
-          if (startupBlockedRef.current) {
-            const previousGround = runtime.groundElevation
-            updateGround(now, seconds)
-            // The hidden opening view can settle immediately without an animated climb.
-            runtime.groundElevation = runtime.targetGroundElevation
-            if (Math.abs(runtime.groundElevation - previousGround) > 0.01)
-              map.jumpTo(getFlightCamera(runtime, viewportHeight, fov))
-            return
-          }
-          const keys = inputRef.current
-          const previousAltitude = runtime.flight.altitudeMeters
-          const previousBearing = runtime.cameraBearing
-          // Steering comes from the keys and the map drag together; a trip takes all control.
-          flightInput.turn = runtime.travel
-            ? 0
-            : clamp(keys.turn + pointerInputRef.current.turn, -1, 1)
-          flightInput.climb = runtime.travel
-            ? 0
-            : clamp(keys.climb + pointerInputRef.current.climb, -1, 1)
-          flightInput.throttle = runtime.travel ? 0 : keys.throttle
-          if (!isPausedRef.current) {
-            advanceFlight(runtime, flightInput, seconds)
-            advanceTravel(now, seconds, previousAltitude)
-            updateGround(now, seconds)
-          }
-          const pointer = pointerInputRef.current
-          const view = viewRef.current
-          const isStabilized =
-            (pointer.isLooking || pointer.isPoiLooking) &&
-            pointer.fov < FLYOVER_FOV_DEFAULT
-          if (isStabilized) {
-            const turn = shortestAngleDelta(
-              previousBearing,
-              runtime.cameraBearing,
-            )
-            // Cancel aircraft rotation before easing mouse input, keeping world bearing fixed.
-            pointer.yaw -= turn
-            view.yaw -= turn
-          }
-          const reducedMotion = window.matchMedia(
-            '(prefers-reduced-motion: reduce)',
-          ).matches
-          const response = reducedMotion
-            ? 1
-            : 1 - Math.exp(-FLYOVER_LOOK_RESPONSE * seconds)
-          const isLooking = pointer.isLooking || pointer.isPoiLooking
-          const lookResponse =
-            reducedMotion || isLooking
-              ? response
-              : 1 - Math.exp(-FLYOVER_LOOK_RETURN_RESPONSE * seconds)
-          view.yaw += shortestAngleDelta(view.yaw, pointer.yaw) * lookResponse
-          view.pitch = lerp(view.pitch, pointer.pitch, lookResponse)
-          view.fov = lerp(view.fov, pointer.fov, response)
-          view.freeLookProgress = lerp(
-            view.freeLookProgress,
-            isLooking ? 1 : 0,
-            lookResponse,
-          )
-          stabilization = lerp(stabilization, isStabilized ? 1 : 0, response)
-          updateFlightCameraAnchor(
-            cameraAnchor,
-            runtime,
-            stabilization,
-            seconds,
-            reducedMotion,
-          )
-          map.setVerticalFieldOfView(view.fov)
-          map.jumpTo(
-            getFlightCamera(
-              runtime,
-              viewportHeight,
-              view.fov,
-              view.yaw,
-              view.pitch,
-              view.freeLookProgress,
-              cameraAnchor,
-            ),
-          )
-          updateFlightVisual(visual, runtime)
-          visual.lookYaw = view.yaw
-          visual.lookPitch = view.pitch
-          visual.fieldOfView = view.fov
-          visual.freeLookProgress = view.freeLookProgress
-          visual.poiFocusProgress = lerp(
-            visual.poiFocusProgress,
-            pointer.isPoiLooking ? 1 : 0,
-            response,
-          )
-
-          if (now - lastReadoutPublish >= READOUT_PUBLISH_INTERVAL) {
-            lastReadoutPublish = now
-            setAltitudeMeters(
-              Math.round(runtime.flight.altitudeMeters / 10) * 10,
-            )
-            setSpeedMetersPerSecond(
-              Math.round(runtime.flight.speedMetersPerSecond / 10) * 10,
-            )
-          }
-        } else {
-          const planeProgress = getTransitionProgress(
-            now,
-            runtime.transitionStartedAt,
-            FLYOVER_EXIT_DURATION,
-          )
-          const cameraProgress = getTransitionProgress(
-            now,
-            runtime.transitionStartedAt,
-            FLYOVER_EXIT_CAMERA_DURATION,
-          )
-          applyExitVisual(visual, runtime.exitFrom, planeProgress)
-          map.jumpTo(
-            blendCameras(
-              runtime.exitCameraFrom,
-              runtime.exitCameraTo,
-              easeInOutCubic(cameraProgress),
-            ),
-          )
-          if (planeProgress >= 1) visual.isVisible = false
-          if (planeProgress >= 1 && cameraProgress >= 1) {
-            window.cancelAnimationFrame(frameId)
-            changePhase('off')
-          }
-        }
-      } catch (error) {
-        abortFlight(error)
-      }
-    }
-    frameId = window.requestAnimationFrame(tick)
-
-    return () => window.cancelAnimationFrame(frameId)
-  }, [phase, mapRef, inputRef, pointerInputRef, changePhase])
+  useFlyoverAnimation({
+    phase,
+    mapRef,
+    inputRef,
+    pointerInputRef,
+    runtimeRef,
+    visualRef,
+    cameraAnchorRef,
+    viewRef,
+    startupBlockedRef,
+    isPausedRef,
+    pausedAtRef,
+    pauseAfterEntryRef,
+    reportErrorRef,
+    setAltitudeMeters,
+    setSpeedMetersPerSecond,
+    setIsPaused,
+    changePhase,
+  })
 
   return {
     flyoverPhase: phase,

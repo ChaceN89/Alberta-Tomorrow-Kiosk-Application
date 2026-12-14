@@ -1,7 +1,7 @@
 /**
   File: AudioPlayerProvider.tsx | Author: Chace Nielson
   Date Created: Oct 28, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Own audio and video playback and expose shared media queue state to the app.
@@ -16,8 +16,9 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { nextFastRate, nextSlowRate, NORMAL_RATE } from '../utils/playbackRates'
+import { NORMAL_RATE } from '../utils/playbackRates'
 import { useAudioPlayerQueue } from '../hooks/useAudioPlayerQueue'
+import { useAudioPlayerControls } from '../hooks/useAudioPlayerControls'
 import { AudioPlayerContext } from './AudioPlayerContext'
 import type {
   MediaTrack,
@@ -305,6 +306,33 @@ export function AudioPlayerProvider({ children }: AudioPlayerProviderProps) {
     startYouTubePlayback,
     loadItem,
   })
+  const {
+    pausePlayback,
+    resumePlayback,
+    togglePlayback,
+    seek,
+    setVolume,
+    speedUp,
+    slowDown,
+  } = useAudioPlayerControls({
+    audioRef,
+    directVideoRef,
+    videoPlayerRef,
+    currentItemRef,
+    volumeRef,
+    playbackAttemptRef,
+    shouldStartYouTubeRef,
+    shouldStartDirectVideoRef,
+    isEnded,
+    isPlaying,
+    startPlayback,
+    startDirectVideoPlayback,
+    startYouTubePlayback,
+    setCurrentTime,
+    setIsPlaying,
+    setHasError,
+    setVolumeState,
+  })
 
   const stop = useCallback(() => {
     const audio = audioRef.current
@@ -370,159 +398,6 @@ export function AudioPlayerProvider({ children }: AudioPlayerProviderProps) {
     setIsMediaEndClosing(true)
     setIsClosing(true)
   }, [advanceQueue])
-
-  const pausePlayback = useCallback(() => {
-    const currentItem = currentItemRef.current
-    if (!currentItem) return
-
-    playbackAttemptRef.current += 1
-    if (currentItem.track.type === 'youtube') {
-      shouldStartYouTubeRef.current = false
-      videoPlayerRef.current?.pauseVideo()
-    } else if (currentItem.track.type === 'video') {
-      shouldStartDirectVideoRef.current = false
-      directVideoRef.current?.pause()
-    } else {
-      audioRef.current?.pause()
-    }
-
-    setIsPlaying(false)
-    setHasError(false)
-  }, [])
-
-  const resumePlayback = useCallback(() => {
-    const currentItem = currentItemRef.current
-    if (!currentItem) return
-
-    if (currentItem.track.type === 'youtube') {
-      if (isEnded) videoPlayerRef.current?.seekTo(0, true)
-      startYouTubePlayback()
-      return
-    }
-
-    if (currentItem.track.type === 'video') {
-      const video = directVideoRef.current
-      if (!video) return
-
-      if (video.ended) video.currentTime = 0
-      startDirectVideoPlayback(video)
-      return
-    }
-
-    const audio = audioRef.current
-    if (!audio) return
-
-    if (audio.ended) audio.currentTime = 0
-    startPlayback(audio)
-  }, [isEnded, startDirectVideoPlayback, startPlayback, startYouTubePlayback])
-
-  const togglePlayback = useCallback(() => {
-    const currentItem = currentItemRef.current
-    if (!currentItem) return
-
-    if (currentItem.track.type === 'youtube') {
-      if (isPlaying) {
-        shouldStartYouTubeRef.current = false
-        videoPlayerRef.current?.pauseVideo()
-      } else {
-        if (isEnded) videoPlayerRef.current?.seekTo(0, true)
-        startYouTubePlayback()
-      }
-      return
-    }
-
-    if (currentItem.track.type === 'video') {
-      const video = directVideoRef.current
-      if (!video) return
-
-      if (video.paused) {
-        if (video.ended) video.currentTime = 0
-        startDirectVideoPlayback(video)
-      } else {
-        shouldStartDirectVideoRef.current = false
-        video.pause()
-      }
-      return
-    }
-
-    const audio = audioRef.current
-    if (!audio) return
-
-    if (audio.paused) {
-      if (audio.ended) audio.currentTime = 0
-      startPlayback(audio)
-    } else {
-      audio.pause()
-    }
-  }, [
-    isEnded,
-    isPlaying,
-    startDirectVideoPlayback,
-    startPlayback,
-    startYouTubePlayback,
-  ])
-
-  const seek = useCallback((seconds: number) => {
-    if (!Number.isFinite(seconds)) return
-
-    if (currentItemRef.current?.track.type === 'video') {
-      const video = directVideoRef.current
-      if (!video) return
-
-      video.currentTime = Math.max(
-        0,
-        Math.min(seconds, Number.isFinite(video.duration) ? video.duration : 0),
-      )
-      setCurrentTime(video.currentTime)
-      return
-    }
-
-    const audio = audioRef.current
-    if (!audio) return
-
-    audio.currentTime = Math.max(
-      0,
-      Math.min(seconds, Number.isFinite(audio.duration) ? audio.duration : 0),
-    )
-    setCurrentTime(audio.currentTime)
-  }, [])
-
-  const setVolume = useCallback((nextVolume: number) => {
-    const normalized = Math.max(0, Math.min(nextVolume, 1))
-    volumeRef.current = normalized
-    setVolumeState(normalized)
-    if (audioRef.current) audioRef.current.volume = normalized
-    if (directVideoRef.current) directVideoRef.current.volume = normalized
-    videoPlayerRef.current?.setVolume(Math.round(normalized * 100))
-  }, [])
-
-  const speedUp = useCallback(() => {
-    if (currentItemRef.current?.track.type === 'video') {
-      if (directVideoRef.current) {
-        directVideoRef.current.playbackRate = nextFastRate(
-          directVideoRef.current.playbackRate,
-        )
-      }
-    } else if (audioRef.current) {
-      audioRef.current.playbackRate = nextFastRate(
-        audioRef.current.playbackRate,
-      )
-    }
-  }, [])
-
-  const slowDown = useCallback(() => {
-    if (currentItemRef.current?.track.type === 'video') {
-      if (directVideoRef.current) {
-        directVideoRef.current.playbackRate = nextSlowRate(
-          directVideoRef.current.playbackRate,
-        )
-      }
-    } else if (audioRef.current) {
-      audioRef.current.playbackRate = nextSlowRate(
-        audioRef.current.playbackRate,
-      )
-    }
-  }, [])
 
   const beginClose = useCallback(() => {
     setIsClosing(true)

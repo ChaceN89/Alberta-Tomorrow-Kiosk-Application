@@ -1,7 +1,7 @@
 /**
   File: ExploreMapNavBar.tsx | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Provide map navigation, module links, and journal access outside the map.
@@ -21,6 +21,7 @@ import { JournalIcon } from '@/components/icons/JournalIcon'
 import { MapIcon } from '@/components/icons/MapIcon'
 import { MapResetIcon } from '@/components/icons/MapResetIcon'
 import { OverviewIcon } from '@/components/icons/OverviewIcon'
+import { CloseButton } from '@/components/shared/CloseButton'
 import { Tooltip } from '@/components/shared/Tooltip'
 import { useJournal } from '@/journal/context/useJournal'
 import { ALBERTA_JOURNAL_PAGE_ID } from '@/journal/journal-ui/journalPages'
@@ -200,14 +201,10 @@ export function ExploreMapNavBar({
         >
           <div className="mb-6 flex items-center justify-between gap-4">
             <h2 className="text-xl">{t('title')}</h2>
-            <button
-              type="button"
-              className="flex size-12 shrink-0 items-center justify-center rounded-xl text-2xl text-muted hover:bg-canvas"
-              aria-label={t('navigation.close')}
+            <CloseButton
+              label={t('navigation.close')}
               onClick={closeNavigation}
-            >
-              <span aria-hidden="true">×</span>
-            </button>
+            />
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto p-2">
             <ul className="space-y-2">

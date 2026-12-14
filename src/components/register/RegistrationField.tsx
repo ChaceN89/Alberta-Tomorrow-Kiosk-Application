@@ -1,7 +1,7 @@
 /**
   File: RegistrationField.tsx | Author: Chace Nielson
   Date Created: Dec 9, 2026
-  Date Updated: Dec 9, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Provide a consistent labeled input for the registration preview.
@@ -76,7 +76,7 @@ export function RegistrationField({
         data-tooltip-anchor={id}
         data-required-message={requiredMessage}
         data-invalid-message={invalidMessage}
-        className="min-h-12 w-full rounded-lg border border-line bg-surface px-3 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        className="form-control"
       />
       {hint && (
         <p id={`${id}-hint`} className="text-sm text-muted">

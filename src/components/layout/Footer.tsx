@@ -1,7 +1,7 @@
 /**
   File: Footer.tsx | Author: Chace Nielson
   Date Created: Oct 28, 2026
-  Date Updated: Dec 9, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Display the application footer and link to Alberta Tomorrow.
@@ -32,7 +32,7 @@ export function Footer() {
             }}
           />
         </p>
-        <Link className="text-link underline underline-offset-2" to="/credits">
+        <Link className="text-link text-link--compact" to="/credits">
           {t('footer.acknowledgements')}
         </Link>
       </div>
