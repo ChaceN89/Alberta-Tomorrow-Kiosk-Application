@@ -4,7 +4,7 @@
   Date Updated: Dec 14, 2026
 
   Description:
-  - Provide the fox family image asset and localized viewer content keys.
+  - Provide the wildlife module's images and localized viewer content keys.
 
   Usage:
   - ViewerExamples opens this image in the shared media viewer.
@@ -48,38 +48,54 @@ export const foxFamilyImage = defineImageMediaAsset({
   ],
 })
 
-// Diagram of a fox den used to illustrate the field checklist.
-export const foxDenImage = defineImageMediaAsset({
-  type: 'image',
-  src: foxDenImageSrc,
-  alt: 'viewer.list.denImageAlt',
-  hotspots: [
-    {
-      id: 'fox-den-1',
-      journalDiscoveryId: 'den',
-      description: 'viewer.list.hotspots.den',
-      position: { x: 0.897, y: 0.46 },
-    },
-    {
-      id: 'fox-den-2',
-      journalDiscoveryId: 'food-chamber',
-      description: 'viewer.list.hotspots.foodChamber',
-      position: { x: 0.317, y: 0.58 },
-    },
-    {
-      id: 'fox-den-3',
-      journalDiscoveryId: 'entrance',
-      description: 'viewer.list.hotspots.entrance',
-      position: { x: 0.433, y: 0.2 },
-    },
-  ],
-})
-
 // Two fox paw prints shown with the field checklist.
 export const foxTracksImage = defineImageMediaAsset({
   type: 'image',
   src: foxTracksImageSrc,
   alt: 'viewer.list.tracksImageAlt',
+})
+
+// Den diagram included as an illustration in the field checklist message.
+export const foxDenImage = defineImageMediaAsset({
+  type: 'image',
+  src: foxDenImageSrc,
+  alt: 'viewer.list.denImageAlt',
+})
+
+export const foxDenFlashlightImage = defineImageMediaAsset({
+  type: 'image',
+  src: foxDenImage.src,
+  viewer: {
+    title: 'viewer.flashlight.title',
+    description: 'viewer.flashlight.description',
+    alt: 'viewer.flashlight.alt',
+  },
+  hotspots: [
+    {
+      id: 'fox-den-flashlight-den',
+      journalDiscoveryId: 'fox-den-flashlight-den',
+      description: 'viewer.list.hotspots.den',
+      position: { x: 0.897, y: 0.46 },
+    },
+    {
+      id: 'fox-den-flashlight-food-chamber',
+      journalDiscoveryId: 'fox-den-flashlight-food-chamber',
+      description: 'viewer.list.hotspots.foodChamber',
+      position: { x: 0.317, y: 0.58 },
+    },
+    {
+      id: 'fox-den-flashlight-entrance-1',
+      journalDiscoveryId: 'fox-den-flashlight-entrance-1',
+      description: 'viewer.list.hotspots.entrance1',
+      position: { x: 0.193, y: 0.254 },
+    },
+    {
+      id: 'fox-den-flashlight-entrance-2',
+      journalDiscoveryId: 'fox-den-flashlight-entrance-2',
+      description: 'viewer.list.hotspots.entrance2',
+      position: { x: 0.651, y: 0.266 },
+    },
+  ],
 })
 
 // Lined field-note paper used as the message and checklist thumbnail.

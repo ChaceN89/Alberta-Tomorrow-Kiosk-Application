@@ -1,7 +1,7 @@
 {
   "title": "Éboulement de Frank",
   "description": "Explorez l’éboulement de Frank, puis répondez à un questionnaire de quatre questions.",
-  "overviewDescription": "Visitez l’éboulement de Frank sur la carte, lisez sur l’avalanche rocheuse de 1903 et répondez à quatre questions pour consigner vos découvertes.",
+  "overviewDescription": "Visitez l’éboulement de Frank sur la carte, lisez sur l’avalanche rocheuse de 1903 et répondez correctement aux quatre questions pour terminer une seule entrée du questionnaire dans votre journal.",
   "category": "Géologie",
   "launch": "Explorer l’éboulement de Frank",
   "backToOverview": "Retour aux détails de l’expédition",
@@ -19,7 +19,7 @@
     },
     "complete": {
       "title": "Questionnaire terminé!",
-      "description": "Votre découverte de l’éboulement de Frank sur la carte et vos réponses sont consignées dans le journal de l’expédition.",
+      "description": "Votre découverte de l’éboulement de Frank sur la carte et la réussite du questionnaire sont consignées dans le journal de l’expédition.",
       "viewJournal": "Voir l’entrée du journal",
       "retry": "Recommencer le questionnaire"
     },
@@ -157,34 +157,10 @@
         "imageAlt": "Photographie historique en noir et blanc montrant une rue et des bâtiments au pied du mont Turtle."
       },
       {
-        "id": "frank-slide-quiz-event",
-        "section": "Questionnaire",
-        "title": "Une avalanche rocheuse",
-        "summary": "Une partie du mont Turtle s’est effondrée dans l’avalanche rocheuse connue sous le nom d’éboulement de Frank."
-      },
-      {
-        "id": "frank-slide-quiz-mountain",
-        "section": "Questionnaire",
-        "title": "Le mont Turtle",
-        "summary": "L’avalanche rocheuse de l’éboulement de Frank est venue du mont Turtle."
-      },
-      {
-        "id": "frank-slide-quiz-date",
-        "section": "Questionnaire",
-        "title": "Le 29 avril 1903",
-        "summary": "L’éboulement de Frank s’est produit le 29 avril 1903."
-      },
-      {
-        "id": "frank-slide-quiz-location",
-        "section": "Questionnaire",
-        "title": "Le col Crowsnest",
-        "summary": "L’éboulement de Frank se trouve dans le col Crowsnest, dans le sud-ouest de l’Alberta."
-      },
-      {
         "id": "frank-slide-quiz-completed",
         "section": "Questionnaire",
         "title": "Questionnaire sur l’éboulement de Frank terminé",
-        "summary": "Vous avez répondu aux quatre questions sur l’éboulement de Frank."
+        "summary": "Ce questionnaire porte sur l’avalanche rocheuse de 1903 et son emplacement dans le col Crowsnest."
       }
     ]
   }

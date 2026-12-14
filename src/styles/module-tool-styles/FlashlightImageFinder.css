@@ -1,0 +1,103 @@
+/*
+  File: FlashlightImageFinder.css | Author: Chace Nielson
+  Date Created: Dec 14, 2026
+  Date Updated: Dec 14, 2026
+
+  Description:
+  - Style the flashlight finder's full-screen dialog and entrance/exit motion.
+
+  Usage:
+  - Imported by FlashlightImageFinderDialog.tsx.
+
+  Notes:
+  - The dialog rises into view and falls off-screen when closed.
+ */
+.flashlight-image-finder-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: var(--z-media-viewer-backdrop);
+  display: grid;
+  place-items: center;
+  padding: 1vh 1vw;
+  background: rgb(0 0 0 / 78%);
+  animation: flashlight-image-finder-backdrop-in 360ms ease-out both;
+}
+
+.flashlight-image-finder-backdrop[data-closing='true'] {
+  animation: flashlight-image-finder-backdrop-out 260ms ease-in both;
+}
+
+.flashlight-image-finder-dialog {
+  display: flex;
+  width: min(98vw, 120rem);
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 35%);
+  animation: flashlight-image-finder-rise-in 460ms cubic-bezier(0.16, 1, 0.3, 1)
+    both;
+}
+
+.flashlight-image-finder-dialog[data-closing='true'] {
+  pointer-events: none;
+  animation: flashlight-image-finder-fall-out 340ms
+    cubic-bezier(0.7, 0, 0.84, 0) both;
+}
+
+.flashlight-image-finder-dialog:focus {
+  outline: none;
+}
+
+@keyframes flashlight-image-finder-backdrop-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes flashlight-image-finder-backdrop-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes flashlight-image-finder-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flashlight-image-finder-fall-out {
+  to {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@media (max-width: 40rem) {
+  .flashlight-image-finder-dialog {
+    border-radius: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flashlight-image-finder-backdrop,
+  .flashlight-image-finder-dialog {
+    animation-duration: 1ms;
+  }
+}

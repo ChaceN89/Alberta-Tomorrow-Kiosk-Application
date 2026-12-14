@@ -37,8 +37,10 @@ export function restartModule(
     ...current,
     [moduleId]: {
       startedAt: timestamp,
+      unlockedCheckpoints: {},
       checkpoints: {},
       journalDiscoveries: {},
+      journalEntrySteps: {},
     },
   }
   commitProgress(next)

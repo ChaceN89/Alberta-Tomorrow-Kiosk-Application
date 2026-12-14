@@ -1,7 +1,7 @@
 /**
   File: ActivityPage.tsx | Author: Chace Nielson
   Date Created: Nov 6, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Guide learners to the Frank Slide map before unlocking a four-question quiz.
@@ -12,7 +12,6 @@
   Notes:
   - The Frank Slide POI checkpoint is required before the quiz is available.
  */
-import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { useJournal } from '@/journal/context/useJournal'
@@ -29,20 +28,11 @@ import {
 type QuizCompleteProps = {
   moduleId: string
   restart: () => void
-  completeCheckpoint: ModuleActivityProps['completeCheckpoint']
 }
 
-function QuizComplete({
-  moduleId,
-  restart,
-  completeCheckpoint,
-}: QuizCompleteProps) {
+function QuizComplete({ moduleId, restart }: QuizCompleteProps) {
   const { t } = useTranslation('frankSlide')
   const { openJournal } = useJournal()
-
-  useEffect(() => {
-    completeCheckpoint(frankSlideQuizCompletedCheckpoint)
-  }, [completeCheckpoint])
 
   return (
     <div className="panel space-y-4">
@@ -67,7 +57,9 @@ function QuizComplete({
 export default function FrankSlide({
   moduleId,
   completedCheckpoints,
-  completeCheckpoint,
+  unlockCheckpoint,
+  recordJournalEntryStep,
+  isJournalEntryStepComplete,
 }: ModuleActivityProps) {
   const { t } = useTranslation('frankSlide')
   const { t: tGlobal } = useTranslation('global')
@@ -96,14 +88,16 @@ export default function FrankSlide({
         {hasFoundFrankSlide ? (
           <Quiz
             questions={questions}
-            completedQuestionIds={completedCheckpoints}
-            onQuestionCorrect={(question) => completeCheckpoint(question.id)}
+            isComplete={completedCheckpoints.includes(
+              frankSlideQuizCompletedCheckpoint,
+            )}
+            completedQuestionIds={frankSlideQuizQuestions
+              .filter(({ id }) => isJournalEntryStepComplete(id))
+              .map(({ id }) => id)}
+            onStart={() => unlockCheckpoint(frankSlideQuizCompletedCheckpoint)}
+            onQuestionCorrect={recordJournalEntryStep}
             renderComplete={({ restart }) => (
-              <QuizComplete
-                moduleId={moduleId}
-                restart={restart}
-                completeCheckpoint={completeCheckpoint}
-              />
+              <QuizComplete moduleId={moduleId} restart={restart} />
             )}
           />
         ) : (

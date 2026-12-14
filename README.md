@@ -2,8 +2,8 @@
 
 A lightweight, bilingual educational app from Alberta Tomorrow. Each module is an
 "expedition" with its own mountain on the home page and entries in a field journal.
-The app currently includes test expeditions about Alberta foxes, residential
-schools, and geology;
+The app currently includes test expeditions about Alberta foxes, Frank Slide,
+residential schools, and geology;
 future independent modules can explore land use, energy, climate events, and more.
 
 ## Setup
@@ -50,7 +50,7 @@ src/
   journal/      Journal pages, navigation, entry rendering, and context
   save-data/    Expedition progress, Alberta discoveries, tutorial flags, and state hooks
   modules/      Typed registry, shared types, and individual module folders
-  module-tools/ Reusable module tools (audio-player, quiz-system, media-viewer) shared by modules
+  module-tools/ Reusable tools (audio-player, quiz-system, media-viewer, flashlight-image-finder, map-info-panel)
   locales/      en/ and fr/ with global, home, journal, development, funfacts, moduleTools, and module.* JSON files
   tutorials/    First-visit and media-player tutorials
   styles/       Global CSS and centralized theme tokens
@@ -87,13 +87,13 @@ content (text, files, checkpoint ids) and the tool handles display and interacti
   controls and resizes with the player. Closing is confirmed when media is
   still queued.
 - **Media viewer** (`media-viewer/`): `MediaViewerProvider` wraps the routes and
-  `useMediaViewer` opens a message or image in a modal above other dialogs, such
+  `useMediaViewer` opens a message, image, or 3D model in a modal above other dialogs, such
   as the journal. Pass `{ onOpen, origin }` as the second argument: `onOpen`
   grants a checkpoint when content is opened, and `origin` (usually
   `event.currentTarget`) makes the viewer grow out of the clicked element and
   shrink back into it on close. Images open as a photo that tilts in 3D when
-  pressed; messages open as a paper note. Modules own the localized content and
-  any image assets (see [Message images](#message-images)).
+  pressed; messages open as a paper note. modules own the localized content and any image assets (see
+  [Message media](#message-media)).
 
 Both the media player and media viewer use the same layout inside
 `module-tools/`: `components/` for UI, `hooks/` for behavior, `provider/` for the
@@ -102,11 +102,12 @@ state and put dialogs and bodies in `components/`.
 
 - **Quiz system** (`quiz-system/`): `Quiz` takes `QuizQuestion[]`, records answers
   through `onQuestionCorrect`, and lets the module render its own finish screen.
-  Reuse a question's id as its journal checkpoint id so progress resumes.
+  The quiz uses one journal checkpoint; question IDs are separate from checkpoint
+  IDs.
 
 Opening a module overview loads its activity code and then runs its optional
 module-specific preload hook. Preloads are cancelled when leaving that module.
-Only modules that need additional data or media setup need a `preload.ts`;
+Only modules that need additional data or media setup need a module preloader;
 ordinary JavaScript code-splitting happens for every module through the registry.
 The residential-school module currently uses a five-second simulated preload;
 replace it with real asset or data loading when those resources exist. The
@@ -264,9 +265,9 @@ in memory for the current session.
 
 ### Expedition journal
 
-Each module declares journal **checkpoints**: ids for things a learner
-accomplished or learned. Activities receive `completedCheckpoints` and a
-`completeCheckpoint(id)` callback, plus the current `moduleId`, through
+Each module declares journal **checkpoints**: ids for main accomplishments or
+learning goals. Activities receive `completedCheckpoints`, `completeCheckpoint`,
+`unlockCheckpoint`, journal discovery callbacks, and journal-step callbacks through
 `ModuleActivityProps` in `src/modules/types.ts`. Nested module components that
 only need checkpoint access can use `ModuleCheckpointProps`. Recording a
 checkpoint saves it in browser
@@ -296,23 +297,38 @@ recording checkpoints, and **Set all modules complete** records every
 checkpoint in each visible module. The two reset actions that clear journal
 progress ask for confirmation.
 
-Journal text lives in each module's locale file under `journal.summary` and
-`journal.entries` (`id`, `title`, `summary`); generic journal labels are in
-`journal.json`. A journal entry can also include an optional localized `section`
-label, such as `Media` or `Quiz`, to group consecutive checkpoints under a
-heading. Omit `section` for entries that should remain ungrouped. Keep section
-labels and entry ids aligned in both locale files, and keep each entry id aligned
-with that module's checkpoint list. Modules can optionally map
-checkpoint ids to imported image URLs with `journalEntryImages`; add a localized
-`imageAlt` to the corresponding journal entry. A pinned image is a button: it
-untilts on hover and opens the shared media viewer, using the entry's title,
-summary, and `imageAlt`. To open something else, add the checkpoint id to
-`journalEntryViewers` with a message or image definition (translation keys, as
-in `messages.ts`); a message entry usually pins a generic note picture. Entries
-without an image stay text-only. Storage is local only; replace the repository
-implementation in `src/save-data/expedition-progress/repository/` to connect a
-future account-backed API. The provider consumes the `ExpeditionProgressRepository`
-interface, keeping persistence separate from progress rules and React consumers.
+Journal copy lives in each module's locale file under `journal.summary` and
+`journal.entries`; generic labels live in `journal.json`. Every localized entry
+`id` must match one main checkpoint and its `journal/entries.ts` definition.
+The manifest explicitly associates each checkpoint with its `media` and can
+configure extra journal discoveries or a module tool. An optional localized
+`section` groups consecutive entries under a heading.
+
+Most entries use one checkpoint that an activity completes directly. To combine
+several learner actions into one main checkpoint, configure `requiredSteps`,
+`requiredDiscoveries`, or both in the entry's `JournalEntryDefinition`. The
+checkpoint completes only when all configured steps and discoveries have been
+recorded. Put step IDs in `journal/steps.ts` and provide matching localized
+`steps` with `id`, `title`, and `summary`. Tracks can refer to those IDs with
+`journalSteps.onStart` or `journalSteps.onEnd`; their play controls appear beside
+the related steps. Image, message, and model media can use
+`journalSteps.onOpen`. A first recorded step or explicit checkpoint unlock
+makes the entry visible. Entries without required steps or discoveries keep
+direct checkpoint completion; an unlocked entry with no requirements completes
+immediately.
+
+Quiz entries can set `stepProgressType: 'quiz'` and use their question IDs as
+required steps. Correct answers are saved as the learner advances, the journal
+shows an answers-correct count without listing every question as a separate
+entry, and the quiz resumes at the first unanswered question.
+
+Use `requiredDiscoveries` for extra hotspot details that should appear as
+bullets but should not affect expedition completion. The flashlight finder is
+an example of a tool that instead declares each area as required for its entry.
+Storage is local only; replace the repository implementation in
+`src/save-data/expedition-progress/repository/` to connect a future account-backed
+API. The provider consumes the `ExpeditionProgressRepository` interface,
+keeping persistence separate from progress rules and React consumers.
 
 The title page UI lives in `src/journal/title-page/`. Add player-facing previews
 to `player-journal-assets/PlayerJournalAssetList.tsx` by supplying an id, localized
@@ -321,43 +337,16 @@ callback. The callback receives the preview button as its origin, so media
 viewers can animate from it. `ViewablePlayerJournalAsset` owns the shared preview
 card layout; keep asset-specific opening behavior in the title-page asset list.
 
-#### Message images
+#### Message media
 
-A message opened in the viewer can carry small "doodle" images, drawn side by
-side at the bottom of the note. Standardize them like this:
-
-1. **Asset**: put a transparent PNG in the module's `assets/` folder (not a
-   photo with a white or checkerboard background). Draw it in the app ink color
-   `#172e29`, crop it to the artwork, and keep it under about 500px on its long
-   side. Dark mode turns doodles white automatically. Use only images you have
-   the rights to, and never ship a watermarked preview.
-2. **Data**: in the module's `messages.ts`, add an `images` array next to the
-   message keys. Each item is the imported file plus a translation key for its
-   alt text:
-
-   ```ts
-   import tracksImage from './assets/fox-tracks.png'
-
-   export const foxFieldList = {
-     title: 'viewer.list.title',
-     subtitle: 'viewer.list.subtitle',
-     message: 'viewer.list.body',
-     images: [{ src: tracksImage, alt: 'viewer.list.tracksImageAlt' }],
-   } as const
-   ```
-
-3. **Copy**: add the alt text (a short description, not "image of") under the
-   same key in both the English and French module locale files. Line breaks in
-   the message body use `\n`, so short lists can be written as numbered lines.
-4. **Open from the page**: translate the keys and pass them to the viewer:
-   `openMessage({ title, subtitle, message, images: foxFieldList.images.map((image) => ({ src: image.src, alt: t(image.alt) })) }, { onOpen, origin: event.currentTarget })`.
-5. **Open from the journal**: register the same object in the module's
-   `journalEntryViewers` as `{ type: 'message', ...foxFieldList }` and pin a
-   note picture in `journalEntryImages`; the journal translates the keys itself.
-
-Two images fit side by side comfortably; more will wrap onto extra lines.
-Messages without `images` render as plain notes. Sizing and tilt are in
-`src/styles/MediaViewer.css` (`.media-viewer-note__doodle`).
+Keep module-owned message content and any attached images in the module's
+`data/` files. Define the message as a `MessageMediaAssetDefinition`; its
+`content` uses translation keys and can include images with localized alt-text
+keys. Add the same keys to both module locale files. Reuse that definition in
+the relevant `journal/entries.ts` `media` array so the journal and activity
+present the same source content. Avoid separate journal image/viewer registries:
+the entry's `media` array is the association between a checkpoint and its
+message, image, model, or track.
 
 ### First-visit intro tutorial
 
@@ -381,45 +370,38 @@ module decides how learners explore its subject.
 
 #### Module folder organization
 
-Use the same file names and roles for every module so the entry point, quiz
-configuration, media, and loading behavior are easy to find. Start with this
-shape and include optional files only when the module needs them:
+Each module has a `module.ts` composition file and a `journal/` folder. Add
+activity, data, map POI, loading, and asset folders only as needed:
 
 ```text
-src/modules/land-use/
-  entry-LandUse.tsx      # required; default-exported activity entry point
-  checkpoints.ts         # required; stable journal checkpoint ids
-  quiz.ts                # optional; question ids, content indexes, correct options
-  tracks.ts              # optional; audio track metadata and checkpoint callbacks
-  videos.ts              # optional; video metadata and player ids
-  messages.ts            # optional; message viewer content keys and doodle images
-  image.ts               # optional; image viewer asset and content keys
-  preload.ts             # optional; extra cancellable data/media loading
-  components/            # optional; module-specific React components
-  assets/                # optional; local images, audio, video, and other files
+src/modules/<module-id>/
+  module.ts                    # required; assemble settings, activity, and journal data
+  journal/
+    checkpoints.ts             # required; main checkpoint IDs counted for expedition completion
+    entries.ts                 # required; checkpoint-to-media and tool configuration
+    steps.ts                   # optional; IDs for multi-step journal entries
+  activity-page/               # optional; activity route and module-specific components
+  data/                        # optional; typed media, quiz, and settings definitions
+  data-pois/                   # optional; module map POIs and their information UI
+  loading/                     # optional; activity and media preloading
+  assets/                      # optional; local images, audio, video, and other files
 ```
 
-In the current modules, the Alberta foxes module uses all of these, including
-`preload.ts` to download its audio files before launch; geology uses `quiz.ts`
-and `videos.ts`, and residential school uses `preload.ts`. The fox module also
-uses `messages.ts` and `image.ts` for its message and image viewer examples; the
-display copy lives in the English and French module locale files, and the image
-file lives in that module's `assets/` folder. A
-module does **not** need tracks or videos unless it has them, and it does not
-need an `assets/` folder if it only uses remote content. Keep metadata in
-`tracks.ts` and `videos.ts`; put local files in `assets/` and import them from
-the module data files. Module-only React UI goes in `components/`; it does not
-need to follow a shared layout beyond the activity props and integration
-contract.
+Keep definitions grouped by responsibility in `data/` (for example,
+`images.ts`, `audio.ts`, `videos.ts`, `models.ts`, or `quiz.ts`) and keep local
+files in `assets/`. Images may include viewer hotspots; audio and video use the
+shared media-player track definition. Module-specific map POIs belong in
+`data-pois/`; shared base-map POIs live in `src/mapping/POIs/poi-points/`.
+Journal `media` arrays reference these typed definitions rather than maintaining
+separate per-media registries.
 
-The existing files follow that same pattern:
+For example, the current modules are organized like this:
 
 ```text
-testing-foxes-of-alberta/       entry-FoxesOfAlberta.tsx, checkpoints.ts, quiz.ts,
-                                tracks.ts, videos.ts, messages.ts, image.ts,
-                                preload.ts, components/, assets/
-testing-geology/                entry-Geology.tsx, checkpoints.ts, quiz.ts, videos.ts
-testing-residential-schools/    entry-ResidentialSchool.tsx, checkpoints.ts, preload.ts
+testing-foxes-of-alberta/       module.ts, activity-page/, data/, journal/, loading/, assets/
+testing-frank-slide/            module.ts, activity-page/, data-pois/, data/, journal/, loading/
+testing-geology/                module.ts, activity-page/, data/, journal/
+testing-residential-schools/    module.ts, data-pois/, data/, journal/, loading/
 ```
 
 The registry IDs intentionally mark these as test expeditions:
@@ -427,6 +409,7 @@ The registry IDs intentionally mark these as test expeditions:
 | Module folder                  | Registry ID                |
 | ------------------------------ | -------------------------- |
 | `testing-foxes-of-alberta/`    | `foxes-of-alberta-test`    |
+| `testing-frank-slide/`         | `frank-slide-test`         |
 | `testing-geology/`             | `geology-test`             |
 | `testing-residential-schools/` | `residential-schools-test` |
 
@@ -434,21 +417,29 @@ Registry IDs are also used as route and journal-storage keys. These renamed test
 modules start with fresh journal progress; progress stored under their previous
 IDs is not migrated.
 
-The default-exported entry file should be named `entry-<ModuleName>.tsx`, for
-example `entry-ResidentialSchool.tsx` or `entry-LandUse.tsx`. The registry
-imports this file lazily. Additional module components stay in `components/`
-and use descriptive names such as `ListenSection.tsx` or `HabitatQuiz.tsx`.
+For modules with an activity page, default-export `activity-page/ActivityPage.tsx`
+and load it lazily from `module.ts`. Additional activity components stay under
+`activity-page/components/` and use descriptive names such as `ListenSection.tsx`
+or `HabitatQuiz.tsx`. Keep shared tools in `src/module-tools/`, module-owned data
+in the module's `data/` folders, and journal text in both module locale files.
 
 #### Quiz convention
 
-Every quiz module uses the same optional `quiz.ts` data shape. Each definition
-has a stable checkpoint `id`, a `contentIndex` into its translated question
-array, and a zero-based `correctIndex`. Keep the translated content in both
-locale files as an ordered array of objects with `prompt`, `options` (an array
-of strings), `correct`, and `tryAgain`. Keep English and French question order
-aligned; `npm run check:locales` checks their shape and array lengths. The shared
-`buildQuizQuestions` helper combines definitions and localized content and
-validates their indexes before the shared `Quiz` displays them.
+Every quiz module uses the shared optional `data/quiz.ts` definition shape.
+Each question has a stable `id` and `correctOptionId`; question IDs identify
+localized quiz content, not journal checkpoints. Keep the localized questions
+in both module locale files as a record keyed by question ID. Each question
+contains a `prompt`, an `options` record keyed by option ID, `correct` feedback,
+and `tryAgain` feedback. Keep the English and French keys aligned.
+`buildQuizQuestions` combines the definitions with localized content and checks
+that each question and correct-option ID exists before the shared `Quiz`
+displays them.
+
+The quiz itself uses one main journal checkpoint: it becomes in progress when
+the learner starts and is completed only after every answer is correct. Do not
+create a journal checkpoint for every question. Correctly answered question
+IDs are saved as required steps so the journal can show partial progress and
+the activity can resume unfinished questions.
 
 Use the optional `media` slot on a `QuizQuestion` when a question needs more than
 text: it accepts any React content, such as an image, a `TrackPlayButton`, a
@@ -469,23 +460,18 @@ buildQuizQuestions(quizDefinitions, translatedQuestions, {
 
 #### Module loading and optional preloading
 
-Every registry entry uses a lazy entry component and a loader for that component.
-Opening the module overview starts `loadActivity`, which imports the activity
+Each module's `module.ts` supplies a lazy activity component and its loader.
+Opening the module overview starts `loadActivityPage`, which imports the activity
 code before the learner launches it. The module page keeps a `Suspense` fallback
-for loading and error recovery. You do not need a `preload.ts` just to get
+for loading and error recovery. You do not need a `loading/` folder just to get
 code-splitting or the overview loading state.
 
-Add `preload.ts` only when the module must prepare additional data or media.
-Register its exported callback as the module's optional `preload`. The callback
+Add a module-owned preloader only when the module must prepare additional data
+or media. Register its callback as the module's optional `preload`. The callback
 receives an `AbortSignal` and an `onProgress(percent)` function. It should report
 real progress when possible, stop promptly when aborted, and reject on genuine
 failures; the shared preload provider handles progress UI, cancellation, retry,
-and error notification. The residential-school callback is simulated. The
-Alberta foxes test module downloads all three local audio files into in-memory
-Blob URLs before enabling launch, so playback can use the already-downloaded
-data without fetching the files again. This deliberately demonstrates the
-preload flow for future larger assets such as map data; downloading every audio
-file up front is usually not desirable in a production module.
+and error notification.
 
 Here is the activity entry shape; its content and interaction are intentionally
 module-specific:
@@ -541,19 +527,19 @@ browser, so renaming an id can orphan a learner's saved progress.
    `src/modules/types.ts`. Register both JSON imports in `src/app/i18n.ts`, add
    the English resource to `CustomTypeOptions.resources`, add both languages to
    `resources`, and include the namespace in `ns`.
-3. Implement `entry-<ModuleName>.tsx` as a default-exported activity using
-   `ModuleActivityProps`.
-   It receives `moduleId`, `completedCheckpoints`, and `completeCheckpoint`.
-   Build links from `moduleId` rather than hardcoding a route; use it for journal
-   actions too. Keep this module's own UI, data, and state in its module folder.
-4. Define the module's checkpoint ids in its folder and add matching
-   `journal.entries` with the same ids in both locale resources. Add
-   `journal.summary` and the overview/activity copy, including `title`,
-   `description`, `category`, `launch`, and `backToOverview`.
-5. Add a `LearningModule` entry to `src/modules/registry.ts` with the id,
-   `visible: true`, namespace, estimated minutes, checkpoint list, lazy entry
-   component, and activity loader. Add `preload` and `journalEntryAction` only
-   if needed.
+3. If the module has an activity page, implement
+   `activity-page/ActivityPage.tsx` as a default-exported component using
+   `ModuleActivityProps`. Build links from `moduleId` rather than hardcoding a
+   route. Keep module-owned UI and data in the module folder.
+4. Define main checkpoint IDs in `journal/checkpoints.ts`, associate each with
+   its media in `journal/entries.ts`, and add matching localized `journal.entries`
+   to both module locale files. For multi-action entries, define step IDs in
+   `journal/steps.ts` and matching localized step copy. Add `journal.summary`
+   and the overview/activity copy, including `title`, `description`, `category`,
+   `launch`, and `backToOverview`.
+5. Assemble settings, activity loading, checkpoints, and journal data in
+   `module.ts`; import the definition into `src/modules/registry.ts` and assign
+   its unique module ID and visibility.
 6. Run `npm run check:locales` and the regular project checks. Home cards,
    module overviews, and expedition routes are generated from the registry.
 

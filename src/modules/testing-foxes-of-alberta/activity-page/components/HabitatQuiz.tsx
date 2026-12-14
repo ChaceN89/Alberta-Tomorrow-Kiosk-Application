@@ -5,7 +5,8 @@
 
   Description:
   - Wildlife expedition quiz view built on the shared quiz system.
-  - Supplies translated fox questions and records their journal checkpoints when answered correctly.
+  - Supplies translated fox questions and uses one checkpoint for the full quiz.
+  - Playing the red-fox sound question records its listening journal step.
 
   Usage:
   - Rendered by the wildlife module activity page after the learner starts the quiz.
@@ -17,20 +18,30 @@ import { useTranslation } from 'react-i18next'
 import { buildQuizQuestions } from '@/module-tools/quiz-system/buildQuizQuestions'
 import { Quiz } from '@/module-tools/quiz-system/Quiz'
 import { TrackPlayButton } from '@/module-tools/media-player/components/TrackPlayButton'
-import type { ModuleCheckpointProps } from '@/modules/types'
+import type { ModuleActivityProps } from '@/modules/types'
 import { getPreloadedFoxAudioSource } from '@/modules/testing-foxes-of-alberta/loading/audioCache'
 import { foxesOfAlbertaQuizQuestions } from '@/modules/testing-foxes-of-alberta/data/quiz'
 import { foxesOfAlbertaTracks } from '@/modules/testing-foxes-of-alberta/data/audio'
-import { redFoxSoundQuizQuestionCheckpoint } from '@/modules/testing-foxes-of-alberta/journal/checkpoints'
+import { foxesQuizCompletedCheckpoint } from '@/modules/testing-foxes-of-alberta/journal/checkpoints'
+import { foxRedFoxSoundStartedStep } from '@/modules/testing-foxes-of-alberta/journal/steps'
+import { foxesQuizQuestionIds } from '@/modules/testing-foxes-of-alberta/data/quiz'
 
-type HabitatQuizProps = ModuleCheckpointProps & {
+type HabitatQuizProps = Pick<
+  ModuleActivityProps,
+  | 'completedCheckpoints'
+  | 'isJournalEntryStepComplete'
+  | 'recordJournalEntryStep'
+  | 'unlockCheckpoint'
+> & {
   onBackToActivity: () => void
 }
 
 export function HabitatQuiz({
   completedCheckpoints,
-  completeCheckpoint,
+  recordJournalEntryStep,
+  isJournalEntryStepComplete,
   onBackToActivity,
+  unlockCheckpoint,
 }: HabitatQuizProps) {
   const { t } = useTranslation('wildlifeFinder')
   const redFoxTrack = foxesOfAlbertaTracks[2]
@@ -40,7 +51,7 @@ export function HabitatQuiz({
     foxesOfAlbertaQuizQuestions,
     t('quiz.questions', { returnObjects: true }),
     {
-      [redFoxSoundQuizQuestionCheckpoint]: (
+      [foxesQuizQuestionIds.redFoxSound]: (
         <TrackPlayButton
           track={{
             ...redFoxAudioTrack,
@@ -48,7 +59,7 @@ export function HabitatQuiz({
             title: t('listen.tracks.redFoxSound.title'),
             subtitle: t('title'),
           }}
-          onStart={() => completeCheckpoint(redFoxTrack.startCheckpoint)}
+          onStart={() => recordJournalEntryStep(foxRedFoxSoundStartedStep)}
         />
       ),
     },
@@ -58,8 +69,12 @@ export function HabitatQuiz({
     <div className="space-y-6">
       <Quiz
         questions={questions}
-        completedQuestionIds={completedCheckpoints}
-        onQuestionCorrect={(question) => completeCheckpoint(question.id)}
+        isComplete={completedCheckpoints.includes(foxesQuizCompletedCheckpoint)}
+        completedQuestionIds={foxesOfAlbertaQuizQuestions
+          .filter(({ id }) => isJournalEntryStepComplete(id))
+          .map(({ id }) => id)}
+        onStart={() => unlockCheckpoint(foxesQuizCompletedCheckpoint)}
+        onQuestionCorrect={recordJournalEntryStep}
         renderComplete={({ restart }) => (
           <div className="panel space-y-4">
             <h2>{t('quiz.complete.title')}</h2>

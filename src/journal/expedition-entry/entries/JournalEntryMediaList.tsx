@@ -4,13 +4,13 @@
   Date Updated: Dec 14, 2026
 
   Description:
-  - Render a journal entry's configured tracks and viewer attachments.
+  - Render a journal entry's tracks, viewer attachments, or configured tool.
 
   Usage:
-  - Rendered by RecordedJournalEntry for completed checkpoints.
+  - Rendered by RecordedJournalEntry for unlocked checkpoints.
 
   Notes:
-  - Viewer copy is stored as translation keys in the module's namespace.
+  - Media and tool copy use translation keys in the module's namespace.
  */
 import { useTranslation } from 'react-i18next'
 import { MusicNoteIcon } from '@/components/icons/MusicNoteIcon'
@@ -25,6 +25,7 @@ import {
   translateMessageViewerContent,
 } from '@/modules/utils/translateMediaHotspots'
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
+import { FlashlightJournalMedia } from './FlashlightJournalMedia'
 import { PaperclipFrame } from '../PaperclipFrame'
 import type { JournalEntry } from './types'
 
@@ -45,7 +46,8 @@ export function JournalEntryMediaList({
 }: JournalEntryMediaListProps) {
   const { t: tJournal, i18n } = useTranslation('journal')
   const { openImage, openMessage, openModel } = useMediaViewer()
-  const { recordJournalDiscovery } = useExpeditionProgress()
+  const { recordJournalDiscovery, recordJournalEntryStep } =
+    useExpeditionProgress()
   const translate = (key: string) =>
     i18n.t(key, { ns: module.translationNamespace, defaultValue: key })
   const recordDiscovery = (hotspot: MediaHotspotCopy) => {
@@ -56,6 +58,13 @@ export function JournalEntryMediaList({
   const getViewerLabel = (
     media: Exclude<MediaAssetDefinition, { type: 'track' }>,
   ) => {
+    if (
+      media.type === 'image' &&
+      entry.tool?.type === 'flashlightImageFinder'
+    ) {
+      return tJournal('openFlashlightFinder', { title: entry.title })
+    }
+
     if (media.type === 'message') {
       return tJournal('openMessage', { title: entry.title })
     }
@@ -71,6 +80,11 @@ export function JournalEntryMediaList({
     media: Exclude<MediaAssetDefinition, { type: 'track' }>,
     origin: Element,
   ) => {
+    const onOpenStep = media.journalSteps?.onOpen
+    const onOpen = onOpenStep
+      ? () => recordJournalEntryStep(module.id, onOpenStep)
+      : undefined
+
     if (media.type === 'image') {
       openImage(
         media.viewer
@@ -90,6 +104,7 @@ export function JournalEntryMediaList({
             },
         {
           origin,
+          onOpen,
           onHotspotHover: recordDiscovery,
           onHotspotSelect: recordDiscovery,
         },
@@ -100,6 +115,7 @@ export function JournalEntryMediaList({
     if (media.type === 'message') {
       openMessage(translateMessageViewerContent(media.content, translate), {
         origin,
+        onOpen,
         onHotspotHover: recordDiscovery,
         onHotspotSelect: recordDiscovery,
       })
@@ -117,6 +133,7 @@ export function JournalEntryMediaList({
       },
       {
         origin,
+        onOpen,
         onHotspotHover: recordDiscovery,
         onHotspotSelect: recordDiscovery,
       },
@@ -131,6 +148,10 @@ export function JournalEntryMediaList({
     >
       {media.map((item, index) => {
         const label = item.type === 'track' ? '' : getViewerLabel(item)
+        const startStepId =
+          item.type === 'track' ? item.journalSteps?.onStart : undefined
+        const endStepId =
+          item.type === 'track' ? item.journalSteps?.onEnd : undefined
         const thumbnail =
           item.type === 'image'
             ? (item.thumbnail ?? item.src)
@@ -152,8 +173,31 @@ export function JournalEntryMediaList({
                     <VideoIcon className="size-8" />
                   )}
                 </span>
-                <TrackPlayButton track={item.track} />
+                <TrackPlayButton
+                  track={item.track}
+                  onStart={
+                    startStepId
+                      ? () => recordJournalEntryStep(module.id, startStepId)
+                      : undefined
+                  }
+                  onEnd={
+                    endStepId
+                      ? () => recordJournalEntryStep(module.id, endStepId)
+                      : undefined
+                  }
+                />
               </div>
+            ) : item.type === 'image' &&
+              entry.tool?.type === 'flashlightImageFinder' ? (
+              <FlashlightJournalMedia
+                entry={entry}
+                media={item}
+                module={module}
+                label={label}
+                viewerLabel={tJournal('openImage', { title: entry.title })}
+                onOpenViewer={(origin) => openViewer(item, origin)}
+                translate={translate}
+              />
             ) : (
               <PaperclipFrame>
                 <button

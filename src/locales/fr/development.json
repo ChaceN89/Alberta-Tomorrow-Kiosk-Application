@@ -104,6 +104,18 @@
   "viewerImageAlt": "Une famille de renards se reposant ensemble.",
   "viewerModelTitle": "Baril de pétrole",
   "viewerModelDescription": "Un modèle 3D d’exemple de l’activité de géologie.",
+  "flashlightFinderExample": "Recherche d’éléments avec une lampe torche",
+  "flashlightFinderExampleDescription": "Explorez une image avec un faisceau mobile et sélectionnez chaque zone trouvée.",
+  "flashlightFinderExampleProgressNote": "Cet exemple n’enregistre aucune progression dans le journal ou l’expédition.",
+  "flashlightFinderTitle": "Explorez l’illustration d’un terrier de renard",
+  "flashlightFinderInstructions": "Déplacez le pointeur ou le doigt sur l’image, ou utilisez les flèches du clavier. Sélectionnez une zone lorsqu’elle apparaît dans la lumière.",
+  "flashlightFinderTargets": {
+    "den": "Terrier",
+    "foodChamber": "Réserve de nourriture",
+    "entrance1": "Entrée 1",
+    "entrance2": "Entrée 2",
+    "otherArea": "Zone à chercher"
+  },
   "hotspotEditor": {
     "title": "Configuration des points d’intérêt multimédias",
     "description": "Sélectionnez un exemple d’image, de message ou de modèle 3D et placez des points temporaires selon le système de coordonnées de ce média.",

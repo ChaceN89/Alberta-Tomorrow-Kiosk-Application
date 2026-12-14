@@ -1,7 +1,7 @@
 /**
   File: pois.ts | Author: Chace Nielson
   Date Created: Nov 6, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Define residential-school POI locations and their completion requirements.
@@ -17,15 +17,17 @@ import { LesserSlaveLakeResidentialSchoolPoi } from './module-pois/LesserSlaveLa
 import { residentialSchoolsExpeditionPoi } from './residentialSchoolsExpeditionPoiDefinition'
 import { StMarysBloodPoi } from './module-pois/StMarysBloodPoi'
 import {
-  lesserSlaveLakeAudioFinishedCheckpoint,
   lesserSlaveLakeSchoolPoiSelectedCheckpoint,
-  stAlbertYouvilleMessageOpenedCheckpoint,
   stAlbertYouvilleSchoolPoiSelectedCheckpoint,
-  stAlbertYouvilleVideoFinishedCheckpoint,
   stMarysBloodSchoolPoiSelectedCheckpoint,
-  stMarysBloodSchoolAudioFinishedCheckpoint,
-  stMarysBloodSchoolPhotoViewedCheckpoint,
 } from '../journal/checkpoints'
+import {
+  lesserSlaveLakeAudioFinishedStep,
+  stAlbertYouvilleMessageOpenedStep,
+  stAlbertYouvilleVideoFinishedStep,
+  stMarysBloodSchoolAudioFinishedStep,
+  stMarysBloodSchoolPhotoViewedStep,
+} from '../journal/steps'
 
 export const residentialSchoolMapPois = [
   {
@@ -36,25 +38,17 @@ export const residentialSchoolMapPois = [
     titleKey: 'activity.schools.st-marys-blood.name',
     iconCategory: 'residentialSchool',
     poiSelectedCheckpointId: stMarysBloodSchoolPoiSelectedCheckpoint,
-    additionalCompletionCheckpoints: [
-      stMarysBloodSchoolPhotoViewedCheckpoint,
-      stMarysBloodSchoolAudioFinishedCheckpoint,
-    ],
-    infoCheckpoints: {
-      photoViewed: stMarysBloodSchoolPhotoViewedCheckpoint,
-      audioFinished: stMarysBloodSchoolAudioFinishedCheckpoint,
+    infoJournalSteps: {
+      photoViewed: stMarysBloodSchoolPhotoViewedStep,
+      audioFinished: stMarysBloodSchoolAudioFinishedStep,
     },
   },
   {
     ...residentialSchoolsExpeditionPoi,
     poiSelectedCheckpointId: stAlbertYouvilleSchoolPoiSelectedCheckpoint,
-    additionalCompletionCheckpoints: [
-      stAlbertYouvilleVideoFinishedCheckpoint,
-      stAlbertYouvilleMessageOpenedCheckpoint,
-    ],
-    infoCheckpoints: {
-      videoFinished: stAlbertYouvilleVideoFinishedCheckpoint,
-      messageOpened: stAlbertYouvilleMessageOpenedCheckpoint,
+    infoJournalSteps: {
+      videoFinished: stAlbertYouvilleVideoFinishedStep,
+      messageOpened: stAlbertYouvilleMessageOpenedStep,
     },
   },
   {
@@ -65,9 +59,8 @@ export const residentialSchoolMapPois = [
     titleKey: 'activity.schools.lesser-slave-lake.name',
     iconCategory: 'residentialSchool',
     poiSelectedCheckpointId: lesserSlaveLakeSchoolPoiSelectedCheckpoint,
-    additionalCompletionCheckpoints: [lesserSlaveLakeAudioFinishedCheckpoint],
-    infoCheckpoints: {
-      audioFinished: lesserSlaveLakeAudioFinishedCheckpoint,
+    infoJournalSteps: {
+      audioFinished: lesserSlaveLakeAudioFinishedStep,
     },
   },
 ] as const satisfies readonly ModuleMapPoi[]

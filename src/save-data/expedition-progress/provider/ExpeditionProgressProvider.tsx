@@ -168,6 +168,19 @@ export function ExpeditionProgressProvider({
     [commitProgress, notifyChange],
   )
 
+  const unlockCheckpoint = useCallback(
+    (moduleId: string, checkpointId: string) => {
+      progressActions.unlockCheckpoint(
+        moduleId,
+        checkpointId,
+        progressRef.current,
+        commitProgress,
+        notifyChange,
+      )
+    },
+    [commitProgress, notifyChange],
+  )
+
   const recordJournalDiscovery = useCallback(
     (moduleId: string, discoveryId: string) => {
       progressActions.recordJournalDiscovery(
@@ -175,15 +188,35 @@ export function ExpeditionProgressProvider({
         discoveryId,
         progressRef.current,
         commitProgress,
+        notifyChange,
       )
     },
-    [commitProgress],
+    [commitProgress, notifyChange],
+  )
+
+  const recordJournalEntryStep = useCallback(
+    (moduleId: string, stepId: string) => {
+      progressActions.recordJournalEntryStep(
+        moduleId,
+        stepId,
+        progressRef.current,
+        commitProgress,
+        notifyChange,
+      )
+    },
+    [commitProgress, notifyChange],
   )
 
   // Check whether a checkpoint is present in the saved progress.
   const isCheckpointComplete = useCallback(
     (moduleId: string, checkpointId: string) =>
       progressActions.isCheckpointComplete(progress, moduleId, checkpointId),
+    [progress],
+  )
+
+  const isCheckpointUnlocked = useCallback(
+    (moduleId: string, checkpointId: string) =>
+      progressActions.isCheckpointUnlocked(progress, moduleId, checkpointId),
     [progress],
   )
 
@@ -194,6 +227,12 @@ export function ExpeditionProgressProvider({
         moduleId,
         discoveryId,
       ),
+    [progress],
+  )
+
+  const isJournalEntryStepComplete = useCallback(
+    (moduleId: string, stepId: string) =>
+      progressActions.isJournalEntryStepComplete(progress, moduleId, stepId),
     [progress],
   )
 
@@ -242,11 +281,15 @@ export function ExpeditionProgressProvider({
       resetExpeditionProgress,
       subscribeToChanges,
       startExpedition,
+      unlockCheckpoint,
       completeCheckpoint,
       isCheckpointComplete,
+      isCheckpointUnlocked,
       getCompletedCheckpoints,
       recordJournalDiscovery,
       isJournalDiscoveryComplete,
+      recordJournalEntryStep,
+      isJournalEntryStepComplete,
       getExpeditionProgress,
     }),
     [
@@ -255,11 +298,15 @@ export function ExpeditionProgressProvider({
       resetExpeditionProgress,
       subscribeToChanges,
       startExpedition,
+      unlockCheckpoint,
       completeCheckpoint,
       isCheckpointComplete,
+      isCheckpointUnlocked,
       getCompletedCheckpoints,
       recordJournalDiscovery,
       isJournalDiscoveryComplete,
+      recordJournalEntryStep,
+      isJournalEntryStepComplete,
       getExpeditionProgress,
     ],
   )

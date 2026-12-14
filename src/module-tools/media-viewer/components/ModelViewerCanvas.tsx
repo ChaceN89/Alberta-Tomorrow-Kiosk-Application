@@ -39,7 +39,6 @@ import type {
   ModelViewerContent,
   ModelViewerHotspot,
 } from '../provider/types'
-import { ExpandableText } from './ExpandableText'
 import { MediaHotspotLayer } from './MediaHotspotLayer'
 
 type ModelViewerCanvasProps = {
@@ -473,11 +472,6 @@ export function ModelViewerCanvas({
 
   return (
     <div className="media-viewer-model">
-      {content.description && (
-        <div className="shrink-0 border-b border-line px-4 py-3 md:px-6">
-          <ExpandableText text={content.description} />
-        </div>
-      )}
       <div ref={stageRef} className="media-viewer-model__stage">
         <canvas
           ref={canvasRef}

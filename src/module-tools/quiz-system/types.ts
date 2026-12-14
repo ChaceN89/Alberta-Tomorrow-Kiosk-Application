@@ -1,7 +1,7 @@
 /**
   File: types.ts | Author: Chace Nielson
   Date Created: Oct 28, 2026
-  Date Updated: Oct 28, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Define the question shape shared by every module that uses the quiz system.
@@ -10,7 +10,7 @@
   - Modules build QuizQuestion objects from their own translated content and pass them to Quiz.
 
   Notes:
-  - Reusing a question's id as its journal checkpoint id lets Quiz resume where a learner left off.
+  - Question ids remain independent from module checkpoint ids.
  */
 import type { ReactNode } from 'react'
 

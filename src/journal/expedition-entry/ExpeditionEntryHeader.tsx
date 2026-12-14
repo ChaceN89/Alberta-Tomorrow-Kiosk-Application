@@ -1,7 +1,7 @@
 /**
   File: ExpeditionEntryHeader.tsx | Author: Chace Nielson
   Date Created: Nov 5, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Render the module title, progress, and viewable journal image.
@@ -37,12 +37,21 @@ export function ExpeditionEntryHeader({
   const { t: tModule } = useTranslation(module.translationNamespace)
   const { openImage } = useMediaViewer()
   const title = tModule(module.titleKey)
+  const percentComplete =
+    progress.total === 0
+      ? 0
+      : Math.round((progress.completed / progress.total) * 100)
 
   return (
     <header className="flex flex-wrap items-center justify-between gap-4">
       <div className="flex min-w-0 flex-1 basis-64 items-center gap-4">
-        <ExpeditionPeak progress={progress} className="size-20" />
-        <div className="min-w-0">
+        <div className="flex shrink-0 flex-col items-center">
+          <ExpeditionPeak progress={progress} className="size-20" />
+          <p className="text-sm font-semibold text-pine">
+            {tJournal('percentageComplete', { percent: percentComplete })}
+          </p>
+        </div>
+        <div className="min-w-0 text-center">
           <h3 className="text-xl font-semibold">
             <ModuleTitle module={module} />
           </h3>

@@ -12,7 +12,7 @@
   Notes:
   - Escape and backdrop clicks ask the provider to close so the closing animation plays.
  */
-import { lazy, Suspense, useId } from 'react'
+import { lazy, Suspense, useId, useLayoutEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAudioPlayer } from '@/module-tools/media-player/hooks/useAudioPlayer'
 import { useModalFocusTrap } from '@/components/overlays/useModalFocusTrap'
@@ -53,7 +53,56 @@ export function MediaViewerDialog({
   const { isFullscreen: isPlayerFullscreen } = useAudioPlayer()
   const titleId = useId()
   const dialogRef = useViewerDialog(content, origin, isClosing)
+  const imageSrc = content?.type === 'image' ? content.src : null
   useModalFocusTrap(dialogRef, content !== null && !isPlayerFullscreen)
+
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+
+    dialog.style.removeProperty('width')
+    if (!imageSrc) return
+
+    const stage = dialog.querySelector<HTMLElement>('.media-viewer-stage')
+    const photo = dialog.querySelector<HTMLElement>('.media-viewer-photo')
+    if (!stage || !photo) return
+
+    const fitDialogToPhoto = () => {
+      if (photo.offsetWidth === 0) return
+
+      const stageStyle = getComputedStyle(stage)
+      const dialogStyle = getComputedStyle(dialog)
+      const surroundingWidth =
+        Number.parseFloat(stageStyle.paddingLeft) +
+        Number.parseFloat(stageStyle.paddingRight) +
+        Number.parseFloat(dialogStyle.borderLeftWidth) +
+        Number.parseFloat(dialogStyle.borderRightWidth)
+
+      dialog.style.width = `${Math.ceil(photo.offsetWidth + surroundingWidth)}px`
+    }
+
+    const resizeObserver = new ResizeObserver(fitDialogToPhoto)
+    resizeObserver.observe(photo)
+    const image = photo.querySelector('img')
+    image?.addEventListener('load', fitDialogToPhoto)
+    fitDialogToPhoto()
+
+    let resizeFrame: number | undefined
+    const handleResize = () => {
+      dialog.style.removeProperty('width')
+      if (resizeFrame !== undefined) cancelAnimationFrame(resizeFrame)
+      resizeFrame = requestAnimationFrame(fitDialogToPhoto)
+    }
+    window.addEventListener('resize', handleResize)
+
+    return () => {
+      resizeObserver.disconnect()
+      image?.removeEventListener('load', fitDialogToPhoto)
+      window.removeEventListener('resize', handleResize)
+      if (resizeFrame !== undefined) cancelAnimationFrame(resizeFrame)
+      dialog.style.removeProperty('width')
+    }
+  }, [dialogRef, imageSrc])
 
   return (
     <div
@@ -73,7 +122,11 @@ export function MediaViewerDialog({
         tabIndex={-1}
         aria-modal={content !== null && !isPlayerFullscreen ? true : undefined}
         aria-labelledby={titleId}
-        className="media-viewer h-[min(92dvh,56rem)] w-[min(80rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line bg-surface p-0 text-ink shadow-2xl"
+        className={`media-viewer w-[min(80rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line bg-surface p-0 text-ink shadow-2xl ${
+          content?.type === 'image'
+            ? 'media-tool-dialog--tall media-viewer--image'
+            : 'h-[min(92dvh,56rem)]'
+        }`}
         onKeyDown={(event) => {
           if (event.key === 'Escape') {
             event.preventDefault()
@@ -85,6 +138,11 @@ export function MediaViewerDialog({
           <div className="flex h-full flex-col">
             <ViewerHeader
               title={content.title}
+              description={
+                content.type === 'message'
+                  ? content.subtitle
+                  : content.description
+              }
               titleId={titleId}
               onClose={onRequestClose}
             />

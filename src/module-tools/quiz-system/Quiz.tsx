@@ -1,21 +1,21 @@
 /**
   File: Quiz.tsx | Author: Chace Nielson
   Date Created: Oct 28, 2026
-  Date Updated: Oct 28, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Reusable multiple-choice quiz: one question at a time with instant feedback and retries.
-  - Modules supply questions, record checkpoints on correct answers, and render their own finish screen.
+  - Modules supply questions, record correct answers, and render their own finish screen.
 
   Usage:
-  - <Quiz questions completedQuestionIds onQuestionCorrect renderComplete />
+  - <Quiz questions isComplete onStart onQuestionCorrect renderComplete />
 
   Notes:
   - Preserves question order and shuffles answer choices on entry and restart.
-  - Completed questions are skipped on entry, preserving the learner's place.
+  - Correct-answer progress is tracked for the current attempt.
   - Wrong answers can be retried; a correct answer locks the options and offers Next or Finish.
  */
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { QuizQuestion } from './types'
 
@@ -68,13 +68,17 @@ function shuffleAnswerOrders(
 
 type QuizProps = {
   questions: readonly QuizQuestion[]
+  isComplete: boolean
+  onStart: () => void
   completedQuestionIds?: readonly string[]
-  onQuestionCorrect?: (question: QuizQuestion) => void
+  onQuestionCorrect: (questionId: string) => void
   renderComplete: (controls: { restart: () => void }) => ReactNode
 }
 
 export function Quiz({
   questions,
+  isComplete,
+  onStart,
   completedQuestionIds = [],
   onQuestionCorrect,
   renderComplete,
@@ -84,14 +88,28 @@ export function Quiz({
     shuffleAnswerOrders(questions),
   )
   const total = questions.length
+  const completedQuestions = questions.filter(({ id }) =>
+    completedQuestionIds.includes(id),
+  )
   const [questionIndex, setQuestionIndex] = useState(() => {
-    const firstIncomplete = questions.findIndex(
-      (entry) => !completedQuestionIds.includes(entry.id),
-    )
-
-    return firstIncomplete === -1 ? total : firstIncomplete
+    const completedIds = new Set(completedQuestions.map(({ id }) => id))
+    return questions.findIndex(({ id }) => !completedIds.has(id))
   })
   const [selected, setSelected] = useState<number | null>(null)
+  const [correctCount, setCorrectCount] = useState(
+    isComplete ? questions.length : completedQuestions.length,
+  )
+  const [hasCompletedAttempt, setHasCompletedAttempt] = useState(false)
+  const [isRetrying, setIsRetrying] = useState(false)
+  const isQuizComplete = hasCompletedAttempt || (isComplete && !isRetrying)
+  const hasStartedRef = useRef(false)
+
+  useEffect(() => {
+    if (isComplete || hasStartedRef.current) return
+
+    hasStartedRef.current = true
+    onStart()
+  }, [isComplete, onStart])
 
   const question = questions[questionIndex]
   const answerOrder = question
@@ -114,14 +132,24 @@ export function Quiz({
     ? answerOrder.indexOf(question.correctOptionId)
     : -1
 
-  if (!question) {
-    return renderComplete({
-      restart: () => {
-        setSelected(null)
-        setAnswerOrders(shuffleAnswerOrders(questions, answerOrders))
-        setQuestionIndex(0)
-      },
-    })
+  if (isQuizComplete || !question) {
+    return (
+      <div className="space-y-4">
+        <p className="text-sm font-semibold text-pine">
+          {t('quiz.progress', { correct: correctCount, total })}
+        </p>
+        {renderComplete({
+          restart: () => {
+            setHasCompletedAttempt(false)
+            setIsRetrying(true)
+            setCorrectCount(0)
+            setSelected(null)
+            setAnswerOrders(shuffleAnswerOrders(questions, answerOrders))
+            setQuestionIndex(0)
+          },
+        })}
+      </div>
+    )
   }
 
   const isCorrect = selected !== null && selected === correctOptionIndex
@@ -131,22 +159,27 @@ export function Quiz({
     setSelected(optionIndex)
 
     if (optionIndex === correctOptionIndex) {
-      onQuestionCorrect?.(question)
+      setCorrectCount((count) => count + 1)
     }
   }
 
   const goToNext = () => {
     setSelected(null)
-    setQuestionIndex((index) => index + 1)
+    onQuestionCorrect(question.id)
+
+    if (isLastQuestion) {
+      setQuestionIndex(total)
+      setHasCompletedAttempt(true)
+    } else {
+      setQuestionIndex((index) => index + 1)
+    }
   }
 
   return (
     <div className="panel space-y-6">
-      {total > 1 && (
-        <p className="text-sm font-semibold text-pine">
-          {t('quiz.progress', { current: questionIndex + 1, total })}
-        </p>
-      )}
+      <p className="text-sm font-semibold text-pine">
+        {t('quiz.progress', { correct: correctCount, total })}
+      </p>
       <fieldset>
         <legend className="mb-4 text-xl font-semibold">
           {question.prompt}

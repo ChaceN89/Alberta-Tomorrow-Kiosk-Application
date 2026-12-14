@@ -35,7 +35,11 @@ export const foxFieldList = {
     subtitle: 'viewer.list.subtitle',
     message: 'viewer.list.body',
     images: [
-      { src: foxTracksImage.src, alt: foxTracksImage.alt ?? '' },
+      {
+        src: foxTracksImage.src,
+        alt: foxTracksImage.alt ?? '',
+        invertInDarkMode: true,
+      },
       { src: foxDenImage.src, alt: foxDenImage.alt ?? '' },
     ],
   },

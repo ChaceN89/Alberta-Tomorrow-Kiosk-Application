@@ -1,7 +1,7 @@
 /**
   File: JournalProvider.tsx | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Control journal navigation and present notifications for progress changes.
@@ -94,6 +94,7 @@ export function JournalProvider({ children }: JournalProviderProps) {
         <JournalToast
           message={message}
           title={title}
+          moduleIcon={module.icon}
           progress={change.progress}
           onViewJournal={() => {
             openJournal(module.id)

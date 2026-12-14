@@ -1,0 +1,168 @@
+/*
+  File: FlashlightImageFinderStage.css | Author: Chace Nielson
+  Date Created: Dec 14, 2026
+  Date Updated: Dec 14, 2026
+
+  Description:
+  - Style the image stage, flashlight darkness, and discoverable hotspots.
+
+  Usage:
+  - Imported by FlashlightImageStage.tsx.
+
+  Notes:
+  - Target coordinates and the light position are relative to the rendered image.
+ */
+.flashlight-image-finder-viewport {
+  position: relative;
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  place-items: center;
+  overflow: hidden;
+  padding: 0;
+  background: #fff;
+  touch-action: none;
+  user-select: none;
+}
+
+.flashlight-image-finder-preload {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flashlight-image-finder-stage {
+  cursor: crosshair;
+}
+
+.flashlight-image-finder-image-stage {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.flashlight-image-finder-stage:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.flashlight-image-finder-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.flashlight-image-finder-darkness {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    circle var(--light-radius) at var(--light-x) var(--light-y),
+    transparent 0,
+    rgb(0 0 0 / 12%) 25%,
+    rgb(0 0 0 / 100%) 100%
+  );
+  pointer-events: none;
+}
+
+.flashlight-image-finder-target {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 0;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.flashlight-image-finder-target-marker {
+  display: grid;
+  width: 50%;
+  height: 50%;
+  place-items: center;
+  border: 2px solid white;
+  border-radius: 9999px;
+  background: rgb(23 84 67 / 92%);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 50%);
+  transition:
+    transform 150ms ease,
+    background-color 150ms ease;
+}
+
+.flashlight-image-finder-target:hover,
+.flashlight-image-finder-target:focus-visible {
+  z-index: 3;
+}
+
+.flashlight-image-finder-target:hover .flashlight-image-finder-target-marker,
+.flashlight-image-finder-target:focus-visible
+  .flashlight-image-finder-target-marker {
+  transform: scale(1.3);
+}
+
+.flashlight-image-finder-target:focus-visible {
+  outline: none;
+}
+
+.flashlight-image-finder-target[data-found='true'] {
+  color: var(--color-ink);
+}
+
+.flashlight-image-finder-target[data-found='true']
+  .flashlight-image-finder-target-marker {
+  background: var(--color-poi-info-active);
+  color: var(--color-ink);
+}
+
+.flashlight-image-finder-target-label {
+  position: absolute;
+  top: calc(75% + 0.375rem);
+  left: 50%;
+  width: max-content;
+  max-width: min(16rem, 70vw);
+  transform: translateX(-50%);
+  border-radius: 0.375rem;
+  background: rgb(16 39 33 / 95%);
+  padding: 0.35rem 0.55rem;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+  pointer-events: none;
+}
+
+.flashlight-image-finder-target[data-align='left']
+  .flashlight-image-finder-target-label {
+  left: 0;
+  transform: none;
+}
+
+.flashlight-image-finder-target[data-align='right']
+  .flashlight-image-finder-target-label {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+.flashlight-image-finder-target[data-place='above']
+  .flashlight-image-finder-target-label {
+  top: auto;
+  bottom: calc(75% + 0.375rem);
+}
+
+.flashlight-image-finder-target-description {
+  display: block;
+  margin-top: 0.35rem;
+  border-top: 1px solid rgb(255 255 255 / 25%);
+  padding-top: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.35;
+  white-space: normal;
+}

@@ -10,12 +10,14 @@
   - Called by module activities and the expedition progress provider.
 
   Notes:
+  - Requirement-gated entries must use their step or discovery handlers.
   - Unknown module or checkpoint ids are reported and not saved.
  */
 import { visibleModules } from '@/modules/registry'
 import type { ExpeditionProgressData } from '../types'
 import type { CommitProgress, NotifyProgressChange } from './types'
 import type { LearningModule } from '@/modules/types'
+import { isCheckpointComplete } from './isCheckpointComplete'
 
 // Save a valid checkpoint completion and notify progress listeners.
 export function completeCheckpoint(
@@ -38,11 +40,22 @@ export function completeCheckpoint(
     return
   }
 
+  const entry = module.journalEntries[checkpointId]
+  if (
+    (entry?.requiredSteps?.length ?? 0) > 0 ||
+    (entry?.requiredDiscoveries?.length ?? 0) > 0
+  ) {
+    console.warn(
+      `Checkpoint "${checkpointId}" requires configured journal entry steps or discoveries.`,
+    )
+    return
+  }
+
   // get the current record for the module, if it exists
   const record = current[moduleId]
 
   // if the checkpoint is already completed, do nothing
-  if (record?.checkpoints[checkpointId]) return
+  if (isCheckpointComplete(current, moduleId, checkpointId)) return
 
   // create the next state with the new checkpoint completion
   const now = new Date().toISOString()
@@ -50,8 +63,10 @@ export function completeCheckpoint(
     ...current,
     [moduleId]: {
       startedAt: record?.startedAt ?? now,
+      unlockedCheckpoints: record?.unlockedCheckpoints ?? {},
       checkpoints: { ...record?.checkpoints, [checkpointId]: now },
       journalDiscoveries: record?.journalDiscoveries ?? {},
+      journalEntrySteps: record?.journalEntrySteps ?? {},
     },
   }
   commitProgress(next)

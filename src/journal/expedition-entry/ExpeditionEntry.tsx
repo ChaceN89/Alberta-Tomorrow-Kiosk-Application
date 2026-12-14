@@ -37,7 +37,9 @@ export function ExpeditionEntry({ module, onNavigate }: ExpeditionEntryProps) {
   const {
     getExpeditionProgress,
     isCheckpointComplete,
+    isCheckpointUnlocked,
     isJournalDiscoveryComplete,
+    isJournalEntryStepComplete,
   } = useExpeditionProgress()
 
   const progress = getExpeditionProgress(module)
@@ -65,10 +67,57 @@ export function ExpeditionEntry({ module, onNavigate }: ExpeditionEntryProps) {
     }
 
     localizedEntryIds.add(entry.id)
+    const discoveries = getJournalDiscoveries(definition.media)
+    const requiredSteps = definition.requiredSteps ?? []
+    const localizedSteps = 'steps' in entry && entry.steps ? entry.steps : []
+    const missingRequiredDiscoveries = (
+      definition.requiredDiscoveries ?? []
+    ).filter(
+      (discoveryId) =>
+        !discoveries.some((discovery) => discovery.id === discoveryId),
+    )
+
+    if (missingRequiredDiscoveries.length > 0) {
+      throw new Error(
+        `Journal entry "${entry.id}" in module "${module.id}" requires discoveries that are not configured in its media: ${missingRequiredDiscoveries.join(', ')}.`,
+      )
+    }
+
+    const localizedStepIds = localizedSteps.map((step) => step.id)
+    const mediaStepIds = definition.media.flatMap((media) =>
+      media.type === 'track'
+        ? [media.journalSteps?.onStart, media.journalSteps?.onEnd].filter(
+            (id): id is string => id !== undefined,
+          )
+        : media.journalSteps?.onOpen
+          ? [media.journalSteps.onOpen]
+          : [],
+    )
+    const hasMatchingSteps =
+      definition.stepProgressType === 'quiz'
+        ? requiredSteps.length > 0 &&
+          localizedSteps.length === 0 &&
+          mediaStepIds.length === 0
+        : localizedStepIds.length === requiredSteps.length &&
+          new Set(localizedStepIds).size === localizedStepIds.length &&
+          requiredSteps.every((stepId) => localizedStepIds.includes(stepId)) &&
+          mediaStepIds.every((stepId) => requiredSteps.includes(stepId))
+
+    if (!hasMatchingSteps) {
+      throw new Error(
+        `Journal entry "${entry.id}" in module "${module.id}" has mismatched required step configuration.`,
+      )
+    }
+
     return {
       ...entry,
       media: definition.media,
-      discoveries: getJournalDiscoveries(definition.media),
+      discoveries,
+      requiredDiscoveries: definition.requiredDiscoveries ?? [],
+      requiredSteps,
+      stepProgressType: definition.stepProgressType,
+      steps: localizedSteps,
+      tool: definition.tool,
     }
   })
 
@@ -99,7 +148,9 @@ export function ExpeditionEntry({ module, onNavigate }: ExpeditionEntryProps) {
         module={module}
         entries={entries}
         isCheckpointComplete={isCheckpointComplete}
+        isCheckpointUnlocked={isCheckpointUnlocked}
         isJournalDiscoveryComplete={isJournalDiscoveryComplete}
+        isJournalEntryStepComplete={isJournalEntryStepComplete}
       />
       <ExpeditionEntryActions
         moduleId={module.id}

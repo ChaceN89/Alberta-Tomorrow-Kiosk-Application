@@ -80,6 +80,10 @@ export type ModuleJournalDiscoveryProps = {
 export type ModuleActivityProps = ModuleCheckpointProps &
   ModuleJournalDiscoveryProps & {
     moduleId: string
+    unlockCheckpoint: (checkpointId: string) => void
+    isJournalDiscoveryComplete: (discoveryId: string) => boolean
+    recordJournalEntryStep: (stepId: string) => void
+    isJournalEntryStepComplete: (stepId: string) => boolean
   }
 
 export type ModuleActivityComponent = ComponentType<ModuleActivityProps>
@@ -98,6 +102,14 @@ export type ModulePreloader = (context: ModulePreloadContext) => Promise<void>
 export type TrackMediaAssetDefinition = {
   type: 'track'
   track: MediaTrack
+  journalSteps?: {
+    onStart?: string
+    onEnd?: string
+  }
+}
+
+export type ViewerJournalSteps = {
+  onOpen?: string
 }
 
 export type ImageMediaAssetDefinition = {
@@ -107,18 +119,21 @@ export type ImageMediaAssetDefinition = {
   viewer?: Omit<ImageViewerContent, 'src' | 'hotspots'>
   hotspots: readonly ImageViewerHotspot[]
   thumbnail?: string
+  journalSteps?: ViewerJournalSteps
 }
 
 export type MessageMediaAssetDefinition = {
   type: 'message'
   content: MessageViewerContent
   thumbnail?: string
+  journalSteps?: ViewerJournalSteps
 }
 
 export type ModelMediaAssetDefinition = {
   type: 'model'
   content: ModelViewerContent
   thumbnail?: string
+  journalSteps?: ViewerJournalSteps
 }
 
 export type MediaAssetDefinition =
@@ -129,6 +144,14 @@ export type MediaAssetDefinition =
 
 export type JournalEntryDefinition = {
   media: readonly MediaAssetDefinition[]
+  requiredDiscoveries?: readonly string[]
+  requiredSteps?: readonly string[]
+  stepProgressType?: 'quiz'
+  tool?: {
+    type: 'flashlightImageFinder'
+    instructions: string
+    targetLabels: Readonly<Record<string, string>>
+  }
 }
 
 export type JournalDiscoveryDefinition = {
@@ -140,6 +163,7 @@ export type ModuleMapPoi = MapPoiDefinition & {
   poiSelectedCheckpointId?: string // Omit for informational POIs with no exploration checkpoint.
   additionalCompletionCheckpoints?: readonly string[]
   infoCheckpoints?: Readonly<Record<string, string>>
+  infoJournalSteps?: Readonly<Record<string, string>>
 }
 
 export type ModuleMapStartup = {

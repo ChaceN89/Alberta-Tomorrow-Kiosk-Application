@@ -1,7 +1,7 @@
 /**
   File: getModuleProgress.ts | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Nov 5, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Derive a module's completed checkpoint count and status.
@@ -14,6 +14,7 @@
  */
 import type { LearningModule } from '@/modules/types'
 import type { ExpeditionProgress, ExpeditionProgressData } from '../types'
+import { isCheckpointComplete } from './isCheckpointComplete'
 
 // Derive completion counts and status from a module's saved checkpoints.
 export function getModuleProgress(
@@ -22,9 +23,9 @@ export function getModuleProgress(
 ): ExpeditionProgress {
   const record = progress[module.id]
   const total = module.checkpoints.length
-  const completed = record
-    ? module.checkpoints.filter((id) => id in record.checkpoints).length
-    : 0
+  const completed = module.checkpoints.filter((checkpointId) =>
+    isCheckpointComplete(progress, module.id, checkpointId),
+  ).length
 
   return {
     completed,

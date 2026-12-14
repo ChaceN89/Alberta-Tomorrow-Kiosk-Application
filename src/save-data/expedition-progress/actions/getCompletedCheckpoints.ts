@@ -1,7 +1,7 @@
 /**
   File: getCompletedCheckpoints.ts | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Nov 5, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Return the recorded checkpoint ids for a module.
@@ -13,12 +13,18 @@
   - The result includes only checkpoints recorded for this module.
  */
 import type { ExpeditionProgressData } from '../types'
+import { visibleModules } from '@/modules/registry'
+import { isCheckpointComplete } from './isCheckpointComplete'
 
-// Return the checkpoint ids saved for the requested module.
+// Return only checkpoints whose saved state satisfies their current requirements.
 export function getCompletedCheckpoints(
   progress: ExpeditionProgressData,
   moduleId: string,
 ): readonly string[] {
-  // search for the completed checkpoints for the given moduleId and get its checkpoint ids
-  return Object.keys(progress[moduleId]?.checkpoints ?? {})
+  const module = visibleModules.find((entry) => entry.id === moduleId)
+  if (!module) return Object.keys(progress[moduleId]?.checkpoints ?? {})
+
+  return module.checkpoints.filter((checkpointId) =>
+    isCheckpointComplete(progress, moduleId, checkpointId),
+  )
 }

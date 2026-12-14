@@ -22,6 +22,7 @@ export type MessageViewerContent = {
   images?: readonly {
     src: string
     alt: string
+    invertInDarkMode?: boolean
   }[]
 }
 

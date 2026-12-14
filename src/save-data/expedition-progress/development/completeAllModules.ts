@@ -30,6 +30,7 @@ export function completeAllModules(
 
     const record = current[module.id]
     const checkpoints = { ...record?.checkpoints }
+    const journalEntrySteps = { ...record?.journalEntrySteps }
     let moduleHasChanges = !record
 
     for (const checkpointId of module.checkpoints) {
@@ -39,12 +40,23 @@ export function completeAllModules(
       }
     }
 
+    for (const entry of Object.values(module.journalEntries)) {
+      for (const stepId of entry.requiredSteps ?? []) {
+        if (journalEntrySteps[stepId] !== undefined) continue
+
+        journalEntrySteps[stepId] = timestamp
+        moduleHasChanges = true
+      }
+    }
+
     if (!moduleHasChanges) continue
 
     next[module.id] = {
       startedAt: record?.startedAt ?? timestamp,
+      unlockedCheckpoints: record?.unlockedCheckpoints ?? {},
       checkpoints,
       journalDiscoveries: record?.journalDiscoveries ?? {},
+      journalEntrySteps,
     }
     hasChanges = true
   }

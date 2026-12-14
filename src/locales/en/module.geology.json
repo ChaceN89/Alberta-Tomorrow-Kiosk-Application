@@ -1,12 +1,12 @@
 {
   "title": "Rocks, fossils, and landforms",
   "description": "Test what you know about Alberta's fossils, boulders, and oil sands with a three-question quiz.",
-  "overviewDescription": "Explore a textured 3D oil barrel and answer three multiple-choice questions about Alberta's badlands, glacial boulders, and oil sands. Correct answers, opening the model, starting the video, and completing the quiz are recorded in your expedition journal.",
+  "overviewDescription": "Explore a textured 3D oil barrel and answer three multiple-choice questions about Alberta's badlands, glacial boulders, and oil sands. Opening the model, starting the video, and completing the quiz are recorded in your expedition journal.",
   "category": "Geology",
   "launch": "Start the quiz",
   "backToOverview": "Back to expedition details",
   "activity": {
-    "introduction": "Alberta's landscape holds clues about ancient life, powerful ice, and oil. Explore the oil barrel and answer three questions to add each discovery to your journal.",
+    "introduction": "Alberta's landscape holds clues about ancient life, powerful ice, and oil. Explore the oil barrel and answer all three questions correctly to complete one quiz entry in your journal.",
     "media": {
       "heading": "Watch and explore",
       "description": "Watch a video about Alberta's natural landscapes and explore a textured oil barrel in 3D.",
@@ -22,7 +22,7 @@
     },
     "complete": {
       "title": "Quiz complete!",
-      "description": "Your oil barrel discovery, three geology discoveries, and quiz completion are recorded in your expedition journal.",
+      "description": "Your oil barrel discovery and completed quiz are recorded in your expedition journal.",
       "viewJournal": "View journal entry",
       "retry": "Take the quiz again"
     },
@@ -79,26 +79,8 @@
         "id": "geology-quiz-completed",
         "section": "Quiz",
         "title": "Geology quiz completed",
-        "summary": "You completed the geology quiz and recorded your answers in your expedition journal.",
+        "summary": "This quiz explores Alberta's badlands, glacial boulders, and oil sands.",
         "imageAlt": "A turquoise lake surrounded by evergreen trees and Rocky Mountain peaks beneath a blue sky."
-      },
-      {
-        "id": "geology-quiz-badlands-question-answered",
-        "section": "Quiz",
-        "title": "Badlands and dinosaur bones",
-        "summary": "The Red Deer River valley near Drumheller has badlands where a dinosaur skull was found in 1884. It was later named Albertosaurus."
-      },
-      {
-        "id": "geology-quiz-glacial-boulder-question-answered",
-        "section": "Quiz",
-        "title": "A boulder carried by ice",
-        "summary": "Glacial ice carried Big Rock out of the Rocky Mountains to its resting place near Okotoks."
-      },
-      {
-        "id": "geology-quiz-oil-sands-question-answered",
-        "section": "Quiz",
-        "title": "Oil sands in the north",
-        "summary": "Alberta's oil sands are found in northern Alberta, including the Athabasca, Cold Lake, and Peace River areas."
       }
     ]
   }

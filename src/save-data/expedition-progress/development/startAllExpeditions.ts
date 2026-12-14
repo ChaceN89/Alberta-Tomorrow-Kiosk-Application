@@ -30,8 +30,10 @@ export function startAllExpeditions(
 
     next[module.id] = {
       startedAt: timestamp,
+      unlockedCheckpoints: {},
       checkpoints: {},
       journalDiscoveries: {},
+      journalEntrySteps: {},
     }
     hasChanges = true
   }

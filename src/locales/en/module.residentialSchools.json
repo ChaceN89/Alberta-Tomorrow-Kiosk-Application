@@ -65,48 +65,51 @@
       {
         "id": "residential-schools-st-marys-blood-poi-selected",
         "title": "St. Mary's Residential School (Blood)",
-        "summary": "The school operated from 1898 to 1988 on the Blood (Kainai Nation) reserve southwest of Lethbridge.",
-        "imageAlt": "Illustrative southern Alberta foothills landscape; not a historical photograph of the school."
-      },
-      {
-        "id": "residential-schools-st-marys-blood-photo-viewed",
-        "title": "Photograph viewed: St. Mary's",
-        "summary": "You opened the supplied black-and-white photo in the image viewer. Its date, location, and connection to the school have not been verified.",
-        "imageAlt": "Black-and-white photo showing children and adults standing together outdoors."
-      },
-      {
-        "id": "residential-schools-st-marys-blood-audio-finished",
-        "title": "Instrumental track finished: St. Mary's",
-        "summary": "You finished the instrumental track from the St. Mary's map information panel."
+        "summary": "The school operated from 1898 to 1988 on the Blood (Kainai Nation) reserve southwest of Lethbridge. Explore its photo and audio to complete this entry.",
+        "imageAlt": "Illustrative southern Alberta foothills landscape; not a historical photograph of the school.",
+        "steps": [
+          {
+            "id": "residential-schools-st-marys-blood-photo-viewed",
+            "title": "St. Mary's photograph",
+            "summary": "Open the supplied black-and-white photo. Its date, location, and connection to the school have not been verified."
+          },
+          {
+            "id": "residential-schools-st-marys-blood-audio-finished",
+            "title": "St. Mary's audio",
+            "summary": "Listen to the instrumental track from the map information panel to the end."
+          }
+        ]
       },
       {
         "id": "residential-schools-st-albert-youville-poi-selected",
         "title": "St. Albert Residential School (Youville)",
-        "summary": "The school operated from 1873 to 1948 in St. Albert, northwest of Edmonton, within Treaty 6 territory.",
-        "imageAlt": "Illustrative river valley landscape near St. Albert; not a historical photograph of the school."
-      },
-      {
-        "id": "residential-schools-st-albert-youville-video-finished",
-        "title": "Video finished: St. Albert",
-        "summary": "You finished the YouTube video opened from the St. Albert map information panel."
-      },
-      {
-        "id": "residential-schools-st-albert-youville-message-opened",
-        "title": "Sample message opened: St. Albert",
-        "summary": "You opened a fictional sample message in the message viewer. It is not a historical record or a survivor's testimony.",
-        "imageAlt": "Black-and-white photo of a large brick building with people gathered outside. The photo's date, location, and connection to this school have not been verified."
+        "summary": "The school operated from 1873 to 1948 in St. Albert, northwest of Edmonton, within Treaty 6 territory. Explore its video and sample message to complete this entry.",
+        "imageAlt": "Illustrative river valley landscape near St. Albert; not a historical photograph of the school.",
+        "steps": [
+          {
+            "id": "residential-schools-st-albert-youville-video-finished",
+            "title": "St. Albert video",
+            "summary": "Watch the YouTube video from the map information panel to the end."
+          },
+          {
+            "id": "residential-schools-st-albert-youville-message-opened",
+            "title": "St. Albert sample message",
+            "summary": "Open the fictional sample message. It is not a historical record or a survivor's testimony."
+          }
+        ]
       },
       {
         "id": "residential-schools-lesser-slave-lake-poi-selected",
         "title": "Lesser Slave Lake Residential School (St. Peter's)",
-        "summary": "The school operated from 1895 to 1932 in northern Alberta, northwest of Edmonton, under Anglican Church administration.",
-        "imageAlt": "Illustrative northern Alberta lakeshore landscape; not a historical photograph of the school."
-      },
-      {
-        "id": "residential-schools-lesser-slave-lake-audio-finished",
-        "title": "Ambient track finished: Lesser Slave Lake",
-        "summary": "You finished the ambient instrumental from the Lesser Slave Lake map information panel.",
-        "imageAlt": "Generated cover art showing a quiet northern Alberta lakeshore at first light."
+        "summary": "The school operated from 1895 to 1932 in northern Alberta, northwest of Edmonton, under Anglican Church administration. Listen to its audio to complete this entry.",
+        "imageAlt": "Illustrative northern Alberta lakeshore landscape; not a historical photograph of the school.",
+        "steps": [
+          {
+            "id": "residential-schools-lesser-slave-lake-audio-finished",
+            "title": "Lesser Slave Lake audio",
+            "summary": "Listen to the ambient instrumental from the map information panel to the end."
+          }
+        ]
       }
     ]
   }

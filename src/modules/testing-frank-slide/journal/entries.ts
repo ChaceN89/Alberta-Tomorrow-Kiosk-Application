@@ -17,11 +17,7 @@ import {
   frankSlideCheckpoints,
   frankSlideCrowsnestPassPoiOpenedCheckpoint,
   frankSlideLundbreckFallsPoiOpenedCheckpoint,
-  frankSlideDateQuizCheckpoint,
-  frankSlideEventQuizCheckpoint,
-  frankSlideLocationQuizCheckpoint,
   frankSlideMountainPhotoViewedCheckpoint,
-  frankSlideMountainQuizCheckpoint,
   frankSlidePoiSelectedCheckpoint,
   frankSlideQuizCompletedCheckpoint,
   frankSlideStreetPhotoViewedCheckpoint,
@@ -35,32 +31,41 @@ import {
   lundbreckFalls,
   turtleMountainRockslide,
 } from '../data/images'
+import { frankSlideQuizQuestions } from '../data/quiz'
 
 export const frankSlideJournalEntries = {
+  // Completes when the learner opens Crowsnest Pass information from the map.
   [frankSlideCrowsnestPassPoiOpenedCheckpoint]: {
     media: [crowsnestPass],
   },
+  // Completes when the Lundbreck Falls map information is opened.
   [frankSlideLundbreckFallsPoiOpenedCheckpoint]: {
     media: [lundbreckFalls],
   },
+  // Completes when Frank Slide is selected; both archive photos attach to this entry.
   [frankSlidePoiSelectedCheckpoint]: {
     media: [frankSlideMountainArchive, frankSlideStreetArchive],
   },
+  // Completes when the Turtle Mountain map information is opened.
   [frankSlideTurtleMountainPoiOpenedCheckpoint]: { media: [] },
+  // Completes when the rockslide photo interaction is selected in Turtle Mountain information.
   [frankSlideTurtleMountainRockslidePhotoViewedCheckpoint]: {
     media: [turtleMountainRockslide],
   },
+  // Completes when the mountain archive photo is selected.
   [frankSlideMountainPhotoViewedCheckpoint]: {
     media: [frankSlideMountainArchive],
   },
+  // Completes when the street archive photo is selected.
   [frankSlideStreetPhotoViewedCheckpoint]: {
     media: [frankSlideStreetArchive],
   },
-  [frankSlideEventQuizCheckpoint]: { media: [] },
-  [frankSlideMountainQuizCheckpoint]: { media: [] },
-  [frankSlideDateQuizCheckpoint]: { media: [] },
-  [frankSlideLocationQuizCheckpoint]: { media: [] },
-  [frankSlideQuizCompletedCheckpoint]: { media: [] },
+  // Unlocks when the quiz starts and completes only after a perfect score.
+  [frankSlideQuizCompletedCheckpoint]: {
+    media: [],
+    requiredSteps: frankSlideQuizQuestions.map(({ id }) => id),
+    stepProgressType: 'quiz',
+  },
 } satisfies Record<
   (typeof frankSlideCheckpoints)[number],
   JournalEntryDefinition

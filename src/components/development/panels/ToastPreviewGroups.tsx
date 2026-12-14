@@ -1,7 +1,7 @@
 /**
   File: ToastPreviewGroups.tsx | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Oct 29, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Preview status and notification toasts using their normal default durations.
@@ -18,6 +18,7 @@ import {
   NOTIFICATION_TOASTER_ID,
   STATUS_TOASTER_ID,
 } from '@/components/toasts/toasterIds'
+import { FoxesModuleIcon } from '@/components/icons/module-icons/FoxesModuleIcon'
 import { JournalToast } from '@/journal/journal-ui/JournalToast'
 import type { ExpeditionProgress } from '@/save-data/expedition-progress'
 
@@ -94,6 +95,7 @@ export function ToastPreviewGroups({ openJournal }: ToastPreviewGroupsProps) {
                 <JournalToast
                   message={tJournal('toastUpdated')}
                   title={t('toastSampleExpedition')}
+                  moduleIcon={FoxesModuleIcon}
                   progress={SAMPLE_EXPEDITION_PROGRESS}
                   onViewJournal={openJournal}
                 />,

@@ -4,24 +4,26 @@
   Date Updated: Dec 14, 2026
 
   Description:
-  - Persist an explicitly configured optional journal discovery.
+  - Persist a journal discovery and complete entries whose required finds are all recorded.
 
   Usage:
-  - Called when a learner hovers or selects a hotspot with a journalDiscoveryId.
+  - Called when an image hotspot or flashlight-search area is discovered.
 
   Notes:
-  - Discoveries remain separate from the module's required checkpoint list.
+  - Only discoveries listed as required by a journal entry complete its checkpoint.
  */
 import { visibleModules } from '@/modules/registry'
 import { getJournalDiscoveries } from '@/modules/utils/getJournalDiscoveries'
 import type { ExpeditionProgressData } from '../types'
-import type { CommitProgress } from './types'
+import type { CommitProgress, NotifyProgressChange } from './types'
+import { completeUnlockedJournalCheckpoints } from './completeUnlockedJournalCheckpoints'
 
 export function recordJournalDiscovery(
   moduleId: string,
   discoveryId: string,
   current: ExpeditionProgressData,
   commitProgress: CommitProgress,
+  notifyChange: NotifyProgressChange,
 ): void {
   const module = visibleModules.find((entry) => entry.id === moduleId)
 
@@ -47,15 +49,25 @@ export function recordJournalDiscovery(
   if (record?.journalDiscoveries[discoveryId]) return
 
   const now = new Date().toISOString()
-  commitProgress({
+  const journalDiscoveries = {
+    ...record?.journalDiscoveries,
+    [discoveryId]: now,
+  }
+  const candidate = {
     ...current,
     [moduleId]: {
       startedAt: record?.startedAt ?? now,
+      unlockedCheckpoints: record?.unlockedCheckpoints ?? {},
       checkpoints: record?.checkpoints ?? {},
-      journalDiscoveries: {
-        ...record?.journalDiscoveries,
-        [discoveryId]: now,
-      },
+      journalDiscoveries,
+      journalEntrySteps: record?.journalEntrySteps ?? {},
     },
-  })
+  }
+  const { progress: next, newlyCompletedCheckpointIds } =
+    completeUnlockedJournalCheckpoints(module, current, candidate, now)
+  commitProgress(next)
+
+  if (newlyCompletedCheckpointIds.length > 0) {
+    notifyChange(module, 'updated', next)
+  }
 }

@@ -20,6 +20,7 @@ import { getModuleOverviewPath } from '@/modules/routes'
 import type { ModuleActivityProps } from '@/modules/types'
 import { HabitatQuiz } from './components/HabitatQuiz'
 import { ListenSection } from './components/ListenSection'
+import { FoxDenFlashlightFinder } from './components/FoxDenFlashlightFinder'
 import { ViewerExamples } from './components/ViewerExamples'
 
 type View = 'activity' | 'quiz'
@@ -28,7 +29,11 @@ export default function FoxesOfAlberta({
   moduleId,
   completedCheckpoints,
   completeCheckpoint,
+  unlockCheckpoint,
   recordJournalDiscovery,
+  isJournalDiscoveryComplete,
+  recordJournalEntryStep,
+  isJournalEntryStepComplete,
 }: ModuleActivityProps) {
   const { t } = useTranslation('wildlifeFinder')
   const [view, setView] = useState<View>('activity')
@@ -48,11 +53,18 @@ export default function FoxesOfAlberta({
           <ListenSection
             completedCheckpoints={completedCheckpoints}
             completeCheckpoint={completeCheckpoint}
+            recordJournalEntryStep={recordJournalEntryStep}
+            isJournalEntryStepComplete={isJournalEntryStepComplete}
           />
           <ViewerExamples
             completedCheckpoints={completedCheckpoints}
             completeCheckpoint={completeCheckpoint}
             recordJournalDiscovery={recordJournalDiscovery}
+          />
+          <FoxDenFlashlightFinder
+            unlockCheckpoint={unlockCheckpoint}
+            recordJournalDiscovery={recordJournalDiscovery}
+            isJournalDiscoveryComplete={isJournalDiscoveryComplete}
           />
           <div className="panel space-y-4">
             <h2>{t('quiz.heading')}</h2>
@@ -65,7 +77,9 @@ export default function FoxesOfAlberta({
       ) : (
         <HabitatQuiz
           completedCheckpoints={completedCheckpoints}
-          completeCheckpoint={completeCheckpoint}
+          unlockCheckpoint={unlockCheckpoint}
+          recordJournalEntryStep={recordJournalEntryStep}
+          isJournalEntryStepComplete={isJournalEntryStepComplete}
           onBackToActivity={showActivity}
         />
       )}

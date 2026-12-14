@@ -14,12 +14,10 @@
  */
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MapInfoPanelExample } from './MapInfoPanelExample'
 import { MediaHotspotEditor } from './MediaHotspotEditor'
-import { MediaPlayerExamples } from './MediaPlayerExamples'
-import { MediaViewerExamples } from './MediaViewerExamples'
+import { ModuleToolExamples } from './ModuleToolExamples'
 
-type DeveloperSection = 'examples' | 'media-viewer' | 'media-player'
+type DeveloperSection = 'examples' | 'media-viewer'
 
 export function DeveloperPage() {
   const { t } = useTranslation('development')
@@ -31,7 +29,6 @@ export function DeveloperPage() {
     label: string
   }[] = [
     { id: 'media-viewer', label: t('mediaHotspotEditor') },
-    { id: 'media-player', label: t('mediaPlayerExamples') },
     { id: 'examples', label: t('examplesSection') },
   ]
 
@@ -100,14 +97,8 @@ export function DeveloperPage() {
         tabIndex={0}
         className="space-y-8 outline-none focus-visible:outline-2 focus-visible:outline-focus"
       >
-        {activeSection === 'examples' && (
-          <>
-            <MediaViewerExamples />
-            <MapInfoPanelExample />
-          </>
-        )}
+        {activeSection === 'examples' && <ModuleToolExamples />}
         {activeSection === 'media-viewer' && <MediaHotspotEditor />}
-        {activeSection === 'media-player' && <MediaPlayerExamples />}
       </section>
     </div>
   )

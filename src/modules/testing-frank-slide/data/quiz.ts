@@ -1,7 +1,7 @@
 /**
   File: quiz.ts | Author: Chace Nielson
   Date Created: Nov 6, 2026
-  Date Updated: Nov 8, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Define Frank Slide quiz question ids and correct options.
@@ -10,31 +10,25 @@
   - ActivityPage combines these definitions with localized question content.
 
   Notes:
-  - Question ids also identify their journal checkpoints.
+  - Question ids identify their localized content, not journal checkpoints.
  */
 import type { QuizQuestionDefinition } from '@/module-tools/quiz-system/types'
-import {
-  frankSlideDateQuizCheckpoint,
-  frankSlideEventQuizCheckpoint,
-  frankSlideLocationQuizCheckpoint,
-  frankSlideMountainQuizCheckpoint,
-} from '../journal/checkpoints'
 
 export const frankSlideQuizQuestions = [
   {
-    id: frankSlideEventQuizCheckpoint,
+    id: 'frank-slide-quiz-event',
     correctOptionId: 'turtle-mountain-rock-avalanche',
   },
   {
-    id: frankSlideMountainQuizCheckpoint,
+    id: 'frank-slide-quiz-mountain',
     correctOptionId: 'turtle-mountain',
   },
   {
-    id: frankSlideDateQuizCheckpoint,
+    id: 'frank-slide-quiz-date',
     correctOptionId: 'april-29-1903',
   },
   {
-    id: frankSlideLocationQuizCheckpoint,
+    id: 'frank-slide-quiz-location',
     correctOptionId: 'crowsnest-pass',
   },
 ] as const satisfies readonly QuizQuestionDefinition[]

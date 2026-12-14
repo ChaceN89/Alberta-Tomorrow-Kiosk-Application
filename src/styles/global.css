@@ -39,6 +39,16 @@
   --breakpoint-2xl: 96rem;
 }
 
+.media-tool-dialog--tall {
+  height: min(calc(100dvh - 2rem), 80rem);
+}
+
+@media (max-width: 40rem) {
+  .media-tool-dialog--tall {
+    height: calc(100dvh - 1rem);
+  }
+}
+
 /*
   Layer order, lowest to highest: page content and module titles < map attribution
   < map info panel < journal < media viewer < media player < status toasts

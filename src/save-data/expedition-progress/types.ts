@@ -4,7 +4,7 @@
   Date Updated: Dec 14, 2026
 
   Description:
-  - Define saved checkpoints, optional journal discoveries, and derived status.
+  - Define checkpoint, journal discovery, entry-step, and expedition status data.
 
   Usage:
   - Save-data providers and consumers share these domain types.
@@ -15,8 +15,10 @@
 // Persisted progress for one module's expedition.
 export type ExpeditionRecord = {
   startedAt: string // ISO 8601 timestamp when the expedition record was first created.
+  unlockedCheckpoints: Record<string, string> // Checkpoint IDs made visible before completion.
   checkpoints: Record<string, string> // Checkpoint IDs mapped to the ISO 8601 timestamp when each was completed.
   journalDiscoveries: Record<string, string> // Optional journal discoveries mapped to their completion timestamps.
+  journalEntrySteps: Record<string, string> // Required journal-entry steps mapped to their completion timestamps.
 }
 
 // Saved expedition records indexed by module ID.

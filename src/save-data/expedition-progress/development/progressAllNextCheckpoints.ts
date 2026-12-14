@@ -33,10 +33,18 @@ export function progressAllNextCheckpoints(
 
     if (!checkpointId) continue
 
+    const journalEntrySteps = { ...record?.journalEntrySteps }
+    for (const stepId of module.journalEntries[checkpointId]?.requiredSteps ??
+      []) {
+      journalEntrySteps[stepId] = timestamp
+    }
+
     next[module.id] = {
       startedAt: record?.startedAt ?? timestamp,
+      unlockedCheckpoints: record?.unlockedCheckpoints ?? {},
       checkpoints: { ...record?.checkpoints, [checkpointId]: timestamp },
       journalDiscoveries: record?.journalDiscoveries ?? {},
+      journalEntrySteps,
     }
     progressed += 1
   }

@@ -10,12 +10,19 @@
   - Imported by the journal entry list and its row components.
 
   Notes:
-  - Entries map to checkpoints; discoveries are optional saved media details.
+  - Entries map to checkpoints; required discoveries can gate their completion.
  */
 import type {
   JournalDiscoveryDefinition,
+  JournalEntryDefinition,
   MediaAssetDefinition,
 } from '@/modules/types'
+
+export type JournalEntryStep = {
+  id: string
+  title: string
+  summary: string
+}
 
 export type JournalEntry = {
   id: string
@@ -25,4 +32,9 @@ export type JournalEntry = {
   imageAlt?: string
   media: readonly MediaAssetDefinition[]
   discoveries: readonly JournalDiscoveryDefinition[]
+  requiredDiscoveries: readonly string[]
+  requiredSteps: readonly string[]
+  stepProgressType?: JournalEntryDefinition['stepProgressType']
+  steps: readonly JournalEntryStep[]
+  tool?: JournalEntryDefinition['tool']
 }

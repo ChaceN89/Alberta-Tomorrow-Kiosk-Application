@@ -22,7 +22,9 @@ type JournalEntryGroupsProps = {
   module: LearningModule
   entries: readonly JournalEntry[]
   isCheckpointComplete: (moduleId: string, checkpointId: string) => boolean
+  isCheckpointUnlocked: (moduleId: string, checkpointId: string) => boolean
   isJournalDiscoveryComplete: (moduleId: string, discoveryId: string) => boolean
+  isJournalEntryStepComplete: (moduleId: string, stepId: string) => boolean
 }
 
 // Render each entry as recorded or locked, grouped by its optional section.
@@ -30,7 +32,9 @@ export function JournalEntryGroups({
   module,
   entries,
   isCheckpointComplete,
+  isCheckpointUnlocked,
   isJournalDiscoveryComplete,
+  isJournalEntryStepComplete,
 }: JournalEntryGroupsProps) {
   // The notebook heading and locked/recorded labels are shared journal copy.
   const { t } = useTranslation('journal')
@@ -58,13 +62,18 @@ export function JournalEntryGroups({
           const items = (
             <ol className="space-y-3">
               {group.entries.map((entry) => {
-                return isCheckpointComplete(module.id, entry.id) ? (
+                const isComplete = isCheckpointComplete(module.id, entry.id)
+                const isUnlocked = isCheckpointUnlocked(module.id, entry.id)
+
+                return isComplete || isUnlocked ? (
                   <RecordedJournalEntry
                     key={entry.id}
                     entry={entry}
                     module={module}
                     isInSection={group.section !== null}
+                    isComplete={isComplete}
                     isJournalDiscoveryComplete={isJournalDiscoveryComplete}
+                    isJournalEntryStepComplete={isJournalEntryStepComplete}
                   />
                 ) : (
                   <LockedJournalEntry

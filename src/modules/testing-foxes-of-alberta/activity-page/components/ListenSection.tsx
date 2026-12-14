@@ -4,28 +4,37 @@
   Date Updated: Dec 14, 2026
 
   Description:
-  - Show the wildlife expedition's listening clips with play buttons and checkpoint status.
-  - Track start and finish callbacks record the clip's configured journal checkpoints.
+  - Show the wildlife expedition's listening clips and their required journal steps.
+  - Playback callbacks record the configured start and finish steps.
 
   Usage:
   - Rendered in the wildlife module activity page.
 
   Notes:
-  - Checkpoints are recorded by callbacks the player keeps, even after leaving this page.
+  - The video still uses its own standalone completion checkpoint.
  */
 import { useTranslation } from 'react-i18next'
 import { TrackPlayButton } from '@/module-tools/media-player/components/TrackPlayButton'
-import type { ModuleCheckpointProps } from '@/modules/types'
+import type {
+  ModuleActivityProps,
+  ModuleCheckpointProps,
+} from '@/modules/types'
 import { getPreloadedFoxAudioSource } from '@/modules/testing-foxes-of-alberta/loading/audioCache'
 import { foxesVideoFinishedCheckpoint } from '@/modules/testing-foxes-of-alberta/journal/checkpoints'
 import { foxesOfAlbertaTracks } from '@/modules/testing-foxes-of-alberta/data/audio'
 import { foxesOfAlbertaVideo } from '@/modules/testing-foxes-of-alberta/data/videos'
 
-type ListenSectionProps = ModuleCheckpointProps
+type ListenSectionProps = ModuleCheckpointProps &
+  Pick<
+    ModuleActivityProps,
+    'recordJournalEntryStep' | 'isJournalEntryStepComplete'
+  >
 
 export function ListenSection({
   completedCheckpoints,
   completeCheckpoint,
+  recordJournalEntryStep,
+  isJournalEntryStepComplete,
 }: ListenSectionProps) {
   const { t } = useTranslation('wildlifeFinder')
 
@@ -36,11 +45,11 @@ export function ListenSection({
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {foxesOfAlbertaTracks.map((track) => {
           const steps = [
-            ...('startCheckpoint' in track
-              ? ([['started', track.startCheckpoint]] as const)
+            ...('startStepId' in track
+              ? ([['started', track.startStepId]] as const)
               : []),
-            ...('endCheckpoint' in track
-              ? ([['finished', track.endCheckpoint]] as const)
+            ...('endStepId' in track
+              ? ([['finished', track.endStepId]] as const)
               : []),
           ]
 
@@ -58,8 +67,8 @@ export function ListenSection({
                 </p>
               </div>
               <ul className="space-y-1 text-sm">
-                {steps.map(([step, checkpointId]) => {
-                  const isDone = completedCheckpoints.includes(checkpointId)
+                {steps.map(([step, stepId]) => {
+                  const isDone = isJournalEntryStepComplete(stepId)
 
                   return (
                     <li
@@ -88,13 +97,13 @@ export function ListenSection({
                     subtitle: t('title'),
                   }}
                   onStart={
-                    'startCheckpoint' in track
-                      ? () => completeCheckpoint(track.startCheckpoint)
+                    'startStepId' in track
+                      ? () => recordJournalEntryStep(track.startStepId)
                       : undefined
                   }
                   onEnd={
-                    'endCheckpoint' in track
-                      ? () => completeCheckpoint(track.endCheckpoint)
+                    'endStepId' in track
+                      ? () => recordJournalEntryStep(track.endStepId)
                       : undefined
                   }
                 />

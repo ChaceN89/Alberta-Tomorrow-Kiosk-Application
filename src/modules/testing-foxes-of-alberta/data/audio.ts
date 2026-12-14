@@ -4,14 +4,14 @@
   Date Updated: Dec 14, 2026
 
   Description:
-  - Audio files, cover art, and checkpoint ids for the wildlife expedition's listening clips.
+  - Audio files, cover art, and journal-step ids for the wildlife listening clips.
   - Titles and descriptions live in module.wildlifeFinder.json under listen.tracks.
 
   Usage:
   - Activity and journal components hand these tracks to the shared audio player.
 
   Notes:
-  - The test song records start and finish, the narration records finish, and the red fox sound records start.
+  - Four listening steps contribute to one main journal checkpoint.
  */
 import type { TrackMediaAssetDefinition } from '@/modules/types'
 import { narrationCoverImage, redFoxCoverImage, songCoverImage } from './images'
@@ -19,11 +19,11 @@ import narrationSrc from '../assets/audio-narration.m4a'
 import redFoxSrc from '../assets/audio-red-fox.mp3'
 import songSrc from '../assets/audio-song.mp3'
 import {
-  foxNarrationFinishedCheckpoint,
-  foxRedFoxSoundStartedCheckpoint,
-  foxSongFinishedCheckpoint,
-  foxSongStartedCheckpoint,
-} from '../journal/checkpoints'
+  foxNarrationFinishedStep,
+  foxRedFoxSoundStartedStep,
+  foxSongFinishedStep,
+  foxSongStartedStep,
+} from '../journal/steps'
 
 // Test song; the journal records when listening starts and finishes.
 export const foxSongAsset = {
@@ -79,22 +79,22 @@ export const redFoxSoundAsset = {
   },
 } satisfies TrackMediaAssetDefinition
 
-// Tracks shown in the listening activity, paired with their completion checkpoints.
+// Tracks shown in the listening activity, paired with their journal steps.
 export const foxesOfAlbertaTracks = [
   {
     key: 'song',
     asset: foxSongAsset,
-    startCheckpoint: foxSongStartedCheckpoint,
-    endCheckpoint: foxSongFinishedCheckpoint,
+    startStepId: foxSongStartedStep,
+    endStepId: foxSongFinishedStep,
   },
   {
     key: 'narration',
     asset: foxNarrationAsset,
-    endCheckpoint: foxNarrationFinishedCheckpoint,
+    endStepId: foxNarrationFinishedStep,
   },
   {
     key: 'redFoxSound',
     asset: redFoxSoundAsset,
-    startCheckpoint: foxRedFoxSoundStartedCheckpoint,
+    startStepId: foxRedFoxSoundStartedStep,
   },
 ] as const

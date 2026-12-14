@@ -104,6 +104,18 @@
   "viewerImageAlt": "A fox family resting together.",
   "viewerModelTitle": "Oil barrel",
   "viewerModelDescription": "A sample 3D model from the geology activity.",
+  "flashlightFinderExample": "Flashlight image finder",
+  "flashlightFinderExampleDescription": "Search an image with a moving beam and select each area you find.",
+  "flashlightFinderExampleProgressNote": "This example does not save journal or expedition progress.",
+  "flashlightFinderTitle": "Search the fox-den illustration",
+  "flashlightFinderInstructions": "Move your pointer or finger across the image, or use the arrow keys. Select an area when it appears in the light.",
+  "flashlightFinderTargets": {
+    "den": "Den",
+    "foodChamber": "Food chamber",
+    "entrance1": "Entrance 1",
+    "entrance2": "Entrance 2",
+    "otherArea": "Search area"
+  },
   "hotspotEditor": {
     "title": "Media hotspot setup",
     "description": "Select an image, message, or 3D model sample and place temporary hotspots using that media type's coordinate system.",

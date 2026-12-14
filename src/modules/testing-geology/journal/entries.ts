@@ -14,29 +14,29 @@
  */
 import type { JournalEntryDefinition } from '@/modules/types'
 import {
-  badlandsQuizQuestionCheckpoint,
   geologyCheckpoints,
   geologyNaturalLandscapesVideoStartedCheckpoint,
   geologyOilBarrelModelViewedCheckpoint,
   geologyQuizCompletedCheckpoint,
-  glacialBoulderQuizQuestionCheckpoint,
-  oilSandsQuizQuestionCheckpoint,
 } from './checkpoints'
 import { geologyVideos } from '../data/videos'
 import { oilBarrelModelAsset } from '../data/models'
 import { geologyLandscapeJournalImage } from '../data/images'
+import { geologyQuizQuestions } from '../data/quiz'
 
 export const geologyJournalEntries = {
+  // Completes when the learner opens the oil-barrel model.
   [geologyOilBarrelModelViewedCheckpoint]: {
     media: [oilBarrelModelAsset],
   },
+  // Completes when the natural-landscapes video begins; its journal image is included here.
   [geologyNaturalLandscapesVideoStartedCheckpoint]: {
     media: [geologyVideos[0], geologyLandscapeJournalImage],
   },
+  // Unlocks when the quiz starts and completes only after a perfect score.
   [geologyQuizCompletedCheckpoint]: {
     media: [geologyLandscapeJournalImage],
+    requiredSteps: geologyQuizQuestions.map(({ id }) => id),
+    stepProgressType: 'quiz',
   },
-  [badlandsQuizQuestionCheckpoint]: { media: [] },
-  [glacialBoulderQuizQuestionCheckpoint]: { media: [] },
-  [oilSandsQuizQuestionCheckpoint]: { media: [] },
 } satisfies Record<(typeof geologyCheckpoints)[number], JournalEntryDefinition>

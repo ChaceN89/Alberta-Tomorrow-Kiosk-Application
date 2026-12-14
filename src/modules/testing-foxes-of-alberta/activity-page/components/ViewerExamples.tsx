@@ -96,7 +96,7 @@ export function ViewerExamples({
                   message: t(foxFieldList.content.message),
                   images:
                     foxFieldList.content.images?.map((image) => ({
-                      src: image.src,
+                      ...image,
                       alt: t(image.alt),
                     })) ?? [],
                 },

@@ -1,7 +1,7 @@
 /**
   File: quiz.ts | Author: Chace Nielson
   Date Created: Oct 28, 2026
-  Date Updated: Oct 28, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Stable question and correct-option ids for wildlife quiz questions.
@@ -10,26 +10,27 @@
   - HabitatQuiz combines these definitions with localized question content.
 
   Notes:
-  - Question ids also identify their localized content and journal checkpoints.
+  - Question ids identify their localized content, not journal checkpoints.
  */
 import type { QuizQuestionDefinition } from '@/module-tools/quiz-system/types'
-import {
-  redFoxDietQuizQuestionCheckpoint,
-  redFoxSoundQuizQuestionCheckpoint,
-  swiftFoxHabitatQuizQuestionCheckpoint,
-} from '../journal/checkpoints'
+
+export const foxesQuizQuestionIds = {
+  swiftFoxHabitat: 'foxes-quiz-swift-fox-habitat-answered',
+  redFoxDiet: 'foxes-quiz-red-fox-diet-answered',
+  redFoxSound: 'foxes-quiz-red-fox-sound-answered',
+} as const
 
 export const foxesOfAlbertaQuizQuestions = [
   {
-    id: swiftFoxHabitatQuizQuestionCheckpoint,
+    id: foxesQuizQuestionIds.swiftFoxHabitat,
     correctOptionId: 'shortgrass-prairie',
   },
   {
-    id: redFoxDietQuizQuestionCheckpoint,
+    id: foxesQuizQuestionIds.redFoxDiet,
     correctOptionId: 'small-animals-and-plants',
   },
   {
-    id: redFoxSoundQuizQuestionCheckpoint,
+    id: foxesQuizQuestionIds.redFoxSound,
     correctOptionId: 'red-fox',
   },
 ] as const satisfies readonly QuizQuestionDefinition[]

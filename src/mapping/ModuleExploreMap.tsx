@@ -1,7 +1,7 @@
 /**
   File: ModuleExploreMap.tsx | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Show the Alberta map with information for the selected module.
@@ -34,6 +34,8 @@ export function ModuleExploreMap({ module }: ModuleExploreMapProps) {
   const {
     startExpedition,
     completeCheckpoint,
+    unlockCheckpoint,
+    recordJournalEntryStep,
     getCompletedCheckpoints,
     getExpeditionProgress,
   } = useExpeditionProgress()
@@ -75,11 +77,27 @@ export function ModuleExploreMap({ module }: ModuleExploreMapProps) {
                 (checkpointId) => completedCheckpoints.includes(checkpointId),
               ),
             onActivate: selectedCheckpointId
-              ? () => completeCheckpoint(module.id, selectedCheckpointId)
+              ? () => {
+                  const requiresSteps =
+                    (module.journalEntries[selectedCheckpointId]?.requiredSteps
+                      ?.length ?? 0) > 0
+
+                  if (requiresSteps) {
+                    unlockCheckpoint(module.id, selectedCheckpointId)
+                  } else {
+                    completeCheckpoint(module.id, selectedCheckpointId)
+                  }
+                }
               : undefined,
             info: (
               <PoiContent
                 onInteraction={(interactionId) => {
+                  const stepId = poi.infoJournalSteps?.[interactionId]
+                  if (stepId) {
+                    recordJournalEntryStep(module.id, stepId)
+                    return
+                  }
+
                   const checkpointId = poi.infoCheckpoints?.[interactionId]
                   if (!checkpointId) {
                     throw new Error(
@@ -97,8 +115,11 @@ export function ModuleExploreMap({ module }: ModuleExploreMapProps) {
       moduleMap,
       module.id,
       module.translationNamespace,
+      module.journalEntries,
       completedCheckpoints,
       completeCheckpoint,
+      unlockCheckpoint,
+      recordJournalEntryStep,
       i18n,
       language,
     ],

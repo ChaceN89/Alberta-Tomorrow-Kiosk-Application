@@ -101,9 +101,6 @@ export function MessageViewerBody({
         ref={bodyRef}
         className="media-viewer-note__body space-y-5 px-10 pt-10 pb-16 md:px-14 md:pt-14 md:pb-24"
       >
-        {content.subtitle && (
-          <p className="text-lg font-semibold text-pine">{content.subtitle}</p>
-        )}
         {blocks.map((block) => (
           <p
             key={block.id}
@@ -121,6 +118,7 @@ export function MessageViewerBody({
                 alt={image.alt}
                 draggable={false}
                 className="media-viewer-note__doodle"
+                data-invert-in-dark={image.invertInDarkMode || undefined}
               />
             ))}
           </div>

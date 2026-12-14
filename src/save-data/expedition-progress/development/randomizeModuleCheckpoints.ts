@@ -57,12 +57,25 @@ export function randomizeModuleCheckpoints(
     }
   }
 
+  const journalEntrySteps = { ...record?.journalEntrySteps }
+  for (const [checkpointId, entry] of Object.entries(module.journalEntries)) {
+    for (const stepId of entry.requiredSteps ?? []) {
+      if (checkpoints[checkpointId]) {
+        journalEntrySteps[stepId] = timestamp
+      } else {
+        delete journalEntrySteps[stepId]
+      }
+    }
+  }
+
   const next = {
     ...current,
     [moduleId]: {
       startedAt: record?.startedAt ?? timestamp,
+      unlockedCheckpoints: record?.unlockedCheckpoints ?? {},
       checkpoints,
       journalDiscoveries: record?.journalDiscoveries ?? {},
+      journalEntrySteps,
     },
   }
   commitProgress(next)

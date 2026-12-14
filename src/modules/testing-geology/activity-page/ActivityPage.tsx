@@ -12,7 +12,6 @@
   Notes:
   - Question text lives in module.geology.json; ids and correct answers live in ./quiz.ts.
  */
-import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { useJournal } from '@/journal/context/useJournal'
@@ -35,20 +34,11 @@ import {
 type GeologyQuizCompleteProps = {
   moduleId: string
   restart: () => void
-  completeCheckpoint: ModuleActivityProps['completeCheckpoint']
 }
 
-function GeologyQuizComplete({
-  moduleId,
-  restart,
-  completeCheckpoint,
-}: GeologyQuizCompleteProps) {
+function GeologyQuizComplete({ moduleId, restart }: GeologyQuizCompleteProps) {
   const { t } = useTranslation('geology')
   const { openJournal } = useJournal()
-
-  useEffect(() => {
-    completeCheckpoint(geologyQuizCompletedCheckpoint)
-  }, [completeCheckpoint])
 
   return (
     <div className="panel space-y-4">
@@ -74,6 +64,9 @@ export default function Geology({
   moduleId,
   completedCheckpoints,
   completeCheckpoint,
+  unlockCheckpoint,
+  recordJournalEntryStep,
+  isJournalEntryStepComplete,
 }: ModuleActivityProps) {
   const { t, i18n } = useTranslation('geology')
   const { openModel } = useMediaViewer()
@@ -83,7 +76,6 @@ export default function Geology({
     description: t(oilBarrelModelAsset.content.description ?? ''),
   }
 
-  // Each question id doubles as its journal checkpoint id.
   const questions = buildQuizQuestions(
     geologyQuizQuestions,
     t('activity.questions', { returnObjects: true }),
@@ -175,14 +167,16 @@ export default function Geology({
       </section>
       <Quiz
         questions={questions}
-        completedQuestionIds={completedCheckpoints}
-        onQuestionCorrect={(question) => completeCheckpoint(question.id)}
+        isComplete={completedCheckpoints.includes(
+          geologyQuizCompletedCheckpoint,
+        )}
+        completedQuestionIds={geologyQuizQuestions
+          .filter(({ id }) => isJournalEntryStepComplete(id))
+          .map(({ id }) => id)}
+        onStart={() => unlockCheckpoint(geologyQuizCompletedCheckpoint)}
+        onQuestionCorrect={recordJournalEntryStep}
         renderComplete={({ restart }) => (
-          <GeologyQuizComplete
-            moduleId={moduleId}
-            restart={restart}
-            completeCheckpoint={completeCheckpoint}
-          />
+          <GeologyQuizComplete moduleId={moduleId} restart={restart} />
         )}
       />
       <Link to={getModuleOverviewPath(moduleId)} className="button-secondary">

@@ -31,8 +31,10 @@ export function startExpedition(
     ...current,
     [moduleId]: {
       startedAt: new Date().toISOString(),
+      unlockedCheckpoints: {},
       checkpoints: {},
       journalDiscoveries: {},
+      journalEntrySteps: {},
     },
   }
   commitProgress(next)

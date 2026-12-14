@@ -31,8 +31,12 @@ export function ExpeditionActivity({
   const {
     startExpedition,
     completeCheckpoint,
+    unlockCheckpoint,
     getCompletedCheckpoints,
     recordJournalDiscovery,
+    isJournalDiscoveryComplete,
+    recordJournalEntryStep,
+    isJournalEntryStepComplete,
   } = useExpeditionProgress()
 
   // create a callback to record checkpoint completion for the current module
@@ -41,9 +45,29 @@ export function ExpeditionActivity({
     [completeCheckpoint, module.id],
   )
 
+  const revealCheckpoint = useCallback(
+    (checkpointId: string) => unlockCheckpoint(module.id, checkpointId),
+    [module.id, unlockCheckpoint],
+  )
+
   const recordDiscovery = useCallback(
     (discoveryId: string) => recordJournalDiscovery(module.id, discoveryId),
     [module.id, recordJournalDiscovery],
+  )
+
+  const checkJournalDiscovery = useCallback(
+    (discoveryId: string) => isJournalDiscoveryComplete(module.id, discoveryId),
+    [isJournalDiscoveryComplete, module.id],
+  )
+
+  const recordEntryStep = useCallback(
+    (stepId: string) => recordJournalEntryStep(module.id, stepId),
+    [module.id, recordJournalEntryStep],
+  )
+
+  const checkEntryStep = useCallback(
+    (stepId: string) => isJournalEntryStepComplete(module.id, stepId),
+    [isJournalEntryStepComplete, module.id],
   )
 
   // start the expedition for the current module when the component mounts
@@ -60,7 +84,11 @@ export function ExpeditionActivity({
         moduleId={module.id}
         completedCheckpoints={getCompletedCheckpoints(module.id)}
         completeCheckpoint={recordCheckpoint}
+        unlockCheckpoint={revealCheckpoint}
         recordJournalDiscovery={recordDiscovery}
+        isJournalDiscoveryComplete={checkJournalDiscovery}
+        recordJournalEntryStep={recordEntryStep}
+        isJournalEntryStepComplete={checkEntryStep}
       />
     </Suspense>
   )

@@ -35,6 +35,7 @@ export function completeModule(
   const record = current[moduleId]
   const timestamp = new Date().toISOString()
   const checkpoints = { ...record?.checkpoints }
+  const journalEntrySteps = { ...record?.journalEntrySteps }
   let hasChanges = !record
 
   for (const checkpointId of module.checkpoints) {
@@ -44,14 +45,25 @@ export function completeModule(
     hasChanges = true
   }
 
+  for (const entry of Object.values(module.journalEntries)) {
+    for (const stepId of entry.requiredSteps ?? []) {
+      if (journalEntrySteps[stepId] !== undefined) continue
+
+      journalEntrySteps[stepId] = timestamp
+      hasChanges = true
+    }
+  }
+
   if (!hasChanges) return false
 
   const next = {
     ...current,
     [moduleId]: {
       startedAt: record?.startedAt ?? timestamp,
+      unlockedCheckpoints: record?.unlockedCheckpoints ?? {},
       checkpoints,
       journalDiscoveries: record?.journalDiscoveries ?? {},
+      journalEntrySteps,
     },
   }
   commitProgress(next)

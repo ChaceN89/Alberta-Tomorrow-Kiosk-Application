@@ -14,16 +14,18 @@
  */
 import type { JournalEntryDefinition } from '@/modules/types'
 import {
-  lesserSlaveLakeAudioFinishedCheckpoint,
   lesserSlaveLakeSchoolPoiSelectedCheckpoint,
-  residentialSchoolCheckpoints,
-  stAlbertYouvilleMessageOpenedCheckpoint,
   stAlbertYouvilleSchoolPoiSelectedCheckpoint,
-  stAlbertYouvilleVideoFinishedCheckpoint,
-  stMarysBloodSchoolAudioFinishedCheckpoint,
-  stMarysBloodSchoolPhotoViewedCheckpoint,
   stMarysBloodSchoolPoiSelectedCheckpoint,
+  residentialSchoolCheckpoints,
 } from './checkpoints'
+import {
+  lesserSlaveLakeAudioFinishedStep,
+  stAlbertYouvilleMessageOpenedStep,
+  stAlbertYouvilleVideoFinishedStep,
+  stMarysBloodSchoolAudioFinishedStep,
+  stMarysBloodSchoolPhotoViewedStep,
+} from './steps'
 import { bloodSchoolAudioAsset, lesserSlaveLakeAudioAsset } from '../data/audio'
 import { stAlbertSampleMessage } from '../data/messages'
 import { stAlbertYouTubeThumbnail, stAlbertYouTubeTrack } from '../data/videos'
@@ -36,30 +38,54 @@ import {
 } from '../data/images'
 
 export const residentialSchoolJournalEntries = {
-  // checkpoint for St. Mary's Blood POI - visit the POI location to unlock
+  // Completes after the learner opens the photo and finishes the audio for this POI.
   [stMarysBloodSchoolPoiSelectedCheckpoint]: {
-    media: [bloodSchoolLandscape],
+    media: [
+      bloodSchoolLandscape,
+      {
+        ...bloodSchoolChildrenPhoto,
+        journalSteps: { onOpen: stMarysBloodSchoolPhotoViewedStep },
+      },
+      {
+        ...bloodSchoolAudioAsset,
+        journalSteps: { onEnd: stMarysBloodSchoolAudioFinishedStep },
+      },
+    ],
+    requiredSteps: [
+      stMarysBloodSchoolPhotoViewedStep,
+      stMarysBloodSchoolAudioFinishedStep,
+    ],
   },
-  [stMarysBloodSchoolPhotoViewedCheckpoint]: {
-    media: [bloodSchoolChildrenPhoto],
-  },
-  [stMarysBloodSchoolAudioFinishedCheckpoint]: {
-    media: [bloodSchoolAudioAsset],
-  },
+  // Completes after the learner finishes the video and opens the sample message.
   [stAlbertYouvilleSchoolPoiSelectedCheckpoint]: {
-    media: [stAlbertRiverValley],
+    media: [
+      stAlbertRiverValley,
+      {
+        ...stAlbertYouTubeTrack,
+        journalSteps: { onEnd: stAlbertYouvilleVideoFinishedStep },
+      },
+      stAlbertYouTubeThumbnail,
+      {
+        ...stAlbertSampleMessage,
+        journalSteps: { onOpen: stAlbertYouvilleMessageOpenedStep },
+      },
+    ],
+    requiredSteps: [
+      stAlbertYouvilleVideoFinishedStep,
+      stAlbertYouvilleMessageOpenedStep,
+    ],
   },
-  [stAlbertYouvilleVideoFinishedCheckpoint]: {
-    media: [stAlbertYouTubeTrack, stAlbertYouTubeThumbnail],
-  },
-  [stAlbertYouvilleMessageOpenedCheckpoint]: {
-    media: [stAlbertSampleMessage],
-  },
+  // Completes after the learner finishes the audio for this POI.
   [lesserSlaveLakeSchoolPoiSelectedCheckpoint]: {
-    media: [lesserSlaveLakeLandscape],
-  },
-  [lesserSlaveLakeAudioFinishedCheckpoint]: {
-    media: [lesserSlaveLakeAudioAsset, lesserSlaveLakeAudioCover],
+    media: [
+      lesserSlaveLakeLandscape,
+      {
+        ...lesserSlaveLakeAudioAsset,
+        journalSteps: { onEnd: lesserSlaveLakeAudioFinishedStep },
+      },
+      lesserSlaveLakeAudioCover,
+    ],
+    requiredSteps: [lesserSlaveLakeAudioFinishedStep],
   },
 } satisfies Record<
   (typeof residentialSchoolCheckpoints)[number],

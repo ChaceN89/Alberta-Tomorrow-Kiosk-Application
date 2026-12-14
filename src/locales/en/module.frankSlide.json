@@ -1,7 +1,7 @@
 {
   "title": "Frank Slide",
   "description": "Explore Frank Slide, then answer a four-question quiz.",
-  "overviewDescription": "Visit Frank Slide on the map, read about the 1903 rock avalanche, and answer four questions to record your discoveries.",
+  "overviewDescription": "Visit Frank Slide on the map, read about the 1903 rock avalanche, and answer all four questions correctly to complete one quiz entry in your journal.",
   "category": "Geology",
   "launch": "Explore Frank Slide",
   "backToOverview": "Back to expedition details",
@@ -19,7 +19,7 @@
     },
     "complete": {
       "title": "Quiz complete!",
-      "description": "Your Frank Slide map discovery and quiz answers are recorded in your expedition journal.",
+      "description": "Your Frank Slide map discovery and completed quiz are recorded in your expedition journal.",
       "viewJournal": "View journal entry",
       "retry": "Take the quiz again"
     },
@@ -157,34 +157,10 @@
         "imageAlt": "Black-and-white historical photograph showing a street and buildings beneath Turtle Mountain."
       },
       {
-        "id": "frank-slide-quiz-event",
-        "section": "Quiz",
-        "title": "A rock avalanche",
-        "summary": "Part of Turtle Mountain collapsed in a rock avalanche known as the Frank Slide."
-      },
-      {
-        "id": "frank-slide-quiz-mountain",
-        "section": "Quiz",
-        "title": "Turtle Mountain",
-        "summary": "The Frank Slide rock avalanche came from Turtle Mountain."
-      },
-      {
-        "id": "frank-slide-quiz-date",
-        "section": "Quiz",
-        "title": "April 29, 1903",
-        "summary": "The Frank Slide occurred on April 29, 1903."
-      },
-      {
-        "id": "frank-slide-quiz-location",
-        "section": "Quiz",
-        "title": "Crowsnest Pass",
-        "summary": "Frank Slide is located in Crowsnest Pass in southwestern Alberta."
-      },
-      {
         "id": "frank-slide-quiz-completed",
         "section": "Quiz",
         "title": "Frank Slide quiz completed",
-        "summary": "You completed all four Frank Slide quiz questions."
+        "summary": "This quiz covers the 1903 rock avalanche and its location in Crowsnest Pass."
       }
     ]
   }
