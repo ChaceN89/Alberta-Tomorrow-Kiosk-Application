@@ -1,7 +1,7 @@
 /**
   File: startExpedition.ts | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Nov 5, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Start an expedition if it has not already been started.
@@ -29,7 +29,11 @@ export function startExpedition(
 
   const next = {
     ...current,
-    [moduleId]: { startedAt: new Date().toISOString(), checkpoints: {} },
+    [moduleId]: {
+      startedAt: new Date().toISOString(),
+      checkpoints: {},
+      journalDiscoveries: {},
+    },
   }
   commitProgress(next)
   notifyChange(module, 'started', next)

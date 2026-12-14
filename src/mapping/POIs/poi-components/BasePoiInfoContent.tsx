@@ -21,6 +21,7 @@ import type {
   ImageMediaAssetDefinition,
   TrackMediaAssetDefinition,
 } from '@/modules/types'
+import { translateMediaHotspots } from '@/modules/utils/translateMediaHotspots'
 import { PoiInfoImage } from './PoiInfoImage'
 
 type BasePoiImageAssetDefinition = ImageMediaAssetDefinition & {
@@ -51,6 +52,7 @@ export function BasePoiInfoContent({
             alt: translate(image.viewer.alt),
             title: translate(image.viewer.title),
             description: translate(image.viewer.description),
+            hotspots: translateMediaHotspots(image.hotspots, translate),
           }}
         />
       )}

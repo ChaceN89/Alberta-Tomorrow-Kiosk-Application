@@ -17,6 +17,7 @@ import { useTranslation } from 'react-i18next'
 import { TrackPlayButton } from '@/module-tools/media-player/components/TrackPlayButton'
 import { useMediaViewer } from '@/module-tools/media-viewer/hooks/useMediaViewer'
 import type { MapPoiInfoContentProps } from '@/modules/types'
+import { translateMediaHotspots } from '@/modules/utils/translateMediaHotspots'
 import { bloodSchoolAudioAsset } from '../../data/audio'
 import {
   bloodSchoolChildrenPhoto,
@@ -26,7 +27,7 @@ import { ResidentialSchoolPoiDetails } from './ResidentialSchoolPoiDetails'
 import { useResidentialSchool } from './useResidentialSchool'
 
 export function StMarysBloodPoi({ onInteraction }: MapPoiInfoContentProps) {
-  const { t } = useTranslation('residentialSchool')
+  const { t, i18n } = useTranslation('residentialSchool')
   const { openImage } = useMediaViewer()
   const school = useResidentialSchool('st-marys-blood')
   const headingId = useId()
@@ -54,9 +55,20 @@ export function StMarysBloodPoi({ onInteraction }: MapPoiInfoContentProps) {
                 description: t(bloodSchoolChildrenPhoto.viewer.description),
                 alt: t(bloodSchoolChildrenPhoto.viewer.alt),
                 src: bloodSchoolChildrenPhoto.src,
+                hotspots: translateMediaHotspots(
+                  bloodSchoolChildrenPhoto.hotspots,
+                  (key) =>
+                    i18n.t(key, {
+                      ns: 'residentialSchool',
+                      defaultValue: key,
+                    }),
+                ),
               },
               {
                 onOpen: () => onInteraction?.('photoViewed'),
+                onHotspotSelect: (hotspot) => {
+                  if (hotspot.checkpointId) onInteraction?.(hotspot.id)
+                },
                 origin: event.currentTarget,
               },
             )

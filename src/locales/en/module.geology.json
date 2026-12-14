@@ -14,6 +14,10 @@
       "videoDescription": "Natural landscapes across Alberta, presented by Alberta Tomorrow.",
       "oilBarrelTitle": "Oil barrel model",
       "oilBarrelDescription": "Open and rotate a textured 3D oil barrel while learning about Alberta's oil sands.",
+      "oilBarrelHotspots": {
+        "upper": "Placeholder: This point marks the upper section of the barrel. Replace this with the detail players should discover.",
+        "lower": "Placeholder: This point marks the lower section of the barrel. Replace this with the detail players should discover."
+      },
       "openOilBarrel": "Open the 3D oil barrel model"
     },
     "complete": {

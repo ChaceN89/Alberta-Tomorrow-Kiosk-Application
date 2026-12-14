@@ -1,7 +1,7 @@
 /**
   File: MediaViewerProvider.tsx | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Provide a shared popup for reading messages, viewing images, and exploring models.
@@ -28,6 +28,7 @@ import { MediaViewerDialog } from '../components/MediaViewerDialog'
 import { MediaViewerContext } from './MediaViewerContext'
 import type {
   ImageViewerContent,
+  MediaHotspotCopy,
   MediaViewerContent,
   MediaViewerOpenOptions,
   MessageViewerContent,
@@ -52,6 +53,12 @@ export function MediaViewerProvider({ children }: MediaViewerProviderProps) {
   const [origin, setOrigin] = useState<ViewerOrigin | null>(null)
   const [isClosing, setClosing] = useState(false)
   const closeTimerRef = useRef<number | null>(null)
+  const hotspotSelectRef = useRef<
+    ((hotspot: MediaHotspotCopy) => void) | undefined
+  >(undefined)
+  const hotspotHoverRef = useRef<
+    ((hotspot: MediaHotspotCopy) => void) | undefined
+  >(undefined)
 
   const clearCloseTimer = useCallback(() => {
     if (closeTimerRef.current === null) return
@@ -65,6 +72,8 @@ export function MediaViewerProvider({ children }: MediaViewerProviderProps) {
       clearCloseTimer()
       setClosing(false)
       options?.onOpen?.()
+      hotspotHoverRef.current = options?.onHotspotHover
+      hotspotSelectRef.current = options?.onHotspotSelect
       setOrigin(options?.origin ? measureOrigin(options.origin) : null)
       setContent(next)
     },
@@ -92,8 +101,20 @@ export function MediaViewerProvider({ children }: MediaViewerProviderProps) {
   const finishClose = useCallback(() => {
     clearCloseTimer()
     setClosing(false)
+    hotspotHoverRef.current = undefined
+    hotspotSelectRef.current = undefined
     setContent(null)
   }, [clearCloseTimer])
+
+  const handleHotspotHover = useCallback(
+    (hotspot: MediaHotspotCopy) => hotspotHoverRef.current?.(hotspot),
+    [],
+  )
+
+  const handleHotspotSelect = useCallback(
+    (hotspot: MediaHotspotCopy) => hotspotSelectRef.current?.(hotspot),
+    [],
+  )
 
   // Plays the closing animation first; the dialog is removed when it ends.
   const requestClose = useCallback(() => {
@@ -123,6 +144,8 @@ export function MediaViewerProvider({ children }: MediaViewerProviderProps) {
         origin={origin}
         isClosing={isClosing}
         onRequestClose={requestClose}
+        onHotspotHover={handleHotspotHover}
+        onHotspotSelect={handleHotspotSelect}
       />
     </MediaViewerContext.Provider>
   )

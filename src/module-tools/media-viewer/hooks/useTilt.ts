@@ -1,7 +1,7 @@
 /**
   File: useTilt.ts | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Oct 29, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Tilt a surface (a photo or a note) in 3D toward where it is pressed, and spring it
@@ -69,6 +69,8 @@ export function useTilt() {
   const handlers = {
     onPointerDown: (event: PointerEvent<HTMLDivElement>) => {
       if (
+        (event.target instanceof Element &&
+          event.target.closest('button, a, input, textarea, select')) ||
         (event.pointerType === 'mouse' && event.button !== 0) ||
         window.matchMedia('(prefers-reduced-motion: reduce)').matches
       ) {

@@ -15,7 +15,11 @@
  */
 import { useTranslation } from 'react-i18next'
 import { useMediaViewer } from '@/module-tools/media-viewer/hooks/useMediaViewer'
-import type { ModuleCheckpointProps } from '@/modules/types'
+import type {
+  ModuleCheckpointProps,
+  ModuleJournalDiscoveryProps,
+} from '@/modules/types'
+import { translateMediaHotspots } from '@/modules/utils/translateMediaHotspots'
 import {
   foxFamilyImageCheckpoint,
   foxFieldListCheckpoint,
@@ -27,10 +31,13 @@ import {
   foxFieldMessage,
 } from '@/modules/testing-foxes-of-alberta/data/messages'
 
-type ViewerExamplesProps = ModuleCheckpointProps
+type ViewerExamplesProps = ModuleCheckpointProps & ModuleJournalDiscoveryProps
 
-export function ViewerExamples({ completeCheckpoint }: ViewerExamplesProps) {
-  const { t } = useTranslation('wildlifeFinder')
+export function ViewerExamples({
+  completeCheckpoint,
+  recordJournalDiscovery,
+}: ViewerExamplesProps) {
+  const { t, i18n } = useTranslation('wildlifeFinder')
   const { openImage, openMessage } = useMediaViewer()
 
   return (
@@ -120,9 +127,30 @@ export function ViewerExamples({ completeCheckpoint }: ViewerExamplesProps) {
                   description: t(foxFamilyImage.viewer.description),
                   alt: t(foxFamilyImage.viewer.alt),
                   src: foxFamilyImage.src,
+                  hotspots: translateMediaHotspots(
+                    foxFamilyImage.hotspots,
+                    (key) =>
+                      i18n.t(key, {
+                        ns: 'wildlifeFinder',
+                        defaultValue: key,
+                      }),
+                  ),
                 },
                 {
                   onOpen: () => completeCheckpoint(foxFamilyImageCheckpoint),
+                  onHotspotHover: (hotspot) => {
+                    if (hotspot.journalDiscoveryId) {
+                      recordJournalDiscovery(hotspot.journalDiscoveryId)
+                    }
+                  },
+                  onHotspotSelect: (hotspot) => {
+                    if (hotspot.checkpointId) {
+                      completeCheckpoint(hotspot.checkpointId)
+                    }
+                    if (hotspot.journalDiscoveryId) {
+                      recordJournalDiscovery(hotspot.journalDiscoveryId)
+                    }
+                  },
                   origin: event.currentTarget,
                 },
               )

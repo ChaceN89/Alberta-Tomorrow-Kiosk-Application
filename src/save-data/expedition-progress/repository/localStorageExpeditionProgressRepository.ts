@@ -1,7 +1,7 @@
 /**
   File: localStorageExpeditionProgressRepository.ts | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Implement the progress repository with browser localStorage.
@@ -10,7 +10,7 @@
   - The progress provider uses this adapter by default.
 
   Notes:
-  - Legacy checkpoint ids are migrated when progress is loaded.
+  - Legacy checkpoint ids are migrated and journal discoveries are hydrated.
  */
 import type { ExpeditionProgressData } from '../types'
 import type {
@@ -73,6 +73,7 @@ function parseProgress(raw: string): ExpeditionProgressData {
         moduleId,
         parseCheckpoints(saved.checkpoints),
       ),
+      journalDiscoveries: parseCheckpoints(saved.journalDiscoveries),
     }
   }
 

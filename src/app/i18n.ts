@@ -1,7 +1,7 @@
 /**
   File: i18n.ts | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Dec 9, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Register bundled English and French resources with typed keys.
@@ -32,6 +32,7 @@ import enResidentialSchool from '@/locales/en/module.residentialSchools.json'
 import enWildlifeFinder from '@/locales/en/module.wildlifeFinder.json'
 
 //french resources
+import frDevelopment from '@/locales/fr/development.json'
 import frGlobal from '@/locales/fr/global.json'
 import frAccount from '@/locales/fr/account.json'
 import frFunfacts from '@/locales/fr/funfacts.json'
@@ -89,8 +90,7 @@ void i18n.use(initReactI18next).init({
       wildlifeFinder: enWildlifeFinder,
     },
     fr: {
-      // Developer tools intentionally stay English while the app is in French.
-      development: enDevelopment,
+      development: frDevelopment,
       global: frGlobal,
       account: frAccount,
       funfacts: frFunfacts,

@@ -1,7 +1,7 @@
 /*
   File: MediaViewer.css | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Define the open and close motion of the shared media viewer dialog.
@@ -174,7 +174,180 @@
 .media-viewer-photo {
   width: min(100cqw, 100cqh * var(--photo-ratio, 1.5));
   aspect-ratio: var(--photo-ratio, 1.5);
-  overflow: hidden;
+}
+
+.media-viewer-hotspot-layer {
+  position: absolute;
+  z-index: var(--z-tooltip);
+  inset: 0;
+  pointer-events: none;
+}
+
+.media-viewer-hotspot-marker {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+
+.media-viewer-hotspot-marker[data-open='true'] {
+  z-index: var(--z-tooltip);
+}
+
+.media-viewer-hotspot-button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 2px solid white;
+  border-radius: 9999px;
+  background: rgb(20 91 72 / 35%);
+  box-shadow: 0 1px 5px rgb(0 0 0 / 40%);
+  cursor: pointer;
+  transition:
+    transform 150ms ease,
+    background-color 150ms ease;
+}
+
+.media-viewer-hotspot-button:hover,
+.media-viewer-hotspot-button:focus-visible,
+.media-viewer-hotspot-button[aria-expanded='true'] {
+  background: rgb(20 91 72 / 95%);
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+.media-viewer-hotspot-button:focus-visible,
+.media-viewer-hotspot-close:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.media-viewer-hotspot-button span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+  background: white;
+}
+
+.media-viewer-hotspot-button--editor,
+.media-viewer-hotspot-button--editor:hover,
+.media-viewer-hotspot-button--editor:focus-visible,
+.media-viewer-hotspot-button--editor[aria-expanded='true'] {
+  background: rgb(234 179 8 / 95%);
+  color: var(--color-ink);
+}
+
+.media-viewer-hotspot-button--editor span {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.media-viewer-hotspot-marker > .media-viewer-hotspot-button {
+  transform: translate(-50%, -50%);
+}
+
+.media-viewer-hotspot-marker > .media-viewer-hotspot-button:hover,
+.media-viewer-hotspot-marker > .media-viewer-hotspot-button:focus-visible,
+.media-viewer-hotspot-marker
+  > .media-viewer-hotspot-button[aria-expanded='true'] {
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+.media-viewer-hotspot-popover {
+  position: absolute;
+  z-index: var(--z-tooltip);
+  width: min(22rem, calc(100cqw - 2rem));
+  max-height: min(16rem, calc(100cqh - 2rem));
+  overflow: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+  padding: 1rem;
+  color: var(--color-ink);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 28%);
+}
+
+.media-viewer-hotspot-popover[data-pinned='true'] p {
+  padding-right: 2rem;
+}
+
+.media-viewer-hotspot-marker[data-align='left'] .media-viewer-hotspot-popover {
+  left: -0.75rem;
+}
+
+.media-viewer-hotspot-marker[data-align='right'] .media-viewer-hotspot-popover {
+  right: -0.75rem;
+}
+
+.media-viewer-hotspot-marker[data-placement='above']
+  .media-viewer-hotspot-popover {
+  bottom: 1.25rem;
+}
+
+.media-viewer-hotspot-marker[data-placement='below']
+  .media-viewer-hotspot-popover {
+  top: 1.25rem;
+}
+
+.media-viewer-hotspot-close {
+  position: absolute;
+  top: -0.2rem;
+  right: 0.1rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 9999px;
+  font-size: 1.4rem;
+}
+
+.media-viewer-hotspot-close:hover {
+  background: var(--color-canvas);
+}
+
+.media-hotspot-editor-marker {
+  position: absolute;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 2px solid white;
+  border-radius: 9999px;
+  background: rgb(20 91 72 / 85%);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: 0 1px 5px rgb(0 0 0 / 40%);
+  transform: translate(-50%, -50%);
+}
+
+.media-hotspot-editor-marker--existing {
+  width: 2.75rem;
+  height: 2.75rem;
+  background: rgb(20 91 72 / 65%);
+  cursor: default;
+}
+
+.media-hotspot-editor-marker__dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+  background: white;
+}
+
+.media-hotspot-editor-marker--draft {
+  background: rgb(234 179 8 / 95%);
+  color: var(--color-ink);
+}
+
+.media-hotspot-editor-marker[aria-pressed='true'] {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
 }
 
 /* A sheet of paper: as wide as a comfortable line, as tall as its text. */
@@ -191,6 +364,10 @@
     var(--color-surface);
   color: var(--color-ink);
   cursor: grab;
+}
+
+.media-hotspot-editor-note {
+  cursor: crosshair;
 }
 
 html.dark .media-viewer-note {
@@ -218,7 +395,7 @@ html.dark .media-viewer-note {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  justify-content: flex-end;
+  justify-content: space-evenly;
   gap: 1.5rem;
   margin-top: 1.5rem;
 }
@@ -265,6 +442,7 @@ html.dark .media-viewer-note__doodle {
   min-height: 12rem;
   flex: 1;
   overflow: hidden;
+  container-type: size;
   background: var(--color-canvas);
 }
 
@@ -272,6 +450,12 @@ html.dark .media-viewer-note__doodle {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.media-viewer-model__hotspots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
 .media-viewer-model__status {

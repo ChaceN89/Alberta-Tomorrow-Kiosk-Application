@@ -1,11 +1,11 @@
 /**
   File: ActivityPage.tsx | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Wildlife expedition with two views: listen to audio clips, then take the habitat quiz.
-  - Both views use shared module tools (audio player, quiz system) and record journal checkpoints.
+  - Uses shared module tools and records main checkpoints plus optional discoveries.
 
   Usage:
   - Lazy-loaded as the wildlife module's activity page.
@@ -28,6 +28,7 @@ export default function FoxesOfAlberta({
   moduleId,
   completedCheckpoints,
   completeCheckpoint,
+  recordJournalDiscovery,
 }: ModuleActivityProps) {
   const { t } = useTranslation('wildlifeFinder')
   const [view, setView] = useState<View>('activity')
@@ -51,6 +52,7 @@ export default function FoxesOfAlberta({
           <ViewerExamples
             completedCheckpoints={completedCheckpoints}
             completeCheckpoint={completeCheckpoint}
+            recordJournalDiscovery={recordJournalDiscovery}
           />
           <div className="panel space-y-4">
             <h2>{t('quiz.heading')}</h2>

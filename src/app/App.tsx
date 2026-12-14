@@ -1,7 +1,7 @@
 /**
   File: App.tsx | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Dec 9, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Compose the browser router, app-wide providers, route pages, and global overlays.
@@ -155,7 +155,7 @@ export function App() {
                                   />
                                   <Route element={<Layout />}>
                                     <Route
-                                      path="developer-page"
+                                      path="development"
                                       element={
                                         import.meta.env.VITE_ENVIRONMENT ===
                                         'development' ? (

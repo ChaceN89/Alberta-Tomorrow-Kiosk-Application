@@ -1,10 +1,10 @@
 /**
   File: useExpeditionProgress.ts | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Nov 5, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
-  - Define the shared interface for reading and updating saved expedition progress.
+  - Expose learner-facing checkpoint and optional journal discovery operations.
 
   Usage:
   - Use within ExpeditionProgressProvider from modules, journal UI, or shared UI.
@@ -32,6 +32,8 @@ export type ExpeditionProgressContextValue = {
   completeCheckpoint: (moduleId: string, checkpointId: string) => void // Mark the specified checkpoint as complete for the given module.
   isCheckpointComplete: (moduleId: string, checkpointId: string) => boolean // Check if the specified checkpoint is complete for the given module.
   getCompletedCheckpoints: (moduleId: string) => readonly string[] // Get a list of completed checkpoints for the given module.
+  recordJournalDiscovery: (moduleId: string, discoveryId: string) => void
+  isJournalDiscoveryComplete: (moduleId: string, discoveryId: string) => boolean
   getExpeditionProgress: (module: LearningModule) => ExpeditionProgress // Get the overall expedition progress for the given module.
 }
 

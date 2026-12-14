@@ -1,7 +1,7 @@
 /**
   File: randomizeModuleCheckpoints.ts | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Nov 5, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Randomize checkpoint completion for a module and notify subscribers.
@@ -62,6 +62,7 @@ export function randomizeModuleCheckpoints(
     [moduleId]: {
       startedAt: record?.startedAt ?? timestamp,
       checkpoints,
+      journalDiscoveries: record?.journalDiscoveries ?? {},
     },
   }
   commitProgress(next)

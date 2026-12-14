@@ -17,10 +17,10 @@ import banffVideoSrc from '@/mapping/assets/banff-bow-falls.mp4?url'
 import banffVideoPoster from '@/mapping/assets/banff-bow-falls-poster.jpg'
 import { BasePoiInfoContent } from '../poi-components/BasePoiInfoContent'
 import type {
-  ImageMediaAssetDefinition,
   MapPoiDefinition,
   TrackMediaAssetDefinition,
 } from '@/modules/types'
+import { defineImageMediaAsset } from '@/modules/defineImageMediaAsset'
 
 //The POI Content
 export const banffPoi = {
@@ -39,7 +39,7 @@ export const banffPoi = {
 } as const satisfies MapPoiDefinition
 
 // Specific Video tracj for this POI
-export const banffLandscape = {
+export const banffLandscape = defineImageMediaAsset({
   type: 'image',
   src: banffLandscapeSrc,
   viewer: {
@@ -47,7 +47,7 @@ export const banffLandscape = {
     description: 'view.defaultPoiInfo.banff.description',
     alt: 'view.defaultPoiInfo.banff.imageAlt',
   },
-} as const satisfies ImageMediaAssetDefinition
+})
 
 export const banffDirectVideoAsset = {
   type: 'track',

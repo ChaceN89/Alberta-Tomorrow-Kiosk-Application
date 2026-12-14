@@ -308,7 +308,7 @@ export function DisplayTesting() {
               {t('applicationPreviews')}
             </button>
             <Link
-              to="/developer-page"
+              to="/development"
               className="dev-tool-menu-button"
               onClick={closeAllTools}
             >

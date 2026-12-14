@@ -12,26 +12,24 @@
   Notes:
   - Texture URL keys match filenames referenced by the MTL file.
  */
-import type {
-  ImageMediaAssetDefinition,
-  ModelMediaAssetDefinition,
-} from '@/modules/types'
+import type { ModelMediaAssetDefinition } from '@/modules/types'
+import { defineImageMediaAsset } from '@/modules/defineImageMediaAsset'
 import oilBarrelModelUrl from '../assets/oil-barrel/OilBarrel.obj?url'
 import oilBarrelMaterialUrl from '../assets/oil-barrel/OilBarrel.mtl?url'
 import oilBarrelTextureUrl from '../assets/oil-barrel/Oil.png'
 import oilBarrelActivityPreviewUrl from '../assets/oil-barrel/OilBarrelPreview.png'
 
 // Oil barrel texture displayed as a standalone image preview.
-export const oilBarrelTexturePreview = {
+export const oilBarrelTexturePreview = defineImageMediaAsset({
   type: 'image',
   src: oilBarrelTextureUrl,
-} satisfies ImageMediaAssetDefinition
+})
 
 // Preview image for the interactive oil barrel in the geology activity.
-export const oilBarrelActivityPreview = {
+export const oilBarrelActivityPreview = defineImageMediaAsset({
   type: 'image',
   src: oilBarrelActivityPreviewUrl,
-} satisfies ImageMediaAssetDefinition
+})
 
 // Rotatable oil barrel model, including its material, texture, and viewer copy.
 export const oilBarrelModelAsset = {
@@ -45,6 +43,18 @@ export const oilBarrelModelAsset = {
     },
     title: 'activity.media.oilBarrelTitle',
     description: 'activity.media.oilBarrelDescription',
+    hotspots: [
+      {
+        id: 'oil-barrel-upper',
+        description: 'activity.media.oilBarrelHotspots.upper',
+        position: { x: 0.08, y: 1.385, z: -0.465 },
+      },
+      {
+        id: 'oil-barrel-lower',
+        description: 'activity.media.oilBarrelHotspots.lower',
+        position: { x: -0.208, y: -1.215, z: 0.95 },
+      },
+    ],
   },
   thumbnail: oilBarrelTexturePreview.src,
 } as const satisfies ModelMediaAssetDefinition

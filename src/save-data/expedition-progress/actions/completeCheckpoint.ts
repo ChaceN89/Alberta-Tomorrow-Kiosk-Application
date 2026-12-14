@@ -1,7 +1,7 @@
 /**
   File: completeCheckpoint.ts | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Nov 5, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Record a valid module checkpoint and notify progress subscribers.
@@ -51,6 +51,7 @@ export function completeCheckpoint(
     [moduleId]: {
       startedAt: record?.startedAt ?? now,
       checkpoints: { ...record?.checkpoints, [checkpointId]: now },
+      journalDiscoveries: record?.journalDiscoveries ?? {},
     },
   }
   commitProgress(next)

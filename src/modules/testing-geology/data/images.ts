@@ -12,11 +12,11 @@
   Notes:
   - The landscape image is also the module's journal cover.
  */
-import type { ImageMediaAssetDefinition } from '@/modules/types'
+import { defineImageMediaAsset } from '@/modules/defineImageMediaAsset'
 import geologyLandscapeSrc from '../assets/natural-landscapes-journal.jpg'
 
 // Alberta landscape image used as the geology module's journal cover.
-export const geologyLandscapeJournalImage = {
+export const geologyLandscapeJournalImage = defineImageMediaAsset({
   type: 'image',
   src: geologyLandscapeSrc,
-} satisfies ImageMediaAssetDefinition
+})

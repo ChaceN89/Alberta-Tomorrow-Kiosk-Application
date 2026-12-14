@@ -1,10 +1,10 @@
 /**
   File: ExpeditionActivity.tsx | Author: Chace Nielson
   Date Created: Oct 28, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
-  - Start the selected expedition and connect its activity to journal progress.
+  - Connect activity checkpoints and optional journal discoveries to saved progress.
   - Suspend activity rendering until its lazy-loaded component is available.
 
   Usage:
@@ -28,13 +28,22 @@ export function ExpeditionActivity({
   Activity,
 }: ExpeditionActivityRunnerProps) {
   // extract journal functions for managing expedition progress
-  const { startExpedition, completeCheckpoint, getCompletedCheckpoints } =
-    useExpeditionProgress()
+  const {
+    startExpedition,
+    completeCheckpoint,
+    getCompletedCheckpoints,
+    recordJournalDiscovery,
+  } = useExpeditionProgress()
 
   // create a callback to record checkpoint completion for the current module
   const recordCheckpoint = useCallback(
     (checkpointId: string) => completeCheckpoint(module.id, checkpointId),
     [completeCheckpoint, module.id],
+  )
+
+  const recordDiscovery = useCallback(
+    (discoveryId: string) => recordJournalDiscovery(module.id, discoveryId),
+    [module.id, recordJournalDiscovery],
   )
 
   // start the expedition for the current module when the component mounts
@@ -51,6 +60,7 @@ export function ExpeditionActivity({
         moduleId={module.id}
         completedCheckpoints={getCompletedCheckpoints(module.id)}
         completeCheckpoint={recordCheckpoint}
+        recordJournalDiscovery={recordDiscovery}
       />
     </Suspense>
   )

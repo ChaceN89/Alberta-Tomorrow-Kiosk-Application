@@ -25,14 +25,23 @@
       "preview": "Read a short checklist of signs to look for in the field.",
       "open": "Read the field checklist",
       "tracksImageAlt": "Two black fox paw prints.",
-      "denImageAlt": "A diagram of a fox den: two entrances, a food chamber, and the den itself, 3 to 6 meters across and 1 to 2.5 meters deep."
+      "denImageAlt": "A diagram of a fox den: two entrances, a food chamber, and the den itself, 3 to 6 meters across and 1 to 2.5 meters deep.",
+      "hotspots": {
+        "den": "The den is a sheltered chamber where foxes rest and raise their young.",
+        "foodChamber": "The food chamber is used to store food inside the den.",
+        "entrance": "The entrances give foxes more than one route into or out of the den."
+      }
     },
     "image": {
       "title": "A fox family",
       "description": "Four young foxes pause together in the warm prairie light. Staying close gives the kits a safe place to rest while they explore their surroundings.",
       "alt": "Four young foxes sitting together in dry grass.",
       "preview": "View a family of young foxes resting in the grass.",
-      "open": "View the fox family"
+      "open": "View the fox family",
+      "hotspots": {
+        "first": "The cub's alert ears help it notice nearby sounds while the family rests.",
+        "second": "The fox kits stay close in the grass, sharing a quiet moment together."
+      }
     }
   },
   "listen": {

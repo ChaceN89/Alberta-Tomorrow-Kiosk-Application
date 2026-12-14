@@ -1,7 +1,7 @@
 /**
   File: types.ts | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Oct 30, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Define message, image, and 3D model content for the shared media viewer.
@@ -15,7 +15,9 @@
 export type MessageViewerContent = {
   title: string
   subtitle?: string
-  message: string
+  message?: string
+  blocks?: readonly MessageViewerBlock[]
+  hotspots?: readonly MessageViewerHotspot[]
   // Small doodles drawn side by side at the bottom of the note.
   images?: readonly {
     src: string
@@ -23,16 +25,55 @@ export type MessageViewerContent = {
   }[]
 }
 
+export type MessageViewerBlock = {
+  id: string
+  text: string
+}
+
+export type MediaHotspotCopy = {
+  id: string
+  description: string
+  checkpointId?: string // Main module checkpoint completed when selected.
+  journalDiscoveryId?: string // Optional saved journal detail; excluded from main progress.
+}
+
+export type ImageViewerHotspot = MediaHotspotCopy & {
+  // Normalized against the source image, from 0 to 1.
+  position: {
+    x: number
+    y: number
+  }
+}
+
+export type MessageViewerHotspot = MediaHotspotCopy & {
+  // Normalized against the note surface, from its top-left corner.
+  position: {
+    x: number
+    y: number
+  }
+}
+
+export type ModelViewerHotspot = MediaHotspotCopy & {
+  // Coordinates use the model file's original local units before viewer scaling.
+  position: {
+    x: number
+    y: number
+    z: number
+  }
+}
+
 export type ImageViewerContent = {
   title: string
   description: string
   src: string
   alt: string
+  hotspots?: readonly ImageViewerHotspot[]
 }
 
 type ModelViewerContentBase = {
   title: string
   description?: string
+  hotspots?: readonly ModelViewerHotspot[]
 }
 
 export type ModelViewerContent =
@@ -56,6 +97,9 @@ export type MediaViewerContent =
 export type MediaViewerOpenOptions = {
   // Runs when the viewer opens, e.g. to complete a checkpoint.
   onOpen?: () => void
+  // Runs when a hotspot becomes active through hover or keyboard focus.
+  onHotspotHover?: (hotspot: MediaHotspotCopy) => void
+  onHotspotSelect?: (hotspot: MediaHotspotCopy) => void
   // The clicked element; the viewer grows out of it and falls back to the center.
   origin?: Element | null
 }

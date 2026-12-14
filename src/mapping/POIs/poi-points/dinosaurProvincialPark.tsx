@@ -14,10 +14,8 @@
  */
 import dinosaurBadlandsSrc from '@/mapping/assets/dinosaur-badlands.jpg'
 import { BasePoiInfoContent } from '../poi-components/BasePoiInfoContent'
-import type {
-  ImageMediaAssetDefinition,
-  MapPoiDefinition,
-} from '@/modules/types'
+import type { MapPoiDefinition } from '@/modules/types'
+import { defineImageMediaAsset } from '@/modules/defineImageMediaAsset'
 
 export const dinosaurProvincialParkPoi = {
   id: 'dinosaurProvincialPark',
@@ -34,7 +32,7 @@ export const dinosaurProvincialParkPoi = {
   infoContent: DinosaurProvincialParkInfoContent,
 } as const satisfies MapPoiDefinition
 
-export const dinosaurBadlandsImage = {
+export const dinosaurBadlandsImage = defineImageMediaAsset({
   type: 'image',
   src: dinosaurBadlandsSrc,
   viewer: {
@@ -42,7 +40,7 @@ export const dinosaurBadlandsImage = {
     description: 'view.defaultPoiInfo.dinosaurProvincialPark.description',
     alt: 'view.defaultPoiInfo.dinosaurProvincialPark.imageAlt',
   },
-} as const satisfies ImageMediaAssetDefinition
+})
 
 function DinosaurProvincialParkInfoContent() {
   return (

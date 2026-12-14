@@ -1,7 +1,7 @@
 /**
   File: startAllExpeditions.ts | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Nov 5, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Start every visible expedition that has not already been started.
@@ -28,7 +28,11 @@ export function startAllExpeditions(
   for (const module of visibleModules) {
     if (current[module.id]) continue
 
-    next[module.id] = { startedAt: timestamp, checkpoints: {} }
+    next[module.id] = {
+      startedAt: timestamp,
+      checkpoints: {},
+      journalDiscoveries: {},
+    }
     hasChanges = true
   }
 

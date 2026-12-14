@@ -25,6 +25,7 @@ import type { ModuleActivityProps } from '@/modules/types'
 import { geologyVideos } from '../data/videos'
 import { geologyQuizQuestions } from '../data/quiz'
 import { oilBarrelActivityPreview, oilBarrelModelAsset } from '../data/models'
+import { translateMediaHotspots } from '@/modules/utils/translateMediaHotspots'
 import {
   geologyQuizCompletedCheckpoint,
   geologyOilBarrelModelViewedCheckpoint,
@@ -74,7 +75,7 @@ export default function Geology({
   completedCheckpoints,
   completeCheckpoint,
 }: ModuleActivityProps) {
-  const { t } = useTranslation('geology')
+  const { t, i18n } = useTranslation('geology')
   const { openModel } = useMediaViewer()
   const oilBarrelModel = {
     ...oilBarrelModelAsset.content,
@@ -133,11 +134,26 @@ export default function Geology({
               className="block w-full rounded-lg"
               aria-label={t('activity.media.openOilBarrel')}
               onClick={(event) =>
-                openModel(oilBarrelModel, {
-                  origin: event.currentTarget,
-                  onOpen: () =>
-                    completeCheckpoint(geologyOilBarrelModelViewedCheckpoint),
-                })
+                openModel(
+                  {
+                    ...oilBarrelModel,
+                    hotspots: translateMediaHotspots(
+                      oilBarrelModel.hotspots,
+                      (key) =>
+                        i18n.t(key, { ns: 'geology', defaultValue: key }),
+                    ),
+                  },
+                  {
+                    origin: event.currentTarget,
+                    onOpen: () =>
+                      completeCheckpoint(geologyOilBarrelModelViewedCheckpoint),
+                    onHotspotSelect: (hotspot) => {
+                      if (hotspot.checkpointId) {
+                        completeCheckpoint(hotspot.checkpointId)
+                      }
+                    },
+                  },
+                )
               }
             >
               <img

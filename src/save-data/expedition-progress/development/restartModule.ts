@@ -1,7 +1,7 @@
 /**
   File: restartModule.ts | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Nov 5, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Restart a module by clearing its checkpoint completion and notifying subscribers.
@@ -35,7 +35,11 @@ export function restartModule(
   const timestamp = new Date().toISOString()
   const next = {
     ...current,
-    [moduleId]: { startedAt: timestamp, checkpoints: {} },
+    [moduleId]: {
+      startedAt: timestamp,
+      checkpoints: {},
+      journalDiscoveries: {},
+    },
   }
   commitProgress(next)
   notifyChange(module, 'updated', next)

@@ -1,7 +1,7 @@
 /**
   File: JournalEntryGroups.tsx | Author: Chace Nielson
   Date Created: Nov 5, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Group translated journal entries by section and render their ordered lists.
@@ -10,7 +10,7 @@
   - Rendered within an ExpeditionEntry.
 
   Notes:
-  - Entry ids must match module checkpoints; only consecutive equal sections are grouped.
+  - Entry ids match main module checkpoints; only consecutive equal sections are grouped.
  */
 import { useTranslation } from 'react-i18next'
 import type { LearningModule } from '@/modules/types'
@@ -22,6 +22,7 @@ type JournalEntryGroupsProps = {
   module: LearningModule
   entries: readonly JournalEntry[]
   isCheckpointComplete: (moduleId: string, checkpointId: string) => boolean
+  isJournalDiscoveryComplete: (moduleId: string, discoveryId: string) => boolean
 }
 
 // Render each entry as recorded or locked, grouped by its optional section.
@@ -29,6 +30,7 @@ export function JournalEntryGroups({
   module,
   entries,
   isCheckpointComplete,
+  isJournalDiscoveryComplete,
 }: JournalEntryGroupsProps) {
   // The notebook heading and locked/recorded labels are shared journal copy.
   const { t } = useTranslation('journal')
@@ -62,6 +64,7 @@ export function JournalEntryGroups({
                     entry={entry}
                     module={module}
                     isInSection={group.section !== null}
+                    isJournalDiscoveryComplete={isJournalDiscoveryComplete}
                   />
                 ) : (
                   <LockedJournalEntry

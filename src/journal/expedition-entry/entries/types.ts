@@ -10,9 +10,12 @@
   - Imported by the journal entry list and its row components.
 
   Notes:
-  - IDs match checkpoints; section and image alt text are optional locale fields.
+  - Entries map to checkpoints; discoveries are optional saved media details.
  */
-import type { MediaAssetDefinition } from '@/modules/types'
+import type {
+  JournalDiscoveryDefinition,
+  MediaAssetDefinition,
+} from '@/modules/types'
 
 export type JournalEntry = {
   id: string
@@ -21,4 +24,5 @@ export type JournalEntry = {
   section?: string
   imageAlt?: string
   media: readonly MediaAssetDefinition[]
+  discoveries: readonly JournalDiscoveryDefinition[]
 }

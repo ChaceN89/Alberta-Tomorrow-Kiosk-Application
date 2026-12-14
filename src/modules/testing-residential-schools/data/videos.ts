@@ -12,10 +12,8 @@
   Notes:
   - The thumbnail uses YouTube's standard hqdefault image endpoint.
  */
-import type {
-  ImageMediaAssetDefinition,
-  TrackMediaAssetDefinition,
-} from '@/modules/types'
+import type { TrackMediaAssetDefinition } from '@/modules/types'
+import { defineImageMediaAsset } from '@/modules/defineImageMediaAsset'
 
 const stAlbertYouTubeThumbnailSrc =
   'https://img.youtube.com/vi/CEmbcJ_2oPA/hqdefault.jpg'
@@ -39,7 +37,7 @@ export const stAlbertYouTubeTrack = {
 } satisfies TrackMediaAssetDefinition
 
 // YouTube thumbnail shared as image media in the St. Albert location content.
-export const stAlbertYouTubeThumbnail = {
+export const stAlbertYouTubeThumbnail = defineImageMediaAsset({
   type: 'image',
   src: stAlbertYouTubeThumbnailSrc,
-} satisfies ImageMediaAssetDefinition
+})

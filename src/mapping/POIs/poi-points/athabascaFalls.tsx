@@ -13,10 +13,8 @@
   - Coordinates use longitude, latitude order.
  */
 import { BasePoiInfoContent } from '../poi-components/BasePoiInfoContent'
-import type {
-  ImageMediaAssetDefinition,
-  MapPoiDefinition,
-} from '@/modules/types'
+import type { MapPoiDefinition } from '@/modules/types'
+import { defineImageMediaAsset } from '@/modules/defineImageMediaAsset'
 import athabascaFallsImageSrc from '@/mapping/assets/athabasca-falls.png'
 
 export const athabascaFallsPoi = {
@@ -34,7 +32,7 @@ export const athabascaFallsPoi = {
   infoContent: AthabascaFallsInfoContent,
 } as const satisfies MapPoiDefinition
 
-export const athabascaFallsImage = {
+export const athabascaFallsImage = defineImageMediaAsset({
   type: 'image',
   src: athabascaFallsImageSrc,
   viewer: {
@@ -42,7 +40,7 @@ export const athabascaFallsImage = {
     description: 'view.defaultPoiInfo.athabascaFalls.description',
     alt: 'view.defaultPoiInfo.athabascaFalls.imageAlt',
   },
-} as const satisfies ImageMediaAssetDefinition
+})
 
 function AthabascaFallsInfoContent() {
   return (

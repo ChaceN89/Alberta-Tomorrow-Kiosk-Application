@@ -16,9 +16,10 @@ import { useTranslation } from 'react-i18next'
 import { useMediaViewer } from '@/module-tools/media-viewer/hooks/useMediaViewer'
 import { oilBarrelModelAsset } from '@/modules/testing-geology/data/models'
 import { foxFamilyImage } from '@/modules/testing-foxes-of-alberta/data/images'
+import { translateMediaHotspots } from '@/modules/utils/translateMediaHotspots'
 
 export function MediaViewerExamples() {
-  const { t } = useTranslation('development')
+  const { t, i18n } = useTranslation('development')
   const { openImage, openMessage, openModel } = useMediaViewer()
 
   return (
@@ -57,6 +58,11 @@ export function MediaViewerExamples() {
                 description: t('viewerImageDescription'),
                 src: foxFamilyImage.src,
                 alt: t('viewerImageAlt'),
+                hotspots: translateMediaHotspots(
+                  foxFamilyImage.hotspots,
+                  (key) =>
+                    i18n.t(key, { ns: 'wildlifeFinder', defaultValue: key }),
+                ),
               },
               { origin: event.currentTarget },
             )
@@ -73,6 +79,10 @@ export function MediaViewerExamples() {
                 ...oilBarrelModelAsset.content,
                 title: t('viewerModelTitle'),
                 description: t('viewerModelDescription'),
+                hotspots: translateMediaHotspots(
+                  oilBarrelModelAsset.content.hotspots,
+                  (key) => i18n.t(key, { ns: 'geology', defaultValue: key }),
+                ),
               },
               { origin: event.currentTarget },
             )

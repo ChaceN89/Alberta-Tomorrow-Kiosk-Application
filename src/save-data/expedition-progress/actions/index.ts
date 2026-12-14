@@ -1,7 +1,7 @@
 /**
   File: index.ts | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Nov 5, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Re-export expedition progress actions from their individual modules.
@@ -17,4 +17,6 @@ export { getCompletedCheckpoints } from './getCompletedCheckpoints'
 export { getExpeditionProgress } from './getExpeditionProgress'
 export { getModuleProgress } from './getModuleProgress'
 export { isCheckpointComplete } from './isCheckpointComplete'
+export { isJournalDiscoveryComplete } from './isJournalDiscoveryComplete'
+export { recordJournalDiscovery } from './recordJournalDiscovery'
 export { startExpedition } from './startExpedition'

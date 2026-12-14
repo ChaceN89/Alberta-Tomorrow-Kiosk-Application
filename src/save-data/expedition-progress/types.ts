@@ -1,10 +1,10 @@
 /**
   File: types.ts | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Nov 5, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
-  - Define saved expedition progress and its derived display status.
+  - Define saved checkpoints, optional journal discoveries, and derived status.
 
   Usage:
   - Save-data providers and consumers share these domain types.
@@ -16,6 +16,7 @@
 export type ExpeditionRecord = {
   startedAt: string // ISO 8601 timestamp when the expedition record was first created.
   checkpoints: Record<string, string> // Checkpoint IDs mapped to the ISO 8601 timestamp when each was completed.
+  journalDiscoveries: Record<string, string> // Optional journal discoveries mapped to their completion timestamps.
 }
 
 // Saved expedition records indexed by module ID.

@@ -17,6 +17,7 @@ import { useTranslation } from 'react-i18next'
 import { TrackPlayButton } from '@/module-tools/media-player/components/TrackPlayButton'
 import { useMediaViewer } from '@/module-tools/media-viewer/hooks/useMediaViewer'
 import type { MapPoiInfoContentProps } from '@/modules/types'
+import { translateMessageViewerContent } from '@/modules/utils/translateMediaHotspots'
 import { stAlbertSampleMessage } from '../../data/messages'
 import { stAlbertYouTubeTrack } from '../../data/videos'
 import { stAlbertRiverValley } from '../../data/images'
@@ -24,7 +25,7 @@ import { ResidentialSchoolPoiDetails } from './ResidentialSchoolPoiDetails'
 import { useResidentialSchool } from './useResidentialSchool'
 
 export function StAlbertYouvillePoi({ onInteraction }: MapPoiInfoContentProps) {
-  const { t } = useTranslation('residentialSchool')
+  const { t, i18n } = useTranslation('residentialSchool')
   const { openMessage } = useMediaViewer()
   const school = useResidentialSchool('st-albert-youville')
   const headingId = useId()
@@ -47,20 +48,19 @@ export function StAlbertYouvillePoi({ onInteraction }: MapPoiInfoContentProps) {
           className="button-secondary"
           onClick={(event) =>
             openMessage(
-              {
-                title: t(stAlbertSampleMessage.content.title),
-                subtitle: stAlbertSampleMessage.content.subtitle
-                  ? t(stAlbertSampleMessage.content.subtitle)
-                  : undefined,
-                message: t(stAlbertSampleMessage.content.message),
-                images:
-                  stAlbertSampleMessage.content.images?.map((image) => ({
-                    src: image.src,
-                    alt: t(image.alt),
-                  })) ?? [],
-              },
+              translateMessageViewerContent(
+                stAlbertSampleMessage.content,
+                (key) =>
+                  i18n.t(key, {
+                    ns: 'residentialSchool',
+                    defaultValue: key,
+                  }),
+              ),
               {
                 onOpen: () => onInteraction?.('messageOpened'),
+                onHotspotSelect: (hotspot) => {
+                  if (hotspot.checkpointId) onInteraction?.(hotspot.id)
+                },
                 origin: event.currentTarget,
               },
             )

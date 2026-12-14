@@ -1,7 +1,7 @@
 /**
   File: ExpeditionEntry.tsx | Author: Chace Nielson
   Date Created: Nov 5, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Render a module's journal summary, recorded entries, and navigation actions.
@@ -17,6 +17,7 @@ import { Link } from 'react-router-dom'
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
 import type { LearningModule } from '@/modules/types'
 import { getModuleOverviewPath } from '@/modules/routes'
+import { getJournalDiscoveries } from '@/modules/utils/getJournalDiscoveries'
 import { ExpeditionEntryActions } from './ExpeditionEntryActions'
 import { ExpeditionEntryHeader } from './ExpeditionEntryHeader'
 import { JournalEntryGroups } from './entries/JournalEntryGroups'
@@ -33,8 +34,11 @@ export function ExpeditionEntry({ module, onNavigate }: ExpeditionEntryProps) {
   const { t: tModule } = useTranslation(module.translationNamespace)
   const { t: tJournal } = useTranslation('journal')
   // Read the progress state used by both the header and entry rows.
-  const { getExpeditionProgress, isCheckpointComplete } =
-    useExpeditionProgress()
+  const {
+    getExpeditionProgress,
+    isCheckpointComplete,
+    isJournalDiscoveryComplete,
+  } = useExpeditionProgress()
 
   const progress = getExpeditionProgress(module)
   const localizedEntries = tModule('journal.entries', { returnObjects: true })
@@ -61,7 +65,11 @@ export function ExpeditionEntry({ module, onNavigate }: ExpeditionEntryProps) {
     }
 
     localizedEntryIds.add(entry.id)
-    return { ...entry, media: definition.media }
+    return {
+      ...entry,
+      media: definition.media,
+      discoveries: getJournalDiscoveries(definition.media),
+    }
   })
 
   const missingCheckpointEntries = module.checkpoints.filter(
@@ -91,6 +99,7 @@ export function ExpeditionEntry({ module, onNavigate }: ExpeditionEntryProps) {
         module={module}
         entries={entries}
         isCheckpointComplete={isCheckpointComplete}
+        isJournalDiscoveryComplete={isJournalDiscoveryComplete}
       />
       <ExpeditionEntryActions
         moduleId={module.id}

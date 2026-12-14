@@ -1,7 +1,7 @@
 /**
   File: progressAllNextCheckpoints.ts | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Nov 5, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Record one next checkpoint for every visible expedition.
@@ -36,6 +36,7 @@ export function progressAllNextCheckpoints(
     next[module.id] = {
       startedAt: record?.startedAt ?? timestamp,
       checkpoints: { ...record?.checkpoints, [checkpointId]: timestamp },
+      journalDiscoveries: record?.journalDiscoveries ?? {},
     }
     progressed += 1
   }

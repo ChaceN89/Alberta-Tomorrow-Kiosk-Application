@@ -25,14 +25,23 @@
       "preview": "Lisez une courte liste de signes à repérer sur le terrain.",
       "open": "Lire la liste de terrain",
       "tracksImageAlt": "Deux empreintes noires de pattes de renard.",
-      "denImageAlt": "Un schéma d’une tanière de renard : deux entrées, une chambre à provisions et la tanière elle-même, large de 3 à 6 mètres et profonde de 1 à 2,5 mètres."
+      "denImageAlt": "Un schéma d’une tanière de renard : deux entrées, une chambre à provisions et la tanière elle-même, large de 3 à 6 mètres et profonde de 1 à 2,5 mètres.",
+      "hotspots": {
+        "den": "La tanière est une chambre abritée où les renards se reposent et élèvent leurs petits.",
+        "foodChamber": "La chambre à provisions sert à garder de la nourriture dans la tanière.",
+        "entrance": "Les entrées offrent aux renards plusieurs voies d’accès à la tanière ou de sortie."
+      }
     },
     "image": {
       "title": "Une famille de renards",
       "description": "Quatre jeunes renards s’arrêtent ensemble sous la douce lumière de la prairie. En restant proches, les renardeaux peuvent se reposer en sécurité tout en explorant leur environnement.",
       "alt": "Quatre jeunes renards assis ensemble dans l’herbe sèche.",
       "preview": "Observez une famille de jeunes renards qui se repose dans l’herbe.",
-      "open": "Voir la famille de renards"
+      "open": "Voir la famille de renards",
+      "hotspots": {
+        "first": "Les oreilles attentives du renardeau l’aident à repérer les sons à proximité pendant que la famille se repose.",
+        "second": "Les renardeaux restent proches dans l’herbe et partagent un moment de calme."
+      }
     }
   },
   "listen": {

@@ -23,6 +23,7 @@ export const stAlbertSampleMessage = {
     subtitle: 'activity.media.stAlbertMessage.subtitle',
     message: 'activity.media.stAlbertMessage.body',
     images: [{ src: stAlbertSchoolPhoto.src, alt: stAlbertSchoolPhoto.alt }],
+    hotspots: [] as const,
   },
   thumbnail: stAlbertSchoolPhoto.src,
 } as const satisfies MessageMediaAssetDefinition

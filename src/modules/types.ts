@@ -1,7 +1,7 @@
 /**
   File: types.ts | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Define module metadata, launch settings, map POIs, and activity contracts.
@@ -16,6 +16,7 @@ import type { ComponentType, LazyExoticComponent } from 'react'
 import type { ParseKeys } from 'i18next'
 import type {
   ImageViewerContent,
+  ImageViewerHotspot,
   MessageViewerContent,
   ModelViewerContent,
 } from '@/module-tools/media-viewer/provider/types'
@@ -72,9 +73,14 @@ export type ModuleCheckpointProps = {
   completeCheckpoint: (checkpointId: string) => void
 }
 
-export type ModuleActivityProps = ModuleCheckpointProps & {
-  moduleId: string
+export type ModuleJournalDiscoveryProps = {
+  recordJournalDiscovery: (discoveryId: string) => void
 }
+
+export type ModuleActivityProps = ModuleCheckpointProps &
+  ModuleJournalDiscoveryProps & {
+    moduleId: string
+  }
 
 export type ModuleActivityComponent = ComponentType<ModuleActivityProps>
 
@@ -98,7 +104,8 @@ export type ImageMediaAssetDefinition = {
   type: 'image'
   src: string
   alt?: string
-  viewer?: Omit<ImageViewerContent, 'src'>
+  viewer?: Omit<ImageViewerContent, 'src' | 'hotspots'>
+  hotspots: readonly ImageViewerHotspot[]
   thumbnail?: string
 }
 
@@ -122,6 +129,11 @@ export type MediaAssetDefinition =
 
 export type JournalEntryDefinition = {
   media: readonly MediaAssetDefinition[]
+}
+
+export type JournalDiscoveryDefinition = {
+  id: string
+  description: string
 }
 
 export type ModuleMapPoi = MapPoiDefinition & {

@@ -17,8 +17,14 @@ import { MusicNoteIcon } from '@/components/icons/MusicNoteIcon'
 import { VideoIcon } from '@/components/icons/VideoIcon'
 import { TrackPlayButton } from '@/module-tools/media-player/components/TrackPlayButton'
 import { useMediaViewer } from '@/module-tools/media-viewer/hooks/useMediaViewer'
+import type { MediaHotspotCopy } from '@/module-tools/media-viewer/provider/types'
 import type { MediaAssetDefinition } from '@/modules/types'
 import type { LearningModule } from '@/modules/types'
+import {
+  translateMediaHotspots,
+  translateMessageViewerContent,
+} from '@/modules/utils/translateMediaHotspots'
+import { useExpeditionProgress } from '@/save-data/expedition-progress'
 import { PaperclipFrame } from '../PaperclipFrame'
 import type { JournalEntry } from './types'
 
@@ -39,8 +45,14 @@ export function JournalEntryMediaList({
 }: JournalEntryMediaListProps) {
   const { t: tJournal, i18n } = useTranslation('journal')
   const { openImage, openMessage, openModel } = useMediaViewer()
+  const { recordJournalDiscovery } = useExpeditionProgress()
   const translate = (key: string) =>
     i18n.t(key, { ns: module.translationNamespace, defaultValue: key })
+  const recordDiscovery = (hotspot: MediaHotspotCopy) => {
+    if (hotspot.journalDiscoveryId) {
+      recordJournalDiscovery(module.id, hotspot.journalDiscoveryId)
+    }
+  }
   const getViewerLabel = (
     media: Exclude<MediaAssetDefinition, { type: 'track' }>,
   ) => {
@@ -67,34 +79,30 @@ export function JournalEntryMediaList({
               description: translate(media.viewer.description),
               alt: translate(media.viewer.alt),
               src: media.src,
+              hotspots: translateMediaHotspots(media.hotspots, translate),
             }
           : {
               title: entry.title,
               description: entry.summary,
               alt: media.alt ? translate(media.alt) : (entry.imageAlt ?? ''),
               src: media.src,
+              hotspots: translateMediaHotspots(media.hotspots, translate),
             },
-        { origin },
+        {
+          origin,
+          onHotspotHover: recordDiscovery,
+          onHotspotSelect: recordDiscovery,
+        },
       )
       return
     }
 
     if (media.type === 'message') {
-      openMessage(
-        {
-          ...media.content,
-          title: translate(media.content.title),
-          subtitle: media.content.subtitle
-            ? translate(media.content.subtitle)
-            : undefined,
-          message: translate(media.content.message),
-          images: media.content.images?.map((image) => ({
-            ...image,
-            alt: translate(image.alt),
-          })),
-        },
-        { origin },
-      )
+      openMessage(translateMessageViewerContent(media.content, translate), {
+        origin,
+        onHotspotHover: recordDiscovery,
+        onHotspotSelect: recordDiscovery,
+      })
       return
     }
 
@@ -105,8 +113,13 @@ export function JournalEntryMediaList({
         description: media.content.description
           ? translate(media.content.description)
           : undefined,
+        hotspots: translateMediaHotspots(media.content.hotspots, translate),
       },
-      { origin },
+      {
+        origin,
+        onHotspotHover: recordDiscovery,
+        onHotspotSelect: recordDiscovery,
+      },
     )
   }
 

@@ -15,10 +15,11 @@
 import { useTranslation } from 'react-i18next'
 import { useMediaViewer } from '@/module-tools/media-viewer/hooks/useMediaViewer'
 import type { MapPoiInfoContentProps } from '@/modules/types'
+import { translateMediaHotspots } from '@/modules/utils/translateMediaHotspots'
 import { turtleMountainRockslide } from '../../data/images'
 
 export function TurtleMountainPoi({ onInteraction }: MapPoiInfoContentProps) {
-  const { t } = useTranslation('frankSlide')
+  const { t, i18n } = useTranslation('frankSlide')
   const { openImage } = useMediaViewer()
 
   return (
@@ -40,9 +41,20 @@ export function TurtleMountainPoi({ onInteraction }: MapPoiInfoContentProps) {
                 description: t(turtleMountainRockslide.viewer.description),
                 alt: t(turtleMountainRockslide.viewer.alt),
                 src: turtleMountainRockslide.src,
+                hotspots: translateMediaHotspots(
+                  turtleMountainRockslide.hotspots,
+                  (key) =>
+                    i18n.t(key, {
+                      ns: 'frankSlide',
+                      defaultValue: key,
+                    }),
+                ),
               },
               {
                 onOpen: () => onInteraction?.('rockslidePhotoViewed'),
+                onHotspotSelect: (hotspot) => {
+                  if (hotspot.checkpointId) onInteraction?.(hotspot.id)
+                },
                 origin: event.currentTarget,
               },
             )

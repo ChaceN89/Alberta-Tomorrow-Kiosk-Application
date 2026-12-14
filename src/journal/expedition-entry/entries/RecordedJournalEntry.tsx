@@ -1,10 +1,10 @@
 /**
   File: RecordedJournalEntry.tsx | Author: Chace Nielson
   Date Created: Nov 5, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
-  - Render a recorded journal entry with its configured media attachments.
+  - Render a recorded entry with its media and discovered optional details.
 
   Usage:
   - Rendered as an item in JournalEntryGroups.
@@ -21,6 +21,7 @@ type RecordedJournalEntryProps = {
   entry: JournalEntry
   module: LearningModule
   isInSection: boolean
+  isJournalDiscoveryComplete: (moduleId: string, discoveryId: string) => boolean
 }
 
 // Show a completed entry with its optional media and module-specific action.
@@ -28,9 +29,14 @@ export function RecordedJournalEntry({
   entry,
   module,
   isInSection,
+  isJournalDiscoveryComplete,
 }: RecordedJournalEntryProps) {
   // The recorded label is shared across all module journals.
   const { t } = useTranslation('journal')
+  const { i18n } = useTranslation()
+  const discoveredDetails = entry.discoveries.filter((discovery) =>
+    isJournalDiscoveryComplete(module.id, discovery.id),
+  )
   const mediaOnRight = entry.media.slice(0, 2)
   const mediaBelow = entry.media.slice(2)
 
@@ -48,6 +54,18 @@ export function RecordedJournalEntry({
             <h5 className="font-semibold">{entry.title}</h5>
           )}
           <p className="text-muted">{entry.summary}</p>
+          {discoveredDetails.length > 0 && (
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
+              {discoveredDetails.map((discovery) => (
+                <li key={discovery.id}>
+                  {i18n.t(discovery.description, {
+                    ns: module.translationNamespace,
+                    defaultValue: discovery.description,
+                  })}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
         {mediaOnRight.length > 0 && (
           <JournalEntryMediaList

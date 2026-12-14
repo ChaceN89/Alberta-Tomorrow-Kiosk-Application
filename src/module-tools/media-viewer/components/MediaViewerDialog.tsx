@@ -1,7 +1,7 @@
 /**
   File: MediaViewerDialog.tsx | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Render the viewer overlay with a shared header and the selected media body.
@@ -17,7 +17,11 @@ import { useTranslation } from 'react-i18next'
 import { useAudioPlayer } from '@/module-tools/media-player/hooks/useAudioPlayer'
 import { useModalFocusTrap } from '@/components/overlays/useModalFocusTrap'
 import { useViewerDialog } from '../hooks/useViewerDialog'
-import type { MediaViewerContent, ViewerOrigin } from '../provider/types'
+import type {
+  MediaHotspotCopy,
+  MediaViewerContent,
+  ViewerOrigin,
+} from '../provider/types'
 import { ImageViewerBody } from './ImageViewerBody'
 import { MessageViewerBody } from './MessageViewerBody'
 import { ViewerHeader } from './ViewerHeader'
@@ -33,6 +37,8 @@ type MediaViewerDialogProps = {
   origin: ViewerOrigin | null
   isClosing: boolean
   onRequestClose: () => void
+  onHotspotHover: (hotspot: MediaHotspotCopy) => void
+  onHotspotSelect: (hotspot: MediaHotspotCopy) => void
 }
 
 export function MediaViewerDialog({
@@ -40,6 +46,8 @@ export function MediaViewerDialog({
   origin,
   isClosing,
   onRequestClose,
+  onHotspotHover,
+  onHotspotSelect,
 }: MediaViewerDialogProps) {
   const { t } = useTranslation('moduleTools')
   const { isFullscreen: isPlayerFullscreen } = useAudioPlayer()
@@ -81,9 +89,17 @@ export function MediaViewerDialog({
               onClose={onRequestClose}
             />
             {content.type === 'message' ? (
-              <MessageViewerBody content={content} />
+              <MessageViewerBody
+                content={content}
+                onHotspotHover={onHotspotHover}
+                onHotspotSelect={onHotspotSelect}
+              />
             ) : content.type === 'image' ? (
-              <ImageViewerBody content={content} />
+              <ImageViewerBody
+                content={content}
+                onHotspotHover={onHotspotHover}
+                onHotspotSelect={onHotspotSelect}
+              />
             ) : (
               <Suspense
                 fallback={
@@ -92,7 +108,11 @@ export function MediaViewerDialog({
                   </p>
                 }
               >
-                <ModelViewerBody content={content} />
+                <ModelViewerBody
+                  content={content}
+                  onHotspotHover={onHotspotHover}
+                  onHotspotSelect={onHotspotSelect}
+                />
               </Suspense>
             )}
           </div>

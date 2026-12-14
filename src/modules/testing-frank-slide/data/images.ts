@@ -12,7 +12,7 @@
   Notes:
   - Archival image files are shared map assets; their content metadata is module-owned.
  */
-import type { ImageMediaAssetDefinition } from '@/modules/types'
+import { defineImageMediaAsset } from '@/modules/defineImageMediaAsset'
 import frankSlideMountainArchiveSrc from '@/mapping/assets/frank-slide/frank-slide-mountain-archive.png'
 import frankSlideStreetArchiveSrc from '@/mapping/assets/frank-slide/frank-slide-street-archive.png'
 import turtleMountainRockslideSrc from '../assets/turtle-mountain-rockslide.png'
@@ -20,7 +20,7 @@ import lundbreckFallsSrc from '../assets/lundbreck-falls.png'
 import crowsnestPassSrc from '../assets/crowsnest-pass.png'
 
 // Historical photo of Turtle Mountain and nearby buildings; source and date are unverified.
-export const frankSlideMountainArchive = {
+export const frankSlideMountainArchive = defineImageMediaAsset({
   type: 'image',
   src: frankSlideMountainArchiveSrc,
   viewer: {
@@ -28,10 +28,10 @@ export const frankSlideMountainArchive = {
     description: 'poi.images.mountainDescription',
     alt: 'poi.images.mountainAlt',
   },
-} as const satisfies ImageMediaAssetDefinition
+})
 
 // Historical street photo below Turtle Mountain; source and date are unverified.
-export const frankSlideStreetArchive = {
+export const frankSlideStreetArchive = defineImageMediaAsset({
   type: 'image',
   src: frankSlideStreetArchiveSrc,
   viewer: {
@@ -39,10 +39,10 @@ export const frankSlideStreetArchive = {
     description: 'poi.images.streetDescription',
     alt: 'poi.images.streetAlt',
   },
-} as const satisfies ImageMediaAssetDefinition
+})
 
 // Present-day view of Turtle Mountain's rockslide debris field.
-export const turtleMountainRockslide = {
+export const turtleMountainRockslide = defineImageMediaAsset({
   type: 'image',
   src: turtleMountainRockslideSrc,
   viewer: {
@@ -50,10 +50,10 @@ export const turtleMountainRockslide = {
     description: 'poi.turtleMountain.image.description',
     alt: 'poi.turtleMountain.image.alt',
   },
-} as const satisfies ImageMediaAssetDefinition
+})
 
 // Photo of Lundbreck Falls on the Crowsnest River.
-export const lundbreckFalls = {
+export const lundbreckFalls = defineImageMediaAsset({
   type: 'image',
   src: lundbreckFallsSrc,
   viewer: {
@@ -61,10 +61,10 @@ export const lundbreckFalls = {
     description: 'poi.lundbreckFalls.description',
     alt: 'poi.lundbreckFalls.imageAlt',
   },
-} as const satisfies ImageMediaAssetDefinition
+})
 
 // Landscape photo of Crowsnest Pass.
-export const crowsnestPass = {
+export const crowsnestPass = defineImageMediaAsset({
   type: 'image',
   src: crowsnestPassSrc,
   viewer: {
@@ -72,4 +72,4 @@ export const crowsnestPass = {
     description: 'poi.crowsnestPass.description',
     alt: 'poi.crowsnestPass.imageAlt',
   },
-} as const satisfies ImageMediaAssetDefinition
+})

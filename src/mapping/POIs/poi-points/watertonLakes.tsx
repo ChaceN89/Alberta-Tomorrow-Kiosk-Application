@@ -14,10 +14,8 @@
  */
 import watertonLakesSrc from '@/mapping/assets/waterton-lakes.jpg'
 import { BasePoiInfoContent } from '../poi-components/BasePoiInfoContent'
-import type {
-  ImageMediaAssetDefinition,
-  MapPoiDefinition,
-} from '@/modules/types'
+import type { MapPoiDefinition } from '@/modules/types'
+import { defineImageMediaAsset } from '@/modules/defineImageMediaAsset'
 
 export const watertonLakesPoi = {
   id: 'watertonLakes',
@@ -34,7 +32,7 @@ export const watertonLakesPoi = {
   infoContent: WatertonLakesInfoContent,
 } as const satisfies MapPoiDefinition
 
-export const watertonLakesImage = {
+export const watertonLakesImage = defineImageMediaAsset({
   type: 'image',
   src: watertonLakesSrc,
   viewer: {
@@ -42,7 +40,7 @@ export const watertonLakesImage = {
     description: 'view.defaultPoiInfo.watertonLakes.description',
     alt: 'view.defaultPoiInfo.watertonLakes.imageAlt',
   },
-} as const satisfies ImageMediaAssetDefinition
+})
 
 function WatertonLakesInfoContent() {
   return (

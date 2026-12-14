@@ -14,6 +14,10 @@
       "videoDescription": "Les paysages naturels de l’Alberta, présentés par Alberta Tomorrow.",
       "oilBarrelTitle": "Modèle de baril de pétrole",
       "oilBarrelDescription": "Ouvrez et faites pivoter un baril de pétrole texturé en 3D tout en découvrant les sables bitumineux de l’Alberta.",
+      "oilBarrelHotspots": {
+        "upper": "Texte provisoire : ce point indique la partie supérieure du baril. Remplacez-le par l’information que les joueurs doivent découvrir.",
+        "lower": "Texte provisoire : ce point indique la partie inférieure du baril. Remplacez-le par l’information que les joueurs doivent découvrir."
+      },
       "openOilBarrel": "Ouvrir le modèle 3D du baril de pétrole"
     },
     "complete": {

@@ -14,19 +14,21 @@
     and glare come from the shared media-viewer-tilt styles in MediaViewer.css.
   - Tilt is a pointer-only extra; the content inside stays fully readable.
  */
-import type { CSSProperties, ReactNode } from 'react'
+import type { CSSProperties, MouseEvent, ReactNode } from 'react'
 import { useTilt } from '../hooks/useTilt'
 
 type TiltStageProps = {
   surfaceClassName: string
   surfaceStyle?: CSSProperties
   children: ReactNode
+  onSurfaceClick?: (event: MouseEvent<HTMLDivElement>) => void
 }
 
 export function TiltStage({
   surfaceClassName,
   surfaceStyle,
   children,
+  onSurfaceClick,
 }: TiltStageProps) {
   const { stageRef, surfaceRef, handlers } = useTilt()
 
@@ -39,6 +41,7 @@ export function TiltStage({
         ref={surfaceRef}
         className={`media-viewer-tilt ${surfaceClassName}`}
         style={surfaceStyle}
+        onClick={onSurfaceClick}
         {...handlers}
       >
         {children}

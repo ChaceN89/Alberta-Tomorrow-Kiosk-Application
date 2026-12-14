@@ -59,7 +59,9 @@
     "modelLoading": "Loading 3D model…",
     "modelUnavailable": "3D viewing is not available in this browser.",
     "modelError": "The 3D model could not be loaded. Check your connection and try again.",
-    "modelInstructions": "Drag to rotate and scroll to zoom."
+    "modelInstructions": "Drag to rotate and scroll to zoom.",
+    "hotspotOpen": "Open hotspot information: {{description}}",
+    "hotspotClose": "Close hotspot information"
   },
   "mapInfoPanel": {
     "complete": "All location checkpoints completed",

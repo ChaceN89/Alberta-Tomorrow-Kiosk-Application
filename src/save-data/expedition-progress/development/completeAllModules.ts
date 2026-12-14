@@ -1,7 +1,7 @@
 /**
   File: completeAllModules.ts | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Nov 5, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Complete all checkpoints for every visible module.
@@ -44,6 +44,7 @@ export function completeAllModules(
     next[module.id] = {
       startedAt: record?.startedAt ?? timestamp,
       checkpoints,
+      journalDiscoveries: record?.journalDiscoveries ?? {},
     }
     hasChanges = true
   }

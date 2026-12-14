@@ -33,7 +33,7 @@ import {
   redFoxSoundAsset,
 } from '../data/audio'
 import { foxesOfAlbertaVideo } from '../data/videos'
-import { foxFamilyImage } from '../data/images'
+import { foxDenImage, foxFamilyImage } from '../data/images'
 import { foxFieldList, foxFieldMessage } from '../data/messages'
 
 export const foxesJournalEntries = {
@@ -56,7 +56,7 @@ export const foxesJournalEntries = {
     media: [foxFieldMessage],
   },
   [foxFieldListCheckpoint]: {
-    media: [foxFieldList],
+    media: [foxFieldList, foxDenImage],
   },
   [foxFamilyImageCheckpoint]: {
     media: [foxFamilyImage],

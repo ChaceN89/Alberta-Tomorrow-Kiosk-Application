@@ -1,7 +1,7 @@
 /**
   File: ExpeditionProgressProvider.tsx | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Nov 5, 2026
+  Date Updated: Dec 14, 2026
 
   Description:
   - Own expedition progress state and persist it through the selected repository.
@@ -168,10 +168,32 @@ export function ExpeditionProgressProvider({
     [commitProgress, notifyChange],
   )
 
+  const recordJournalDiscovery = useCallback(
+    (moduleId: string, discoveryId: string) => {
+      progressActions.recordJournalDiscovery(
+        moduleId,
+        discoveryId,
+        progressRef.current,
+        commitProgress,
+      )
+    },
+    [commitProgress],
+  )
+
   // Check whether a checkpoint is present in the saved progress.
   const isCheckpointComplete = useCallback(
     (moduleId: string, checkpointId: string) =>
       progressActions.isCheckpointComplete(progress, moduleId, checkpointId),
+    [progress],
+  )
+
+  const isJournalDiscoveryComplete = useCallback(
+    (moduleId: string, discoveryId: string) =>
+      progressActions.isJournalDiscoveryComplete(
+        progress,
+        moduleId,
+        discoveryId,
+      ),
     [progress],
   )
 
@@ -223,6 +245,8 @@ export function ExpeditionProgressProvider({
       completeCheckpoint,
       isCheckpointComplete,
       getCompletedCheckpoints,
+      recordJournalDiscovery,
+      isJournalDiscoveryComplete,
       getExpeditionProgress,
     }),
     [
@@ -234,6 +258,8 @@ export function ExpeditionProgressProvider({
       completeCheckpoint,
       isCheckpointComplete,
       getCompletedCheckpoints,
+      recordJournalDiscovery,
+      isJournalDiscoveryComplete,
       getExpeditionProgress,
     ],
   )
