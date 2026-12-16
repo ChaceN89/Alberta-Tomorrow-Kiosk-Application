@@ -14,7 +14,7 @@
  */
 
 // React
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 
 // Notifications
 import { toast } from 'react-hot-toast'
@@ -61,6 +61,77 @@ type ActivePanel =
 type PendingReset = 'journal' | 'baseMap' | 'site' | null
 type BreakpointMode = 'off' | 'guides' | 'guidesAndIndicator' | 'indicator'
 type PerformanceMode = 'off' | PerformancePosition
+const DEV_MENU_GROUP_IDS = [
+  'account',
+  'progress',
+  'previews',
+  'display',
+] as const
+type DevMenuGroupId = (typeof DEV_MENU_GROUP_IDS)[number]
+
+const DEV_MENU_GROUP_STORAGE_PREFIX = 'alberta-expeditions:dev-menu-group:'
+
+function readOpenMenuGroups(): Record<DevMenuGroupId, boolean> {
+  const groups: Record<DevMenuGroupId, boolean> = {
+    account: false,
+    progress: false,
+    previews: false,
+    display: false,
+  }
+
+  try {
+    for (const id of DEV_MENU_GROUP_IDS) {
+      const value = window.sessionStorage.getItem(
+        `${DEV_MENU_GROUP_STORAGE_PREFIX}${id}`,
+      )
+      if (value !== null && value !== 'true' && value !== 'false') {
+        console.warn(`Invalid developer menu preference for ${id}:`, value)
+      } else {
+        groups[id] = value === 'true'
+      }
+    }
+  } catch (error) {
+    console.error('Failed to read developer menu preferences.', error)
+  }
+
+  return groups
+}
+
+function DevMenuGroup({
+  id,
+  label,
+  open,
+  onToggle,
+  children,
+}: {
+  id: DevMenuGroupId
+  label: string
+  open: boolean
+  onToggle: () => void
+  children: ReactNode
+}) {
+  const contentId = `dev-menu-group-${id}`
+
+  return (
+    <section>
+      <button
+        type="button"
+        className="dev-tool-menu-button font-semibold"
+        aria-expanded={open}
+        aria-controls={contentId}
+        onClick={onToggle}
+      >
+        <span aria-hidden="true" className="text-xl leading-none">
+          {open ? '▾' : '▸'}
+        </span>
+        <span className="underline underline-offset-2">{label}</span>
+      </button>
+      <div id={contentId} hidden={!open} className="pl-4">
+        {children}
+      </div>
+    </section>
+  )
+}
 
 const NEXT_PERFORMANCE_MODE: Record<PerformanceMode, PerformanceMode> = {
   off: 'bottomRight',
@@ -116,6 +187,12 @@ export function DisplayTesting() {
     startAllExpeditions,
   } = useExpeditionProgressDevTools()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [openGroups, setOpenGroups] = useState<Record<DevMenuGroupId, boolean>>(
+    () =>
+      isDevelopment
+        ? readOpenMenuGroups()
+        : { account: false, progress: false, previews: false, display: false },
+  )
   const [activePanel, setActivePanel] = useState<ActivePanel>(null)
   const [pendingReset, setPendingReset] = useState<PendingReset>(null)
   const [breakpointMode, setBreakpointMode] = useState<BreakpointMode>('off')
@@ -176,6 +253,23 @@ export function DisplayTesting() {
   }, [activePanel, menuOpen, pendingReset])
 
   if (!isDevelopment) return null
+
+  const toggleMenuGroup = (id: DevMenuGroupId) => {
+    const open = !openGroups[id]
+    setOpenGroups((current) => ({ ...current, [id]: open }))
+    try {
+      window.sessionStorage.setItem(
+        `${DEV_MENU_GROUP_STORAGE_PREFIX}${id}`,
+        String(open),
+      )
+    } catch (error) {
+      console.error('Failed to save developer menu preferences.', error)
+      toast.error(
+        'Developer menu preferences could not be saved for this tab.',
+        { toasterId: NOTIFICATION_TOASTER_ID },
+      )
+    }
+  }
 
   const toggleTools = () => {
     const toolsAreOpen =
@@ -331,127 +425,153 @@ export function DisplayTesting() {
               Developer Tools
             </p>
             <DeveloperIdentity />
-            <button
-              type="button"
-              className="dev-tool-menu-button"
-              onClick={() => openPanel('profileData')}
+            <DevMenuGroup
+              id="account"
+              label="Profile & data"
+              open={openGroups.account}
+              onToggle={() => toggleMenuGroup('account')}
             >
-              <span aria-hidden="true">▤</span>
-              Profile &amp; data status
-            </button>
-            <button
-              type="button"
-              role="menuitem"
-              className="dev-tool-menu-button disabled:cursor-not-allowed disabled:opacity-50"
-              disabled={isAuthLoading || !user}
-              title={
-                user
-                  ? "Backend saving isn't connected yet. No data was saved."
-                  : 'Sign in to enable backend saving.'
-              }
-              onClick={() =>
-                toast(
-                  "Backend saving isn't connected yet. No data was saved.",
-                  {
-                    toasterId: NOTIFICATION_TOASTER_ID,
-                  },
-                )
-              }
+              <button
+                type="button"
+                className="dev-tool-menu-button"
+                onClick={() => openPanel('profileData')}
+              >
+                <span aria-hidden="true">▤</span>
+                Profile &amp; data status
+              </button>
+              <button
+                type="button"
+                className="dev-tool-menu-button disabled:cursor-not-allowed disabled:opacity-50"
+                disabled={isAuthLoading || !user}
+                title={
+                  user
+                    ? "Backend saving isn't connected yet. No data was saved."
+                    : 'Sign in to enable backend saving.'
+                }
+                onClick={() =>
+                  toast(
+                    "Backend saving isn't connected yet. No data was saved.",
+                    {
+                      toasterId: NOTIFICATION_TOASTER_ID,
+                    },
+                  )
+                }
+              >
+                <span aria-hidden="true">⬆</span>
+                Save to backend
+              </button>
+            </DevMenuGroup>
+            <DevMenuGroup
+              id="progress"
+              label="Site & progress"
+              open={openGroups.progress}
+              onToggle={() => toggleMenuGroup('progress')}
             >
-              <span aria-hidden="true">⬆</span>
-              Save to backend
-            </button>
-            <button
-              type="button"
-              className="dev-tool-menu-button"
-              onClick={() => openPanel('site')}
+              <button
+                type="button"
+                className="dev-tool-menu-button"
+                onClick={() => openPanel('site')}
+              >
+                <span aria-hidden="true">⚑</span>
+                Site flags
+              </button>
+              <button
+                type="button"
+                className="dev-tool-menu-button"
+                onClick={() => openPanel('modules')}
+              >
+                <span aria-hidden="true">◉</span>
+                Modules
+              </button>
+              <button
+                type="button"
+                className="dev-tool-menu-button"
+                onClick={() => openPanel('tutorials')}
+              >
+                <span aria-hidden="true">?</span>
+                Tutorials
+              </button>
+            </DevMenuGroup>
+            <DevMenuGroup
+              id="previews"
+              label="Previews & examples"
+              open={openGroups.previews}
+              onToggle={() => toggleMenuGroup('previews')}
             >
-              <span aria-hidden="true">⚑</span>
-              Site flags
-            </button>
-            <button
-              type="button"
-              role="menuitem"
-              className="dev-tool-menu-button"
-              onClick={() => openPanel('modules')}
+              <button
+                type="button"
+                className="dev-tool-menu-button"
+                onClick={() => openPanel('previews')}
+              >
+                <span aria-hidden="true">▶</span>
+                Application previews
+              </button>
+              <Link
+                to="/development"
+                className="dev-tool-menu-button"
+                onClick={closeAllTools}
+              >
+                <span aria-hidden="true">◇</span>
+                Development page
+              </Link>
+            </DevMenuGroup>
+            <DevMenuGroup
+              id="display"
+              label="Display & language"
+              open={openGroups.display}
+              onToggle={() => toggleMenuGroup('display')}
             >
-              <span aria-hidden="true">◉</span>
-              Modules
-            </button>
-            <button
-              type="button"
-              className="dev-tool-menu-button"
-              onClick={() => openPanel('tutorials')}
-            >
-              <span aria-hidden="true">?</span>
-              Tutorials
-            </button>
-            <button
-              type="button"
-              role="menuitem"
-              className="dev-tool-menu-button"
-              onClick={() => openPanel('previews')}
-            >
-              <span aria-hidden="true">▶</span>
-              Application previews
-            </button>
-            <Link
-              to="/development"
-              className="dev-tool-menu-button"
-              onClick={closeAllTools}
-            >
-              <span aria-hidden="true">◇</span>
-              Development page
-            </Link>
-            <button
-              type="button"
-              aria-pressed={breakpointMode !== 'off'}
-              aria-label={BREAKPOINT_LABELS[breakpointMode]}
-              className="dev-tool-menu-button"
-              onClick={() =>
-                setBreakpointMode((mode) => NEXT_BREAKPOINT_MODE[mode])
-              }
-            >
-              <span aria-hidden="true">⌗</span>
-              {BREAKPOINT_LABELS[breakpointMode]}
-            </button>
-            <button
-              type="button"
-              aria-pressed={performanceMode !== 'off'}
-              aria-label={performanceLabel}
-              className="dev-tool-menu-button"
-              onClick={() =>
-                setPerformanceMode((mode) => NEXT_PERFORMANCE_MODE[mode])
-              }
-            >
-              <span aria-hidden="true">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  className="size-5"
-                >
-                  <path d="M3 13h4l3-8 4 14 3-8h4" />
-                </svg>
-              </span>
-              {performanceLabel}
-            </button>
-            <DarkModeTestingToggle />
-            <button
-              type="button"
-              role="menuitem"
-              className="dev-tool-menu-button"
-              aria-label={`Switch language to ${currentLanguage === 'en' ? 'French' : 'English'}`}
-              onClick={() =>
-                void i18n.changeLanguage(currentLanguage === 'en' ? 'fr' : 'en')
-              }
-            >
-              <span aria-hidden="true">文</span>
-              {currentLanguage === 'en'
-                ? 'English → French'
-                : 'French → English'}
-            </button>
+              <button
+                type="button"
+                aria-pressed={breakpointMode !== 'off'}
+                aria-label={BREAKPOINT_LABELS[breakpointMode]}
+                className="dev-tool-menu-button"
+                onClick={() =>
+                  setBreakpointMode((mode) => NEXT_BREAKPOINT_MODE[mode])
+                }
+              >
+                <span aria-hidden="true">⌗</span>
+                {BREAKPOINT_LABELS[breakpointMode]}
+              </button>
+              <button
+                type="button"
+                aria-pressed={performanceMode !== 'off'}
+                aria-label={performanceLabel}
+                className="dev-tool-menu-button"
+                onClick={() =>
+                  setPerformanceMode((mode) => NEXT_PERFORMANCE_MODE[mode])
+                }
+              >
+                <span aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    className="size-5"
+                  >
+                    <path d="M3 13h4l3-8 4 14 3-8h4" />
+                  </svg>
+                </span>
+                {performanceLabel}
+              </button>
+              <DarkModeTestingToggle />
+              <button
+                type="button"
+                className="dev-tool-menu-button"
+                aria-label={`Switch language to ${currentLanguage === 'en' ? 'French' : 'English'}`}
+                onClick={() =>
+                  void i18n.changeLanguage(
+                    currentLanguage === 'en' ? 'fr' : 'en',
+                  )
+                }
+              >
+                <span aria-hidden="true">文</span>
+                {currentLanguage === 'en'
+                  ? 'English → French'
+                  : 'French → English'}
+              </button>
+            </DevMenuGroup>
           </nav>
         )}
       </div>

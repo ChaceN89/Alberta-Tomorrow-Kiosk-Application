@@ -711,6 +711,13 @@ the current-breakpoint badge alone. Guides include vertical lines and a centered
 translucent legend. The reusable `Dropdown` component powers the language
 selector and supports keyboard navigation.
 
+The developer menu groups profile and data, site progress, previews, and display
+controls into expandable sections. They start closed and their open/closed state
+is stored separately from learner data in the current tab's `sessionStorage`.
+It survives reloads but is cleared when the tab's browsing session ends. Tabs
+opened with an opener may inherit an initial copy; subsequent changes are separate.
+If session storage is unavailable, the controls still work until reload.
+
 Developer-only labels, instructions, accessibility text, and sample copy are
 plain English in their components, regardless of the site's selected language.
 Do not add developer UI copy to the locale files; the existing `development`
