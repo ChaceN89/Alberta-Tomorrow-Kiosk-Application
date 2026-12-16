@@ -1,0 +1,71 @@
+/*
+  File: development-tools.css | Author: Chace Nielson
+  Date Created: Dec 16, 2026
+  Date Updated: Dec 16, 2026
+
+  Description:
+  - Give developer controls a dark, translucent theme independent of the app.
+
+  Usage:
+  - Imported by DisplayTesting; apply dev-tools-surface to developer chrome only.
+
+  Notes:
+  - Preview content and real notifications retain the application theme.
+ */
+@reference '../../styles/global.css';
+
+@layer components {
+  .dev-tools-surface {
+    --color-canvas: #101923;
+    --color-surface: rgb(24 34 47 / 94%);
+    --color-ink: #f1f5f9;
+    --color-muted: #cbd5e1;
+    --color-line: #64748b;
+    --color-pine: #7dd3fc;
+    --color-pine-dark: #bae6fd;
+    --color-focus: #7dd3fc;
+
+    background: var(--color-surface);
+    color: var(--color-ink);
+    color-scheme: dark;
+    backdrop-filter: blur(12px);
+  }
+
+  .dev-tools-surface .button {
+    background: #075985;
+    color: #ffffff;
+  }
+
+  /* Do not blur the moving map every frame while measuring its performance. */
+  .dev-performance-counter {
+    backdrop-filter: none;
+  }
+
+  .dev-tools-surface .button:is(:hover, :active):not(:disabled) {
+    background: #0369a1;
+  }
+
+  .dev-tools-surface
+    .button-secondary:is(:hover, :active, [aria-pressed='true']):not(
+      :disabled
+    ) {
+    color: var(--color-canvas);
+  }
+
+  .dev-tools-surface :is(button, a, summary):focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .dev-tool-menu-button {
+    @apply flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium wrap-anywhere text-ink transition-colors hover:bg-canvas motion-reduce:transition-none;
+  }
+
+  .dev-tool-menu-button > span:first-child {
+    @apply flex size-5 shrink-0 items-center justify-center;
+  }
+
+  .dev-module-button {
+    @apply min-h-11 gap-1 px-1.5 py-2 text-xs leading-tight;
+  }
+}

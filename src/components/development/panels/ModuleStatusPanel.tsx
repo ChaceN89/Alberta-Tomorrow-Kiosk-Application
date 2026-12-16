@@ -1,7 +1,7 @@
 /**
   File: ModuleStatusPanel.tsx | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Show preload status and progress for every registered module.
@@ -45,7 +45,6 @@ function ModuleStatusItem({
   preloadState,
   onClose,
 }: ModuleStatusItemProps) {
-  const { t } = useTranslation('development')
   const { t: tModule } = useTranslation(module.translationNamespace)
   const { isModuleReady, preloadModule } = useModulePreload()
   const { getExpeditionProgress, startExpedition } = useExpeditionProgress()
@@ -62,7 +61,7 @@ function ModuleStatusItem({
     : isModuleReady(module.id)
       ? 'ready'
       : 'idle'
-  const title = tModule('title')
+  const title = tModule('title', { lng: 'en' })
   const progress = isCurrent
     ? preloadState.progress
     : status === 'ready'
@@ -70,12 +69,12 @@ function ModuleStatusItem({
       : 0
   const statusLabel =
     status === 'idle'
-      ? t('status.idle')
+      ? 'Not loaded'
       : status === 'loading'
-        ? t('status.loading')
+        ? 'Loading'
         : status === 'ready'
-          ? t('status.ready')
-          : t('status.error')
+          ? 'Ready'
+          : 'Error'
   const expeditionProgress = getExpeditionProgress(module)
   const canProgressCheckpoint =
     expeditionProgress.completed < expeditionProgress.total
@@ -96,19 +95,13 @@ function ModuleStatusItem({
           disabled={status === 'ready' || status === 'loading'}
           onClick={() => void preloadModule(module)}
         >
-          {t(
-            status === 'error'
-              ? 'retryModule'
-              : status === 'ready'
-                ? 'moduleReady'
-                : 'loadModule',
-          )}
+          {status === 'error' ? 'Retry' : status === 'ready' ? 'Ready' : 'Load'}
         </button>
       </div>
       {status === 'loading' && (
         <div
           role="progressbar"
-          aria-label={t('moduleProgress', { name: title })}
+          aria-label={`Loading progress for ${title}`}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={progress}
@@ -127,7 +120,7 @@ function ModuleStatusItem({
           onClick={onClose}
         >
           <span aria-hidden="true">▤</span>
-          {t('moduleOverview')}
+          Overview
         </Link>
         <Link
           className="button dev-module-button"
@@ -138,53 +131,47 @@ function ModuleStatusItem({
           }}
         >
           <span aria-hidden="true">▶</span>
-          {t('moduleStart')}
+          Start
         </Link>
         <button
           type="button"
           className="button-danger dev-module-button"
-          aria-label={t('restartModuleProgressFor', { title })}
+          aria-label={`Restart ${title} and clear its checkpoints and journal discoveries`}
           disabled={module.checkpoints.length === 0}
           onClick={() => restartModule(module.id)}
         >
           <span aria-hidden="true">↻</span>
-          {t('restartModuleProgress')}
+          Reset
         </button>
         <button
           type="button"
           className="button-secondary dev-module-button"
-          aria-label={t('progressModuleCheckpoint', {
-            completed: expeditionProgress.completed,
-            total: expeditionProgress.total,
-          })}
+          aria-label={`Progress (${expeditionProgress.completed}/${expeditionProgress.total})`}
           disabled={!canProgressCheckpoint}
           onClick={() => progressNextCheckpoint(module.id)}
         >
           <span aria-hidden="true">⏭</span>
-          {t('moduleSimulate', {
-            completed: expeditionProgress.completed,
-            total: expeditionProgress.total,
-          })}
+          {`Simulate (${expeditionProgress.completed}/${expeditionProgress.total})`}
         </button>
         <button
           type="button"
           className="button dev-module-button"
-          aria-label={t('completeModuleFor', { title })}
+          aria-label={`Complete all checkpoints for ${title}`}
           disabled={!canProgressCheckpoint}
           onClick={() => completeModule(module.id)}
         >
           <span aria-hidden="true">✓</span>
-          {t('moduleComplete')}
+          Complete
         </button>
         <button
           type="button"
           className="button-secondary dev-module-button"
-          aria-label={t('randomizeModuleProgressFor', { title })}
+          aria-label={`Randomize completed checkpoints for ${title}`}
           disabled={module.checkpoints.length === 0}
           onClick={() => randomizeModuleCheckpoints(module.id)}
         >
           <span aria-hidden="true">🎲</span>
-          {t('moduleRandomize')}
+          Randomize
         </button>
       </div>
       <div className="mt-3 border-t border-line pt-3">
@@ -192,20 +179,20 @@ function ModuleStatusItem({
           <button
             type="button"
             className="button-secondary dev-module-button"
-            aria-label={t('setModuleDiscoveredFor', { title })}
+            aria-label={`Set ${title} as discovered without opening it`}
             disabled={expeditionProgress.status !== 'notStarted'}
             onClick={() => setModuleDiscovered(module.id, true)}
           >
-            {t('setModuleDiscovered')}
+            Set discovered
           </button>
           <button
             type="button"
             className="button-danger dev-module-button"
-            aria-label={t('setModuleUndiscoveredFor', { title })}
+            aria-label={`Set ${title} as undiscovered and clear its progress`}
             disabled={expeditionProgress.status === 'notStarted'}
             onClick={() => setModuleDiscovered(module.id, false)}
           >
-            {t('setModuleUndiscovered')}
+            Set undiscovered
           </button>
         </div>
       </div>
@@ -217,11 +204,12 @@ export function ModuleStatusPanel({
   preloadState,
   onClose,
 }: ModuleStatusPanelProps) {
-  const { t } = useTranslation('development')
-
   return (
-    <DevPanel title={t('modules')} onBack={onClose}>
-      <p className="mb-3 text-sm text-muted">{t('modulesDescription')}</p>
+    <DevPanel title="Modules" onBack={onClose}>
+      <p className="mb-3 text-sm text-muted">
+        Check each module's loading status, prepare it, or open its routes.
+        Progress changes affect this browser only.
+      </p>
       <ul className="space-y-2">
         {visibleModules.map((module) => (
           <ModuleStatusItem

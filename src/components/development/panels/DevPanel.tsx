@@ -1,7 +1,7 @@
 /**
   File: DevPanel.tsx | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Oct 29, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Provide a consistent accessible popup panel for developer tools.
@@ -16,9 +16,6 @@
 // React
 import { useId, type ReactNode } from 'react'
 
-// Localization
-import { useTranslation } from 'react-i18next'
-
 type DevPanelProps = {
   title: string
   onBack: () => void
@@ -26,7 +23,6 @@ type DevPanelProps = {
 }
 
 export function DevPanel({ title, onBack, children }: DevPanelProps) {
-  const { t } = useTranslation('development')
   const titleId = useId()
 
   return (
@@ -34,7 +30,7 @@ export function DevPanel({ title, onBack, children }: DevPanelProps) {
       role="dialog"
       aria-modal="false"
       aria-labelledby={titleId}
-      className="max-h-[calc(100dvh-6rem)] overflow-auto rounded-2xl border border-line bg-surface p-4 text-ink shadow-xl"
+      className="dev-tools-surface max-h-[calc(100dvh-6rem)] min-w-0 overflow-auto rounded-2xl border border-line p-4 shadow-xl"
     >
       <div className="mb-3 flex items-start justify-between gap-3">
         <h2 id={titleId} className="text-lg font-semibold">
@@ -42,8 +38,8 @@ export function DevPanel({ title, onBack, children }: DevPanelProps) {
         </h2>
         <button
           type="button"
-          className="flex size-10 shrink-0 items-center justify-center rounded-lg text-xl text-muted hover:bg-canvas"
-          aria-label={t('backToTools')}
+          className="flex size-11 shrink-0 items-center justify-center rounded-lg text-xl text-muted hover:bg-canvas"
+          aria-label="Back to developer tools"
           onClick={onBack}
         >
           <span aria-hidden="true">→</span>

@@ -699,16 +699,56 @@ Add theme values and custom breakpoints in that `@theme` block; the custom
 Prefer utilities and the small shared component classes. Controls have
 touch-friendly targets, visible keyboard focus, and reduced-motion support.
 
-Development tools (the gear menu: breakpoint guides, dark mode, module status,
+Development tools (the gear menu: breakpoint guides, performance, dark mode, module status,
 state previews, tutorials, and resets) live in `src/components/development/`.
 They render only when `VITE_ENVIRONMENT=development`, and the browser tab title
 is then prefixed with `Dev | `. The variable is read at **build time**, so
 change it in the Netlify environment settings and redeploy (clear the build
 cache if needed). Set it to anything else, or remove it, for a public production
 site. `.env.development` enables the tools for `npm run dev`. The breakpoint
-badge toggles both vertical breakpoint guides and a
-centered, translucent legend. The reusable `Dropdown` component powers the
-language selector and supports keyboard navigation.
+button cycles through off, guides, guides plus the current-breakpoint badge, and
+the current-breakpoint badge alone. Guides include vertical lines and a centered,
+translucent legend. The reusable `Dropdown` component powers the language
+selector and supports keyboard navigation.
+
+Developer-only labels, instructions, accessibility text, and sample copy are
+plain English in their components, regardless of the site's selected language.
+Do not add developer UI copy to the locale files; the existing `development`
+resources are retained but no longer used. Module titles in developer panels and
+reference content in the hotspot editor also stay English. Shared learner-facing
+UI inside previews (loading/error screens, journal messages, and media controls)
+still follows the site language so French behavior can be tested.
+
+Developer menus, panels, and counters use their own dark, translucent theme in
+`src/components/development/development-tools.css`, independent of the app's
+light/dark setting. Application previews keep the real application colors inside
+their frame and render outside animated tool panels so their viewport sizing is
+not trapped by a transformed ancestor. Their header stays visible while long
+preview content scrolls; Escape, the close button, or the backdrop dismisses them.
+Journal toast examples cover starting an expedition, recording a checkpoint,
+completion, and long titles without changing saved progress. Their journal action
+opens the existing journal. **Clear preview toasts** and closing the panel dismiss
+only these sample toasts, never real application notifications.
+
+The **Performance** menu button shows a counter across application routes
+and app-managed overlays, independently of the breakpoint display. It reports
+animation-frame callback rate (FPS), average and worst frame intervals, and the
+number of intervals over 50 ms in a rolling one-second window of completed samples.
+Long intervals are included in full, even if they began before the window.
+The display updates at most four times per second; all sampling stops when the
+counter is off. Hidden tabs pause sampling and clear the window before resuming.
+Its non-interactive overlay stays above application previews.
+The meter skips backdrop blur to avoid adding that compositing work to every frame.
+Only its close button captures clicks or touch. The developer-menu Performance
+button cycles off, bottom right, bottom middle, bottom left, left middle, top left,
+top middle, top right, and right middle, then back to off. Top right leaves room for the gear;
+on narrow screens, top left/middle sit below it to keep both sets of controls
+reachable. Position stays selected across client-side navigation while enabled.
+Values estimate browser callback cadence, not GPU-presented frames or MapLibre
+render frequency, and a high-refresh display can legitimately exceed 60 FPS.
+The counter starts off, remains enabled across client-side navigation, and resets
+to off on a full page reload. Use the browser Performance profiler to investigate
+the cause of a slowdown; the overlay only helps identify when it happens.
 
 #### Source file headers
 

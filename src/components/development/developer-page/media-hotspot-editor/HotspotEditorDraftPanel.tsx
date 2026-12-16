@@ -1,7 +1,7 @@
 /**
   File: HotspotEditorDraftPanel.tsx | Author: Chace Nielson
   Date Created: Dec 14, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - List, remove, preview, reset, and copy temporary hotspot drafts.
@@ -15,10 +15,6 @@
 
 // React
 import type { MouseEvent } from 'react'
-
-// Localization
-import { useTranslation } from 'react-i18next'
-import type { TFunction } from 'i18next'
 
 // Application code
 import { Tooltip } from '@/components/shared/Tooltip'
@@ -43,29 +39,16 @@ type HotspotEditorDraftPanelProps = {
   onCopy: () => void
 }
 
-function getHotspotLocation(
-  draft: HotspotEditorDraft,
-  t: TFunction<'development'>,
-) {
+function getHotspotLocation(draft: HotspotEditorDraft) {
   if (draft.mediaType === 'image') {
-    return t('hotspotEditor.imageCoordinates', {
-      x: draft.hotspot.position.x.toFixed(3),
-      y: draft.hotspot.position.y.toFixed(3),
-    })
+    return `x ${draft.hotspot.position.x.toFixed(3)} · y ${draft.hotspot.position.y.toFixed(3)}`
   }
 
   if (draft.mediaType === 'message') {
-    return t('hotspotEditor.messageCoordinates', {
-      x: draft.hotspot.position.x.toFixed(3),
-      y: draft.hotspot.position.y.toFixed(3),
-    })
+    return `x ${draft.hotspot.position.x.toFixed(3)} · y ${draft.hotspot.position.y.toFixed(3)}`
   }
 
-  return t('hotspotEditor.modelCoordinates', {
-    x: draft.hotspot.position.x.toFixed(3),
-    y: draft.hotspot.position.y.toFixed(3),
-    z: draft.hotspot.position.z.toFixed(3),
-  })
+  return `x ${draft.hotspot.position.x.toFixed(3)} · y ${draft.hotspot.position.y.toFixed(3)} · z ${draft.hotspot.position.z.toFixed(3)}`
 }
 
 function truncateHotspotDescription(description: string) {
@@ -89,7 +72,6 @@ export function HotspotEditorDraftPanel({
   onPreview,
   onCopy,
 }: HotspotEditorDraftPanelProps) {
-  const { t } = useTranslation('development')
   const idCounts = new Map<string, number>()
   drafts.forEach(({ hotspot }) => {
     const id = hotspot.id.trim()
@@ -108,9 +90,7 @@ export function HotspotEditorDraftPanel({
     <div className="panel space-y-3 p-4">
       {existingHotspots.length > 0 && (
         <section className="space-y-2 border-b border-line pb-3">
-          <h4 className="font-semibold">
-            {t('hotspotEditor.existingHotspotsTitle')}
-          </h4>
+          <h4 className="font-semibold">Existing hotspots (defined in code)</h4>
           <ol className="space-y-1">
             {existingHotspots.map((hotspot, index) => (
               <li
@@ -122,7 +102,7 @@ export function HotspotEditorDraftPanel({
                   <code className="break-all">{hotspot.id}</code>
                   {hotspot.journalDiscoveryId && (
                     <span>
-                      | {t('hotspotEditor.journalDiscoveryShort')}:{' '}
+                      | Journal:{' '}
                       <code className="break-all">
                         {hotspot.journalDiscoveryId}
                       </code>
@@ -130,17 +110,14 @@ export function HotspotEditorDraftPanel({
                   )}
                   {hotspot.checkpointId && (
                     <span>
-                      | {t('hotspotEditor.checkpointShort')}:{' '}
+                      | Checkpoint:{' '}
                       <code className="break-all">{hotspot.checkpointId}</code>
                     </span>
                   )}
                 </p>
                 <p className="text-muted">
-                  {t('hotspotEditor.positionLabel')}:{' '}
-                  {t('hotspotEditor.imageCoordinates', {
-                    x: hotspot.position.x.toFixed(3),
-                    y: hotspot.position.y.toFixed(3),
-                  })}
+                  Position:{' '}
+                  {`x ${hotspot.position.x.toFixed(3)} · y ${hotspot.position.y.toFixed(3)}`}
                 </p>
                 <p className="text-muted" title={hotspot.description}>
                   {truncateHotspotDescription(hotspot.description)}
@@ -151,21 +128,21 @@ export function HotspotEditorDraftPanel({
         </section>
       )}
       <div className="flex items-center justify-between gap-3">
-        <h4 className="font-semibold">
-          {t('hotspotEditor.pointCount', { count: drafts.length })}
-        </h4>
+        <h4 className="font-semibold">{`New hotspots: ${drafts.length}`}</h4>
         <button
           type="button"
           className="button-secondary text-sm"
           disabled={drafts.length === 0}
           onClick={onReset}
         >
-          {t('hotspotEditor.reset')}
+          Reset points
         </button>
       </div>
 
       {drafts.length === 0 ? (
-        <p className="text-sm text-muted">{t('hotspotEditor.empty')}</p>
+        <p className="text-sm text-muted">
+          No new points yet. Place one on the preview.
+        </p>
       ) : (
         <ol className="space-y-2">
           {drafts.map((draft, index) => {
@@ -191,28 +168,26 @@ export function HotspotEditorDraftPanel({
                     onClick={() => onSelect(draft.draftId)}
                   >
                     <span className="block font-semibold">
-                      {t('hotspotEditor.pointNumber', { number: index + 1 })}
+                      {`Point ${index + 1}`}
                     </span>
                     <span className="block text-muted">
-                      {getHotspotLocation(draft, t)}
+                      {getHotspotLocation(draft)}
                     </span>
                   </button>
                   <button
                     type="button"
                     className="button-secondary shrink-0 text-sm"
-                    aria-label={t('hotspotEditor.removePoint', {
-                      number: index + 1,
-                    })}
+                    aria-label={`Remove point ${index + 1}`}
                     onClick={() => onRemove(draft.draftId)}
                   >
-                    {t('hotspotEditor.remove')}
+                    Remove
                   </button>
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="space-y-1">
                     <label htmlFor={idInputId} className="text-xs font-medium">
-                      {t('hotspotEditor.idLabel')}
+                      Hotspot ID
                     </label>
                     <input
                       id={idInputId}
@@ -229,7 +204,8 @@ export function HotspotEditorDraftPanel({
                     />
                     {hasInvalidId && (
                       <p id={idErrorId} className="text-sm text-red-700">
-                        {t('hotspotEditor.uniqueIdRequired')}
+                        Enter a non-empty ID that is unique for this media
+                        asset.
                       </p>
                     )}
                   </div>
@@ -239,15 +215,13 @@ export function HotspotEditorDraftPanel({
                         htmlFor={discoveryInputId}
                         className="text-xs font-medium"
                       >
-                        {t('hotspotEditor.journalDiscoveryIdLabel')}
+                        Journal ID
                       </label>
-                      <Tooltip text={t('hotspotEditor.journalDiscoveryIdHint')}>
+                      <Tooltip text="Optional. Leave blank unless hovering over or selecting this hotspot should unlock a journal bullet.">
                         <button
                           type="button"
                           className="flex size-6 shrink-0 items-center justify-center rounded-full text-xs text-muted hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-                          aria-label={t(
-                            'hotspotEditor.journalDiscoveryIdHelpLabel',
-                          )}
+                          aria-label="About journal discovery IDs"
                         >
                           ?
                         </button>
@@ -275,7 +249,7 @@ export function HotspotEditorDraftPanel({
       )}
 
       <button type="button" className="button w-full" onClick={onPreview}>
-        {t('hotspotEditor.preview')}
+        Preview points in media viewer
       </button>
       <button
         type="button"
@@ -283,16 +257,18 @@ export function HotspotEditorDraftPanel({
         disabled={drafts.length === 0 || invalidDraftIds.size > 0}
         onClick={onCopy}
       >
-        {t('hotspotEditor.copyStructure')}
+        Copy new hotspot structure
       </button>
       {copyStatus === 'copied' && (
         <p className="text-sm text-muted" role="status">
-          {t('hotspotEditor.structureCopied')}
+          Hotspot structure copied. Add a description for each point in the
+          media definition.
         </p>
       )}
       {copyStatus === 'error' && (
         <p className="text-sm text-red-700" role="alert">
-          {t('hotspotEditor.structureCopyFailed')}
+          Could not copy the structure. Check clipboard permissions and try
+          again.
         </p>
       )}
     </div>

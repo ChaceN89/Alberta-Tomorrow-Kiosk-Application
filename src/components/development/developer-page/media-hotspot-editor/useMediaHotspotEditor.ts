@@ -1,7 +1,7 @@
 /**
   File: useMediaHotspotEditor.ts | Author: Chace Nielson
   Date Created: Dec 14, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Own draft state, sample content, and preview actions for hotspot setup.
@@ -37,7 +37,7 @@ import type {
 } from './types'
 
 export function useMediaHotspotEditor() {
-  const { t, i18n } = useTranslation('development')
+  const { i18n } = useTranslation('global')
   const { openImage, openMessage, openModel } = useMediaViewer()
   const [mediaType, setMediaType] = useState<HotspotEditorMediaType>('image')
   const [drafts, setDrafts] = useState<HotspotEditorDraft[]>([])
@@ -78,16 +78,19 @@ export function useMediaHotspotEditor() {
   const hotspotStructure = formatHotspotStructure(mediaType, drafts)
   const translateImage = (key: string) =>
     i18n.t(key, {
+      lng: 'en',
       ns: editorMedia.image.translationNamespace,
       defaultValue: key,
     })
   const translateMessage = (key: string) =>
     i18n.t(key, {
+      lng: 'en',
       ns: editorMedia.message.translationNamespace,
       defaultValue: key,
     })
   const translateModel = (key: string) =>
     i18n.t(key, {
+      lng: 'en',
       ns: editorMedia.model.translationNamespace,
       defaultValue: key,
     })
@@ -105,7 +108,7 @@ export function useMediaHotspotEditor() {
   }
   const imageTitle = imageAsset.viewer?.title
     ? translateImage(imageAsset.viewer.title)
-    : t('hotspotEditor.mediaTypes.image')
+    : 'Image'
   const imageDescription = imageAsset.viewer?.description
     ? translateImage(imageAsset.viewer.description)
     : ''
@@ -124,10 +127,10 @@ export function useMediaHotspotEditor() {
         : (modelAsset.content.hotspots ?? []).map((hotspot) => hotspot.id)
   const placementInstructions =
     mediaType === 'image'
-      ? t('hotspotEditor.placementInstructions.image')
+      ? 'Click the image to place a point; its coordinates are normalized to the image.'
       : mediaType === 'message'
-        ? t('hotspotEditor.placementInstructions.message')
-        : t('hotspotEditor.placementInstructions.model')
+        ? 'Click the message paper to place an overlay point. Its popup stays separate from the message text.'
+        : 'Click a visible surface of the model to capture its original local x, y, and z coordinates.'
 
   const addDraft = (draft: HotspotEditorDraft) => {
     setDrafts((current) => [...current, draft])
@@ -200,10 +203,7 @@ export function useMediaHotspotEditor() {
       mediaType: 'image',
       hotspot: {
         id: `hotspot-${number}`,
-        description: t('hotspotEditor.pointDescription', {
-          x: position.x.toFixed(3),
-          y: position.y.toFixed(3),
-        }),
+        description: `Temporary test point at x ${position.x.toFixed(3)}, y ${position.y.toFixed(3)}.`,
         position,
       },
     })
@@ -216,10 +216,7 @@ export function useMediaHotspotEditor() {
       mediaType: 'message',
       hotspot: {
         id: `hotspot-${number}`,
-        description: t('hotspotEditor.messagePointDescription', {
-          x: position.x.toFixed(3),
-          y: position.y.toFixed(3),
-        }),
+        description: `Temporary test point at x ${position.x.toFixed(3)}, y ${position.y.toFixed(3)} on the message.`,
         position,
       },
     })
@@ -232,11 +229,7 @@ export function useMediaHotspotEditor() {
       mediaType: 'model',
       hotspot: {
         id: `hotspot-${number}`,
-        description: t('hotspotEditor.modelPointDescription', {
-          x: position.x.toFixed(3),
-          y: position.y.toFixed(3),
-          z: position.z.toFixed(3),
-        }),
+        description: `Temporary test point at model coordinates x ${position.x.toFixed(3)}, y ${position.y.toFixed(3)}, z ${position.z.toFixed(3)}.`,
         position,
       },
     })

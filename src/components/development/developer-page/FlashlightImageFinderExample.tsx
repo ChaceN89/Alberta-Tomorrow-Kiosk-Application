@@ -1,7 +1,7 @@
 /**
   File: FlashlightImageFinderExample.tsx | Author: Chace Nielson
   Date Created: Dec 14, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Demonstrate the flashlight finder using the fox-den illustration.
@@ -21,19 +21,19 @@ import { FlashlightImageFinder } from '@/module-tools/flashlight-image-finder/co
 import { foxDenFlashlightImage } from '@/modules/testing-foxes-of-alberta/data/images'
 
 export function FlashlightImageFinderExample() {
-  const { t, i18n } = useTranslation('development')
+  const { i18n } = useTranslation('global')
   const targetLabels: Record<string, string> = {
-    'fox-den-flashlight-den': t('flashlightFinderTargets.den'),
-    'fox-den-flashlight-food-chamber': t('flashlightFinderTargets.foodChamber'),
-    'fox-den-flashlight-entrance-1': t('flashlightFinderTargets.entrance1'),
-    'fox-den-flashlight-entrance-2': t('flashlightFinderTargets.entrance2'),
+    'fox-den-flashlight-den': 'Den',
+    'fox-den-flashlight-food-chamber': 'Food chamber',
+    'fox-den-flashlight-entrance-1': 'Entrance 1',
+    'fox-den-flashlight-entrance-2': 'Entrance 2',
   }
   const targets = foxDenFlashlightImage.hotspots.map((hotspot) => {
     const id = hotspot.journalDiscoveryId
 
     return {
       id,
-      label: targetLabels[id] ?? t('flashlightFinderTargets.otherArea'),
+      label: targetLabels[id] ?? 'Search area',
       description: i18n.t(hotspot.description, {
         ns: 'wildlifeFinder',
         defaultValue: hotspot.description,
@@ -49,19 +49,20 @@ export function FlashlightImageFinderExample() {
       className="space-y-4"
     >
       <div className="space-y-2">
-        <h2 id="developer-flashlight-finder-title">
-          {t('flashlightFinderExample')}
-        </h2>
-        <p className="text-muted">{t('flashlightFinderExampleDescription')}</p>
+        <h2 id="developer-flashlight-finder-title">Flashlight image finder</h2>
+        <p className="text-muted">
+          Search an image with a moving beam and select each area you find.
+        </p>
         <p className="text-sm text-muted">
-          {t('flashlightFinderExampleProgressNote')}
+          This example does not save journal or expedition progress.
         </p>
       </div>
       <div className="panel flex flex-wrap items-center justify-between gap-4 p-5 md:p-6">
         <div className="min-w-0 flex-1">
-          <h3 className="font-semibold">{t('flashlightFinderTitle')}</h3>
+          <h3 className="font-semibold">Search the fox-den illustration</h3>
           <p className="text-sm text-muted">
-            {t('flashlightFinderInstructions')}
+            Move your pointer or finger across the image, or use the arrow keys.
+            Select an area when it appears in the light.
           </p>
         </div>
         <FlashlightImageFinder
@@ -70,8 +71,8 @@ export function FlashlightImageFinderExample() {
             ns: 'wildlifeFinder',
             defaultValue: foxDenFlashlightImage.viewer.alt,
           })}
-          title={t('flashlightFinderTitle')}
-          instructions={t('flashlightFinderInstructions')}
+          title="Search the fox-den illustration"
+          instructions="Move your pointer or finger across the image, or use the arrow keys. Select an area when it appears in the light."
           targets={targets}
         />
       </div>

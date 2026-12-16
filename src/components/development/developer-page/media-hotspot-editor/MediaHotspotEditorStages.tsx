@@ -1,7 +1,7 @@
 /**
   File: MediaHotspotEditorStages.tsx | Author: Chace Nielson
   Date Created: Dec 14, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Render image, message, and 3D model hotspot placement surfaces.
@@ -23,9 +23,6 @@ import {
   type MouseEvent,
   type PointerEvent,
 } from 'react'
-
-// Localization
-import { useTranslation } from 'react-i18next'
 
 // Application code
 import type {
@@ -76,7 +73,6 @@ export function ImageHotspotEditorStage({
   onSelect,
   onAdd,
 }: ImageStageProps) {
-  const { t } = useTranslation('development')
   const viewportRef = useRef<HTMLDivElement>(null)
   const imageRef = useRef<HTMLImageElement>(null)
   const [displaySize, setDisplaySize] = useState<ImageDisplaySize | null>(null)
@@ -175,11 +171,8 @@ export function ImageHotspotEditorStage({
       </div>
       <p className="text-sm text-muted" aria-live="polite">
         {pointerPosition
-          ? t('hotspotEditor.pointerPosition', {
-              x: pointerPosition.x.toFixed(3),
-              y: pointerPosition.y.toFixed(3),
-            })
-          : t('hotspotEditor.movePointer')}
+          ? `Pointer position: x ${pointerPosition.x.toFixed(3)}, y ${pointerPosition.y.toFixed(3)}`
+          : 'Move the pointer over the media to read its coordinates.'}
       </p>
     </div>
   )
@@ -200,7 +193,6 @@ export function MessageHotspotEditorStage({
   onSelect,
   onAdd,
 }: MessageStageProps) {
-  const { t } = useTranslation('development')
   const surfaceRef = useRef<HTMLDivElement>(null)
   const [pointerPosition, setPointerPosition] =
     useState<HotspotEditorPoint2D | null>(null)
@@ -276,11 +268,8 @@ export function MessageHotspotEditorStage({
       </div>
       <p className="text-sm text-muted" aria-live="polite">
         {pointerPosition
-          ? t('hotspotEditor.pointerPosition', {
-              x: pointerPosition.x.toFixed(3),
-              y: pointerPosition.y.toFixed(3),
-            })
-          : t('hotspotEditor.movePointer')}
+          ? `Pointer position: x ${pointerPosition.x.toFixed(3)}, y ${pointerPosition.y.toFixed(3)}`
+          : 'Move the pointer over the media to read its coordinates.'}
       </p>
     </div>
   )
@@ -292,14 +281,12 @@ type ModelStageProps = {
 }
 
 export function ModelHotspotEditorStage({ content, onAdd }: ModelStageProps) {
-  const { t } = useTranslation('development')
-
   return (
     <div className="isolate flex h-[min(70vh,48rem)] min-h-112 flex-col overflow-hidden rounded-xl border border-line">
       <Suspense
         fallback={
           <p role="status" className="p-5 text-muted">
-            {t('hotspotEditor.loadingModelEditor')}
+            Loading the 3D model editor…
           </p>
         }
       >

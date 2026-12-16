@@ -1,7 +1,7 @@
 /**
   File: HotspotEditorMediaSelector.tsx | Author: Chace Nielson
   Date Created: Dec 14, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Select the image, message, or model sample for hotspot setup.
@@ -12,9 +12,6 @@
   Notes:
   - Selecting another type clears the current unsaved draft points.
  */
-
-// Localization
-import { useTranslation } from 'react-i18next'
 
 // Application code
 import type { HotspotEditorMediaType } from './types'
@@ -34,11 +31,9 @@ export function HotspotEditorMediaSelector({
   mediaType,
   onChange,
 }: HotspotEditorMediaSelectorProps) {
-  const { t } = useTranslation('development')
-
   return (
     <label className="block max-w-sm space-y-1">
-      <span className="font-semibold">{t('hotspotEditor.mediaTypeLabel')}</span>
+      <span className="font-semibold">Sample media type</span>
       <select
         className="input w-full"
         value={mediaType}
@@ -48,12 +43,12 @@ export function HotspotEditorMediaSelector({
           }
         }}
       >
-        <option value="image">{t('hotspotEditor.mediaTypes.image')}</option>
-        <option value="message">{t('hotspotEditor.mediaTypes.message')}</option>
-        <option value="model">{t('hotspotEditor.mediaTypes.model')}</option>
+        <option value="image">Image</option>
+        <option value="message">Message</option>
+        <option value="model">3D model</option>
       </select>
       <p className="text-sm text-muted">
-        {t('hotspotEditor.typeSwitchNotice')}
+        Changing the sample clears unsaved temporary points.
       </p>
     </label>
   )

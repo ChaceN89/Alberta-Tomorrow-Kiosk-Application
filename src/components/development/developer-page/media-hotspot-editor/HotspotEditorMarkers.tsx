@@ -1,7 +1,7 @@
 /**
   File: HotspotEditorMarkers.tsx | Author: Chace Nielson
   Date Created: Dec 14, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Render existing hotspots and numbered draft markers over editor previews.
@@ -12,9 +12,6 @@
   Notes:
   - Marker buttons stop placement clicks from creating duplicate points.
  */
-
-// Localization
-import { useTranslation } from 'react-i18next'
 
 // Application code
 import type { HotspotEditorMarkerDraft } from './types'
@@ -56,13 +53,11 @@ export function HotspotEditorMarkers({
   selectedId,
   onSelect,
 }: HotspotEditorMarkersProps) {
-  const { t } = useTranslation('development')
-
   return hotspots.map((hotspot, index) => (
     <button
       key={hotspot.draftId}
       type="button"
-      aria-label={t('hotspotEditor.focusPoint', { number: index + 1 })}
+      aria-label={`Select temporary point ${index + 1}`}
       aria-pressed={selectedId === hotspot.draftId}
       className="media-hotspot-editor-marker media-hotspot-editor-marker--draft"
       data-editor-hotspot

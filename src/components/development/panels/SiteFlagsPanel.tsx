@@ -1,7 +1,7 @@
 /**
   File: SiteFlagsPanel.tsx | Author: Chace Nielson
   Date Created: Oct 28, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Group developer actions that change saved site and module state.
@@ -12,9 +12,6 @@
   Notes:
   - None.
  */
-
-// Localization
-import { useTranslation } from 'react-i18next'
 
 // Application code
 import { DevPanel } from './DevPanel'
@@ -40,15 +37,16 @@ export function SiteFlagsPanel({
   onCompleteAllModules,
   onMarkAllBasePoisDiscovered,
 }: SiteFlagsPanelProps) {
-  const { t } = useTranslation('development')
-
   return (
-    <DevPanel title={t('siteFlags')} onBack={onClose}>
-      <p className="mb-3 text-sm text-muted">{t('localOnlyActionsNotice')}</p>
+    <DevPanel title="Site flags" onBack={onClose}>
+      <p className="mb-3 text-sm text-muted">
+        Actions in this panel change only browser-local data; they do not update
+        your shared account profile or remote data.
+      </p>
       <div className="space-y-4">
         <section aria-labelledby="dev-reset-heading" className="space-y-2">
           <h3 id="dev-reset-heading" className="font-semibold text-muted">
-            {t('resetGroup')}
+            Clear local browser data
           </h3>
           <div className="grid gap-2">
             <button
@@ -56,27 +54,27 @@ export function SiteFlagsPanel({
               className="button-danger w-full"
               onClick={onResetSite}
             >
-              {t('resetSite')}
+              Reset local site data
             </button>
             <button
               type="button"
               className="button-danger w-full"
               onClick={onResetJournal}
             >
-              {t('resetJournal')}
+              Reset local expedition progress
             </button>
             <button
               type="button"
               className="button-danger w-full"
               onClick={onResetBaseMap}
             >
-              {t('resetBaseMap')}
+              Reset base POI discoveries
             </button>
           </div>
         </section>
         <section aria-labelledby="dev-set-flags-heading" className="space-y-2">
           <h3 id="dev-set-flags-heading" className="font-semibold text-muted">
-            {t('setFlagsGroup')}
+            Set local test state
           </h3>
           <div className="grid gap-2">
             <button
@@ -84,28 +82,28 @@ export function SiteFlagsPanel({
               className="button-secondary w-full"
               onClick={onStartAllExpeditions}
             >
-              {t('startAllExpeditions')}
+              Start all expeditions
             </button>
             <button
               type="button"
               className="button-secondary w-full"
               onClick={onProgressAllNextCheckpoints}
             >
-              {t('progressAllNextCheckpoints')}
+              Advance each expedition by one checkpoint
             </button>
             <button
               type="button"
               className="button w-full"
               onClick={onCompleteAllModules}
             >
-              {t('setAllModulesComplete')}
+              Set all modules complete
             </button>
             <button
               type="button"
               className="button-secondary w-full"
               onClick={onMarkAllBasePoisDiscovered}
             >
-              {t('markAllBasePoisDiscovered')}
+              Mark all base POIs as discovered
             </button>
           </div>
         </section>

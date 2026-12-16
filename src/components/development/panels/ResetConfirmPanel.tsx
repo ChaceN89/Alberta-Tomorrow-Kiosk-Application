@@ -1,7 +1,7 @@
 /**
   File: ResetConfirmPanel.tsx | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Oct 29, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Ask for a Yes/No confirmation in the developer tools panel style.
@@ -15,9 +15,6 @@
 
 // React
 import { useEffect, useRef } from 'react'
-
-// Localization
-import { useTranslation } from 'react-i18next'
 
 // Application code
 import { DevPanel } from './DevPanel'
@@ -35,7 +32,6 @@ export function ResetConfirmPanel({
   onConfirm,
   onCancel,
 }: ResetConfirmPanelProps) {
-  const { t } = useTranslation('development')
   const cancelRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -52,7 +48,7 @@ export function ResetConfirmPanel({
           className="button-danger w-full"
           onClick={onConfirm}
         >
-          {t('confirmYes')}
+          Yes
         </button>
         <button
           ref={cancelRef}
@@ -60,7 +56,7 @@ export function ResetConfirmPanel({
           className="button-secondary w-full"
           onClick={onCancel}
         >
-          {t('confirmNo')}
+          No
         </button>
       </div>
     </DevPanel>

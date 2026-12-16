@@ -1,7 +1,7 @@
 /**
   File: MediaHotspotEditor.tsx | Author: Chace Nielson
   Date Created: Dec 14, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Compose the multi-media hotspot setup experience for developers.
@@ -12,9 +12,6 @@
   Notes:
   - Draft state and media-specific coordinates are managed by its local hook.
  */
-
-// Localization
-import { useTranslation } from 'react-i18next'
 
 // Application code
 import {
@@ -28,7 +25,6 @@ import { HotspotEditorMediaSelector } from './media-hotspot-editor/HotspotEditor
 import { useMediaHotspotEditor } from './media-hotspot-editor/useMediaHotspotEditor'
 
 export function MediaHotspotEditor() {
-  const { t } = useTranslation('development')
   const {
     mediaType,
     drafts,
@@ -67,11 +63,15 @@ export function MediaHotspotEditor() {
           id="developer-hotspot-editor-title"
           className="text-xl font-semibold"
         >
-          {t('hotspotEditor.title')}
+          Media hotspot setup
         </h3>
-        <p className="text-muted">{t('hotspotEditor.description')}</p>
+        <p className="text-muted">
+          Select an image, message, or 3D model sample and place temporary
+          hotspots using that media type's coordinate system.
+        </p>
         <p className="text-sm text-muted">
-          {t('hotspotEditor.temporaryNotice')}
+          These points only exist until this page is refreshed. Changing the
+          sample clears the current points.
         </p>
       </div>
 
