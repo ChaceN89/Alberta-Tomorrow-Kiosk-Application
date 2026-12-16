@@ -1,7 +1,7 @@
 /**
   File: useAlbertaMapController.ts | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Connect map state, layer, terrain, camera, and flyover controls.
@@ -16,7 +16,10 @@ import { useCallback, useRef, useState } from 'react'
 import type { MapRef } from 'react-map-gl/maplibre'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 import type { MapControllerControlsProps } from '../components/MapControlsContext'
-import { getBasemapStyle } from '../map-settings/baseMapSettings'
+import {
+  getBasemapStyle,
+  getStartupBasemapStyleId,
+} from '../map-settings/baseMapSettings'
 import {
   INITIAL_VIEW,
   START_IN_3D_DEFAULT,
@@ -32,7 +35,7 @@ import { useTerrainControls } from './useTerrainControls'
 
 // Function: Coordinate map state and control hooks for the Alberta map.
 export function useAlbertaMapController(
-  startSatellite = false,
+  startSatellite?: boolean,
   isBaseMap = false,
   isStartupBlocked = false,
 ) {
@@ -183,6 +186,12 @@ export function useAlbertaMapController(
     onMapAvailable,
     onMapError: handleMapError,
     resetMapSettings,
+    prepareExperience: () =>
+      startSatellite === undefined
+        ? Promise.resolve(true)
+        : layerControls.changeBasemapStyle(
+            getStartupBasemapStyleId(startSatellite),
+          ),
     resetInitialSpawn: initialSpawn.resetInitialSpawn,
   }
 }

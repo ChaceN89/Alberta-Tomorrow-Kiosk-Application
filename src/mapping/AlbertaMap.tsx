@@ -1,7 +1,7 @@
 /**
   File: AlbertaMap.tsx | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Dec 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Coordinate map state, POI navigation, and the map-specific helper layers.
@@ -111,9 +111,10 @@ function AlbertaMapScene({
     onMapAvailable,
     onMapError,
     resetMapSettings,
+    prepareExperience,
     resetInitialSpawn,
   } = useAlbertaMapController(
-    moduleStartup?.startSatellite === true,
+    moduleStartup?.startSatellite,
     !moduleId,
     !isInteractive,
   )
@@ -172,6 +173,15 @@ function AlbertaMapScene({
       onToggleFlyover: controls.onToggleFlyover,
       onMapError,
       onResetComplete: resetInitialSpawn,
+      onExperienceChange: () => {
+        closePanel({ restoreFocus: false })
+        setActivePoiId(null)
+        isExplicitPoiNavigation.current = false
+        autoLaunchHasRun.current = false
+        flyover.clearPoiFocus()
+        poiData.resetPoiSettings()
+      },
+      onPrepareExperience: prepareExperience,
       onResetMapSettings: async () => {
         closePanel({ restoreFocus: false })
         setActivePoiId(null)
@@ -187,7 +197,8 @@ function AlbertaMapScene({
       controls.isMapReady &&
       !controls.isStyleLoading &&
       !controls.isTerrainTransitioning,
-    isCameraReady: !isResettingMap && flyover.phase === 'off',
+    isCameraReady:
+      (!isInteractive || !isResettingMap) && flyover.phase === 'off',
     isPoiDataReady: poiData.isPoiDataReady,
     needsAircraft: startFlyover || moduleStartup?.startFlyover === true,
     isAircraftReady,
@@ -228,6 +239,7 @@ function AlbertaMapScene({
       !isInteractive ||
       isJournalOpen ||
       isResettingMap ||
+      isPreparingFlyover ||
       controls.isStyleLoading,
     isPanelOpen: isInfoPanelOpen,
     flightPositionRef: flyover.positionRef,
@@ -286,6 +298,7 @@ function AlbertaMapScene({
       controls.isStyleLoading ||
       controls.isTerrainTransitioning ||
       isResettingMap ||
+      isPreparingFlyover ||
       flyover.phase !== 'off'
     )
       return
@@ -299,6 +312,7 @@ function AlbertaMapScene({
     controls.isStyleLoading,
     controls.isTerrainTransitioning,
     isResettingMap,
+    isPreparingFlyover,
     flyover.phase,
   ])
   usePlaneLaunchShortcut({
@@ -308,6 +322,7 @@ function AlbertaMapScene({
       !controls.isStyleLoading &&
       !controls.isTerrainTransitioning &&
       !isResettingMap &&
+      !isPreparingFlyover &&
       flyover.phase === 'off',
     onLaunch: launchPlane,
   })
@@ -330,7 +345,7 @@ function AlbertaMapScene({
     : (poiData.selectablePois[0]?.id ?? null)
 
   const navigateToPoi = (poi: MapPoi, origin?: Element | null) => {
-    if (!isInteractive || isResettingMap) return
+    if (!isInteractive || isResettingMap || isPreparingFlyover) return
     if (poi.isModuleEntry && !controls.isFlyoverEnabled) {
       isExplicitPoiNavigation.current = true
       setActivePoiId(poi.id)
@@ -387,7 +402,7 @@ function AlbertaMapScene({
     coordinates: [number, number],
     expansionZoom: number,
   ) => {
-    if (!isInteractive || isResettingMap) return
+    if (!isInteractive || isResettingMap || isPreparingFlyover) return
     if (controls.isFlyoverEnabled) {
       controls.onFlyoverTravelTo(coordinates)
       return
@@ -406,7 +421,11 @@ function AlbertaMapScene({
   const mapControls = {
     ...controls,
     isPreparingFlyover,
-    isMapReady: controls.isMapReady && isInteractive,
+    isMapReady:
+      controls.isMapReady &&
+      isInteractive &&
+      !isResettingMap &&
+      !isPreparingFlyover,
     isFlyoverPaused: flyover.isPaused,
     onResetMapView,
     isResettingMap,
@@ -449,7 +468,9 @@ function AlbertaMapScene({
         aria-hidden={!isInteractive}
       >
         <AlbertaMapCanvas
-          isInteractive={isInteractive}
+          isInteractive={
+            isInteractive && !isResettingMap && !isPreparingFlyover
+          }
           onAircraftReady={() => setIsAircraftReady(true)}
           onAircraftError={failStartup}
           ariaLabel={ariaLabel}

@@ -1,18 +1,19 @@
 /**
-  File: ModuleExploreMap.tsx | Author: Chace Nielson
+  File: ExploreMapExperience.tsx | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
-  - Show the Alberta map with information for the selected module.
+  - Keep one Alberta map mounted while base and module experiences change.
 
   Usage:
-  - Rendered at /expeditions/:moduleId/explore.
+  - Rendered by all valid explore routes.
 
   Notes:
   - Module POI descriptions are supplied by each module's POI content components.
  */
 import { useEffect, useMemo } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
 import type { LearningModule } from '@/modules/types'
@@ -24,13 +25,16 @@ import { MapControls } from './components/MapControls'
 import { ModuleTitleBar } from './components/ModuleTitleBar'
 import { getModuleActivityPath } from '@/modules/routes'
 
-type ModuleExploreMapProps = {
-  module: LearningModule
+type ExploreMapExperienceProps = {
+  module?: LearningModule
 }
 
-export function ModuleExploreMap({ module }: ModuleExploreMapProps) {
+export function ExploreMapExperience({ module }: ExploreMapExperienceProps) {
   const { t } = useTranslation('mapping')
-  const { t: tModule, i18n } = useTranslation(module.translationNamespace)
+  const { t: tModule, i18n } = useTranslation(
+    module?.translationNamespace ?? 'mapping',
+  )
+  const [searchParams] = useSearchParams()
   const {
     startExpedition,
     completeCheckpoint,
@@ -39,20 +43,21 @@ export function ModuleExploreMap({ module }: ModuleExploreMapProps) {
     getCompletedCheckpoints,
     getExpeditionProgress,
   } = useExpeditionProgress()
-  const moduleName = tModule(module.titleKey)
-  const moduleMap = module.map
+  const moduleName = module ? tModule(module.titleKey) : ''
+  const moduleMap = module?.map
   const completedCheckpoints = useMemo(
-    () => getCompletedCheckpoints(module.id),
-    [getCompletedCheckpoints, module.id],
+    () => (module ? getCompletedCheckpoints(module.id) : []),
+    [getCompletedCheckpoints, module],
   )
   const language = i18n.resolvedLanguage
 
   useEffect(() => {
-    startExpedition(module.id)
-  }, [module.id, startExpedition])
+    if (module) startExpedition(module.id)
+  }, [module, startExpedition])
 
-  const modulePois = useMemo<MapPoi[]>(
-    () =>
+  const modulePois = useMemo<MapPoi[]>(() => {
+    if (!module) return []
+    return (
       moduleMap?.pois.flatMap((poi) => {
         const PoiContent = poi.infoContent
         const selectedCheckpointId = poi.poiSelectedCheckpointId
@@ -110,44 +115,44 @@ export function ModuleExploreMap({ module }: ModuleExploreMapProps) {
             ),
           },
         ]
-      }) ?? [],
-    [
-      moduleMap,
-      module.id,
-      module.translationNamespace,
-      module.journalEntries,
-      completedCheckpoints,
-      completeCheckpoint,
-      unlockCheckpoint,
-      recordJournalEntryStep,
-      i18n,
-      language,
-    ],
-  )
+      }) ?? []
+    )
+  }, [
+    moduleMap,
+    module,
+    completedCheckpoints,
+    completeCheckpoint,
+    unlockCheckpoint,
+    recordJournalEntryStep,
+    i18n,
+    language,
+  ])
 
   return (
     <main className="relative h-dvh w-full overflow-hidden">
       <AlbertaMap
-        key={module.id}
-        ariaLabel={t('moduleMapLabel', { moduleName })}
-        moduleId={module.id}
+        ariaLabel={module ? t('moduleMapLabel', { moduleName }) : t('mapLabel')}
+        moduleId={module?.id}
         modulePois={modulePois}
         defaultPoisVisible={moduleMap?.settings.defaultPoisVisible}
         modulePoisVisible={moduleMap?.settings.modulePoisVisible}
         moduleStartup={moduleMap?.settings.startup}
+        startFlyover={!module && searchParams.get('flyover') === 'true'}
       >
         <MapControls />
-        <ModuleTitleBar
-          key={module.id}
-          title={moduleName}
-          description={tModule('description')}
-          progress={getExpeditionProgress(module)}
-        />
+        {module && (
+          <ModuleTitleBar
+            key={module.id}
+            title={moduleName}
+            description={tModule('description')}
+            progress={getExpeditionProgress(module)}
+          />
+        )}
         <MapActionControls />
         <ExploreMapNavBar
-          moduleId={module.id}
+          moduleId={module?.id}
           activityPath={
-            module.activityPage ? getModuleActivityPath(module.id) : undefined
+            module?.activityPage ? getModuleActivityPath(module.id) : undefined
           }
         />
       </AlbertaMap>

@@ -1,7 +1,7 @@
 /**
   File: useMapLayerControls.ts | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Manage basemap selection and visibility of optional map layers.
@@ -17,8 +17,8 @@ import type { Dispatch, RefObject, SetStateAction } from 'react'
 import type { MapRef } from 'react-map-gl/maplibre'
 import type { ErrorEvent, Map as MapLibreMap } from 'maplibre-gl'
 import {
-  DEFAULT_BASEMAP_STYLE_ID,
   getBasemapStyle,
+  getStartupBasemapStyleId,
   SATELLITE_BASEMAP_STYLE_ID,
   type BasemapStyleId,
 } from '../map-settings/baseMapSettings'
@@ -43,7 +43,7 @@ import {
 type UseMapLayerControlsOptions = {
   mapRef: RefObject<MapRef | null>
   isMapReady: boolean
-  startSatellite: boolean
+  startSatellite?: boolean
   isTerrainEnabled: boolean
   terrainExaggeration: number
   setIsStyleLoading: Dispatch<SetStateAction<boolean>>
@@ -63,7 +63,7 @@ export function useMapLayerControls({
   clearError,
 }: UseMapLayerControlsOptions) {
   const [basemapStyleId, setBasemapStyleId] = useState<BasemapStyleId>(
-    startSatellite ? SATELLITE_BASEMAP_STYLE_ID : DEFAULT_BASEMAP_STYLE_ID,
+    getStartupBasemapStyleId(startSatellite),
   )
   const [isHillshadeEnabled, setIsHillshadeEnabled] =
     useState(HILLSHADING_DEFAULT)
@@ -184,10 +184,7 @@ export function useMapLayerControls({
   }
 
   const resetMapLayers = () =>
-    changeBasemapStyle(
-      startSatellite ? SATELLITE_BASEMAP_STYLE_ID : DEFAULT_BASEMAP_STYLE_ID,
-      true,
-    )
+    changeBasemapStyle(getStartupBasemapStyleId(startSatellite), true)
 
   // Function: Add or remove hillshading and update its checkbox state.
   const changeHillshade = (enabled: boolean) => {

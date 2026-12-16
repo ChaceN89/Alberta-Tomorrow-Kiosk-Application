@@ -1,7 +1,7 @@
 /**
   File: App.tsx | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Compose the browser router, app-wide providers, route pages, and global overlays.
@@ -141,18 +141,17 @@ export function App() {
                                       element={<AcknowledgementsPage />}
                                     />
                                   </Route>
-                                  <Route
-                                    path="explore"
-                                    element={<ExploreMapRoute />}
-                                  />
-                                  <Route
-                                    path="expeditions/:moduleId/explore"
-                                    element={<ExploreMapRoute />}
-                                  />
-                                  <Route
-                                    path="expeditions/:moduleId/activity/explore"
-                                    element={<ExploreMapRoute />}
-                                  />
+                                  <Route element={<ExploreMapRoute />}>
+                                    <Route path="explore" element={<></>} />
+                                    <Route
+                                      path="expeditions/:moduleId/explore"
+                                      element={<></>}
+                                    />
+                                    <Route
+                                      path="expeditions/:moduleId/activity/explore"
+                                      element={<></>}
+                                    />
+                                  </Route>
                                   <Route element={<Layout />}>
                                     <Route
                                       path="development"

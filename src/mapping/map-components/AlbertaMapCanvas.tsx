@@ -1,7 +1,7 @@
 /**
   File: AlbertaMapCanvas.tsx | Author: Chace Nielson
   Date Created: Nov 8, 2026
-  Date Updated: Dec 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Render the MapLibre canvas, POI layer, and map overlays.
@@ -25,6 +25,10 @@ import { MapOverlayLayer, type MapOverlayLayerProps } from './MapOverlayLayer'
 import { MapPoiLayer } from './MapPoiLayer'
 import { FlyoverPoiLayer } from '../flyover/components/FlyoverPoiLayer'
 import { FlightPlaneLayer } from '../flyover/components/FlightPlaneLayer'
+import {
+  MAP_TILE_CACHE_MAX_SIZE,
+  MAP_TILE_CACHE_ZOOM_LEVELS,
+} from '../map-settings/mapSettings'
 import type { FlightState } from '../flyover/types'
 import 'maplibre-gl/dist/maplibre-gl.css'
 
@@ -104,6 +108,9 @@ export function AlbertaMapCanvas({
         mapStyle={mapStyle}
         minZoom={minZoom}
         maxZoom={maxZoom}
+        maxTileCacheSize={MAP_TILE_CACHE_MAX_SIZE}
+        maxTileCacheZoomLevels={MAP_TILE_CACHE_ZOOM_LEVELS}
+        cancelPendingTileRequestsWhileZooming={false}
         scrollZoom={isInteractive && !overlayProps.isFlyoverActive}
         boxZoom={isInteractive && !overlayProps.isFlyoverActive}
         dragRotate={isInteractive && !overlayProps.isFlyoverActive}

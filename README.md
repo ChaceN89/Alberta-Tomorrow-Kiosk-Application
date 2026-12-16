@@ -121,7 +121,31 @@ activity state, but the expedition journal is kept (see below).
 
 ### Map loading
 
-Every map visit has a local **Preparing your map** screen. The map stays mounted
+Entering the explore routes from elsewhere has a local **Preparing your map**
+screen. Base exploration and module exploration share one mounted map through
+`ExploreMapExperience`. Client-side navigation between `/explore`,
+`/expeditions/:moduleId/explore`, and the activity explore route replaces the
+experience, not the MapLibre instance. Transitions close location details, exit
+flight, reset POI visibility for the destination, and move to its startup view.
+Module startup flight and explicit satellite settings still apply; other shared
+map settings are retained. Rapid navigation cancels obsolete camera/startup work.
+Leaving explore routes releases the map; browser refresh also recreates it.
+
+Satellite is the default basemap on fresh entry and reset. Modules can set
+`map.settings.startup.startSatellite: false` to start in Standard instead,
+including when entering from another map. With no explicit override, navigation
+between explore routes preserves the current basemap selection.
+
+The map retains recently viewed tiles using a viewport-scaled cache of 10 zoom
+levels (MapLibre's default is 5), capped at 512 offscreen tiles per source.
+These limits live in `src/mapping/map-settings/mapSettings.ts`; they are tile
+counts, not a total memory limit, and apply to terrain and vector sources too.
+Coarser pending tiles can finish loading during zoom-in to improve fallback
+coverage. This uses more memory and potentially more network traffic, but does
+not preload unseen areas or persist imagery across reloads. New areas, expired
+or evicted tiles, and imagery removed by a basemap switch can still need loading.
+
+On initial entry, the map stays mounted
 and renders underneath, including the main HUD and POI selector, so those elements
 are ready before the loading screen fades. Controls, tutorials, and keyboard
 shortcuts stay unavailable until the opening scene is ready. Flight-only UI,

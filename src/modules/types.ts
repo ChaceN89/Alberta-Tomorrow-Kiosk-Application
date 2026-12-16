@@ -1,7 +1,7 @@
 /**
   File: types.ts | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Define module metadata, launch settings, map POIs, and activity contracts.
@@ -170,7 +170,7 @@ export type ModuleMapStartup = {
   view: MapPoiView
   startFlyover?: boolean
   startSpeed?: number // base speed in meters per second, before altitude scaling
-  startSatellite?: boolean // Defaults to false; reset restores this startup choice.
+  startSatellite?: boolean // Defaults to satellite; false selects Standard. Reset restores this choice.
 }
 
 export type ModuleMapSettings = {

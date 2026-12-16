@@ -1,18 +1,18 @@
 /**
   File: useMapViewActions.ts | Author: Chace Nielson
   Date Created: Nov 8, 2026
-  Date Updated: Dec 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
-  - Coordinate startup camera movement, reset requests, and startup flyovers.
+  - Coordinate startup, experience transitions, reset requests, and flyovers.
 
   Usage:
   - Used by AlbertaMap to provide its map reset control and module startup.
 
   Notes:
-  - Reset exits flight, restores settings, and replays the configured startup.
+  - Experience changes retain the map and shared settings; reset restores defaults.
  */
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 import type { RefObject } from 'react'
 import type { MapRef } from 'react-map-gl/maplibre'
 import type { ModuleMapStartup } from '@/modules/types'
@@ -42,6 +42,13 @@ type UseMapViewActionsOptions = {
   onMapError: (error: unknown) => void
   onResetComplete: () => void
   onResetMapSettings: () => Promise<boolean>
+  onExperienceChange: () => void
+  onPrepareExperience: () => Promise<boolean>
+}
+
+type MapViewRequest = {
+  sequence: number
+  kind: 'startup' | 'experience' | 'reset'
 }
 
 export function useMapViewActions({
@@ -58,26 +65,31 @@ export function useMapViewActions({
   onMapError,
   onResetComplete,
   onResetMapSettings,
+  onExperienceChange,
+  onPrepareExperience,
 }: UseMapViewActionsOptions) {
-  const pendingMapReset = useRef(false)
-  const pendingMapResetExitRequested = useRef(false)
-  const moduleStartupHasRun = useRef(false)
-  const [isResettingMap, setIsResettingMap] = useState(false)
-  const [isPreparingFlyover, setIsPreparingFlyover] = useState(
-    Boolean(moduleStartup),
+  const [request, setRequest] = useState<MapViewRequest | null>(() =>
+    moduleStartup ? { sequence: 0, kind: 'startup' } : null,
   )
+  const sequence = useRef(0)
+  const previousModuleId = useRef(moduleId)
+  const runningSequence = useRef<number | null>(null)
+  const exitRequestedSequence = useRef<number | null>(null)
   const isMounted = useRef(false)
-  const resetIsRunning = useRef(false)
   const cancelCameraMove = useRef<(() => void) | null>(null)
-  const onStartFlyoverRef = useRef(onStartFlyover)
-  const onMapErrorRef = useRef(onMapError)
-  const onResetMapSettingsRef = useRef(onResetMapSettings)
+  const changeExperience = useEffectEvent(() => {
+    sequence.current += 1
+    cancelCameraMove.current?.()
+    mapRef.current?.getMap().stop()
+    onExperienceChange()
+    setRequest({ sequence: sequence.current, kind: 'experience' })
+  })
 
   useEffect(() => {
-    onStartFlyoverRef.current = onStartFlyover
-    onMapErrorRef.current = onMapError
-    onResetMapSettingsRef.current = onResetMapSettings
-  }, [onMapError, onStartFlyover, onResetMapSettings])
+    if (previousModuleId.current === moduleId) return
+    previousModuleId.current = moduleId
+    changeExperience()
+  }, [moduleId])
 
   useEffect(() => {
     isMounted.current = true
@@ -87,7 +99,7 @@ export function useMapViewActions({
     }
   }, [])
 
-  const resetMapToStart = useCallback((): Promise<boolean> => {
+  const moveToStart = (): Promise<boolean> => {
     const map = mapRef.current?.getMap()
     if (!map) return Promise.resolve(false)
 
@@ -122,120 +134,88 @@ export function useMapViewActions({
         if (!map.isMoving()) onArrival()
       } catch (error) {
         finish(false)
-        onMapErrorRef.current(error)
+        onMapError(error)
       }
     })
-  }, [
-    initialMapView.bearing,
-    initialMapView.latitude,
-    initialMapView.longitude,
-    initialMapView.pitch,
-    initialMapView.zoom,
-    mapRef,
-    moduleStartup?.view,
-  ])
+  }
 
-  const performReset = useCallback(async () => {
-    if (resetIsRunning.current) return
-    resetIsRunning.current = true
+  const startConfiguredFlyover = useEffectEvent((speed?: number) => {
+    onStartFlyover(false, speed)
+  })
+  const exitFlyover = useEffectEvent(() => onToggleFlyover())
+
+  const performRequest = useEffectEvent(async (pending: MapViewRequest) => {
+    runningSequence.current = pending.sequence
+    const isCurrent = () =>
+      isMounted.current && sequence.current === pending.sequence
     try {
-      if (!(await onResetMapSettingsRef.current()) || !isMounted.current) return
-      // Allow the restored terrain and layer state to reach the flight controls.
+      if (pending.kind === 'reset' && !(await onResetMapSettings())) return
+      if (pending.kind === 'experience' && !(await onPrepareExperience()))
+        return
+      if (!isCurrent()) return
+
+      // Let updated map settings reach the camera and flight controls.
       await new Promise<void>((resolve) =>
         window.requestAnimationFrame(() => resolve()),
       )
-      if (!isMounted.current) return
-      const arrived = await resetMapToStart()
-      if (arrived && isMounted.current) onResetComplete()
-      if (arrived && isMounted.current && moduleStartup?.startFlyover) {
-        onStartFlyoverRef.current(false, moduleStartup.startSpeed)
+      if (!isCurrent()) return
+      const arrived = await moveToStart()
+      if (!arrived || !isCurrent()) return
+      if (pending.kind !== 'startup') onResetComplete()
+      if (moduleStartup?.startFlyover) {
+        startConfiguredFlyover(moduleStartup.startSpeed)
       }
     } catch (error) {
-      if (isMounted.current) onMapErrorRef.current(error)
+      if (isCurrent()) onMapError(error)
     } finally {
-      pendingMapReset.current = false
-      pendingMapResetExitRequested.current = false
-      resetIsRunning.current = false
-      if (isMounted.current) setIsResettingMap(false)
+      if (isCurrent()) setRequest(null)
     }
-  }, [moduleStartup, onResetComplete, resetMapToStart])
+  })
 
   const onResetMapView = useCallback(() => {
+    if (!isMapReady || isStyleLoading || isTerrainTransitioning || request)
+      return
+
+    sequence.current += 1
+    cancelCameraMove.current?.()
+    setRequest({ sequence: sequence.current, kind: 'reset' })
+  }, [isMapReady, isStyleLoading, isTerrainTransitioning, request])
+
+  useEffect(() => {
     if (
-      !isMapReady ||
-      isStyleLoading ||
-      isTerrainTransitioning ||
-      pendingMapReset.current ||
-      resetIsRunning.current
+      !request ||
+      request.sequence !== sequence.current ||
+      runningSequence.current === request.sequence
     )
       return
 
-    cancelCameraMove.current?.()
-    moduleStartupHasRun.current = true
-    pendingMapReset.current = true
-    setIsResettingMap(true)
-    if (flyoverPhase === 'off') {
-      void performReset()
+    if (flyoverPhase === 'flying') {
+      if (exitRequestedSequence.current !== request.sequence) {
+        exitRequestedSequence.current = request.sequence
+        exitFlyover()
+      }
       return
     }
-    pendingMapResetExitRequested.current = flyoverPhase === 'flying'
-    if (pendingMapResetExitRequested.current) onToggleFlyover()
+    if (
+      flyoverPhase !== 'off' ||
+      !isMapReady ||
+      isStyleLoading ||
+      isTerrainTransitioning
+    )
+      return
+
+    void performRequest(request)
   }, [
     flyoverPhase,
     isMapReady,
     isStyleLoading,
     isTerrainTransitioning,
-    onToggleFlyover,
-    performReset,
+    request,
   ])
 
-  useEffect(() => {
-    if (!pendingMapReset.current || resetIsRunning.current) return
-    if (flyoverPhase === 'flying') {
-      if (!pendingMapResetExitRequested.current) {
-        pendingMapResetExitRequested.current = true
-        onToggleFlyover()
-      }
-      return
-    }
-    if (flyoverPhase !== 'off') return
-
-    void performReset()
-  }, [flyoverPhase, onToggleFlyover, performReset])
-
-  useEffect(() => {
-    if (
-      !moduleId ||
-      !moduleStartup ||
-      !isMapReady ||
-      isStyleLoading ||
-      isTerrainTransitioning ||
-      moduleStartupHasRun.current
-    ) {
-      return
-    }
-
-    moduleStartupHasRun.current = true
-    let isEffectActive = true
-    void resetMapToStart().then((arrived) => {
-      if (arrived && isEffectActive && moduleStartup.startFlyover) {
-        onStartFlyoverRef.current(false, moduleStartup.startSpeed)
-      }
-      if (isEffectActive) setIsPreparingFlyover(false)
-    })
-
-    return () => {
-      isEffectActive = false
-      cancelCameraMove.current?.()
-    }
-  }, [
-    isMapReady,
-    isStyleLoading,
-    isTerrainTransitioning,
-    moduleId,
-    moduleStartup,
-    resetMapToStart,
-  ])
-
-  return { onResetMapView, isResettingMap, isPreparingFlyover }
+  return {
+    onResetMapView,
+    isResettingMap: request !== null && request.kind !== 'startup',
+    isPreparingFlyover: request !== null && request.kind !== 'reset',
+  }
 }
