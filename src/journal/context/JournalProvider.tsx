@@ -1,7 +1,7 @@
 /**
   File: JournalProvider.tsx | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Control journal navigation and present notifications for progress changes.
@@ -97,7 +97,9 @@ export function JournalProvider({ children }: JournalProviderProps) {
           moduleIcon={module.icon}
           progress={change.progress}
           onViewJournal={() => {
-            openJournal(module.id)
+            // The toast may outlive openJournal's pre-change progress snapshot.
+            setActivePageId(module.id)
+            setIsOpen(true)
             toast.dismiss(toastId, NOTIFICATION_TOASTER_ID)
           }}
         />,
@@ -107,7 +109,7 @@ export function JournalProvider({ children }: JournalProviderProps) {
         },
       )
     },
-    [i18n, openJournal, t],
+    [i18n, t],
   )
 
   // Subscribe to expedition progress changes and show journal toasts accordingly
