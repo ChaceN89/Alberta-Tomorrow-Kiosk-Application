@@ -12,7 +12,11 @@
   Notes:
   - Typing, modified shortcuts, and modal dialogs retain their keyboard input.
  */
+
+// React
 import { useEffect, useRef } from 'react'
+
+// Application code
 import { isFlightShortcutIgnored } from '../utils/flightKeyboard'
 
 export function usePlaneLaunchShortcut({

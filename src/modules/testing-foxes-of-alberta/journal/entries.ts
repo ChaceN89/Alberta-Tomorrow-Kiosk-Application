@@ -12,6 +12,8 @@
   Notes:
   - Entries without required steps keep the standard single-checkpoint behavior.
  */
+
+// Application code
 import type { JournalEntryDefinition } from '@/modules/types'
 import {
   foxFamilyImageCheckpoint,

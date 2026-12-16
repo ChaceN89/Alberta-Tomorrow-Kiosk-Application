@@ -12,6 +12,8 @@
   Notes:
   - The containing control provides the accessible name.
  */
+
+// Application code
 import { Icon } from './Icon'
 
 type ActivityIconProps = {

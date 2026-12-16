@@ -12,7 +12,11 @@
   Notes:
   - The shared panel provider owns the popout state and rendering.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { useMapInfoPanel } from '@/module-tools/map-info-panel/hooks/useMapInfoPanel'
 
 export function MapInfoPanelExample() {

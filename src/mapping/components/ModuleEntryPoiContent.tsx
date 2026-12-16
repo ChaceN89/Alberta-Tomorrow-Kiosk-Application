@@ -12,8 +12,14 @@
   Notes:
   - Opening details does not start the expedition; entering its map does.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Routing
 import { Link } from 'react-router-dom'
+
+// Application code
 import type { LearningModule } from '@/modules/types'
 import { getModuleExplorePath } from '@/modules/routes'
 import { useExpeditionProgress } from '@/save-data/expedition-progress'

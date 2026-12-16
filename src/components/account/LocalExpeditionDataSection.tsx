@@ -12,8 +12,14 @@
   Notes:
   - Resetting local data does not log the learner out or alter preferences.
  */
+
+// React
 import { useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { useAlbertaDiscoveries } from '@/save-data/alberta-discoveries/useAlbertaDiscoveries'
 import { useExpeditionProgress } from '@/save-data/expedition-progress/provider/useExpeditionProgress'
 import { resetTutorialProgress } from '@/save-data/tutorial-progress/resetTutorialProgress'

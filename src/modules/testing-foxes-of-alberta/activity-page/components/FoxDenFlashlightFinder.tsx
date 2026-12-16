@@ -12,7 +12,11 @@
   Notes:
   - Opening unlocks the entry; finding every configured area completes it.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { FlashlightImageFinder } from '@/module-tools/flashlight-image-finder/components/FlashlightImageFinder'
 import type { ModuleActivityProps } from '@/modules/types'
 import { foxDenFlashlightImage } from '../../data/images'

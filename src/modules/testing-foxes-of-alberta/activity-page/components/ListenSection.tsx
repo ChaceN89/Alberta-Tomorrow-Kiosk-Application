@@ -13,7 +13,11 @@
   Notes:
   - The video still uses its own standalone completion checkpoint.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { TrackPlayButton } from '@/module-tools/media-player/components/TrackPlayButton'
 import type {
   ModuleActivityProps,

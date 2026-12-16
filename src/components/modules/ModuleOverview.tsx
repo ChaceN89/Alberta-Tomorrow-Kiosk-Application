@@ -12,9 +12,17 @@
   Notes:
   - None.
  */
+
+// React
 import { useEffect } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Routing
 import { Link, useNavigate } from 'react-router-dom'
+
+// Application code
 import { useJournal } from '@/journal/context/useJournal'
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
 import { useModulePreload } from '@/modules/useModulePreload'

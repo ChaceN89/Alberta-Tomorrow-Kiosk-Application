@@ -1,7 +1,7 @@
 /**
   File: useFlyoverAnimation.ts | Author: Chace Nielson
   Date Created: Dec 14, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Advance flyover transitions and update the map camera and plane each frame.
@@ -12,25 +12,25 @@
   Notes:
   - Continuous flight values stay in refs; React state is published for readouts.
  */
+
+// React
 import { useEffect } from 'react'
 import type { RefObject } from 'react'
+
+// Map library
 import type { MapRef } from 'react-map-gl/maplibre'
+
+// Application code
 import {
-  FLYOVER_BASE_MAP_RELOCATION_DURATION,
-  FLYOVER_ENTER_DURATION,
-  FLYOVER_EXIT_CAMERA_DURATION,
-  FLYOVER_EXIT_DURATION,
-  FLYOVER_MAX_FRAME_SECONDS,
-  FLYOVER_LOOK_RESPONSE,
-  FLYOVER_LOOK_RETURN_RESPONSE,
-  FLYOVER_POI_ARRIVAL_SPEED,
-  FLYOVER_POI_TRAVEL_DURATION,
-  FLYOVER_TERRAIN_FALL_RESPONSE,
-  FLYOVER_TERRAIN_RISE_RESPONSE,
-  FLYOVER_TERRAIN_SAMPLE_INTERVAL,
-  FLYOVER_FOV_DEFAULT,
-} from '../../map-settings/flyoverSettings'
-import { getAnimationDuration } from '../../map-functions/mapAnimationFunctions'
+  flightCameraSettings,
+  flightMotionSettings,
+  flightTransitionSettings,
+} from '@/mapping/map-settings/globalMapSettings'
+import {
+  getAnimationDuration,
+  getSettlingProgress,
+  secondsToMilliseconds,
+} from '../../map-functions/mapAnimationFunctions'
 import type {
   FlightInput,
   FlightRuntime,
@@ -100,9 +100,9 @@ type UseFlyoverAnimationOptions = {
 function getTransitionProgress(
   now: number,
   startedAt: number,
-  duration: number,
+  durationSeconds: number,
 ) {
-  const animatedDuration = getAnimationDuration(duration)
+  const animatedDuration = getAnimationDuration(durationSeconds)
   return animatedDuration <= 0
     ? 1
     : clamp((now - startedAt) / animatedDuration, 0, 1)
@@ -158,7 +158,7 @@ export function useFlyoverAnimation({
     const updateGround = (now: number, seconds: number) => {
       if (
         now - runtime.lastTerrainSampleAt >=
-        FLYOVER_TERRAIN_SAMPLE_INTERVAL
+        secondsToMilliseconds(flightCameraSettings.terrainSampleIntervalSeconds)
       ) {
         runtime.lastTerrainSampleAt = now
         const ground = sampleGroundElevation(
@@ -173,8 +173,8 @@ export function useFlyoverAnimation({
         runtime.groundElevation,
         runtime.targetGroundElevation,
         runtime.targetGroundElevation > runtime.groundElevation
-          ? FLYOVER_TERRAIN_RISE_RESPONSE
-          : FLYOVER_TERRAIN_FALL_RESPONSE,
+          ? flightCameraSettings.terrainRiseSettleSeconds
+          : flightCameraSettings.terrainFallSettleSeconds,
         seconds,
       )
     }
@@ -190,7 +190,7 @@ export function useFlyoverAnimation({
       const progress = getTransitionProgress(
         now,
         travel.startedAt,
-        FLYOVER_POI_TRAVEL_DURATION,
+        flightTransitionSettings.poiTravelDurationSeconds,
       )
       const eased = easeInOutCubic(progress)
       flight.longitude = lerp(travel.from[0], travel.to[0], eased)
@@ -209,7 +209,9 @@ export function useFlyoverAnimation({
         runtime.travel = null
         runtime.throttle = Math.min(
           runtime.throttle,
-          getThrottleForSpeed(FLYOVER_POI_ARRIVAL_SPEED),
+          getThrottleForSpeed(
+            flightTransitionSettings.poiArrivalSpeedMetersPerSecond,
+          ),
         )
         runtime.climbRate = 0
       }
@@ -220,7 +222,7 @@ export function useFlyoverAnimation({
       const seconds = clamp(
         (now - lastTime) / 1000,
         0,
-        FLYOVER_MAX_FRAME_SECONDS,
+        flightMotionSettings.maxFrameSeconds,
       )
       lastTime = now
 
@@ -232,9 +234,9 @@ export function useFlyoverAnimation({
           const progress = getTransitionProgress(
             now,
             runtime.transitionStartedAt,
-            FLYOVER_ENTER_DURATION +
+            flightTransitionSettings.enterDurationSeconds +
               (runtime.hasDistantStart
-                ? FLYOVER_BASE_MAP_RELOCATION_DURATION
+                ? flightTransitionSettings.baseMapRelocationDurationSeconds
                 : 0),
           )
           const flightProgress = getEntryFlightProgress(
@@ -295,7 +297,7 @@ export function useFlyoverAnimation({
           const view = viewRef.current
           const isStabilized =
             (pointer.isLooking || pointer.isPoiLooking) &&
-            pointer.fov < FLYOVER_FOV_DEFAULT
+            pointer.fov < flightCameraSettings.fovDefaultDegrees
           if (isStabilized) {
             const turn = shortestAngleDelta(
               previousBearing,
@@ -309,12 +311,18 @@ export function useFlyoverAnimation({
           ).matches
           const response = reducedMotion
             ? 1
-            : 1 - Math.exp(-FLYOVER_LOOK_RESPONSE * seconds)
+            : getSettlingProgress(
+                flightCameraSettings.lookSettleSeconds,
+                seconds,
+              )
           const isLooking = pointer.isLooking || pointer.isPoiLooking
           const lookResponse =
             reducedMotion || isLooking
               ? response
-              : 1 - Math.exp(-FLYOVER_LOOK_RETURN_RESPONSE * seconds)
+              : getSettlingProgress(
+                  flightCameraSettings.lookReturnSettleSeconds,
+                  seconds,
+                )
           view.yaw += shortestAngleDelta(view.yaw, pointer.yaw) * lookResponse
           view.pitch = lerp(view.pitch, pointer.pitch, lookResponse)
           view.fov = lerp(view.fov, pointer.fov, response)
@@ -367,12 +375,12 @@ export function useFlyoverAnimation({
           const planeProgress = getTransitionProgress(
             now,
             runtime.transitionStartedAt,
-            FLYOVER_EXIT_DURATION,
+            flightTransitionSettings.exitDurationSeconds,
           )
           const cameraProgress = getTransitionProgress(
             now,
             runtime.transitionStartedAt,
-            FLYOVER_EXIT_CAMERA_DURATION,
+            flightTransitionSettings.exitCameraDurationSeconds,
           )
           applyExitVisual(visual, runtime.exitFrom, planeProgress)
           map.jumpTo(

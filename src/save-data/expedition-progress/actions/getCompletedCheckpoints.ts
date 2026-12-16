@@ -12,6 +12,8 @@
   Notes:
   - The result includes only checkpoints recorded for this module.
  */
+
+// Application code
 import type { ExpeditionProgressData } from '../types'
 import { visibleModules } from '@/modules/registry'
 import { isCheckpointComplete } from './isCheckpointComplete'

@@ -1,7 +1,7 @@
 /**
   File: FlyoverPoiCompass.tsx | Author: Chace Nielson
   Date Created: Nov 9, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Point toward the selected POI relative to the aircraft's heading.
@@ -13,11 +13,17 @@
   - Reads physical flight state, so freelook does not change steering guidance.
   - The SVG overview stays north-up and needs no second map renderer or tiles.
  */
+
+// React
 import { useEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { CompassArrowIcon } from '@/components/icons/CompassArrowIcon'
-import { FLYOVER_POI_COLORS } from '../../map-settings/flyoverPoiSettings'
+import { flyoverPoiSettings } from '@/mapping/map-settings/globalMapSettings'
 import type { MapPoi } from '../../components/MapPoiMarker'
 import type { FlightState } from '../types'
 import {
@@ -161,7 +167,7 @@ export function FlyoverPoiCompass({
           <div
             ref={arrowRef}
             className="plane-hud__compass-arrow"
-            style={{ color: FLYOVER_POI_COLORS.active }}
+            style={{ color: flyoverPoiSettings.colors.active }}
           >
             <CompassArrowIcon />
           </div>

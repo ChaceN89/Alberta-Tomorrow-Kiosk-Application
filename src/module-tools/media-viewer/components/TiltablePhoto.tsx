@@ -13,7 +13,11 @@
   - The frame is sized to the image's own proportions so the tilt hugs the picture, not
     the letterboxed area around it. Styles are in MediaViewer.css.
  */
+
+// React
 import { useState, type CSSProperties } from 'react'
+
+// Application code
 import type { ImageViewerHotspot, MediaHotspotCopy } from '../provider/types'
 import { MediaHotspotLayer } from './MediaHotspotLayer'
 import { TiltStage } from './TiltStage'

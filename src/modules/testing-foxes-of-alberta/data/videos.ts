@@ -12,6 +12,8 @@
   Notes:
   - YouTube thumbnails use the public hqdefault image endpoint.
  */
+
+// Application code
 import type { TrackMediaAssetDefinition } from '@/modules/types'
 
 // YouTube video about Alberta's foxes, shared by the activity and journal.

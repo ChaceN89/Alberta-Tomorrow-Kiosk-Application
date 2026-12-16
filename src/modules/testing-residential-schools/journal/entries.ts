@@ -12,6 +12,8 @@
   Notes:
   - POI descriptions and media captions remain in the module locale files.
  */
+
+// Application code
 import type { JournalEntryDefinition } from '@/modules/types'
 import {
   lesserSlaveLakeSchoolPoiSelectedCheckpoint,

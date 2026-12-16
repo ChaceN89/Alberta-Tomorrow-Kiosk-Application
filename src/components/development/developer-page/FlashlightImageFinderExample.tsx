@@ -12,7 +12,11 @@
   Notes:
   - Found targets remain local to the example and do not update journal progress.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { FlashlightImageFinder } from '@/module-tools/flashlight-image-finder/components/FlashlightImageFinder'
 import { foxDenFlashlightImage } from '@/modules/testing-foxes-of-alberta/data/images'
 

@@ -13,8 +13,14 @@
   Notes:
   - None.
  */
+
+// React
 import { useId } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import type { ExpeditionProgress } from '@/save-data/expedition-progress'
 
 type ExpeditionPeakProps = {

@@ -12,7 +12,11 @@
   Notes:
   - Throws when used outside its provider.
  */
+
+// React
 import { useContext } from 'react'
+
+// Application code
 import { AccountProfileContext } from './accountProfileContext'
 
 export function useAccountProfile() {

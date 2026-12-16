@@ -12,7 +12,11 @@
   Notes:
   - Cluster membership is recalculated after map movement ends.
  */
+
+// Map library
 import type { Map as MapLibreMap } from 'maplibre-gl'
+
+// Application code
 import type { MapPoi } from '../components/MapPoiMarker'
 
 type ScreenPoint = {

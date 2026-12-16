@@ -12,7 +12,11 @@
   Notes:
   - Map actions are provided by AlbertaMap through MapControlsContext.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { MapIcon } from '@/components/icons/MapIcon'
 import { useMapControls } from './MapControlsContext'
 

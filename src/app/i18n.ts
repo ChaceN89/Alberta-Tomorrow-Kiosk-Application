@@ -12,6 +12,8 @@
   Notes:
   - Contains a lot of json files. anoying in this file, but makes adding text easier and more organized.
  */
+
+// Localization
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
 
@@ -31,7 +33,7 @@ import enMapping from '@/locales/en/mapping.json'
 import enResidentialSchool from '@/locales/en/module.residentialSchools.json'
 import enWildlifeFinder from '@/locales/en/module.wildlifeFinder.json'
 
-//french resources
+// French resources
 import frDevelopment from '@/locales/fr/development.json'
 import frGlobal from '@/locales/fr/global.json'
 import frAccount from '@/locales/fr/account.json'

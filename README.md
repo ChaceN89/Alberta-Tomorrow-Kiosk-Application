@@ -57,6 +57,11 @@ src/
   assets/       Bundled local assets
 ```
 
+Import sections use short `//` group headings and blank lines between groups
+(for example, React, routing, map libraries, application code, assets, and styles).
+Keep the existing import order, especially for styles and startup side effects.
+Add individual import notes only when their purpose is not obvious from the name.
+
 React Router owns navigation. The registry supplies home-page metadata and
 lazy-loaded activities. Each `/expeditions/<id>` route shows module details;
 activities open at `/expeditions/<id>/activity`, and maps open at
@@ -136,9 +141,10 @@ Satellite is the default basemap on fresh entry and reset. Modules can set
 including when entering from another map. With no explicit override, navigation
 between explore routes preserves the current basemap selection.
 
-The map retains recently viewed tiles using a viewport-scaled cache of 10 zoom
-levels (MapLibre's default is 5), capped at 512 offscreen tiles per source.
-These limits live in `src/mapping/map-settings/mapSettings.ts`; they are tile
+The map retains recently viewed tiles using a viewport-scaled cache multiplier
+of 10 (MapLibre's default is 5), capped at 512 offscreen tiles per source.
+These limits live in `mapLoadingSettings.tileCacheZoomLevels` and
+`mapLoadingSettings.tileCacheMaxSize`; they are tile
 counts, not a total memory limit, and apply to terrain and vector sources too.
 Coarser pending tiles can finish loading during zoom-in to improve fallback
 coverage. This uses more memory and potentially more network traffic, but does
@@ -150,7 +156,7 @@ and renders underneath, including the main HUD and POI selector, so those elemen
 are ready before the loading screen fades. Controls, tutorials, and keyboard
 shortcuts stay unavailable until the opening scene is ready. Flight-only UI,
 including the mini-map, still appears when plane mode starts. A spinner signals
-ongoing loading. The screen fades over one second, followed by a one-second pause
+ongoing loading. The screen fades over 500 ms, followed by a 500 ms pause
 before the module arrival animation or direct flight entry begins.
 
 Readiness requires setup, visible initial-view tiles, terrain,
@@ -161,11 +167,11 @@ Missing content or a 30-second timeout shows **Retry** and **Back to home**;
 retry recreates only the map and preserves saved progress. Later tile streaming
 does not reopen the startup screen.
 
-`src/mapping/map-settings/mapLoadingSettings.ts` configures the timeout, settling,
-`MAP_REVEAL_DURATION_MS` (1000 ms), `MAP_STARTUP_MOVEMENT_DELAY_MS` (1000 ms),
-and `MAP_TERRAIN_BUFFER_KM` (200 km). Terrain and hillshade tile
-requests use Alberta's bounding rectangle plus this buffer, with another
-`MAP_TERRAIN_EXTRA_WEST_BUFFER_KM` (200 km) westward into BC; tile-edge overlap
+`mapLoadingSettings` configures the timeout, readiness delay,
+`revealDurationSeconds` (0.5 s), and `startupMovementDelaySeconds` (0.5 s).
+Terrain and hillshade tile requests use Alberta's bounding rectangle plus
+`terrainSettings.bufferKm` (200 km), with another
+`terrainSettings.extraWestBufferKm` (200 km) westward into BC; tile-edge overlap
 is expected. This is not a polygon clip or a camera restriction. Basemap imagery
 still streams beyond those bounds, while terrain outside coverage is unavailable.
 Only the opening view is prepared, not all of Alberta.
@@ -175,9 +181,76 @@ Modules retain their overview-to-startup-camera animation after
 loading. Newly exposed areas stream during these visible camera transitions.
 Direct `/explore?flyover=true` launches and the fresh/reset base map's initial
 southern flight spawn share the altitude configured by
-`FLYOVER_LINK_START_ALTITUDE_METERS` in `src/mapping/map-settings/flyoverSettings.ts`.
+`flightTransitionSettings.linkStartAltitudeMeters`.
 Manual launches after navigating the map and module flights retain their
 3,000 m starting altitude.
+
+### Map settings
+
+[globalMapSettings.ts](src/mapping/map-settings/globalMapSettings.ts) is the
+public import point for map configuration. Each topic exports a named settings
+object; use Go to Definition to find its values and tuning examples.
+
+```ts
+import {
+  mapCameraSettings,
+  mapLoadingSettings,
+} from '@/mapping/map-settings/globalMapSettings'
+
+mapCameraSettings.poiNavigationDurationSeconds
+mapLoadingSettings.tileCacheMaxSize
+```
+
+Settings are organized by responsibility:
+
+```text
+src/mapping/map-settings/
+  globalMapSettings.ts
+  map/
+    cameraSettings.ts           Opening view, zoom/pitch limits, camera travel
+    basemapStyleSettings.ts     Background styles, imagery, default selection
+    mapLoadingSettings.ts       Startup readiness, reveal timing, tile caching
+    terrainSettings.ts          Terrain source, coverage, exaggeration, hillshade
+    albertaBoundarySettings.ts  Outline, raised wall, smoothing, visibility
+  pois/
+    poiClusterSettings.ts       Grouping controls and cluster-click navigation
+    flyoverPoiSettings.ts       Cylinders, labels, fading, visit detection
+  flyover/
+    flightMotionSettings.ts     Altitude limits, speed, throttle, steering
+    flightCameraSettings.ts     Chase camera, free look, terrain following
+    flightTransitionSettings.ts Spawning, entry/exit, POI travel and arrival
+    planeAppearanceSettings.ts  Model, sizing, alignment, visual motion
+```
+
+Consumers import groups, basemap helpers, and `BasemapStyleId` through the public
+entry point, not individual settings files. If one settings file needs another,
+it imports that sibling directly to avoid circular dependencies. These objects
+provide static configuration; current user selections remain in React state,
+and module-specific startup overrides remain in module definitions.
+
+Time-related settings use seconds with explicit suffixes:
+
+- `DurationSeconds`: animation length, including linear fades.
+- `DelaySeconds`: waiting before an action or confirming stable startup readiness.
+- `IntervalSeconds`: time between checks.
+- `SettleSeconds`: approximate time to complete 95% of an exponential adjustment
+  toward an unchanged target, not a guaranteed animation finish time.
+- `SmoothingSeconds`: label damping time, which is not the same as a 95% settling time.
+- `throttleSweepSeconds`: time to cross the requested throttle range at full input,
+  separate from actual acceleration.
+
+Larger timing values take longer; smaller values act sooner. Zero makes supported
+animations, settling, and label smoothing immediate; zero delays skip waiting,
+and zero update intervals check on each eligible frame/event. Keep the startup
+timeout and throttle sweep positive. Negative or non-finite times are invalid.
+Reduced-motion behavior is preserved. Timing defaults use readable values with
+at most two decimal places. Rounded settling and throttle times stay close to
+the original movement, rather than matching the previous response rates exactly.
+
+Browser timers and MapLibre receive milliseconds through helpers in
+[mapAnimationFunctions.ts](src/mapping/map-functions/mapAnimationFunctions.ts);
+CSS transitions use seconds directly. Distances, angles, speeds, sensitivities,
+opacity, and other non-time settings keep their natural units.
 
 ### Save data
 
@@ -206,6 +279,12 @@ It appears when map work finishes or on returning to an already-finished map,
 without adding saved flags. Map-only modules do not show it.
 Dismiss closes it early; its ten-second deadline starts on first display and
 does not restart if a panel or transition temporarily hides it.
+
+Shared base-map POIs are registered in
+[BasePOISettings.ts](src/mapping/POIs/BasePOISettings.ts), which owns their imports
+and list order. Add or remove shared POIs there; individual content remains in
+`src/mapping/POIs/poi-points/`. Consumers continue to use
+[BasePOIList.ts](src/mapping/POIs/BasePOIList.ts) for the list, ID types, and lookup helpers.
 
 Map-enabled modules must provide `map.settings.baseMapEntry` with coordinates and
 optional flight radius, cylinder height, and lens overrides. The map generates

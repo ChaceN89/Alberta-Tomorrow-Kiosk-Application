@@ -12,6 +12,8 @@
   Notes:
   - This does not affect main checkpoint progress.
  */
+
+// Application code
 import type { ExpeditionProgressData } from '../types'
 
 export function isJournalDiscoveryComplete(

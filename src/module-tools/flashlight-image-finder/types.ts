@@ -12,6 +12,8 @@
   Notes:
   - Target positions are normalized against the source image.
  */
+
+// React
 import type { ReactNode } from 'react'
 
 export type FlashlightImageFinderTarget = {

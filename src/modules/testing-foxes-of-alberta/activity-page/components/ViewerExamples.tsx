@@ -13,7 +13,11 @@
   Notes:
   - Content and interface copy are localized in module.wildlifeFinder.json.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { useMediaViewer } from '@/module-tools/media-viewer/hooks/useMediaViewer'
 import type {
   ModuleCheckpointProps,

@@ -12,9 +12,15 @@
   Notes:
   - Pointer coordinates and targets share the rendered image's normalized bounds.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import type { FlashlightImageFinderTarget } from '../types'
 import { useFlashlightImageStage } from '../hooks/useFlashlightImageStage'
+
+// Styles
 import '@/styles/module-tool-styles/FlashlightImageFinderStage.css'
 
 type FlashlightImageStageProps = {

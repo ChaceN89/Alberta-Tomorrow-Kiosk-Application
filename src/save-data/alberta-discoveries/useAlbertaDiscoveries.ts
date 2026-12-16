@@ -12,7 +12,11 @@
   Notes:
   - Discovery IDs belong to the base POI list, not the module registry.
  */
+
+// React
 import { createContext, useContext } from 'react'
+
+// Application code
 import type { BasePoiId } from '@/mapping/POIs/BasePOIList'
 import type { AlbertaDiscoveryData } from './repository'
 

@@ -12,7 +12,11 @@
   Notes:
   - Archival image files are shared map assets; their content metadata is module-owned.
  */
+
+// Application code
 import { defineImageMediaAsset } from '@/modules/defineImageMediaAsset'
+
+// Assets
 import frankSlideMountainArchiveSrc from '@/mapping/assets/frank-slide/frank-slide-mountain-archive.png'
 import frankSlideStreetArchiveSrc from '@/mapping/assets/frank-slide/frank-slide-street-archive.png'
 import turtleMountainRockslideSrc from '../assets/turtle-mountain-rockslide.png'

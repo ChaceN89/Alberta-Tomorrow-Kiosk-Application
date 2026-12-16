@@ -12,7 +12,11 @@
   Notes:
   - Sample assets are listed here without creating an application-wide registry.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import type { HotspotEditorMediaType } from './types'
 
 type HotspotEditorGuidanceProps = {

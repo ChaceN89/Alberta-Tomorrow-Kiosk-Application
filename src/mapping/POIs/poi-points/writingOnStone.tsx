@@ -12,6 +12,8 @@
   Notes:
   - Coordinates use longitude, latitude order.
  */
+
+// Application code
 import { BasePoiInfoContent } from '../poi-components/BasePoiInfoContent'
 import type { MapPoiDefinition } from '@/modules/types'
 

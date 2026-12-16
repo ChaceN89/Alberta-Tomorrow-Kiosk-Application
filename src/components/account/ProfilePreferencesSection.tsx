@@ -12,8 +12,14 @@
   Notes:
   - Preferences remain local until account-backed settings are implemented.
  */
+
+// React
 import { useEffect, useId, useRef, useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { getSavedDarkMode, setDarkMode } from '@/app/theme/appearance'
 import { resetTutorialProgress } from '@/save-data/tutorial-progress/resetTutorialProgress'
 import { useTutorial } from '@/tutorials/useTutorial'

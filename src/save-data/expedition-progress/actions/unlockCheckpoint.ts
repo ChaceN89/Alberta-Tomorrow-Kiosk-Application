@@ -12,6 +12,8 @@
   Notes:
   - Unknown module or checkpoint ids are reported and not saved.
  */
+
+// Application code
 import { visibleModules } from '@/modules/registry'
 import type { LearningModule } from '@/modules/types'
 import type { ExpeditionProgressData } from '../types'

@@ -12,6 +12,8 @@
   Notes:
   - Keep user-facing module content and configuration in each module folder.
  */
+
+// Application code
 import { foxesOfAlbertaModule } from './testing-foxes-of-alberta/module'
 import { residentialSchoolsModule } from './testing-residential-schools/module'
 import { geologyModule } from './testing-geology/module'

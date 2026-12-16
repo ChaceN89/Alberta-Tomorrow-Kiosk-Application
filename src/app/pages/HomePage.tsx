@@ -12,8 +12,14 @@
   Notes:
   - None.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Routing
 import { Link } from 'react-router-dom'
+
+// Application code
 import { MapIcon } from '@/components/icons/MapIcon'
 import { PlaneIcon } from '@/components/icons/PlaneIcon'
 import { ModuleCard } from '@/components/modules/ModuleCard'

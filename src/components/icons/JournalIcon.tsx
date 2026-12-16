@@ -12,6 +12,8 @@
   Notes:
   - None.
  */
+
+// Application code
 import { Icon } from './Icon'
 
 type JournalIconProps = {

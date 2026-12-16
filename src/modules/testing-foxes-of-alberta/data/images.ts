@@ -12,9 +12,11 @@
   Notes:
   - The image itself is stored in the module's assets folder.
  */
+
+// Application code
 import { defineImageMediaAsset } from '@/modules/defineImageMediaAsset'
 
-// assets
+// Assets
 import foxFamilyImageSrc from '../assets/fox-family.png'
 import foxDenImageSrc from '../assets/fox-den.png'
 import foxTracksImageSrc from '../assets/fox-tracks.png'

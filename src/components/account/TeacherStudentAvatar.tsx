@@ -12,8 +12,14 @@
   Notes:
   - Avatar URLs are temporary and fetched only when a custom avatar is present.
  */
+
+// React
 import { useEffect, useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { fetchProfileAvatarUrl } from '@/auth/accountProfileService'
 
 const DEFAULT_AVATAR_URL = '/default-avatar.png'

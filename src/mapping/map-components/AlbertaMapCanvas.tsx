@@ -12,24 +12,31 @@
   Notes:
   - Map state and interactions are supplied by the AlbertaMap coordinator.
  */
+
+// React
 import type { ReactNode, RefObject } from 'react'
+
+// Map library
 import { Map } from 'react-map-gl/maplibre'
 import type { MapRef } from 'react-map-gl/maplibre'
 import type { StyleSpecification } from 'maplibre-gl'
 import * as maplibregl from 'maplibre-gl'
 import type { Map as MapLibreMap } from 'maplibre-gl'
+// Bundled worker URL for Vite.
 import mapWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
-import type { MapPoi } from '../components/MapPoiMarker'
+
+// Application code
+import type { MapPoi } from '../components/MapPoiMarker' // Map POI data.
+// Individual markers or clusters.
 import type { PoiRenderGroup } from '../map-functions/clusterMapPois'
 import { MapOverlayLayer, type MapOverlayLayerProps } from './MapOverlayLayer'
 import { MapPoiLayer } from './MapPoiLayer'
 import { FlyoverPoiLayer } from '../flyover/components/FlyoverPoiLayer'
 import { FlightPlaneLayer } from '../flyover/components/FlightPlaneLayer'
-import {
-  MAP_TILE_CACHE_MAX_SIZE,
-  MAP_TILE_CACHE_ZOOM_LEVELS,
-} from '../map-settings/mapSettings'
+import { mapLoadingSettings } from '@/mapping/map-settings/globalMapSettings'
 import type { FlightState } from '../flyover/types'
+
+// Styles
 import 'maplibre-gl/dist/maplibre-gl.css'
 
 maplibregl.setWorkerUrl(mapWorkerUrl)
@@ -108,8 +115,8 @@ export function AlbertaMapCanvas({
         mapStyle={mapStyle}
         minZoom={minZoom}
         maxZoom={maxZoom}
-        maxTileCacheSize={MAP_TILE_CACHE_MAX_SIZE}
-        maxTileCacheZoomLevels={MAP_TILE_CACHE_ZOOM_LEVELS}
+        maxTileCacheSize={mapLoadingSettings.tileCacheMaxSize}
+        maxTileCacheZoomLevels={mapLoadingSettings.tileCacheZoomLevels}
         cancelPendingTileRequestsWhileZooming={false}
         scrollZoom={isInteractive && !overlayProps.isFlyoverActive}
         boxZoom={isInteractive && !overlayProps.isFlyoverActive}

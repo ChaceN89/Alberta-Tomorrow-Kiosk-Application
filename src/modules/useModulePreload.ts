@@ -12,7 +12,11 @@
   Notes:
   - None.
  */
+
+// React
 import { createContext, useContext } from 'react'
+
+// Application code
 import type { LearningModule } from './types'
 
 export type ModulePreloadStatus = 'idle' | 'loading' | 'ready' | 'error'

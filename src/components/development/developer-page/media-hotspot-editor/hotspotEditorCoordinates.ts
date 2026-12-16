@@ -12,6 +12,8 @@
   Notes:
   - Coordinates use the top-left origin and clamp to the surface bounds.
  */
+
+// Application code
 import type { HotspotEditorPoint2D } from './types'
 
 export function getNormalizedPoint(

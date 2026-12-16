@@ -12,7 +12,11 @@
   Notes:
   - Kept separate so learner-facing progress operations remain easy to identify.
  */
+
+// React
 import { useCallback, useMemo } from 'react'
+
+// Application code
 import type { ExpeditionProgressData } from '../types'
 import type { CommitProgress, NotifyProgressChange } from '../actions/types'
 import * as developmentActions from './index'

@@ -12,6 +12,8 @@
   Notes:
   - Icons are decorative because each module card already has a visible title.
  */
+
+// React
 import type { ComponentType } from 'react'
 
 export type ModuleIconProps = {

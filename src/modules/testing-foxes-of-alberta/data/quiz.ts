@@ -12,6 +12,8 @@
   Notes:
   - Question ids identify their localized content, not journal checkpoints.
  */
+
+// Application code
 import type { QuizQuestionDefinition } from '@/module-tools/quiz-system/types'
 
 export const foxesQuizQuestionIds = {

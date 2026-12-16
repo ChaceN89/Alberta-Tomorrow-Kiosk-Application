@@ -12,10 +12,18 @@
   Notes:
   - Texture URL keys match filenames referenced by the MTL file.
  */
+
+// Application code
 import type { ModelMediaAssetDefinition } from '@/modules/types'
 import { defineImageMediaAsset } from '@/modules/defineImageMediaAsset'
+
+// Assets
 import oilBarrelModelUrl from '../assets/oil-barrel/OilBarrel.obj?url'
+
+// Application code
 import oilBarrelMaterialUrl from '../assets/oil-barrel/OilBarrel.mtl?url'
+
+// Assets
 import oilBarrelTextureUrl from '../assets/oil-barrel/Oil.png'
 import oilBarrelActivityPreviewUrl from '../assets/oil-barrel/OilBarrelPreview.png'
 

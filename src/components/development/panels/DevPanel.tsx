@@ -12,7 +12,11 @@
   Notes:
   - None.
  */
+
+// React
 import { useId, type ReactNode } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
 
 type DevPanelProps = {

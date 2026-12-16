@@ -12,7 +12,11 @@
   Notes:
   - Frank Slide reuses its base-map POI; Turtle Mountain and checkpoints are module-owned.
  */
+
+// React
 import { lazy } from 'react'
+
+// Application code
 import type { ModuleDefinition, ModulePreloadContext } from '@/modules/types'
 import { frankSlideCheckpoints } from './journal/checkpoints'
 import { frankSlideSettings } from './data/moduleSettings'

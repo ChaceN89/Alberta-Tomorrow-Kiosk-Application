@@ -12,8 +12,14 @@
   Notes:
   - Changing the media type discards unsaved points to prevent mixed formats.
  */
+
+// React
 import { useRef, useState, type MouseEvent } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { useMediaViewer } from '@/module-tools/media-viewer/hooks/useMediaViewer'
 import type { ImageMediaAssetDefinition } from '@/modules/types'
 import {

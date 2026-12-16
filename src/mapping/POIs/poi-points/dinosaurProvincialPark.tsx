@@ -12,7 +12,11 @@
   Notes:
   - Coordinates use longitude, latitude order.
  */
+
+// Assets
 import dinosaurBadlandsSrc from '@/mapping/assets/dinosaur-badlands.jpg'
+
+// Application code
 import { BasePoiInfoContent } from '../poi-components/BasePoiInfoContent'
 import type { MapPoiDefinition } from '@/modules/types'
 import { defineImageMediaAsset } from '@/modules/defineImageMediaAsset'

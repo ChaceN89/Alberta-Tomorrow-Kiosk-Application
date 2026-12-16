@@ -12,8 +12,14 @@
   Notes:
   - None.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Routing
 import { Link } from 'react-router-dom'
+
+// Application code
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
 import { useExpeditionProgressDevTools } from '@/save-data/expedition-progress/development/useExpeditionProgressDevTools'
 import { getModuleActivityPath, getModuleOverviewPath } from '@/modules/routes'

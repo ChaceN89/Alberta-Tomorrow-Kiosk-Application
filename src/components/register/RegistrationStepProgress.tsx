@@ -12,7 +12,11 @@
   Notes:
   - Steps are informational and cannot be skipped.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { REGISTRATION_STEPS, type RegistrationStepId } from './types'
 
 type RegistrationStepProgressProps = {

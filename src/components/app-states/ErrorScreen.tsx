@@ -12,6 +12,8 @@
   Notes:
   - None.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
 
 type ErrorScreenProps = {

@@ -12,7 +12,11 @@
   Notes:
   - None.
  */
+
+// Routing
 import { Navigate, useParams } from 'react-router-dom'
+
+// Application code
 import { ModuleNotFound } from '@/components/modules/ModuleNotFound'
 import { ModuleOverview } from '@/components/modules/ModuleOverview'
 import { visibleModules } from '@/modules/registry'

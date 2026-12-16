@@ -12,6 +12,8 @@
   Notes:
   - The thumbnail uses YouTube's standard hqdefault image endpoint.
  */
+
+// Application code
 import type { TrackMediaAssetDefinition } from '@/modules/types'
 import { defineImageMediaAsset } from '@/modules/defineImageMediaAsset'
 

@@ -12,7 +12,11 @@
   Notes:
   - Selecting another type clears the current unsaved draft points.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import type { HotspotEditorMediaType } from './types'
 
 type HotspotEditorMediaSelectorProps = {

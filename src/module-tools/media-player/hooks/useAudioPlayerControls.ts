@@ -12,7 +12,11 @@
   Notes:
   - Keep media-specific behavior aligned across audio, direct video, and YouTube.
  */
+
+// React
 import { useCallback } from 'react'
+
+// Application code
 import { nextFastRate, nextSlowRate } from '../utils/playbackRates'
 import type {
   QueuedAudioTrack,

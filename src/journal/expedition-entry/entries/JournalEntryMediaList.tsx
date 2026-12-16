@@ -12,7 +12,11 @@
   Notes:
   - Media and tool copy use translation keys in the module's namespace.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { MusicNoteIcon } from '@/components/icons/MusicNoteIcon'
 import { VideoIcon } from '@/components/icons/VideoIcon'
 import { TrackPlayButton } from '@/module-tools/media-player/components/TrackPlayButton'

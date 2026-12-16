@@ -12,8 +12,14 @@
   Notes:
   - Entry copy comes from module locales; attachments come from the module journal manifest.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Routing
 import { Link } from 'react-router-dom'
+
+// Application code
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
 import type { LearningModule } from '@/modules/types'
 import { getModuleOverviewPath } from '@/modules/routes'

@@ -12,7 +12,11 @@
   Notes:
   - Profile details change based on this selection in the next step.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { GeneralPublicAccountIcon } from '@/components/icons/account-type-icons/GeneralPublicAccountIcon'
 import { StudentAccountIcon } from '@/components/icons/account-type-icons/StudentAccountIcon'
 import { TeacherAccountIcon } from '@/components/icons/account-type-icons/TeacherAccountIcon'

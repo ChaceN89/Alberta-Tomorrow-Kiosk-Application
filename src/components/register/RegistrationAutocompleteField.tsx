@@ -12,6 +12,8 @@
   Notes:
   - Non-empty values can be required to match a selectable option.
  */
+
+// React
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 
 export type RegistrationAutocompleteOption = {

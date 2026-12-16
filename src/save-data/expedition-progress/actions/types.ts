@@ -12,6 +12,8 @@
   Notes:
   - These callbacks keep domain operations independent of React state.
  */
+
+// Application code
 import type { LearningModule } from '@/modules/types'
 import type { ExpeditionProgressChange, ExpeditionProgressData } from '../types'
 

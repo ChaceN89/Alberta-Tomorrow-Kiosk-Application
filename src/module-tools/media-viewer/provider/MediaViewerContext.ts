@@ -12,7 +12,11 @@
   Notes:
   - Consumers should use the useMediaViewer hook instead of this context.
  */
+
+// React
 import { createContext } from 'react'
+
+// Application code
 import type {
   ImageViewerContent,
   MediaViewerOpenOptions,

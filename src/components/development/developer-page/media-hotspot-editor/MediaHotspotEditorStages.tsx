@@ -12,6 +12,8 @@
   Notes:
   - Image and model coordinates are measured from their actual media surfaces.
  */
+
+// React
 import {
   lazy,
   Suspense,
@@ -21,7 +23,11 @@ import {
   type MouseEvent,
   type PointerEvent,
 } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import type {
   MessageViewerContent,
   ModelViewerContent,

@@ -12,6 +12,8 @@
   Notes:
   - The map POI content is owned by this module and supplied to the shared map.
  */
+
+// Application code
 import type { ModuleDefinition } from '@/modules/types'
 import { residentialSchoolCheckpoints } from './journal/checkpoints'
 import { residentialSchoolsSettings } from './data/moduleSettings'

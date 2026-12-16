@@ -12,8 +12,14 @@
   Notes:
   - Media controls remain specific to each POI component.
  */
+
+// React
 import type { ReactNode } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import type { ResidentialSchoolDetails } from './useResidentialSchool'
 
 type ResidentialSchoolPoiDetailsProps = {

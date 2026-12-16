@@ -12,7 +12,11 @@
   Notes:
   - Uses the same profile-name and avatar fallbacks as the profile page.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { useAccountProfile } from '@/auth/useAccountProfile'
 import { useAuth } from '@/auth/useAuth'
 

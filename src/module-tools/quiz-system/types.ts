@@ -12,6 +12,8 @@
   Notes:
   - Question ids remain independent from module checkpoint ids.
  */
+
+// React
 import type { ReactNode } from 'react'
 
 export type QuizQuestionDefinition = {

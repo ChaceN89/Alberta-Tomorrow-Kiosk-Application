@@ -12,7 +12,11 @@
   Notes:
   - These overlays share the current map and flyover state.
  */
+
+// React
 import type { ReactNode, RefObject } from 'react'
+
+// Application code
 import { MapPoiSelector } from '../components/MapPoiSelector'
 import { PlaneHud } from '../flyover/components/PlaneHud'
 import type { FlightState, FlightVisualState } from '../flyover/types'

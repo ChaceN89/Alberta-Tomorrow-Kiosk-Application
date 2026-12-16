@@ -12,6 +12,8 @@
   Notes:
   - Expedition progress is cleared through the provider's configured repository.
  */
+
+// Application code
 import { resetTutorialProgress } from '@/save-data/tutorial-progress/resetTutorialProgress'
 
 export function resetSiteTutorialFlags() {

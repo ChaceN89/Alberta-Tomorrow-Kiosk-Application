@@ -12,6 +12,8 @@
   Notes:
   - Preloading errors are surfaced through the shared module loading state.
  */
+
+// Application code
 import type { ModulePreloadContext } from '@/modules/types'
 import {
   frankSlideMountainArchive,

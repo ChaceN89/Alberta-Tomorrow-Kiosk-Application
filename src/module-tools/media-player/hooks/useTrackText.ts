@@ -12,7 +12,11 @@
   Notes:
   - Tracks with a translation read their module namespace; others use their own text.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import type { MediaTrack } from '../provider/types'
 import { getTrackTranslationText } from '../utils/getTrackTranslationText'
 

@@ -12,7 +12,11 @@
   Notes:
   - Profile editing and account-backed settings are not implemented yet.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { LocalExpeditionDataSection } from '@/components/account/LocalExpeditionDataSection'
 import { ProfileInfoSection } from '@/components/account/ProfileInfoSection'
 import { ProfilePreferencesSection } from '@/components/account/ProfilePreferencesSection'

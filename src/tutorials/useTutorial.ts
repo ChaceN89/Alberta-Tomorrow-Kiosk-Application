@@ -12,7 +12,11 @@
   Notes:
   - The provider currently enables only the Base Camp tutorial.
  */
+
+// React
 import { createContext, useContext } from 'react'
+
+// Application code
 import type { EnabledTutorialId } from './tutorialRegistry'
 import type { TutorialDefinition, TutorialTransitionType } from './types'
 

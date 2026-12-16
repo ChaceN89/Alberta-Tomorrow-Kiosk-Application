@@ -14,8 +14,12 @@
   - Starting media immediately replaces the current item; Add to queue preserves it.
   - A track's module callbacks remain attached while it waits in the queue.
  */
+
+// React
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
+
+// Application code
 import { NORMAL_RATE } from '../utils/playbackRates'
 import { useAudioPlayerQueue } from '../hooks/useAudioPlayerQueue'
 import { useAudioPlayerControls } from '../hooks/useAudioPlayerControls'

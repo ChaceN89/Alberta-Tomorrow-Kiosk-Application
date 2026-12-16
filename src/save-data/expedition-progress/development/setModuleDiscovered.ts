@@ -12,6 +12,8 @@
   Notes:
   - Making an expedition undiscovered removes its saved checkpoints too.
  */
+
+// Application code
 import { visibleModules } from '@/modules/registry'
 import { startExpedition } from '../actions/startExpedition'
 import type { CommitProgress, NotifyProgressChange } from '../actions/types'

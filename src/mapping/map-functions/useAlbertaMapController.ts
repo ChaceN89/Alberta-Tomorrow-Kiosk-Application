@@ -12,21 +12,22 @@
   Notes:
   - Individual controls are managed by focused hooks in map-functions.
  */
+
+// React
 import { useCallback, useRef, useState } from 'react'
+
+// Map library
 import type { MapRef } from 'react-map-gl/maplibre'
 import type { Map as MapLibreMap } from 'maplibre-gl'
+
+// Application code
 import type { MapControllerControlsProps } from '../components/MapControlsContext'
 import {
+  mapCameraSettings,
+  terrainSettings,
   getBasemapStyle,
   getStartupBasemapStyleId,
-} from '../map-settings/baseMapSettings'
-import {
-  INITIAL_VIEW,
-  START_IN_3D_DEFAULT,
-  ZOOM_MAX,
-  ZOOM_MIN,
-} from '../map-settings/mapSettings'
-import { DEFAULT_TERRAIN_PITCH } from '../map-settings/terrainSettings'
+} from '@/mapping/map-settings/globalMapSettings'
 import { useFlyoverControls } from '../flyover/hooks/useFlyoverControls'
 import { useBaseMapFlightSpawn } from '../flyover/hooks/useBaseMapFlightSpawn'
 import { useMapCameraControls } from './useMapCameraControls'
@@ -86,8 +87,10 @@ export function useAlbertaMapController(
   })
 
   const initialMapView = {
-    ...INITIAL_VIEW,
-    pitch: START_IN_3D_DEFAULT ? DEFAULT_TERRAIN_PITCH : INITIAL_VIEW.pitch,
+    ...mapCameraSettings.initialView,
+    pitch: terrainSettings.enabledByDefault
+      ? mapCameraSettings.defaultTerrainPitchDegrees
+      : mapCameraSettings.initialView.pitch,
   }
 
   const cameraControls = useMapCameraControls({
@@ -180,8 +183,8 @@ export function useAlbertaMapController(
     mapInstance,
     initialMapView,
     mapStyle: getBasemapStyle(layerControls.basemapStyleId).style,
-    minZoom: ZOOM_MIN,
-    maxZoom: ZOOM_MAX,
+    minZoom: mapCameraSettings.zoomMin,
+    maxZoom: mapCameraSettings.zoomMax,
     onMapLoad: initializeMap,
     onMapAvailable,
     onMapError: handleMapError,

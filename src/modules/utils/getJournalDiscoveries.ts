@@ -12,6 +12,8 @@
   Notes:
   - Hotspots are opt-in through journalDiscoveryId.
  */
+
+// Application code
 import type { MediaHotspotCopy } from '@/module-tools/media-viewer/provider/types'
 import type {
   JournalDiscoveryDefinition,

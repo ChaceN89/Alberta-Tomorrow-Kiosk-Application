@@ -12,7 +12,11 @@
   Notes:
   - Opening the POI records exploration; no additional interactions are required.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { PoiInfoImage } from '@/mapping/POIs/poi-components/PoiInfoImage'
 import { lundbreckFalls } from '../../data/images'
 

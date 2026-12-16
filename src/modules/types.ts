@@ -12,8 +12,14 @@
   Notes:
   - None.
  */
+
+// React
 import type { ComponentType, LazyExoticComponent } from 'react'
+
+// Localization
 import type { ParseKeys } from 'i18next'
+
+// Application code
 import type {
   ImageViewerContent,
   ImageViewerHotspot,

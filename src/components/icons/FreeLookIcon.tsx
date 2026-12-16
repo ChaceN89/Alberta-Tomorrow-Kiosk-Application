@@ -12,6 +12,8 @@
   Notes:
   - Uses the shared Icon wrapper.
  */
+
+// Application code
 import { Icon } from './Icon'
 
 export function FreeLookIcon({ className = 'size-5' }: { className?: string }) {

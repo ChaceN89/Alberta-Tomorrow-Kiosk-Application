@@ -13,9 +13,17 @@
   Notes:
   - Reuses the shared Dropdown for language selection.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Routing
 import { Link, useLocation } from 'react-router-dom'
+
+// Assets
 import logo from '@/assets/expedition.svg'
+
+// Application code
 import { useTutorial } from '@/tutorials/useTutorial'
 import { useJournal } from '@/journal/context/useJournal'
 import { useModulePreload } from '@/modules/useModulePreload'

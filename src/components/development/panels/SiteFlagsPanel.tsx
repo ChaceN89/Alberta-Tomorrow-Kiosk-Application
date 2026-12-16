@@ -12,7 +12,11 @@
   Notes:
   - None.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { DevPanel } from './DevPanel'
 
 type SiteFlagsPanelProps = {

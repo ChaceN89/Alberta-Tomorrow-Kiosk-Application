@@ -14,9 +14,15 @@
   Notes:
   - Route content becomes inert while the journal, media viewer, or fullscreen player is active.
  */
+
+// React
 import { lazy, Suspense } from 'react'
 import type { ReactNode } from 'react'
+
+// Routing
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
+
+// Application code
 import { Layout } from '@/components/layout/Layout'
 import { NotFound } from '@/components/app-states/NotFound'
 import { ErrorBoundary } from '@/components/app-states/ErrorBoundary'

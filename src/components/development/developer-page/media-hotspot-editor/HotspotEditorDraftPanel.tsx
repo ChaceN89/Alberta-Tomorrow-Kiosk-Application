@@ -12,9 +12,15 @@
   Notes:
   - The draft data remains owned by MediaHotspotEditor.
  */
+
+// React
 import type { MouseEvent } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
+
+// Application code
 import { Tooltip } from '@/components/shared/Tooltip'
 import type { ImageViewerHotspot } from '@/module-tools/media-viewer/provider/types'
 import type { HotspotEditorDraft } from './types'

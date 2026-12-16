@@ -12,6 +12,8 @@
   Notes:
   - Step completion is separate from main checkpoint completion.
  */
+
+// Application code
 import type { ExpeditionProgressData } from '../types'
 
 export function isJournalEntryStepComplete(

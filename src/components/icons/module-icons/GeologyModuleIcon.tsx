@@ -12,6 +12,8 @@
   Notes:
   - The icon is decorative and uses the shared current-color SVG style.
  */
+
+// Application code
 import { Icon } from '../Icon'
 import type { ModuleIconProps } from './types'
 

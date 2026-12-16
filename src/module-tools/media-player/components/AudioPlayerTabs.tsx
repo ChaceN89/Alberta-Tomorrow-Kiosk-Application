@@ -12,7 +12,11 @@
   Notes:
   - All four tabs share the same position and entrance animation.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { Tooltip } from '@/components/shared/Tooltip'
 import { MusicNoteIcon } from '@/components/icons/MusicNoteIcon'
 import {

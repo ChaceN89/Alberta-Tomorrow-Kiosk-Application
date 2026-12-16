@@ -1,7 +1,7 @@
 /**
   File: useFlyoverPoiVisits.ts | Author: Chace Nielson
   Date Created: Nov 9, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Pause at POI cylinder entries and resume when their info panel closes.
@@ -12,11 +12,16 @@
   Notes:
   - A visit re-arms after one continuous second outside its cylinder.
  */
+
+// React
 import { useEffect, useRef } from 'react'
 import type { RefObject } from 'react'
+
+// Application code
 import type { MapPoi } from '../../components/MapPoiMarker'
 import type { FlightState, FlyoverPhase } from '../types'
-import { FLYOVER_POI_REARM_DELAY_MS } from '../../map-settings/flyoverPoiSettings'
+import { flyoverPoiSettings } from '@/mapping/map-settings/globalMapSettings'
+import { secondsToMilliseconds } from '../../map-functions/mapAnimationFunctions'
 import {
   getCylinderEntry,
   getPoiHeights,
@@ -100,7 +105,10 @@ export function useFlyoverPoiVisits(options: UseFlyoverPoiVisitsOptions) {
             const outsideSince = visits.get(poi.id)
             if (outsideSince === null || outsideSince === undefined)
               visits.set(poi.id, now)
-            else if (now - outsideSince >= FLYOVER_POI_REARM_DELAY_MS)
+            else if (
+              now - outsideSince >=
+              secondsToMilliseconds(flyoverPoiSettings.rearmDelaySeconds)
+            )
               visits.delete(poi.id)
           }
           continue

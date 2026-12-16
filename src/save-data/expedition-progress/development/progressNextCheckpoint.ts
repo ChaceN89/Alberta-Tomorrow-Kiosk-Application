@@ -12,6 +12,8 @@
   Notes:
   - Advances the first incomplete checkpoint in the module's declared order.
  */
+
+// Application code
 import { visibleModules } from '@/modules/registry'
 import type { ExpeditionProgressData } from '../types'
 

@@ -12,8 +12,12 @@
   Notes:
   - This service only reads Simulator data; it does not modify it.
  */
+
+// Amplify
 import { get, post } from 'aws-amplify/api'
 import { fetchAuthSession } from 'aws-amplify/auth'
+
+// Application code
 import { albertaTomorrowBackend } from './backendConfig'
 
 type JsonRecord = Record<string, unknown>

@@ -12,7 +12,11 @@
   Notes:
   - Credentials are held only in component state and are never submitted.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { PasswordField } from '@/components/account/PasswordField'
 import { RegistrationField } from '../RegistrationField'
 import {

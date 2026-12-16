@@ -12,7 +12,11 @@
   Notes:
   - The activity page and journal action remain lazy-loaded.
  */
+
+// React
 import { lazy } from 'react'
+
+// Application code
 import type { ModuleDefinition, ModulePreloadContext } from '@/modules/types'
 import { foxesOfAlbertaCheckpoints } from './journal/checkpoints'
 import { foxesOfAlbertaSettings } from './data/moduleSettings'

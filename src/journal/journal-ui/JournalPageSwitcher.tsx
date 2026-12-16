@@ -12,9 +12,17 @@
   Notes:
   - Permanent title and Alberta pages precede started expeditions.
  */
+
+// React
 import { useEffect, useRef, useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Assets
 import logo from '@/assets/expedition.svg'
+
+// Application code
 import { ExpeditionStatusText } from '@/components/modules/ExpeditionPeak'
 import { ModuleTitle } from '@/components/modules/ModuleTitle'
 import { useJournal } from '@/journal/context/useJournal'

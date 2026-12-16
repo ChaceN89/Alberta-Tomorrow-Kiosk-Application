@@ -12,8 +12,14 @@
   Notes:
   - Unlocked entries reuse each POI's owned information and media.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Routing
 import { Link } from 'react-router-dom'
+
+// Application code
 import { BASE_POI_LIST } from '@/mapping/POIs/BasePOIList'
 import { useAlbertaDiscoveries } from '@/save-data/alberta-discoveries/useAlbertaDiscoveries'
 

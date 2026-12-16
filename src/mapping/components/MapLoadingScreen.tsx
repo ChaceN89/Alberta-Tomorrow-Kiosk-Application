@@ -1,7 +1,7 @@
 /**
   File: MapLoadingScreen.tsx | Author: Chace Nielson
   Date Created: Nov 9, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Cover an unfinished map with localized loading and recovery actions.
@@ -12,9 +12,15 @@
   Notes:
   - Retry remounts only the map, preserving learner progress.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Routing
 import { Link } from 'react-router-dom'
-import { MAP_REVEAL_DURATION_MS } from '../map-settings/mapLoadingSettings'
+
+// Application code
+import { mapLoadingSettings } from '@/mapping/map-settings/globalMapSettings'
 
 type MapLoadingScreenProps = {
   hasError: boolean
@@ -31,7 +37,9 @@ export function MapLoadingScreen({
   return (
     <div
       className={`absolute inset-0 z-(--z-splash) flex items-center justify-center bg-canvas p-6 text-ink transition-opacity motion-reduce:transition-none ${isRevealing ? 'opacity-0' : 'opacity-100'}`}
-      style={{ transitionDuration: `${MAP_REVEAL_DURATION_MS}ms` }}
+      style={{
+        transitionDuration: `${mapLoadingSettings.revealDurationSeconds}s`,
+      }}
       data-map-loading={hasError ? 'error' : 'loading'}
     >
       <div className="max-w-md space-y-4 text-center">

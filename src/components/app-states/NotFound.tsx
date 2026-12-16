@@ -12,8 +12,14 @@
   Notes:
   - None.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Routing
 import { Link } from 'react-router-dom'
+
+// Application code
 import { FunFact } from '@/components/shared/FunFact'
 
 export function NotFound() {

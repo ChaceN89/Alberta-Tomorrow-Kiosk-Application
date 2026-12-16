@@ -12,6 +12,8 @@
   Notes:
   - Entries map to checkpoints; required discoveries can gate their completion.
  */
+
+// Application code
 import type {
   JournalDiscoveryDefinition,
   JournalEntryDefinition,

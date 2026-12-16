@@ -1,7 +1,7 @@
 /**
   File: terrainSampler.ts | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Oct 30, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Work out a steady ground elevation from the terrain around the plane.
@@ -14,11 +14,12 @@
     and the highest of many heights within a radius keeps the camera steady
     over mountains. Heights include the terrain exaggeration, as drawn.
  */
+
+// Map library
 import type { Map as MapLibreMap } from 'maplibre-gl'
-import {
-  FLYOVER_TERRAIN_HIGHEST_WEIGHT,
-  FLYOVER_TERRAIN_SAMPLE_RADIUS,
-} from '../../map-settings/flyoverSettings'
+
+// Application code
+import { flightCameraSettings } from '@/mapping/map-settings/globalMapSettings'
 import { lerp, moveAlongHeading } from './flightMath'
 
 const RING_SCALES = [0.5, 1]
@@ -43,7 +44,7 @@ export function sampleGroundElevation(
         longitude,
         latitude,
         (index * 360) / SAMPLES_PER_RING,
-        FLYOVER_TERRAIN_SAMPLE_RADIUS * scale,
+        flightCameraSettings.terrainSampleRadiusMeters * scale,
       )
       addHeight(point.longitude, point.latitude)
     }
@@ -53,5 +54,9 @@ export function sampleGroundElevation(
 
   const average =
     heights.reduce((sum, height) => sum + height, 0) / heights.length
-  return lerp(average, Math.max(...heights), FLYOVER_TERRAIN_HIGHEST_WEIGHT)
+  return lerp(
+    average,
+    Math.max(...heights),
+    flightCameraSettings.terrainHighestWeight,
+  )
 }

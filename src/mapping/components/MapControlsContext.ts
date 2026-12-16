@@ -1,7 +1,7 @@
 /**
   File: MapControlsContext.ts | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Share map view state and actions with the explore-page controls.
@@ -12,8 +12,12 @@
   Notes:
   - The map remains the owner of all map behavior.
  */
+
+// React
 import { createContext, useContext } from 'react'
-import type { BasemapStyleId } from '../map-settings/baseMapSettings'
+
+// Application code
+import { type BasemapStyleId } from '@/mapping/map-settings/globalMapSettings'
 import type { BasePoiId } from '@/mapping/POIs/BasePOIList'
 
 export type MapControlsProps = {

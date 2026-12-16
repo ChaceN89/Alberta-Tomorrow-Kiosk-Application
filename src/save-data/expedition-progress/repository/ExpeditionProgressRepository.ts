@@ -12,6 +12,8 @@
   Notes:
   - All methods are asynchronous so browser and account-backed stores share one contract.
  */
+
+// Application code
 import type { ExpeditionProgressData } from '../types'
 
 // Result of loading expedition progress, including availability status.

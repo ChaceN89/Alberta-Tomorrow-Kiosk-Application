@@ -1,7 +1,7 @@
 /**
   File: MapControls.tsx | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Render accessible controls for map appearance and camera settings.
@@ -12,19 +12,19 @@
   Notes:
   - Map behavior and settings remain owned by AlbertaMap.
  */
+
+// React
 import { useId } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
-import { BASEMAP_STYLES } from '../map-settings/baseMapSettings'
+
+// Application code
 import {
-  TERRAIN_EXAGGERATION_MAX,
-  TERRAIN_EXAGGERATION_MIN,
-  TERRAIN_EXAGGERATION_STEP,
-} from '../map-settings/terrainSettings'
-import {
-  MAX_POI_CLUSTER_RADIUS,
-  MIN_POI_CLUSTER_RADIUS,
-  POI_CLUSTER_RADIUS_STEP,
-} from '../map-settings/poiClusterSettings'
+  basemapStyleSettings,
+  poiClusterSettings,
+  terrainSettings,
+} from '@/mapping/map-settings/globalMapSettings'
 import { useMapControls } from './MapControlsContext'
 
 export function MapControls() {
@@ -112,7 +112,7 @@ export function MapControls() {
                 onBasemapStyleChange(event.currentTarget.value)
               }
             >
-              {BASEMAP_STYLES.map((style) => (
+              {basemapStyleSettings.styles.map((style) => (
                 <option key={style.id} value={style.id}>
                   {t(style.labelKey)}
                 </option>
@@ -251,9 +251,9 @@ export function MapControls() {
               id={poiClusterRadiusId}
               className="mapping-controls__range"
               type="range"
-              min={MIN_POI_CLUSTER_RADIUS}
-              max={MAX_POI_CLUSTER_RADIUS}
-              step={POI_CLUSTER_RADIUS_STEP}
+              min={poiClusterSettings.minRadiusPixels}
+              max={poiClusterSettings.maxRadiusPixels}
+              step={poiClusterSettings.radiusStepPixels}
               value={poiClusterRadius}
               disabled={isDisabled}
               onChange={(event) =>
@@ -301,9 +301,9 @@ export function MapControls() {
               id={exaggerationId}
               className="mapping-controls__range"
               type="range"
-              min={TERRAIN_EXAGGERATION_MIN}
-              max={TERRAIN_EXAGGERATION_MAX}
-              step={TERRAIN_EXAGGERATION_STEP}
+              min={terrainSettings.exaggerationMin}
+              max={terrainSettings.exaggerationMax}
+              step={terrainSettings.exaggerationStep}
               value={terrainExaggeration}
               disabled={isDisabled}
               aria-describedby={exaggerationHelpId}

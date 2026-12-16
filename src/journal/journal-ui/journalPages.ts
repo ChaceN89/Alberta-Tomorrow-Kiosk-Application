@@ -12,6 +12,8 @@
   Notes:
   - The Alberta page ID is a journal destination only, never a module ID.
  */
+
+// Application code
 import type { LearningModule } from '@/modules/types'
 
 export const ALBERTA_JOURNAL_PAGE_ID = 'alberta-map'

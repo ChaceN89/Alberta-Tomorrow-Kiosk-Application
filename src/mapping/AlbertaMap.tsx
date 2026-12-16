@@ -13,20 +13,28 @@
   Notes:
   - Focused map behavior and rendering live in map-components/.
  */
+
+// React
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
+
+// Application code
 import { isFlightShortcutIgnored } from './flyover/utils/flightKeyboard'
+
+// Map library
 import type { MapRef } from 'react-map-gl/maplibre'
 import type { Map as MapLibreMap } from 'maplibre-gl'
+
+// Application code
 import { MapControlsContext } from './components/MapControlsContext'
 import { isBasePoiId } from '@/mapping/POIs/BasePOIList'
 import { useAlbertaDiscoveries } from '@/save-data/alberta-discoveries/useAlbertaDiscoveries'
 import { useJournal } from '@/journal/context/useJournal'
-import { POI_NAVIGATION_DURATION } from './map-settings/mapSettings'
 import {
-  POI_CLUSTER_ZOOM_OVERSHOOT,
-  POI_CLUSTER_ZOOM_DURATION,
-} from './map-settings/poiClusterSettings'
+  mapCameraSettings,
+  mapLoadingSettings,
+  poiClusterSettings,
+} from '@/mapping/map-settings/globalMapSettings'
 import { useMapInfoPanel } from '@/module-tools/map-info-panel/hooks/useMapInfoPanel'
 import { useAlbertaMapController } from './map-functions/useAlbertaMapController'
 import type { ModuleMapStartup } from '@/modules/types'
@@ -42,8 +50,8 @@ import { usePlaneLaunchShortcut } from './flyover/hooks/usePlaneLaunchShortcut'
 import { getNextFlightPoi } from './flyover/utils/flightPoiNavigation'
 import { useMapStartup } from './map-components/useMapStartup'
 import { MapLoadingScreen } from './components/MapLoadingScreen'
-import { MAP_REVEAL_DURATION_MS } from './map-settings/mapLoadingSettings'
 import { loadFlightPlaneOverlay } from './flyover/utils/preloadFlightPlane'
+import { secondsToMilliseconds } from './map-functions/mapAnimationFunctions'
 
 // AlbertaMap component coordinates map state, POI navigation, and helper layers.
 type AlbertaMapProps = {
@@ -369,7 +377,9 @@ function AlbertaMapScene({
           center: poi.coordinates,
           zoom: 12,
           pitch: controls.isTerrainEnabled ? 50 : 0,
-          duration: POI_NAVIGATION_DURATION,
+          duration: secondsToMilliseconds(
+            mapCameraSettings.poiNavigationDurationSeconds,
+          ),
           offset,
         })
       }
@@ -413,8 +423,8 @@ function AlbertaMapScene({
 
     map.easeTo({
       center: coordinates,
-      zoom: Math.min(maxZoom, expansionZoom + POI_CLUSTER_ZOOM_OVERSHOOT),
-      duration: POI_CLUSTER_ZOOM_DURATION,
+      zoom: Math.min(maxZoom, expansionZoom + poiClusterSettings.zoomOvershoot),
+      duration: secondsToMilliseconds(poiClusterSettings.zoomDurationSeconds),
     })
   }
 
@@ -463,7 +473,9 @@ function AlbertaMapScene({
     <MapControlsContext.Provider value={mapControls}>
       <div
         className={`absolute inset-0 transition-opacity motion-reduce:transition-none ${startup.isVisible ? 'opacity-100' : 'opacity-0'}`}
-        style={{ transitionDuration: `${MAP_REVEAL_DURATION_MS}ms` }}
+        style={{
+          transitionDuration: `${mapLoadingSettings.revealDurationSeconds}s`,
+        }}
         inert={!isInteractive}
         aria-hidden={!isInteractive}
       >

@@ -12,7 +12,11 @@
   Notes:
   - The image and model use assets already included by the wildlife and geology modules.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { useMediaViewer } from '@/module-tools/media-viewer/hooks/useMediaViewer'
 import { oilBarrelModelAsset } from '@/modules/testing-geology/data/models'
 import { foxFamilyImage } from '@/modules/testing-foxes-of-alberta/data/images'

@@ -12,8 +12,14 @@
   Notes:
   - Individual examples live in separate components beside this page.
  */
+
+// React
 import { useRef, useState, type KeyboardEvent } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { MediaHotspotEditor } from './MediaHotspotEditor'
 import { ModuleToolExamples } from './ModuleToolExamples'
 

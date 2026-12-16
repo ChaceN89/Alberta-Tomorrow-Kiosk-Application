@@ -1,7 +1,7 @@
 /**
   File: useMapPoiData.ts | Author: Chace Nielson
   Date Created: Nov 8, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Build translated POI data and manage visibility, clustering, and readiness.
@@ -12,15 +12,23 @@
   Notes:
   - Module POIs replace matching base POI content while retaining base entries.
  */
+
+// React
 import { useMemo, useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Map library
 import type { Map as MapLibreMap } from 'maplibre-gl'
+
+// Application code
 import { BASE_POI_LIST } from '@/mapping/POIs/BasePOIList'
 import { useAlbertaDiscoveries } from '@/save-data/alberta-discoveries/useAlbertaDiscoveries'
 import type { BasePoiDefinition } from '@/mapping/POIs/BasePOIList'
 import type { MapPoi } from '../components/MapPoiMarker'
 import { clusterMapPois } from '../map-functions/clusterMapPois'
-import { DEFAULT_POI_CLUSTER_RADIUS } from '../map-settings/poiClusterSettings'
+import { poiClusterSettings } from '@/mapping/map-settings/globalMapSettings'
 import type { MapViewport } from './useMapViewport'
 import { visibleModules } from '@/modules/registry'
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
@@ -57,7 +65,7 @@ export function useMapPoiData({
   const [areModulePoisVisible, setAreModulePoisVisible] =
     useState(modulePoisVisible)
   const [poiClusterRadius, setPoiClusterRadius] = useState(
-    DEFAULT_POI_CLUSTER_RADIUS,
+    poiClusterSettings.defaultRadiusPixels,
   )
 
   const defaultPois = useMemo(
@@ -175,7 +183,7 @@ export function useMapPoiData({
     setAreDefaultPoisVisible(defaultPoisVisible)
     setAreModulePoisVisible(modulePoisVisible)
     setAreModuleEntriesVisible(isBaseMap)
-    setPoiClusterRadius(DEFAULT_POI_CLUSTER_RADIUS)
+    setPoiClusterRadius(poiClusterSettings.defaultRadiusPixels)
   }
 
   return {

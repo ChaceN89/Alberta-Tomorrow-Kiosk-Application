@@ -12,7 +12,11 @@
   Notes:
   - Opening the POI records exploration; viewing its image adds no checkpoint.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { PoiInfoImage } from '@/mapping/POIs/poi-components/PoiInfoImage'
 import { crowsnestPass } from '../../data/images'
 

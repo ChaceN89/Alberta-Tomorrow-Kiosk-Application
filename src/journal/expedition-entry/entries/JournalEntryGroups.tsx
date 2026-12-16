@@ -12,7 +12,11 @@
   Notes:
   - Entry ids match main module checkpoints; only consecutive equal sections are grouped.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import type { LearningModule } from '@/modules/types'
 import { LockedJournalEntry } from './LockedJournalEntry'
 import { RecordedJournalEntry } from './RecordedJournalEntry'

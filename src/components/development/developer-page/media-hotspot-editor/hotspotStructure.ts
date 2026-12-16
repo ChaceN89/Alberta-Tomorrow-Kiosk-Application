@@ -12,6 +12,8 @@
   Notes:
   - Message and model hotspots are nested in their media definition's content.
  */
+
+// Application code
 import type {
   ImageViewerHotspot,
   MessageViewerHotspot,

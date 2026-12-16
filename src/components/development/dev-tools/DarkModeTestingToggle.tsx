@@ -12,7 +12,11 @@
   Notes:
   - None.
  */
+
+// React
 import { useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
 
 export function DarkModeTestingToggle() {

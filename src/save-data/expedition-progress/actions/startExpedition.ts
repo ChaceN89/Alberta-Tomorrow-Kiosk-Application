@@ -12,6 +12,8 @@
   Notes:
   - Starting an existing expedition leaves its original start time unchanged.
  */
+
+// Application code
 import { visibleModules } from '@/modules/registry'
 import type { ExpeditionProgressData } from '../types'
 import type { CommitProgress, NotifyProgressChange } from './types'

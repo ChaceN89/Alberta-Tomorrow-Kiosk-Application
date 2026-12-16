@@ -12,8 +12,14 @@
   Notes:
   - The controls stay mounted while collapsed so they can slide in and out.
  */
+
+// React
 import { useId, useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { GloveIcon } from '@/components/icons/GloveIcon'
 
 const CONTROLS = [

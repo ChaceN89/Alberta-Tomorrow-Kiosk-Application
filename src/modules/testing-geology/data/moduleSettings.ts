@@ -12,6 +12,8 @@
   Notes:
   - Add settings here when the module gains additional configurable behavior.
  */
+
+// Application code
 import type { ModuleSettings } from '@/modules/types'
 import { GeologyModuleIcon } from '@/components/icons/module-icons'
 import { geologyLandscapeJournalImage } from './images'

@@ -12,6 +12,8 @@
   Notes:
   - Categories describe a POI's primary map-marker identity.
  */
+
+// React
 import type { ComponentType } from 'react'
 
 export type PoiIconCategory =

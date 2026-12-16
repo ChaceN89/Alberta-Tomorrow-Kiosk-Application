@@ -12,9 +12,17 @@
   Notes:
   - Module POI descriptions are supplied by each module's POI content components.
  */
+
+// React
 import { useEffect, useMemo } from 'react'
+
+// Routing
 import { useSearchParams } from 'react-router-dom'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
 import type { LearningModule } from '@/modules/types'
 import type { MapPoi } from './components/MapPoiMarker'

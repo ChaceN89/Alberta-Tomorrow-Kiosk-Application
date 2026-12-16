@@ -12,8 +12,14 @@
   Notes:
   - Question text lives in module.geology.json; ids and correct answers live in ./quiz.ts.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Routing
 import { Link } from 'react-router-dom'
+
+// Application code
 import { useJournal } from '@/journal/context/useJournal'
 import { getModuleOverviewPath } from '@/modules/routes'
 import { buildQuizQuestions } from '@/module-tools/quiz-system/buildQuizQuestions'

@@ -12,6 +12,8 @@
   Notes:
   - Owns journal UI state; checkpoint progress and persistence stay in save-data.
  */
+
+// React
 import {
   useCallback,
   useEffect,
@@ -20,8 +22,14 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+
+// Notifications
 import { toast } from 'react-hot-toast'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { JournalToast } from '../journal-ui/JournalToast'
 import { NOTIFICATION_TOASTER_ID } from '@/components/toasts/toasterIds'
 import {

@@ -12,6 +12,8 @@
   Notes:
   - Entries without required steps continue to use completeCheckpoint directly.
  */
+
+// Application code
 import { visibleModules } from '@/modules/registry'
 import type { ExpeditionProgressData } from '../types'
 import type { CommitProgress, NotifyProgressChange } from './types'

@@ -12,7 +12,11 @@
   Notes:
   - Lookups are read-only and can be retried independently.
  */
+
+// React
 import { useEffect, useMemo, useState } from 'react'
+
+// Application code
 import { fetchRegistrationTeachers } from '@/auth/teacherDirectoryService'
 import type { RegistrationTeacher } from '../types'
 import type { RegistrationAutocompleteOption } from '../RegistrationAutocompleteField'

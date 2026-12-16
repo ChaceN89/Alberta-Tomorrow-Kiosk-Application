@@ -12,7 +12,11 @@
   Notes:
   - Uses the same read-only directory endpoint as abc-ui registration.
  */
+
+// Amplify
 import { get } from 'aws-amplify/api'
+
+// Application code
 import type { RegistrationTeacher } from '@/components/register/types'
 
 type JsonRecord = Record<string, unknown>

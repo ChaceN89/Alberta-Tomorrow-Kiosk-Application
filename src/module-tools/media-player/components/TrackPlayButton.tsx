@@ -14,7 +14,11 @@
   - When a different track is playing, learners can queue this track or start it immediately.
   - A track can only appear once in the queue at a time.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { Tooltip } from '@/components/shared/Tooltip'
 import { AddToQueueIcon, PauseIcon, PlayIcon } from './AudioPlayerIcons'
 import { useAudioPlayer } from '../hooks/useAudioPlayer'

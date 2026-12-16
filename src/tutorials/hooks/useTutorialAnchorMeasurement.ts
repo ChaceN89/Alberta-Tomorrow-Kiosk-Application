@@ -12,6 +12,8 @@
   Notes:
   - A layout key can follow transitions for a bounded time after a layout change.
  */
+
+// Application code
 import {
   useAnchorMeasurement,
   type AnchorMeasurement,

@@ -12,8 +12,14 @@
   Notes:
   - Fullscreen keyboard handling is owned with the controls; the volume popover is VolumeControl.
  */
+
+// React
 import { useCallback, useEffect, useRef, useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { Tooltip } from '@/components/shared/Tooltip'
 import {
   ExitFullscreenIcon,

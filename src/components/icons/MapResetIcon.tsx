@@ -12,6 +12,8 @@
   Notes:
   - Decorative; the containing control provides its accessible name.
  */
+
+// Application code
 import { Icon } from './Icon'
 
 type MapResetIconProps = {

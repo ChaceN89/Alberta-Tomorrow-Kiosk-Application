@@ -12,7 +12,11 @@
   Notes:
   - None.
  */
+
+// React
 import { Component, type ErrorInfo, type ReactNode } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
 
 type ErrorFallbackProps = {

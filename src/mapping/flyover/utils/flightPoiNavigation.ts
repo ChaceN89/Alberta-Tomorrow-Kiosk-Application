@@ -12,6 +12,8 @@
   Notes:
   - Expedition visits prioritize incomplete expedition POIs in list order.
  */
+
+// Application code
 import type { MapPoi } from '../../components/MapPoiMarker'
 
 export function getNextFlightPoi(

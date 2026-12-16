@@ -12,6 +12,8 @@
   Notes:
   - The marker is near Lesser Slave Lake Provincial Park.
  */
+
+// Application code
 import { BasePoiInfoContent } from '../poi-components/BasePoiInfoContent'
 import type { MapPoiDefinition } from '@/modules/types'
 

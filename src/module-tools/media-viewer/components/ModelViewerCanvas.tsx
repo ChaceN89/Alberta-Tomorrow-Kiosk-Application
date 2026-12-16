@@ -12,8 +12,14 @@
   Notes:
   - FBX PSD references and OBJ material texture filenames use supplied asset URLs.
  */
+
+// React
 import { useEffect, useRef, useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// 3D libraries
 import {
   Box3,
   DirectionalLight,
@@ -34,6 +40,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js'
 import { MTLLoader } from 'three/addons/loaders/MTLLoader.js'
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js'
+
+// Application code
 import type {
   MediaHotspotCopy,
   ModelViewerContent,

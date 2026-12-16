@@ -12,8 +12,14 @@
   Notes:
   - None.
  */
+
+// React
 import { useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { useJournal } from '@/journal/context/useJournal'
 import { DevPanel } from './DevPanel'
 import {

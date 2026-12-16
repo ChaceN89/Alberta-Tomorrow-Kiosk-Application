@@ -12,8 +12,14 @@
   Notes:
     - The title and description are supplied by the module's localized map content.
  */
+
+// React
 import { useId, useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { ExpeditionStatusText } from '@/components/modules/ExpeditionPeak'
 import type { ExpeditionProgress } from '@/save-data/expedition-progress'
 

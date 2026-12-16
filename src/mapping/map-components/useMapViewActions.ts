@@ -12,12 +12,18 @@
   Notes:
   - Experience changes retain the map and shared settings; reset restores defaults.
  */
+
+// React
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 import type { RefObject } from 'react'
+
+// Map library
 import type { MapRef } from 'react-map-gl/maplibre'
+
+// Application code
 import type { ModuleMapStartup } from '@/modules/types'
 import { getAnimationDuration } from '../map-functions/mapAnimationFunctions'
-import { POI_NAVIGATION_DURATION } from '../map-settings/mapSettings'
+import { mapCameraSettings } from '@/mapping/map-settings/globalMapSettings'
 import type { FlyoverPhase } from '../flyover/types'
 
 type InitialMapView = {
@@ -129,7 +135,9 @@ export function useMapViewActions({
         map.once('moveend', onArrival)
         map.flyTo({
           ...startView,
-          duration: getAnimationDuration(POI_NAVIGATION_DURATION),
+          duration: getAnimationDuration(
+            mapCameraSettings.poiNavigationDurationSeconds,
+          ),
         })
         if (!map.isMoving()) onArrival()
       } catch (error) {

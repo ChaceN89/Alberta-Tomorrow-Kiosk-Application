@@ -12,6 +12,8 @@
   Notes:
   - Required finds use the entry's persisted journal discoveries.
  */
+
+// Application code
 import { FlashlightImageFinder } from '@/module-tools/flashlight-image-finder/components/FlashlightImageFinder'
 import type { ImageMediaAssetDefinition, LearningModule } from '@/modules/types'
 import { useExpeditionProgress } from '@/save-data/expedition-progress'

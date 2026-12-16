@@ -1,7 +1,7 @@
 /**
   File: useTerrainControls.ts | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Manage terrain state, exaggeration, and the 2D/3D transition.
@@ -12,21 +12,20 @@
   Notes:
   - Terrain source and hillshade layers are managed by mapLayerFunctions.
  */
+
+// React
 import { useState } from 'react'
 import type { RefObject } from 'react'
+
+// Map library
 import type { MapRef } from 'react-map-gl/maplibre'
 import type { Map as MapLibreMap } from 'maplibre-gl'
+
+// Application code
 import {
-  DEFAULT_TERRAIN_EXAGGERATION,
-  DEFAULT_TERRAIN_PITCH,
-  MAX_CAMERA_PITCH,
-  TERRAIN_EXAGGERATION_MAX,
-  TERRAIN_EXAGGERATION_MIN,
-  TERRAIN_EXAGGERATION_STEP,
-  TERRAIN_SOURCE_ID,
-  TERRAIN_TRANSITION_DURATION,
-} from '../map-settings/terrainSettings'
-import { START_IN_3D_DEFAULT } from '../map-settings/mapSettings'
+  mapCameraSettings,
+  terrainSettings,
+} from '@/mapping/map-settings/globalMapSettings'
 import { getAnimationDuration } from './mapAnimationFunctions'
 import { ensureTerrainSource } from './mapLayerFunctions'
 
@@ -46,10 +45,12 @@ export function useTerrainControls({
   reportError,
   clearError,
 }: UseTerrainControlsOptions) {
-  const [isTerrainEnabled, setIsTerrainEnabled] = useState(START_IN_3D_DEFAULT)
+  const [isTerrainEnabled, setIsTerrainEnabled] = useState(
+    terrainSettings.enabledByDefault,
+  )
   const [isTerrainTransitioning, setIsTerrainTransitioning] = useState(false)
   const [terrainExaggeration, setTerrainExaggeration] = useState(
-    DEFAULT_TERRAIN_EXAGGERATION,
+    terrainSettings.defaultExaggeration,
   )
 
   // Function: Apply or remove terrain and keep the enabled state synchronized.
@@ -63,7 +64,7 @@ export function useTerrainControls({
       map.setTerrain(
         enabled
           ? {
-              source: TERRAIN_SOURCE_ID,
+              source: terrainSettings.sourceId,
               exaggeration: terrainExaggeration,
             }
           : null,
@@ -79,20 +80,22 @@ export function useTerrainControls({
   // Function: Initialize terrain and the camera pitch from startup defaults.
   const initializeTerrain = (map: MapLibreMap) => {
     map.setTerrain(
-      START_IN_3D_DEFAULT
+      terrainSettings.enabledByDefault
         ? {
-            source: TERRAIN_SOURCE_ID,
-            exaggeration: DEFAULT_TERRAIN_EXAGGERATION,
+            source: terrainSettings.sourceId,
+            exaggeration: terrainSettings.defaultExaggeration,
           }
         : null,
     )
-    map.setMaxPitch(START_IN_3D_DEFAULT ? MAX_CAMERA_PITCH : 0)
+    map.setMaxPitch(
+      terrainSettings.enabledByDefault ? mapCameraSettings.maxPitchDegrees : 0,
+    )
   }
 
   const resetTerrain = (map: MapLibreMap) => {
     initializeTerrain(map)
-    setIsTerrainEnabled(START_IN_3D_DEFAULT)
-    setTerrainExaggeration(DEFAULT_TERRAIN_EXAGGERATION)
+    setIsTerrainEnabled(terrainSettings.enabledByDefault)
+    setTerrainExaggeration(terrainSettings.defaultExaggeration)
   }
 
   // Function: Validate and apply a new terrain exaggeration value.
@@ -101,13 +104,14 @@ export function useTerrainControls({
       if (
         !Number.isFinite(exaggeration) ||
         !Number.isInteger(
-          (exaggeration - TERRAIN_EXAGGERATION_MIN) / TERRAIN_EXAGGERATION_STEP,
+          (exaggeration - terrainSettings.exaggerationMin) /
+            terrainSettings.exaggerationStep,
         ) ||
-        exaggeration < TERRAIN_EXAGGERATION_MIN ||
-        exaggeration > TERRAIN_EXAGGERATION_MAX
+        exaggeration < terrainSettings.exaggerationMin ||
+        exaggeration > terrainSettings.exaggerationMax
       ) {
         throw new Error(
-          `Terrain exaggeration must be from ${TERRAIN_EXAGGERATION_MIN} to ${TERRAIN_EXAGGERATION_MAX} in increments of ${TERRAIN_EXAGGERATION_STEP}.`,
+          `Terrain exaggeration must be from ${terrainSettings.exaggerationMin} to ${terrainSettings.exaggerationMax} in increments of ${terrainSettings.exaggerationStep}.`,
         )
       }
 
@@ -118,7 +122,7 @@ export function useTerrainControls({
         }
 
         map.setTerrain({
-          source: TERRAIN_SOURCE_ID,
+          source: terrainSettings.sourceId,
           exaggeration,
         })
       }
@@ -151,13 +155,15 @@ export function useTerrainControls({
       }
 
       try {
-        terrainMap.setMaxPitch(MAX_CAMERA_PITCH)
+        terrainMap.setMaxPitch(mapCameraSettings.maxPitchDegrees)
         terrainMap.stop()
         setIsTerrainTransitioning(true)
         terrainMap.once('moveend', finishTransition)
         terrainMap.easeTo({
-          pitch: DEFAULT_TERRAIN_PITCH,
-          duration: getAnimationDuration(TERRAIN_TRANSITION_DURATION),
+          pitch: mapCameraSettings.defaultTerrainPitchDegrees,
+          duration: getAnimationDuration(
+            mapCameraSettings.terrainTransitionDurationSeconds,
+          ),
         })
         if (!terrainMap.isMoving()) finishTransition()
       } catch (error) {
@@ -196,7 +202,9 @@ export function useTerrainControls({
       map.once('moveend', finishTransition)
       map.easeTo({
         pitch: 0,
-        duration: getAnimationDuration(TERRAIN_TRANSITION_DURATION),
+        duration: getAnimationDuration(
+          mapCameraSettings.terrainTransitionDurationSeconds,
+        ),
       })
       if (!map.isMoving()) finishTransition()
     } catch (error) {

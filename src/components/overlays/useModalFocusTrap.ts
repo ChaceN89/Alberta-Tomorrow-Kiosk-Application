@@ -12,6 +12,8 @@
   Notes:
   - The previously focused element is restored when the modal stops owning focus.
  */
+
+// React
 import { useEffect, type RefObject } from 'react'
 
 const FOCUSABLE_SELECTOR = [

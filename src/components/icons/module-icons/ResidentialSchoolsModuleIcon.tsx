@@ -12,6 +12,8 @@
   Notes:
   - The icon represents historical records and learning.
  */
+
+// Application code
 import { Icon } from '../Icon'
 import type { ModuleIconProps } from './types'
 

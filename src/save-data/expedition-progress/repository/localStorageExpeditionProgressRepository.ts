@@ -12,6 +12,8 @@
   Notes:
   - Saved progress is validated against the current storage shape.
  */
+
+// Application code
 import type { ExpeditionProgressData } from '../types'
 import type {
   ExpeditionProgressLoadResult,

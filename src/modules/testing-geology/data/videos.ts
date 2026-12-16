@@ -12,6 +12,8 @@
   Notes:
   - YouTube thumbnails use the public hqdefault image endpoint.
  */
+
+// Application code
 import type { TrackMediaAssetDefinition } from '@/modules/types'
 
 // Natural Landscapes YouTube video shown in the geology activity.

@@ -12,7 +12,11 @@
   Notes:
   - Exposes learner-facing progress operations; developer mutations use a separate hook.
  */
+
+// React
 import { createContext, useContext } from 'react'
+
+// Application code
 import type { LearningModule } from '@/modules/types'
 import type {
   ExpeditionProgress,

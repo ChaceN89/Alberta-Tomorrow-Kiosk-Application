@@ -12,6 +12,8 @@
   Notes:
   - Decorative icon; hidden from assistive technology by the shared SVG wrapper.
  */
+
+// Application code
 import { Icon } from './Icon'
 
 type VideoIconProps = {

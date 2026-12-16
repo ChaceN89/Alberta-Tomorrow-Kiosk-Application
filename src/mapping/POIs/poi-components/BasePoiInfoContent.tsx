@@ -14,8 +14,12 @@
   - POIs with specialized content define their own component instead.
   - Images open in the media viewer without recording checkpoints.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
 import type { ParseKeys } from 'i18next'
+
+// Application code
 import { TrackPlayButton } from '@/module-tools/media-player/components/TrackPlayButton'
 import type {
   ImageMediaAssetDefinition,

@@ -12,6 +12,8 @@
   Notes:
   - The Simulator and Expeditions share the same Alberta Tomorrow account.
  */
+
+// React
 import type { ReactNode } from 'react'
 
 type SimulatorAccountLinkProps = {

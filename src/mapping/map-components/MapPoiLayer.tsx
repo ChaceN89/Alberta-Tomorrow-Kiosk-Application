@@ -12,6 +12,8 @@
   Notes:
   - Flat, stable marker keys preserve mounted POIs as cluster membership changes.
  */
+
+// Application code
 import { MapPoiClusterMarker } from '../components/MapPoiClusterMarker'
 import { MapPoiMarker, type MapPoi } from '../components/MapPoiMarker'
 import type { PoiRenderGroup } from '../map-functions/clusterMapPois'

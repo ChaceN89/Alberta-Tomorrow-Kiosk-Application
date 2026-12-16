@@ -12,6 +12,8 @@
   Notes:
   - The light and target coordinates use the rendered image's bounds.
  */
+
+// React
 import { useEffect, useRef, useState } from 'react'
 import type {
   KeyboardEvent,
@@ -19,6 +21,8 @@ import type {
   SyntheticEvent,
   CSSProperties,
 } from 'react'
+
+// Application code
 import type { FlashlightImageFinderTarget } from '../types'
 
 type Dimensions = {

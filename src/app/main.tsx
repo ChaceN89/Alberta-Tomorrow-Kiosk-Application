@@ -14,15 +14,23 @@
   Notes:
   - None.
  */
+
+// React
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+
+// Styles
 import '@/styles/global.css'
 import '@/styles/mapping/controls.css'
 import '@/styles/mapping/flyover.css'
 import '@/styles/mapping/points-of-interest.css'
 import '@/styles/spashScreen.css'
 import '@/styles/tutorials.css'
+
+// Initialization
 import './i18n'
+
+// Application code
 import { App } from './App'
 import { applySavedDarkMode } from './theme/appearance'
 

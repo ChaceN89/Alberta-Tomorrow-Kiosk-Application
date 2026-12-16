@@ -13,9 +13,17 @@
   Notes:
   - ListenSection and HabitatQuiz hold each view; this file only switches between them.
  */
+
+// React
 import { useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Routing
 import { Link } from 'react-router-dom'
+
+// Application code
 import { getModuleOverviewPath } from '@/modules/routes'
 import type { ModuleActivityProps } from '@/modules/types'
 import { HabitatQuiz } from './components/HabitatQuiz'

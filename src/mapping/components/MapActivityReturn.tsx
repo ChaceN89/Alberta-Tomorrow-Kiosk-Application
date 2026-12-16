@@ -12,9 +12,17 @@
   Notes:
   - Reminders expire ten seconds after first appearing, or when dismissed.
  */
+
+// React
 import { useEffect, useId, useRef, useState } from 'react'
+
+// Routing
 import { Link } from 'react-router-dom'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { ActivityIcon } from '@/components/icons/ActivityIcon'
 import { Tooltip } from '@/components/shared/Tooltip'
 import { useJournal } from '@/journal/context/useJournal'

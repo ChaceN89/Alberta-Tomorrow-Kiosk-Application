@@ -13,9 +13,13 @@
   - The host is shown once and never moves when other overlays open or close.
   - Keep global overlays out of native modal dialogs, which make outside content inert.
  */
+
+// React
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+
+// Application code
 import { DisplayTesting } from '@/components/development/dev-tools/DisplayTesting'
 import { ToastLayer } from './ToastLayer'
 

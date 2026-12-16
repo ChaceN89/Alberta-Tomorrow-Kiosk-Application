@@ -12,8 +12,14 @@
   Notes:
   - None.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Routing
 import { Outlet } from 'react-router-dom'
+
+// Application code
 import { Footer } from './Footer'
 import { Navbar } from './Navbar'
 import { OverlayScrollbar } from './OverlayScrollbar'

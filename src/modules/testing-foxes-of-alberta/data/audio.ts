@@ -13,11 +13,17 @@
   Notes:
   - Four listening steps contribute to one main journal checkpoint.
  */
+
+// Application code
 import type { TrackMediaAssetDefinition } from '@/modules/types'
 import { narrationCoverImage, redFoxCoverImage, songCoverImage } from './images'
+
+// Assets
 import narrationSrc from '../assets/audio-narration.m4a'
 import redFoxSrc from '../assets/audio-red-fox.mp3'
 import songSrc from '../assets/audio-song.mp3'
+
+// Application code
 import {
   foxNarrationFinishedStep,
   foxRedFoxSoundStartedStep,

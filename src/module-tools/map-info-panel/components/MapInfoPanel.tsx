@@ -12,7 +12,11 @@
   Notes:
   - Content is rendered as React nodes instead of raw HTML.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { CloseButton } from '@/components/shared/CloseButton'
 import type { MapInfoPanelContent } from '../provider/types'
 

@@ -12,8 +12,14 @@
   Notes:
   - Escape and backdrop clicks ask the provider to close so the closing animation plays.
  */
+
+// React
 import { lazy, Suspense, useId, useLayoutEffect } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { useAudioPlayer } from '@/module-tools/media-player/hooks/useAudioPlayer'
 import { useModalFocusTrap } from '@/components/overlays/useModalFocusTrap'
 import { useViewerDialog } from '../hooks/useViewerDialog'

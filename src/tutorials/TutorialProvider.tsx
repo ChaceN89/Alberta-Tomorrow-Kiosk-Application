@@ -12,6 +12,8 @@
   Notes:
   - Base Camp is the only registered tutorial; other definitions remain parked.
  */
+
+// React
 import {
   useCallback,
   useEffect,
@@ -20,7 +22,11 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+
+// Routing
 import { useLocation, useNavigate } from 'react-router-dom'
+
+// Application code
 import {
   scrollElementIntoView,
   type ScrollOperation,

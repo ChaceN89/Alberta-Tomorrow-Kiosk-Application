@@ -12,7 +12,11 @@
   Notes:
   - The activity page and journal action remain lazy-loaded.
  */
+
+// React
 import { lazy } from 'react'
+
+// Application code
 import type { ModuleDefinition } from '@/modules/types'
 import { geologyCheckpoints } from './journal/checkpoints'
 import { geologySettings } from './data/moduleSettings'

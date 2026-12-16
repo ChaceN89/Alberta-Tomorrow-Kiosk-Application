@@ -12,6 +12,8 @@
   Notes:
   - Add future planes, characters, or maps as items; the preview layout is shared.
  */
+
+// Application code
 import {
   ViewablePlayerJournalAsset,
   type PlayerJournalAsset,

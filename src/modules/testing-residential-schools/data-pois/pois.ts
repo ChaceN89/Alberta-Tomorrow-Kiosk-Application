@@ -12,6 +12,8 @@
   Notes:
   - Coordinates use longitude, latitude order.
  */
+
+// Application code
 import type { ModuleMapPoi } from '@/modules/types'
 import { LesserSlaveLakeResidentialSchoolPoi } from './module-pois/LesserSlaveLakeResidentialSchoolPoi'
 import { residentialSchoolsExpeditionPoi } from './residentialSchoolsExpeditionPoiDefinition'

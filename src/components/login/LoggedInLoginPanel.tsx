@@ -12,8 +12,14 @@
   Notes:
   - Account-data transfer remains unavailable until its save API exists.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Routing
 import { Link } from 'react-router-dom'
+
+// Application code
 import { AccountProfileSummary } from '@/components/account/AccountProfileSummary'
 
 export function LoggedInLoginPanel() {

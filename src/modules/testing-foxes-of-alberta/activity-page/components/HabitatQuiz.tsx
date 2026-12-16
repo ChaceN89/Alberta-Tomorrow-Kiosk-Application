@@ -14,7 +14,11 @@
   Notes:
   - Question content lives in module.wildlifeFinder.json under activity.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { buildQuizQuestions } from '@/module-tools/quiz-system/buildQuizQuestions'
 import { Quiz } from '@/module-tools/quiz-system/Quiz'
 import { TrackPlayButton } from '@/module-tools/media-player/components/TrackPlayButton'

@@ -13,6 +13,8 @@
   - A long description is clamped; expanding it gives the image less room.
   - The image is a TiltablePhoto: pressing and dragging tilts it in 3D.
  */
+
+// Application code
 import type { ImageViewerContent, MediaHotspotCopy } from '../provider/types'
 import { TiltablePhoto } from './TiltablePhoto'
 

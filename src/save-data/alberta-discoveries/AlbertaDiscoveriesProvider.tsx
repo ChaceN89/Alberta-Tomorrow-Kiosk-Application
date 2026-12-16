@@ -12,6 +12,8 @@
   Notes:
   - Repeated visits preserve the first date; queued writes cannot overtake each other.
  */
+
+// React
 import {
   useCallback,
   useEffect,
@@ -20,6 +22,8 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+
+// Application code
 import { BASE_POI_LIST, type BasePoiId } from '@/mapping/POIs/BasePOIList'
 import {
   localStorageAlbertaDiscoveryRepository,

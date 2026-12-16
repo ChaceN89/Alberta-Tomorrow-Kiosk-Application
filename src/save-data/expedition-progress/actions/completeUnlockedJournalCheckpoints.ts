@@ -12,6 +12,8 @@
   Notes:
   - Reports only checkpoints that transitioned from incomplete to complete.
  */
+
+// Application code
 import type { LearningModule } from '@/modules/types'
 import type { ExpeditionProgressData } from '../types'
 import { isCheckpointComplete } from './isCheckpointComplete'

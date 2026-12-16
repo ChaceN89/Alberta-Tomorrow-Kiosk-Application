@@ -12,10 +12,20 @@
   Notes:
   - None.
  */
+
+// React
 import { useEffect, useState } from 'react'
+
+// Notifications
 import { toast } from 'react-hot-toast'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Routing
 import { Link } from 'react-router-dom'
+
+// Application code
 import { useAuth } from '@/auth/useAuth'
 import { NOTIFICATION_TOASTER_ID } from '@/components/toasts/toasterIds'
 import { useExpeditionProgressDevTools } from '@/save-data/expedition-progress/development/useExpeditionProgressDevTools'

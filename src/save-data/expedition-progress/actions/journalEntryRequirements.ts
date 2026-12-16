@@ -12,6 +12,8 @@
   Notes:
   - Empty requirement lists are satisfied.
  */
+
+// Application code
 import type { JournalEntryDefinition } from '@/modules/types'
 import type { ExpeditionRecord } from '../types'
 

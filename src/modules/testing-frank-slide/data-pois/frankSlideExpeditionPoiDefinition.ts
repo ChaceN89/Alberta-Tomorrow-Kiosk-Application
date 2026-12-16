@@ -12,6 +12,8 @@
   Notes:
   - Coordinates mark slide debris north of Highway 3, not the interpretive centre.
  */
+
+// Application code
 import type { MapPoiDefinition } from '@/modules/types'
 import { FrankSlideInfoContent } from './module-pois/FrankSlidePoi'
 

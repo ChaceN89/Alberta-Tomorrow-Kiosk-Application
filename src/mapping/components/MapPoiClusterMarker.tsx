@@ -12,7 +12,11 @@
   Notes:
   - Selecting a cluster zooms the map toward its individual POIs.
  */
+
+// Map library
 import { Marker } from 'react-map-gl/maplibre'
+
+// Localization
 import { useTranslation } from 'react-i18next'
 
 type MapPoiClusterMarkerProps = {

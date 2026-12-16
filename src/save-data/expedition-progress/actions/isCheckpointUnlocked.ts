@@ -12,6 +12,8 @@
   Notes:
   - Completed checkpoints are checked separately.
  */
+
+// Application code
 import type { ExpeditionProgressData } from '../types'
 import { isCheckpointComplete } from './isCheckpointComplete'
 

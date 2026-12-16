@@ -12,6 +12,8 @@
   Notes:
   - The marker is near the Discovery Centre in Fort McMurray.
  */
+
+// Application code
 import { BasePoiInfoContent } from '../poi-components/BasePoiInfoContent'
 import type { MapPoiDefinition } from '@/modules/types'
 

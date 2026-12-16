@@ -12,8 +12,12 @@
   Notes:
   - The overlay code is normally preloaded by useFlyoverControls.
  */
+
+// React
 import { useEffect, useEffectEvent, useState } from 'react'
 import type { RefObject } from 'react'
+
+// Application code
 import type { FlightVisualState } from '../types'
 import { loadFlightPlaneOverlay } from '../utils/preloadFlightPlane'
 

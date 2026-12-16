@@ -12,6 +12,8 @@
   Notes:
   - Keep each tool's example implementation in its own component.
  */
+
+// Application code
 import { MapInfoPanelExample } from './MapInfoPanelExample'
 import { FlashlightImageFinderExample } from './FlashlightImageFinderExample'
 import { MediaPlayerExamples } from './MediaPlayerExamples'

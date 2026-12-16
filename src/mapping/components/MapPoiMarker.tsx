@@ -12,9 +12,17 @@
   Notes:
   - Optional details are opened through the shared map info panel tool.
  */
+
+// Map library
 import { Marker } from 'react-map-gl/maplibre'
+
+// React
 import type { ReactNode } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { POI_CATEGORY_ICONS } from '@/components/icons/poi-icons'
 import type { PoiIconCategory } from '@/components/icons/poi-icons/types'
 import type { ModuleIconComponent } from '@/components/icons/module-icons/types'

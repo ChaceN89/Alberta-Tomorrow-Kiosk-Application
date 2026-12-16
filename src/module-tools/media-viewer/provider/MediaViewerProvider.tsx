@@ -16,6 +16,8 @@
   - Motion lives in MediaViewer.css; CLOSE_DURATION_MS must match its closing animation.
   - The dialog, its bodies, and the dialog behavior are in components/ and hooks/.
  */
+
+// React
 import {
   useCallback,
   useEffect,
@@ -24,6 +26,8 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+
+// Application code
 import { MediaViewerDialog } from '../components/MediaViewerDialog'
 import { MediaViewerContext } from './MediaViewerContext'
 import type {
@@ -36,6 +40,8 @@ import type {
   ViewerOrigin,
 } from './types'
 import { measureOrigin } from '../utils/viewerOrigin'
+
+// Styles
 import '@/styles/module-tool-styles/MediaViewer.css'
 
 const CLOSE_DURATION_MS = 320

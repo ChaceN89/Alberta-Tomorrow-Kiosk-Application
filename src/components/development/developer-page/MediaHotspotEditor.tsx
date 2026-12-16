@@ -12,7 +12,11 @@
   Notes:
   - Draft state and media-specific coordinates are managed by its local hook.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import {
   ImageHotspotEditorStage,
   MessageHotspotEditorStage,

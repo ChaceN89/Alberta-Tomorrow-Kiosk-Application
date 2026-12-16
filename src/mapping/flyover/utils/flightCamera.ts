@@ -1,7 +1,7 @@
 /**
   File: flightCamera.ts | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Convert the plane's flight state into the map camera that chases it.
@@ -14,19 +14,19 @@
     sits at the smoothed ground elevation instead of following every bump.
   - Zoomed freelook smooths a camera-only anchor without changing flight physics.
  */
-import { ZOOM_MAX, ZOOM_MIN } from '../../map-settings/mapSettings'
-import { Euler, Vector3 } from 'three'
+
+// Application code
 import {
-  FLYOVER_CAMERA_PITCH,
-  FLYOVER_ENTER_DURATION,
-  FLYOVER_BASE_MAP_RELOCATION_DURATION,
-  FLYOVER_FOV_DEFAULT,
-  FLYOVER_FOV_ZOOM_IN,
-  FLYOVER_FOV_ZOOM_OUT,
-  FLYOVER_FOV_POI_FREE_LOOK,
-  FLYOVER_PLANE_VIEW,
-  FLYOVER_STABILIZED_FOLLOW_RESPONSE,
-} from '../../map-settings/flyoverSettings'
+  flightCameraSettings,
+  flightTransitionSettings,
+  mapCameraSettings,
+  planeAppearanceSettings,
+} from '@/mapping/map-settings/globalMapSettings'
+
+// 3D libraries
+import { Euler, Vector3 } from 'three'
+
+// Application code
 import type { FlightCamera, FlightRuntime } from '../types'
 import {
   clamp,
@@ -38,6 +38,10 @@ import {
   moveAlongHeading,
   shortestAngleDelta,
 } from './flightMath'
+import {
+  getSettlingProgress,
+  secondsToMilliseconds,
+} from '../../map-functions/mapAnimationFunctions'
 
 const EARTH_CIRCUMFERENCE_METERS = 2 * Math.PI * 6371008.8
 const MAP_TILE_SIZE = 512
@@ -60,7 +64,10 @@ export function updateFlightCameraAnchor(
     ? 1
     : lerp(
         1,
-        1 - Math.exp(-FLYOVER_STABILIZED_FOLLOW_RESPONSE * seconds),
+        getSettlingProgress(
+          flightCameraSettings.stabilizedFollowSettleSeconds,
+          seconds,
+        ),
         strength,
       )
   anchor.longitude +=
@@ -79,8 +86,8 @@ export function updateFlightCameraAnchor(
 }
 export const FLIGHT_ORBIT_CAMERA_PITCH =
   (Math.atan2(
-    FLYOVER_PLANE_VIEW.cameraPosition[2],
-    FLYOVER_PLANE_VIEW.cameraPosition[1],
+    planeAppearanceSettings.view.cameraPosition[2],
+    planeAppearanceSettings.view.cameraPosition[1],
   ) *
     180) /
   Math.PI
@@ -91,11 +98,12 @@ export function getFlightOrbitCamera(
   pitch: number,
   fieldOfView: number,
 ) {
-  const position = new Vector3(...FLYOVER_PLANE_VIEW.cameraPosition)
+  const position = new Vector3(...planeAppearanceSettings.view.cameraPosition)
   const radius = position.length()
   const zoom = clamp(
-    (FLYOVER_FOV_DEFAULT - fieldOfView) /
-      (FLYOVER_FOV_DEFAULT - FLYOVER_FOV_ZOOM_IN),
+    (flightCameraSettings.fovDefaultDegrees - fieldOfView) /
+      (flightCameraSettings.fovDefaultDegrees -
+        flightCameraSettings.fovZoomInDegrees),
     0,
     1,
   )
@@ -127,14 +135,23 @@ export function getZoomForAltitude(
   return Math.log2((cameraHeight * metersPerPixelAtZoomZero) / altitudeMeters)
 }
 
+function getEntryRelocationShare() {
+  const relocation = secondsToMilliseconds(
+    flightTransitionSettings.baseMapRelocationDurationSeconds,
+  )
+  const total =
+    relocation +
+    secondsToMilliseconds(flightTransitionSettings.enterDurationSeconds)
+  return total === 0 ? 0 : relocation / total
+}
+
 export function getEntryFlightProgress(
   progress: number,
   hasDistantStart: boolean,
 ) {
   if (!hasDistantStart) return progress
-  const relocationShare =
-    FLYOVER_BASE_MAP_RELOCATION_DURATION /
-    (FLYOVER_BASE_MAP_RELOCATION_DURATION + FLYOVER_ENTER_DURATION)
+  const relocationShare = getEntryRelocationShare()
+  if (relocationShare === 1) return progress >= 1 ? 1 : 0
   return clamp((progress - relocationShare) / (1 - relocationShare), 0, 1)
 }
 
@@ -151,9 +168,7 @@ export function blendEntryCameras(
     to,
     easeInOutCubic(getEntryFlightProgress(progress, true)),
   )
-  const relocationShare =
-    FLYOVER_BASE_MAP_RELOCATION_DURATION /
-    (FLYOVER_BASE_MAP_RELOCATION_DURATION + FLYOVER_ENTER_DURATION)
+  const relocationShare = getEntryRelocationShare()
   const travel =
     relocationShare <= 0
       ? 1
@@ -181,7 +196,7 @@ function getFlightCameraPosition(
   const scale = anchor.altitudeMeters * 0.01
   const east = orbit.position.x * scale
   const north =
-    (FLYOVER_PLANE_VIEW.cameraPosition[2] - orbit.position.z) * scale
+    (planeAppearanceSettings.view.cameraPosition[2] - orbit.position.z) * scale
   const cameraPosition = moveAlongHeading(
     anchor.longitude,
     anchor.latitude,
@@ -191,7 +206,8 @@ function getFlightCameraPosition(
   const altitude = Math.max(
     1,
     anchor.altitudeMeters +
-      (orbit.position.y - FLYOVER_PLANE_VIEW.cameraPosition[1]) * scale,
+      (orbit.position.y - planeAppearanceSettings.view.cameraPosition[1]) *
+        scale,
   )
   return { ...cameraPosition, altitude }
 }
@@ -235,11 +251,17 @@ export function getPoiFreeLookAngles(
   return { yaw, pitch }
 }
 
-export function getPoiFreeLookFov(fieldOfView = FLYOVER_FOV_POI_FREE_LOOK) {
+export function getPoiFreeLookFov(
+  fieldOfView = flightCameraSettings.fovPoiFreeLookDegrees,
+) {
   if (!Number.isFinite(fieldOfView) || fieldOfView <= 0) {
     throw new Error('POI flyoverPoiFov must be a positive, finite angle.')
   }
-  return clamp(fieldOfView, FLYOVER_FOV_ZOOM_IN, FLYOVER_FOV_ZOOM_OUT)
+  return clamp(
+    fieldOfView,
+    flightCameraSettings.fovZoomInDegrees,
+    flightCameraSettings.fovZoomOutDegrees,
+  )
 }
 
 // Function: Build the chase camera for the plane's current position and altitude.
@@ -254,8 +276,11 @@ export function getFlightCamera(
 ): FlightCamera {
   const { flight, cameraBearing } = runtime
   const pitch = clamp(
-    lerp(FLYOVER_CAMERA_PITCH, FLIGHT_ORBIT_CAMERA_PITCH, freeLookProgress) +
-      lookPitch,
+    lerp(
+      flightCameraSettings.pitchDegrees,
+      FLIGHT_ORBIT_CAMERA_PITCH,
+      freeLookProgress,
+    ) + lookPitch,
     5,
     89,
   )
@@ -286,8 +311,8 @@ export function getFlightCamera(
         viewportHeight,
         verticalFovDegrees,
       ),
-      ZOOM_MIN,
-      ZOOM_MAX,
+      mapCameraSettings.zoomMin,
+      mapCameraSettings.zoomMax,
     ),
     bearing,
     pitch,

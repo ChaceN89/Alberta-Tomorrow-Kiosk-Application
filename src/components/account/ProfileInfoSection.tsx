@@ -12,9 +12,17 @@
   Notes:
   - The shared summary is also used by the logged-in login page.
  */
+
+// React
 import { useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Routing
 import { Link, useNavigate } from 'react-router-dom'
+
+// Application code
 import { useAuth } from '@/auth/useAuth'
 import { AccountProfileSummary } from './AccountProfileSummary'
 import { ProfileEditor } from './ProfileEditor'

@@ -12,8 +12,14 @@
   Notes:
   - Playback and transport state are synchronized with AudioPlayerProvider.
  */
+
+// React
 import { useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { useAudioPlayer } from '../hooks/useAudioPlayer'
 import type { VideoTrack } from '../provider/types'
 

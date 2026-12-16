@@ -12,6 +12,8 @@
   Notes:
   - Tutorial-specific behavior can be added to this definition as new flows are enabled.
  */
+
+// React
 import type { ReactNode } from 'react'
 
 export type TutorialId = 'base-camp'

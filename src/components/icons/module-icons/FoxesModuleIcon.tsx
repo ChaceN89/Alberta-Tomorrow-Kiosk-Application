@@ -12,7 +12,11 @@
   Notes:
   - A CSS mask lets the global SVG asset inherit the surrounding icon color.
  */
+
+// Assets
 import foxVixenSvg from '@/assets/fox-icon.svg?url'
+
+// Application code
 import type { ModuleIconProps } from './types'
 
 export function FoxesModuleIcon({ className = '' }: ModuleIconProps) {

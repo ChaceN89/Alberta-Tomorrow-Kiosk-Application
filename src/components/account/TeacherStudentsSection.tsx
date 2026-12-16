@@ -12,8 +12,14 @@
   Notes:
   - Only displays student details available in the teacher's linked roster.
  */
+
+// React
 import { useEffect, useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import {
   fetchTeacherStudents,
   type TeacherStudent,

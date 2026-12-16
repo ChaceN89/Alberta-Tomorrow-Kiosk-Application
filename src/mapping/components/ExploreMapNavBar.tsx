@@ -12,9 +12,17 @@
   Notes:
   - Unstarted expeditions select a concealed entry target instead of opening a map.
  */
+
+// React
 import { useEffect, useId, useRef, useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Routing
 import { Link } from 'react-router-dom'
+
+// Application code
 import { ActivityIcon } from '@/components/icons/ActivityIcon'
 import { HomeIcon } from '@/components/icons/HomeIcon'
 import { JournalIcon } from '@/components/icons/JournalIcon'

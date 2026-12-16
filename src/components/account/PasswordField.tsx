@@ -12,8 +12,14 @@
   Notes:
   - Password values remain controlled by the parent form.
  */
+
+// React
 import { useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { Icon } from '@/components/icons/Icon'
 
 type PasswordFieldProps = {

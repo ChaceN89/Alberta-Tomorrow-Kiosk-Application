@@ -12,8 +12,14 @@
   Notes:
   - None.
  */
+
+// Notifications
 import { toast } from 'react-hot-toast'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { NOTIFICATION_TOASTER_ID } from '@/components/toasts/toasterIds'
 import { useTutorial } from '@/tutorials/useTutorial'
 import { DevPanel } from './DevPanel'

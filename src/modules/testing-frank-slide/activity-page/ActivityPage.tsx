@@ -12,8 +12,14 @@
   Notes:
   - The Frank Slide POI checkpoint is required before the quiz is available.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Routing
 import { Link } from 'react-router-dom'
+
+// Application code
 import { useJournal } from '@/journal/context/useJournal'
 import { getModuleExplorePath, getModuleOverviewPath } from '@/modules/routes'
 import { buildQuizQuestions } from '@/module-tools/quiz-system/buildQuizQuestions'

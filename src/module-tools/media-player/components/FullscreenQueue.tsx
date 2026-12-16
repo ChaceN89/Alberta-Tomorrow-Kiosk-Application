@@ -13,7 +13,11 @@
   - The column resizes with the player; its padded panel keeps a minimum width so the
     content is revealed rather than squashed. Styles are in AudioPlayer.css.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { useAudioPlayer } from '../hooks/useAudioPlayer'
 import type { MediaTrack } from '../provider/types'
 import { AudioPlayerQueueList } from './AudioPlayerQueueList'

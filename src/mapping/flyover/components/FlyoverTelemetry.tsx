@@ -13,7 +13,11 @@
   - Coordinates are shown in latitude, longitude order at five-decimal precision.
   - Both map and flight readings share the same bottom-centered layout.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { FreeLookIcon } from '@/components/icons/FreeLookIcon'
 
 type FlyoverTelemetryProps = {

@@ -12,6 +12,8 @@
   Notes:
   - Drafts remain local to the developer page until copied into an asset.
  */
+
+// Application code
 import type {
   ImageViewerHotspot,
   MessageViewerHotspot,

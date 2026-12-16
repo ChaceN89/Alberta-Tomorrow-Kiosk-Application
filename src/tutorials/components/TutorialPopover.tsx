@@ -12,7 +12,11 @@
   Notes:
   - Modal popups use TutorialDialog without entering the browser top layer.
  */
+
+// React
 import type { CSSProperties, ReactNode, RefObject } from 'react'
+
+// Application code
 import { TutorialDialog } from './TutorialDialog'
 import type { TutorialPopoverPosition } from '../utils/tutorialPositioning'
 import type { TutorialTransitionType } from '../types'

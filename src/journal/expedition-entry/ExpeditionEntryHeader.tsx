@@ -12,6 +12,8 @@
   Notes:
   - Uses the same progress value for both the peak and its localized status.
  */
+
+// Application code
 import {
   ExpeditionPeak,
   ExpeditionStatusText,
@@ -19,7 +21,11 @@ import {
 import { ModuleTitle } from '@/components/modules/ModuleTitle'
 import { useMediaViewer } from '@/module-tools/media-viewer/hooks/useMediaViewer'
 import { PaperclipFrame } from './PaperclipFrame'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import type { ExpeditionProgress } from '@/save-data/expedition-progress'
 import type { LearningModule } from '@/modules/types'
 

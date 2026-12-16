@@ -12,6 +12,8 @@
   Notes:
   - Local play preserves the app's existing browser-stored progress.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
 
 type ContinueLocallySectionProps = {

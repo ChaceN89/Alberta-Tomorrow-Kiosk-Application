@@ -12,7 +12,11 @@
   Notes:
   - Viewer copy uses keys from the residentialSchool translation namespace.
  */
+
+// Application code
 import { defineImageMediaAsset } from '@/modules/defineImageMediaAsset'
+
+// Assets
 import lesserSlaveLakeAudioCoverSrc from '../assets/lesser-slave-lake-audio-cover.jpg'
 import stMarysLandscapeSrc from '../assets/st-marys-landscape.jpg'
 import lesserSlaveLakeLandscapeSrc from '../assets/lesser-slave-lake.jpg'

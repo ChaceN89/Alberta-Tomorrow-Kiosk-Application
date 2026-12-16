@@ -12,7 +12,11 @@
   Notes:
   - Marker buttons stop placement clicks from creating duplicate points.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import type { HotspotEditorMarkerDraft } from './types'
 
 type HotspotEditorMarkersProps = {

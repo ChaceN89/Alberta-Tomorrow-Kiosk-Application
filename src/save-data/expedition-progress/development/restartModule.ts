@@ -12,6 +12,8 @@
   Notes:
   - None.
  */
+
+// Application code
 import { visibleModules } from '@/modules/registry'
 import type { ExpeditionProgressData } from '../types'
 import type { CommitProgress, NotifyProgressChange } from '../actions/types'

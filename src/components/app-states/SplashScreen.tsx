@@ -12,8 +12,14 @@
   Notes:
   - None.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Assets
 import logo from '@/assets/expedition.svg'
+
+// Application code
 import { Loading } from './Loading'
 
 type SplashScreenProps = {

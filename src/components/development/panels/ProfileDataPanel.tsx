@@ -12,7 +12,11 @@
   Notes:
   - Never display profile values, credentials, or authentication tokens.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { useAccountProfile } from '@/auth/useAccountProfile'
 import { useAuth } from '@/auth/useAuth'
 import { useAlbertaDiscoveries } from '@/save-data/alberta-discoveries/useAlbertaDiscoveries'

@@ -12,6 +12,8 @@
   Notes:
   - This delegates to the shared module progress selector.
  */
+
+// Application code
 import type { LearningModule } from '@/modules/types'
 import type { ExpeditionProgress, ExpeditionProgressData } from '../types'
 import { getModuleProgress } from './getModuleProgress'

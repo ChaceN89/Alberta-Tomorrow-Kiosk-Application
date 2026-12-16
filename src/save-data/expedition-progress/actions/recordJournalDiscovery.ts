@@ -12,6 +12,8 @@
   Notes:
   - Only discoveries listed as required by a journal entry complete its checkpoint.
  */
+
+// Application code
 import { visibleModules } from '@/modules/registry'
 import { getJournalDiscoveries } from '@/modules/utils/getJournalDiscoveries'
 import type { ExpeditionProgressData } from '../types'

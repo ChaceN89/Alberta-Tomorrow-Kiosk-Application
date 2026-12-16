@@ -12,9 +12,17 @@
   Notes:
   - The preview stays in the global developer-tools host and below global toasts.
  */
+
+// React
 import { useId, useRef } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Assets
 import logo from '@/assets/expedition.svg'
+
+// Application code
 import { Loading } from '@/components/app-states/Loading'
 import { useModalFocusTrap } from '@/components/overlays/useModalFocusTrap'
 

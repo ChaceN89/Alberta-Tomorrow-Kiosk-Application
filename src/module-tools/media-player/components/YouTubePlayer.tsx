@@ -12,7 +12,11 @@
   Notes:
   - The iframe's native controls provide seeking, volume, captions, and full-screen playback.
  */
+
+// React
 import { useEffect, useRef } from 'react'
+
+// Application code
 import type { YouTubePlayerController } from '../provider/types'
 
 type YouTubeIframeApi = {

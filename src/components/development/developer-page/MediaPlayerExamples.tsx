@@ -12,7 +12,11 @@
   Notes:
   - Reuses sample media already included by the residential schools and geology modules.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { TrackPlayButton } from '@/module-tools/media-player/components/TrackPlayButton'
 import { geologyVideos } from '@/modules/testing-geology/data/videos'
 import { bloodSchoolAudioAsset } from '@/modules/testing-residential-schools/data/audio'

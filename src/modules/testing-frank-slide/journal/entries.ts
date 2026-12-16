@@ -12,6 +12,8 @@
   Notes:
   - The supplied historical images are attached to the POI discovery entry.
  */
+
+// Application code
 import type { JournalEntryDefinition } from '@/modules/types'
 import {
   frankSlideCheckpoints,

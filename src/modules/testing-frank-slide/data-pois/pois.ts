@@ -12,6 +12,8 @@
   Notes:
   - All POIs belong to this expedition, independently of the base-map entry.
  */
+
+// Application code
 import { frankSlidePoi } from './frankSlideExpeditionPoiDefinition'
 import type { ModuleMapPoi } from '@/modules/types'
 import { TurtleMountainPoi } from './module-pois/TurtleMountainPoi'

@@ -12,6 +12,8 @@
   Notes:
   - This is a map-first test module with an activity-page quiz.
  */
+
+// Application code
 import type { ModuleSettings } from '@/modules/types'
 import { FrankSlideModuleIcon } from '@/components/icons/module-icons'
 import { frankSlideMountainArchive } from './images'

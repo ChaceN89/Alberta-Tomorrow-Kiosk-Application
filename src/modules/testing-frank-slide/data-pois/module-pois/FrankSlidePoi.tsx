@@ -13,7 +13,11 @@
   - Checkpoint identifiers are supplied only by module POI definitions.
   - The map point marks slide debris north of Highway 3, not the interpretive centre.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { useMediaViewer } from '@/module-tools/media-viewer/hooks/useMediaViewer'
 import type { MapPoiInfoContentProps } from '@/modules/types'
 import { translateMediaHotspots } from '@/modules/utils/translateMediaHotspots'

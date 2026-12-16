@@ -13,6 +13,8 @@
   - Requirement-gated entries must use their step or discovery handlers.
   - Unknown module or checkpoint ids are reported and not saved.
  */
+
+// Application code
 import { visibleModules } from '@/modules/registry'
 import type { ExpeditionProgressData } from '../types'
 import type { CommitProgress, NotifyProgressChange } from './types'

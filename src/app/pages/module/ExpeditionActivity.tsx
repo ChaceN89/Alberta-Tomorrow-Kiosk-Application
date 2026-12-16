@@ -13,7 +13,11 @@
   Notes:
   - None.
  */
+
+// React
 import { Suspense, useCallback, useEffect } from 'react'
+
+// Application code
 import { Loading } from '@/components/app-states/Loading'
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
 import type { ModuleActivityComponent } from '@/modules/types'

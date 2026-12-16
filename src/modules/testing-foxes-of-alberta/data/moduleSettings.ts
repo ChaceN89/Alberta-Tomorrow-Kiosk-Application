@@ -12,6 +12,8 @@
   Notes:
   - Add settings here when the module gains additional configurable behavior.
  */
+
+// Application code
 import type { ModuleSettings } from '@/modules/types'
 import { FoxesModuleIcon } from '@/components/icons/module-icons'
 import { foxFamilyImage } from './images'

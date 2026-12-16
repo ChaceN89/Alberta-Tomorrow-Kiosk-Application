@@ -14,7 +14,11 @@
     after the same animations.
   - Timings must match the exit animations in AudioPlayer.css.
  */
+
+// React
 import { useCallback, useEffect, useRef, useState } from 'react'
+
+// Application code
 import { useAudioPlayer } from './useAudioPlayer'
 
 const FULLSCREEN_EXIT_DURATION_MS = 320

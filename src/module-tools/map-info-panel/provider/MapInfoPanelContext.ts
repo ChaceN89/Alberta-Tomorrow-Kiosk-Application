@@ -12,7 +12,11 @@
   Notes:
   - Consumers should use the useMapInfoPanel hook.
  */
+
+// React
 import { createContext } from 'react'
+
+// Application code
 import type {
   MapInfoPanelCloseOptions,
   MapInfoPanelContent,

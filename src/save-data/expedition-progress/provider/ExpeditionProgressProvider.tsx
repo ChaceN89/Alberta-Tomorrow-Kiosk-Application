@@ -12,6 +12,8 @@
   Notes:
   - Journal presentation and notifications are handled by the journal feature.
  */
+
+// React
 import {
   useCallback,
   useEffect,
@@ -20,6 +22,8 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+
+// Application code
 import type { LearningModule } from '@/modules/types'
 import { localStorageExpeditionProgressRepository } from '../repository/localStorageExpeditionProgressRepository'
 import type { ExpeditionProgressRepository } from '../repository/ExpeditionProgressRepository'

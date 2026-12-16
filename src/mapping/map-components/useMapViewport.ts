@@ -1,7 +1,7 @@
 /**
   File: useMapViewport.ts | Author: Chace Nielson
   Date Created: Nov 8, 2026
-  Date Updated: Nov 8, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Track the current map center and zoom for POI clustering and telemetry.
@@ -12,9 +12,16 @@
   Notes:
   - While flying, updates are throttled to limit repeated cluster calculations.
  */
+
+// React
 import { useCallback, useEffect, useState } from 'react'
+
+// Map library
 import type { Map as MapLibreMap } from 'maplibre-gl'
-import { FLYOVER_MARKER_UPDATE_INTERVAL } from '../map-settings/flyoverSettings'
+
+// Application code
+import { flyoverPoiSettings } from '@/mapping/map-settings/globalMapSettings'
+import { secondsToMilliseconds } from '../map-functions/mapAnimationFunctions'
 
 export type MapViewport = {
   zoom: number
@@ -39,7 +46,10 @@ export function useMapViewport(
     const handleMove = () => {
       if (isFlyoverEnabled) {
         const now = performance.now()
-        if (now - lastUpdate < FLYOVER_MARKER_UPDATE_INTERVAL) {
+        if (
+          now - lastUpdate <
+          secondsToMilliseconds(flyoverPoiSettings.markerUpdateIntervalSeconds)
+        ) {
           hasSkippedUpdate = true
           return
         }

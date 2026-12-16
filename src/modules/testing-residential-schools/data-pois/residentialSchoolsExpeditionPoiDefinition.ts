@@ -12,6 +12,8 @@
   Notes:
   - Completion requirements remain in pois.ts.
  */
+
+// Application code
 import type { MapPoiDefinition } from '@/modules/types'
 import { StAlbertYouvillePoi } from './module-pois/StAlbertYouvillePoi'
 

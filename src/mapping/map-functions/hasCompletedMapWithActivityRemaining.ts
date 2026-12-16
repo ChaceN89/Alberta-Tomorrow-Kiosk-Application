@@ -12,6 +12,8 @@
   Notes:
   - Includes POI selection, completion requirements, and media interactions.
  */
+
+// Application code
 import type { LearningModule } from '@/modules/types'
 
 export function hasCompletedMapWithActivityRemaining(

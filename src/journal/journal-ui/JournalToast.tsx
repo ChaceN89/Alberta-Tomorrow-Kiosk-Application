@@ -12,7 +12,11 @@
   Notes:
   - The action opens the journal directly to the expedition that changed.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { JournalIcon } from '@/components/icons/JournalIcon'
 import { ExpeditionPeak } from '@/components/modules/ExpeditionPeak'
 import type { ModuleIconComponent } from '@/components/icons/module-icons/types'

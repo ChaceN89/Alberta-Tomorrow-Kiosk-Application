@@ -12,8 +12,12 @@
   Notes:
   - The Blood school track intentionally has no cover art to exercise the shared fallback.
  */
+
+// Application code
 import type { TrackMediaAssetDefinition } from '@/modules/types'
 import { lesserSlaveLakeAudioCover } from './images'
+
+// Assets
 import bloodSchoolAudio from '../assets/blood-school-song.mp3'
 import lesserSlaveLakeAudio from '../assets/lesser-slave-lake-ambient.mp3'
 

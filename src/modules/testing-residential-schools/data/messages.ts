@@ -12,6 +12,8 @@
   Notes:
   - The note is explicitly identified as fictional, not as a historical record or testimony.
  */
+
+// Application code
 import type { MessageMediaAssetDefinition } from '@/modules/types'
 import { stAlbertSchoolPhoto } from './images'
 

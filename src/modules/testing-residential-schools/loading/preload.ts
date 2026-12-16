@@ -12,6 +12,8 @@
   Notes:
   - None.
  */
+
+// Application code
 import type { ModulePreloadContext } from '@/modules/types'
 
 const FAKE_PRELOAD_DURATION_MS = 2_000

@@ -12,9 +12,17 @@
   Notes:
   - The tool does not write journal or expedition progress itself.
  */
+
+// React
 import { useRef, useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// React
 import { createPortal } from 'react-dom'
+
+// Application code
 import type { FlashlightImageFinderProps } from '../types'
 import { FlashlightImageFinderDialog } from './FlashlightImageFinderDialog'
 

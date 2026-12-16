@@ -12,6 +12,8 @@
   Notes:
   - School records are keyed by their stable POI ids in both locale files.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
 
 export type ResidentialSchoolId =

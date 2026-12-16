@@ -1,7 +1,7 @@
 /**
   File: createPoiCylinderLayer.ts | Author: Chace Nielson
   Date Created: Nov 9, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Draw closed, translucent POI cylinders at a uniform sea-level elevation.
@@ -13,9 +13,15 @@
   - Double-sided walls remain visible inside; terrain still occludes the volumes.
   - The top rim is 3D; side edges track the camera's tangent to each cylinder.
  */
+
+// React
 import type { RefObject } from 'react'
+
+// Map library
 import { MercatorCoordinate } from 'maplibre-gl'
 import type { CustomLayerInterface } from 'maplibre-gl'
+
+// 3D libraries
 import {
   BufferGeometry,
   Camera,
@@ -33,19 +39,18 @@ import {
   Vector4,
   WebGLRenderer,
 } from 'three'
+
+// Application code
 import type { MapPoi } from '../../components/MapPoiMarker'
 import {
-  FLYOVER_POI_CYLINDER_OPACITY,
-  FLYOVER_POI_CYLINDER_OUTLINE_OPACITY,
-  FLYOVER_POI_CYLINDER_OUTLINE_ENABLED,
-  FLYOVER_POI_FADE_DURATION_MS,
-} from '../../map-settings/flyoverPoiSettings'
+  flightTransitionSettings,
+  flyoverPoiSettings,
+} from '@/mapping/map-settings/globalMapSettings'
 import type { FlightState } from '../types'
 import {
-  FLYOVER_ENTER_DURATION,
-  FLYOVER_EXIT_CAMERA_DURATION,
-} from '../../map-settings/flyoverSettings'
-import { getAnimationDuration } from '../../map-functions/mapAnimationFunctions'
+  getAnimationDuration,
+  secondsToMilliseconds,
+} from '../../map-functions/mapAnimationFunctions'
 import { easeInOutCubic } from './flightMath'
 import { getDistanceMeters } from './flightMath'
 import {
@@ -72,6 +77,9 @@ export function createPoiCylinderLayer(
   getActivePoiId: () => string | null,
   getIsExiting: () => boolean,
 ): CustomLayerInterface {
+  const fadeDurationMs = secondsToMilliseconds(
+    flyoverPoiSettings.fadeDurationSeconds,
+  )
   const scene = new Scene()
   const camera = new Camera()
   const geometry = new CylinderGeometry(1, 1, 1, 64)
@@ -98,7 +106,7 @@ export function createPoiCylinderLayer(
     const material = new MeshBasicMaterial({
       color: getPoiColor(poi),
       transparent: true,
-      opacity: FLYOVER_POI_CYLINDER_OPACITY,
+      opacity: flyoverPoiSettings.cylinderOpacity,
       side: DoubleSide,
       depthWrite: false,
     })
@@ -112,7 +120,7 @@ export function createPoiCylinderLayer(
     const outlineMaterial = new LineBasicMaterial({
       color: '#000000',
       transparent: true,
-      opacity: FLYOVER_POI_CYLINDER_OUTLINE_OPACITY,
+      opacity: flyoverPoiSettings.cylinderOutlineOpacity,
       depthWrite: false,
     })
     const sidesGeometry = new BufferGeometry()
@@ -122,7 +130,7 @@ export function createPoiCylinderLayer(
     // Tangent positions move every frame; avoid bounds cached from an earlier view.
     sides.frustumCulled = false
     const rim = new LineLoop(rimGeometry, outlineMaterial)
-    rim.visible = FLYOVER_POI_CYLINDER_OUTLINE_ENABLED
+    rim.visible = flyoverPoiSettings.cylinderOutlineEnabled
     mesh.add(rim, sides)
     scene.add(mesh)
     return {
@@ -165,12 +173,14 @@ export function createPoiCylinderLayer(
       const flight = flightPositionRef.current
       const now = performance.now()
       const step =
-        reducedMotion.matches || FLYOVER_POI_FADE_DURATION_MS <= 0
+        reducedMotion.matches || fadeDurationMs === 0
           ? 1
-          : Math.min((now - lastFrameAt) / FLYOVER_POI_FADE_DURATION_MS, 1)
+          : Math.min((now - lastFrameAt) / fadeDurationMs, 1)
       lastFrameAt = now
       let isAnimating = false
-      const duration = getAnimationDuration(FLYOVER_ENTER_DURATION)
+      const duration = getAnimationDuration(
+        flightTransitionSettings.enterDurationSeconds,
+      )
       let growth =
         duration <= 0
           ? 1
@@ -182,7 +192,9 @@ export function createPoiCylinderLayer(
           exitStartedAt = now
           exitStartGrowth = growth
         }
-        const exitDuration = getAnimationDuration(FLYOVER_EXIT_CAMERA_DURATION)
+        const exitDuration = getAnimationDuration(
+          flightTransitionSettings.exitCameraDurationSeconds,
+        )
         const progress =
           exitDuration <= 0
             ? 1
@@ -218,14 +230,15 @@ export function createPoiCylinderLayer(
         if (opacity !== target) isAnimating = true
         mesh.visible = opacity > 0 && poi.id !== getInfoPoiId()
         material.color.set(getPoiColor(poi, poi.id === getActivePoiId()))
-        material.opacity = opacity * FLYOVER_POI_CYLINDER_OPACITY
-        outlineMaterial.opacity = opacity * FLYOVER_POI_CYLINDER_OUTLINE_OPACITY
+        material.opacity = opacity * flyoverPoiSettings.cylinderOpacity
+        outlineMaterial.opacity =
+          opacity * flyoverPoiSettings.cylinderOutlineOpacity
         const dx = eye.x - mesh.position.x
         const dy = eye.y - mesh.position.y
         const cameraDistance = Math.hypot(dx, dy)
         const radius = mesh.scale.x
         sides.visible =
-          FLYOVER_POI_CYLINDER_OUTLINE_ENABLED && cameraDistance > radius
+          flyoverPoiSettings.cylinderOutlineEnabled && cameraDistance > radius
         if (sides.visible) {
           const direction = Math.atan2(dy, dx)
           const tangent = Math.acos(radius / cameraDistance)
@@ -242,7 +255,7 @@ export function createPoiCylinderLayer(
       renderer?.resetState()
       renderer?.render(scene, camera)
       const outlines: FlightPoiDepthLine[] = []
-      if (FLYOVER_POI_CYLINDER_OUTLINE_ENABLED) {
+      if (flyoverPoiSettings.cylinderOutlineEnabled) {
         for (const {
           poi,
           mesh,

@@ -12,6 +12,8 @@
   Notes:
   - Detailed Mapterhorn dataset credits remain linked to the provider's source list.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
 
 export function AcknowledgementsPage() {

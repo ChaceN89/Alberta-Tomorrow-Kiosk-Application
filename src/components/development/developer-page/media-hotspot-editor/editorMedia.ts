@@ -12,6 +12,8 @@
   Notes:
   - Update a translation namespace too when selecting an asset from another module.
  */
+
+// Application code
 import { foxDenImage as EditorImage } from '@/modules/testing-foxes-of-alberta/data/images'
 import { foxFieldMessage as EditorMessage } from '@/modules/testing-foxes-of-alberta/data/messages'
 import { oilBarrelModelAsset as EditorModel } from '@/modules/testing-geology/data/models'

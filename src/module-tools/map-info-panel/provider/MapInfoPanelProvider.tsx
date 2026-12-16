@@ -12,6 +12,8 @@
   Notes:
   - The panel is hidden when the route changes.
  */
+
+// React
 import {
   useCallback,
   useEffect,
@@ -20,7 +22,11 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+
+// Routing
 import { useLocation } from 'react-router-dom'
+
+// Application code
 import { MapInfoPanel } from '../components/MapInfoPanel'
 import { MapInfoPanelContext } from './MapInfoPanelContext'
 import type {
@@ -28,6 +34,8 @@ import type {
   MapInfoPanelContent,
   MapInfoPanelOpenOptions,
 } from './types'
+
+// Styles
 import '@/styles/module-tool-styles/MapInfoPanel.css'
 
 type MapInfoPanelProviderProps = {

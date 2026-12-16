@@ -12,8 +12,14 @@
   Notes:
   - Audio completion is emitted as a POI interaction for module-owned mapping.
  */
+
+// React
 import { useId } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { TrackPlayButton } from '@/module-tools/media-player/components/TrackPlayButton'
 import type { MapPoiInfoContentProps } from '@/modules/types'
 import { lesserSlaveLakeAudioAsset } from '../../data/audio'

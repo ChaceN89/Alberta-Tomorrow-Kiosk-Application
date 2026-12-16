@@ -12,6 +12,8 @@
   Notes:
   - Module IDs remain stable while the public route structure evolves.
  */
+
+// Application code
 import type { ModuleStartDestination } from './types'
 
 function moduleRouteBase(moduleId: string) {

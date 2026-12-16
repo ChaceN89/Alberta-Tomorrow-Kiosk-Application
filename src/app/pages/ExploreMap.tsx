@@ -12,10 +12,16 @@
   Notes:
   - Map rendering and module map details live in src/mapping.
  */
+
+// Application code
 import { ModuleNotFound } from '@/components/modules/ModuleNotFound'
 import { ExploreMapExperience } from '@/mapping/ExploreMapExperience'
 import { visibleModules } from '@/modules/registry'
+
+// Routing
 import { Navigate, useParams } from 'react-router-dom'
+
+// Application code
 import { getModuleStartPath } from '@/modules/routes'
 
 export function ExploreMap() {

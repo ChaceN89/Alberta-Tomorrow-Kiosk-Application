@@ -12,6 +12,8 @@
   Notes:
   - The previous marker is restored when the highlight is removed.
  */
+
+// React
 import { useEffect } from 'react'
 
 export type TargetHighlightTone = 'error' | 'tutorial'

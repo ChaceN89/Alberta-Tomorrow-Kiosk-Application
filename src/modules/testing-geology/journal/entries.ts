@@ -12,6 +12,8 @@
   Notes:
   - An empty media array means the journal entry contains text only.
  */
+
+// Application code
 import type { JournalEntryDefinition } from '@/modules/types'
 import {
   geologyCheckpoints,

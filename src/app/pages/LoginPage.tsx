@@ -12,8 +12,14 @@
   Notes:
   - Form behavior and authenticated content live in focused components.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Routing
 import { Link } from 'react-router-dom'
+
+// Application code
 import { useAuth } from '@/auth/useAuth'
 import { SimulatorAccountLink } from '@/components/account/SimulatorAccountLink'
 import { LoggedInLoginPanel } from '@/components/login/LoggedInLoginPanel'

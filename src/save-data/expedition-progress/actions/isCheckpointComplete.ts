@@ -12,6 +12,8 @@
   Notes:
   - Reads the persisted checkpoint map without changing it.
  */
+
+// Application code
 import type { ExpeditionProgressData } from '../types'
 import { visibleModules } from '@/modules/registry'
 import { areJournalEntryRequirementsMet } from './journalEntryRequirements'

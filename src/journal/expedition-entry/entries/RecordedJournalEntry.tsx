@@ -12,7 +12,11 @@
   Notes:
   - Attachments are rendered from the module's journal manifest.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import type { LearningModule } from '@/modules/types'
 import { JournalEntryMediaList } from './JournalEntryMediaList'
 import { JournalEntrySteps } from './JournalEntrySteps'

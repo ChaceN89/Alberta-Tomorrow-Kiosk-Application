@@ -12,8 +12,14 @@
   Notes:
   - Remains mounted while closed so journal content and state do not move between hosts.
  */
+
+// React
 import { useEffect, useId, useRef, useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { useAudioPlayer } from '@/module-tools/media-player/hooks/useAudioPlayer'
 import { useJournal } from '@/journal/context/useJournal'
 import { useMediaViewer } from '@/module-tools/media-viewer/hooks/useMediaViewer'

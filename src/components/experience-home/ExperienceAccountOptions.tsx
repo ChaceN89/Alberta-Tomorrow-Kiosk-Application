@@ -12,7 +12,11 @@
   Notes:
   - Authentication state and retry behavior are supplied by the page.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Routing
 import { Link } from 'react-router-dom'
 
 type ExperienceAccountOptionsProps = {

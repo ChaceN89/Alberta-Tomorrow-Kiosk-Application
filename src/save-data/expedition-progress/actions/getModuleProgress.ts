@@ -12,6 +12,8 @@
   Notes:
   - Completion counts include only ids declared by the module.
  */
+
+// Application code
 import type { LearningModule } from '@/modules/types'
 import type { ExpeditionProgress, ExpeditionProgressData } from '../types'
 import { isCheckpointComplete } from './isCheckpointComplete'

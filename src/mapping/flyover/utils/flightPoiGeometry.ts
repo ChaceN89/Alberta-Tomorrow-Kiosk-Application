@@ -1,7 +1,7 @@
 /**
   File: flightPoiGeometry.ts | Author: Chace Nielson
   Date Created: Nov 9, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Share POI radius, height, color, fading, and swept flight entry calculations.
@@ -12,16 +12,10 @@
   Notes:
   - Swept detection catches a cylinder even when a fast frame crosses it entirely.
  */
+
+// Application code
 import type { MapPoi } from '../../components/MapPoiMarker'
-import {
-  FLYOVER_POI_COLORS,
-  FLYOVER_POI_ENTRY_DISTANCE_METERS,
-  FLYOVER_POI_FADE_DISTANCE_METERS,
-  FLYOVER_POI_RADIUS_METERS,
-  FLYOVER_POI_HEIGHT_METERS,
-  FLYOVER_POI_HEIGHT_PADDING_METERS,
-  FLYOVER_POI_HEIGHT_ABOVE_CYLINDER_METERS,
-} from '../../map-settings/flyoverPoiSettings'
+import { flyoverPoiSettings } from '@/mapping/map-settings/globalMapSettings'
 import {
   degreesToRadians,
   clamp,
@@ -38,30 +32,31 @@ export function getPoiRadiusMeters(
       `POI "${poi.id}" must have a positive, finite flyoverRadiusMultiplier.`,
     )
   }
-  return FLYOVER_POI_RADIUS_METERS * multiplier
+  return flyoverPoiSettings.radiusMeters * multiplier
 }
 
 export function getPoiColor(
   poi: Pick<MapPoi, 'isModulePoi' | 'isModuleEntry' | 'isComplete'>,
   isActive = false,
 ) {
-  if (isActive) return FLYOVER_POI_COLORS.active
-  if (poi.isModuleEntry) return FLYOVER_POI_COLORS.module
+  if (isActive) return flyoverPoiSettings.colors.active
+  if (poi.isModuleEntry) return flyoverPoiSettings.colors.module
   return poi.isModulePoi
     ? poi.isComplete
-      ? FLYOVER_POI_COLORS.complete
-      : FLYOVER_POI_COLORS.module
+      ? flyoverPoiSettings.colors.complete
+      : flyoverPoiSettings.colors.module
     : poi.isComplete
-      ? FLYOVER_POI_COLORS.base
-      : FLYOVER_POI_COLORS.baseUnvisited
+      ? flyoverPoiSettings.colors.base
+      : flyoverPoiSettings.colors.baseUnvisited
 }
 
 export function getPoiOpacity(distance: number) {
   return (
     1 -
     clamp(
-      (distance - FLYOVER_POI_FADE_DISTANCE_METERS) /
-        (FLYOVER_POI_ENTRY_DISTANCE_METERS - FLYOVER_POI_FADE_DISTANCE_METERS),
+      (distance - flyoverPoiSettings.fadeDistanceMeters) /
+        (flyoverPoiSettings.entryDistanceMeters -
+          flyoverPoiSettings.fadeDistanceMeters),
       0,
       1,
     )
@@ -77,11 +72,11 @@ export function getPoiHeights(
       `POI "${poi.id}" must have a positive, finite flyoverCylinderHeightMultiplier.`,
     )
   }
-  const cylinder = FLYOVER_POI_HEIGHT_METERS * heightMultiplier
+  const cylinder = flyoverPoiSettings.heightMeters * heightMultiplier
   return {
     cylinder,
-    entry: cylinder + FLYOVER_POI_HEIGHT_PADDING_METERS,
-    marker: cylinder + FLYOVER_POI_HEIGHT_ABOVE_CYLINDER_METERS,
+    entry: cylinder + flyoverPoiSettings.heightPaddingMeters,
+    marker: cylinder + flyoverPoiSettings.heightAboveCylinderMeters,
   }
 }
 

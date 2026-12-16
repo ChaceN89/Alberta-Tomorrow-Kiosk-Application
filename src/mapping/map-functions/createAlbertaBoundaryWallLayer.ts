@@ -1,7 +1,7 @@
 /**
   File: createAlbertaBoundaryWallLayer.ts | Author: Chace Nielson
   Date Created: Nov 9, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Raise the Alberta boundary into translucent walls with an outlined top rim.
@@ -13,13 +13,19 @@
   - Reuses the boundary source and POI cylinder opacity without another data request.
   - Tops follow smoothed terrain; buried bottoms preserve terrain occlusion.
  */
+
+// External libraries
 import type { GeoJSON, Position } from 'geojson'
+
+// Map library
 import { MercatorCoordinate } from 'maplibre-gl'
 import type {
   CustomLayerInterface,
   GeoJSONSource,
   Map as MapLibreMap,
 } from 'maplibre-gl'
+
+// 3D libraries
 import {
   BufferGeometry,
   Camera,
@@ -34,21 +40,15 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three'
+
+// Application code
 import {
-  ALBERTA_BOUNDARY_COLOR,
-  ALBERTA_BOUNDARY_SOURCE_ID,
-  ALBERTA_BOUNDARY_WALL_HEIGHT_METERS,
-  ALBERTA_BOUNDARY_WALL_LAYER_ID,
-  ALBERTA_BOUNDARY_WALL_SAMPLE_METERS,
-  ALBERTA_BOUNDARY_WALL_SMOOTHING_METERS,
-} from '../map-settings/mapSettings'
+  albertaBoundarySettings,
+  flyoverPoiSettings,
+  terrainSettings,
+} from '@/mapping/map-settings/globalMapSettings'
 import { getDistanceMeters } from '../flyover/utils/flightMath'
 import { smoothBoundaryTerrain } from './boundaryTerrainProfile'
-import { TERRAIN_SOURCE_ID } from '../map-settings/terrainSettings'
-import {
-  FLYOVER_POI_CYLINDER_OPACITY,
-  FLYOVER_POI_CYLINDER_OUTLINE_OPACITY,
-} from '../map-settings/flyoverPoiSettings'
 
 const readiness = new WeakMap<MapLibreMap, boolean>()
 
@@ -79,16 +79,16 @@ export function createAlbertaBoundaryWallLayer(): CustomLayerInterface {
   const wallGeometry = new BufferGeometry()
   const rimGeometry = new BufferGeometry()
   const wallMaterial = new MeshBasicMaterial({
-    color: ALBERTA_BOUNDARY_COLOR,
+    color: albertaBoundarySettings.color,
     transparent: true,
-    opacity: FLYOVER_POI_CYLINDER_OPACITY,
+    opacity: flyoverPoiSettings.cylinderOpacity,
     side: DoubleSide,
     depthWrite: false,
   })
   const rimMaterial = new LineBasicMaterial({
     color: '#000000',
     transparent: true,
-    opacity: FLYOVER_POI_CYLINDER_OUTLINE_OPACITY,
+    opacity: flyoverPoiSettings.cylinderOutlineOpacity,
     depthWrite: false,
   })
   const origin = MercatorCoordinate.fromLngLat([-115, 55])
@@ -128,7 +128,7 @@ export function createAlbertaBoundaryWallLayer(): CustomLayerInterface {
         samples.map((index) => distances[index]),
         elevations,
         perimeter,
-        ALBERTA_BOUNDARY_WALL_SMOOTHING_METERS,
+        albertaBoundarySettings.wallSmoothingMeters,
       )
       let sample = 0
       for (let index = 0; index < points.length; index++) {
@@ -146,7 +146,7 @@ export function createAlbertaBoundaryWallLayer(): CustomLayerInterface {
           smoothed[sample] + (smoothed[next] - smoothed[sample]) * blend
         const position = MercatorCoordinate.fromLngLat(
           coordinates[index],
-          ground + ALBERTA_BOUNDARY_WALL_HEIGHT_METERS,
+          ground + albertaBoundarySettings.wallHeightMeters,
         )
         points[index][2] = position.z / unitsPerMeter
       }
@@ -183,11 +183,11 @@ export function createAlbertaBoundaryWallLayer(): CustomLayerInterface {
     updatePositions(wallGeometry, walls)
     updatePositions(rimGeometry, rim)
     hasLoadedTerrainProfile =
-      !map.getTerrain() || map.isSourceLoaded(TERRAIN_SOURCE_ID)
+      !map.getTerrain() || map.isSourceLoaded(terrainSettings.sourceId)
   }
 
   return {
-    id: ALBERTA_BOUNDARY_WALL_LAYER_ID,
+    id: albertaBoundarySettings.wallLayerId,
     type: 'custom',
     renderingMode: '3d',
     onAdd(map, gl) {
@@ -196,7 +196,9 @@ export function createAlbertaBoundaryWallLayer(): CustomLayerInterface {
       removed = false
       renderer = new WebGLRenderer({ canvas: map.getCanvas(), context: gl })
       renderer.autoClear = false
-      const source = map.getSource<GeoJSONSource>(ALBERTA_BOUNDARY_SOURCE_ID)
+      const source = map.getSource<GeoJSONSource>(
+        albertaBoundarySettings.sourceId,
+      )
       if (!source) throw new Error('Alberta boundary source is missing.')
       const scheduleTerrainUpdate = () => {
         readiness.set(map, false)
@@ -210,7 +212,7 @@ export function createAlbertaBoundaryWallLayer(): CustomLayerInterface {
         }, 500)
       }
       const onSourceData = (event: { sourceId: string }) => {
-        if (event.sourceId === TERRAIN_SOURCE_ID) scheduleTerrainUpdate()
+        if (event.sourceId === terrainSettings.sourceId) scheduleTerrainUpdate()
       }
       map.on('sourcedata', onSourceData)
       map.on('terrain', scheduleTerrainUpdate)
@@ -236,7 +238,7 @@ export function createAlbertaBoundaryWallLayer(): CustomLayerInterface {
                   getDistanceMeters(
                     [previous[0], previous[1]],
                     [from[0], from[1]],
-                  ) / ALBERTA_BOUNDARY_WALL_SAMPLE_METERS,
+                  ) / albertaBoundarySettings.wallSampleMeters,
                 )
                 for (let step = 1; step < segments; step++)
                   detailedRing.push([
@@ -262,14 +264,14 @@ export function createAlbertaBoundaryWallLayer(): CustomLayerInterface {
               if (
                 samples.length === 0 ||
                 distance - distances[samples[samples.length - 1]] >=
-                  ALBERTA_BOUNDARY_WALL_SAMPLE_METERS
+                  albertaBoundarySettings.wallSampleMeters
               )
                 samples.push(coordinates.length)
               distances.push(distance)
               coordinates.push(coordinate)
               const point = MercatorCoordinate.fromLngLat(
                 [longitude, latitude],
-                ALBERTA_BOUNDARY_WALL_HEIGHT_METERS,
+                albertaBoundarySettings.wallHeightMeters,
               )
               return [
                 (point.x - origin.x) / unitsPerMeter,

@@ -12,6 +12,8 @@
   Notes:
   - All visible copy is provided by the account locale.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
 
 export function ExperienceHomeBranding() {

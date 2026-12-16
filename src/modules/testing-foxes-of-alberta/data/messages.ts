@@ -13,6 +13,8 @@
   - The message wording is stored in both module locale files.
   - A message can carry small doodle images, drawn side by side at the bottom of its note.
  */
+
+// Application code
 import type { MessageMediaAssetDefinition } from '@/modules/types'
 import { foxDenImage, foxFieldNoteImage, foxTracksImage } from './images'
 

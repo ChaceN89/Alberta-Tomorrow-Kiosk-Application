@@ -1,7 +1,7 @@
 /**
   File: useMapCameraControls.ts | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Nov 7, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Manage terrain-aware camera navigation to points of interest.
@@ -12,10 +12,13 @@
   Notes:
   - Terrain setup is delegated to useTerrainControls.
  */
+
+// Map library
 import type { Map as MapLibreMap } from 'maplibre-gl'
+
+// Application code
 import { getBasePoi, type BasePoiId } from '@/mapping/POIs/BasePOIList'
-import { POI_NAVIGATION_DURATION } from '../map-settings/mapSettings'
-import { MAX_CAMERA_PITCH } from '../map-settings/terrainSettings'
+import { mapCameraSettings } from '@/mapping/map-settings/globalMapSettings'
 import { getAnimationDuration } from './mapAnimationFunctions'
 
 type UseMapCameraControlsOptions = {
@@ -50,11 +53,13 @@ export function useMapCameraControls({
     if (!map) return
 
     try {
-      map.setMaxPitch(MAX_CAMERA_PITCH)
+      map.setMaxPitch(mapCameraSettings.maxPitchDegrees)
       map.flyTo({
         ...poi.view,
         offset,
-        duration: getAnimationDuration(POI_NAVIGATION_DURATION),
+        duration: getAnimationDuration(
+          mapCameraSettings.poiNavigationDurationSeconds,
+        ),
       })
       clearError()
     } catch (error) {

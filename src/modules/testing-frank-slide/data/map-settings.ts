@@ -12,6 +12,8 @@
   Notes:
   - The map first flies to an east-of-site camera view, facing west.
  */
+
+// Application code
 import type { ModuleMapSettings } from '@/modules/types'
 import { frankSlidePoi } from '../data-pois/frankSlideExpeditionPoiDefinition'
 

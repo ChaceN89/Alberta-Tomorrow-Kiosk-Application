@@ -12,10 +12,16 @@
   Notes:
   - Coordinates remain visible when flight altitude and speed are hidden.
  */
+
+// Application code
 import { FlyoverControlPanel } from './FlyoverControlPanel'
 import { FlyoverTelemetry } from './FlyoverTelemetry'
 import { FlyoverPoiCompass } from './FlyoverPoiCompass'
+
+// React
 import type { RefObject } from 'react'
+
+// Application code
 import type { FlightState } from '../types'
 import type { MapPoi } from '../../components/MapPoiMarker'
 

@@ -12,7 +12,11 @@
   Notes:
   - Both toast layers stay above the media player and app-managed dialogs.
  */
+
+// Notifications
 import { Toaster } from 'react-hot-toast'
+
+// Application code
 import { NOTIFICATION_TOASTER_ID, STATUS_TOASTER_ID } from './toasterIds'
 
 type ToastLayerProps = {

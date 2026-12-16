@@ -16,7 +16,11 @@
     button that was used earlier cannot swallow them. Typing fields and open
     dialogs still keep their keys.
  */
+
+// React
 import { useEffect, useRef } from 'react'
+
+// Application code
 import type { FlightInput } from '../types'
 import { isFlightShortcutIgnored } from '../utils/flightKeyboard'
 
