@@ -33,7 +33,7 @@ function ErrorFallback({ error, componentStack }: ErrorFallbackProps) {
       <section role="alert" className="panel space-y-5">
         <h1>{t('error.title')}</h1>
         <p>{t('error.description')}</p>
-        <a href="/" className="button">
+        <a href="/base-camp" className="button">
           {t('navigation.returnHome')}
         </a>
         {isDevelopment && error && (

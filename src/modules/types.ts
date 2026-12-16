@@ -29,9 +29,10 @@ import type {
 import type { MediaTrack } from '@/module-tools/media-player/provider/types'
 import type { ModuleIconComponent } from '@/components/icons/module-icons/types'
 import type { PoiIconCategory } from '@/components/icons/poi-icons/types'
+import type { QuizDefinition } from '@/module-tools/quiz-system/quizDefinition'
+import type { ModuleObjectives } from '@/objectives/types'
 
-export type ModuleTranslationNamespace =
-  'frankSlide' | 'geology' | 'residentialSchool' | 'wildlifeFinder'
+export type ModuleTranslationNamespace = 'testing' | 'testingOrdered'
 
 export type MapPoiTranslationNamespace = 'mapping' | ModuleTranslationNamespace
 
@@ -59,8 +60,6 @@ export type MapPoiDefinition = {
   infoContent: ComponentType<MapPoiInfoContentProps>
 }
 
-export type ModuleStartDestination = 'activity' | 'environment' | 'map'
-
 export type ModuleInfo = {
   icon: ModuleIconComponent
   translationNamespace: ModuleTranslationNamespace
@@ -70,29 +69,41 @@ export type ModuleInfo = {
 }
 
 export type ModuleSettings = ModuleInfo & {
-  startDestination: ModuleStartDestination
   journalImage: string
 }
 
 export type ModuleCheckpointProps = {
-  completedCheckpoints: readonly string[]
-  completeCheckpoint: (checkpointId: string) => void
+  reachedCheckpoints: readonly string[]
+  reachCheckpoint: (checkpointId: string) => void
+  isCheckpointReached: (checkpointId: string) => boolean
+  unlockEntry: (entryId: string) => void
 }
 
-export type ModuleJournalDiscoveryProps = {
-  recordJournalDiscovery: (discoveryId: string) => void
+export type ModuleActivityProps = ModuleCheckpointProps & {
+  moduleId: string
 }
-
-export type ModuleActivityProps = ModuleCheckpointProps &
-  ModuleJournalDiscoveryProps & {
-    moduleId: string
-    unlockCheckpoint: (checkpointId: string) => void
-    isJournalDiscoveryComplete: (discoveryId: string) => boolean
-    recordJournalEntryStep: (stepId: string) => void
-    isJournalEntryStepComplete: (stepId: string) => boolean
-  }
 
 export type ModuleActivityComponent = ComponentType<ModuleActivityProps>
+
+export type ModuleFieldworkProps = ModuleCheckpointProps & {
+  moduleId: string
+  fieldworkId: string
+}
+
+// A game-like experience that runs outside the normal site layout, with its own HUD.
+export type FieldworkDefinition = {
+  id: string
+  titleKey: string
+  descriptionKey?: string
+  requiresCheckpoints?: readonly string[] // Checkpoints that must be reached before this session opens.
+  page: LazyExoticComponent<ComponentType<ModuleFieldworkProps>>
+}
+
+// Checkpoints a module requires before its map or activity page opens. Omit a key to leave it open.
+export type ModuleRequirements = {
+  explore?: readonly string[]
+  activity?: readonly string[]
+}
 
 export type ModuleActivityLoader = () => Promise<{
   default: ModuleActivityComponent
@@ -108,14 +119,14 @@ export type ModulePreloader = (context: ModulePreloadContext) => Promise<void>
 export type TrackMediaAssetDefinition = {
   type: 'track'
   track: MediaTrack
-  journalSteps?: {
-    onStart?: string
-    onEnd?: string
+  checkpoints?: {
+    onStart?: string // Checkpoint reached when playback starts.
+    onEnd?: string // Checkpoint reached when playback finishes.
   }
 }
 
-export type ViewerJournalSteps = {
-  onOpen?: string
+export type ViewerCheckpoints = {
+  onOpen?: string // Checkpoint reached when the viewer opens.
 }
 
 export type ImageMediaAssetDefinition = {
@@ -125,21 +136,21 @@ export type ImageMediaAssetDefinition = {
   viewer?: Omit<ImageViewerContent, 'src' | 'hotspots'>
   hotspots: readonly ImageViewerHotspot[]
   thumbnail?: string
-  journalSteps?: ViewerJournalSteps
+  checkpoints?: ViewerCheckpoints
 }
 
 export type MessageMediaAssetDefinition = {
   type: 'message'
   content: MessageViewerContent
   thumbnail?: string
-  journalSteps?: ViewerJournalSteps
+  checkpoints?: ViewerCheckpoints
 }
 
 export type ModelMediaAssetDefinition = {
   type: 'model'
   content: ModelViewerContent
   thumbnail?: string
-  journalSteps?: ViewerJournalSteps
+  checkpoints?: ViewerCheckpoints
 }
 
 export type MediaAssetDefinition =
@@ -148,10 +159,10 @@ export type MediaAssetDefinition =
   | MessageMediaAssetDefinition
   | ModelMediaAssetDefinition
 
+// A journal entry groups the media and checkpoints a learner finds together.
 export type JournalEntryDefinition = {
   media: readonly MediaAssetDefinition[]
-  requiredDiscoveries?: readonly string[]
-  requiredSteps?: readonly string[]
+  requiredCheckpoints: readonly string[] // Every one must be reached to complete the entry.
   stepProgressType?: 'quiz'
   tool?: {
     type: 'flashlightImageFinder'
@@ -160,6 +171,7 @@ export type JournalEntryDefinition = {
   }
 }
 
+// A hotspot checkpoint shown in an entry; it is optional unless listed in requiredCheckpoints.
 export type JournalDiscoveryDefinition = {
   id: string
   description: string
@@ -168,8 +180,7 @@ export type JournalDiscoveryDefinition = {
 export type ModuleMapPoi = MapPoiDefinition & {
   poiSelectedCheckpointId?: string // Omit for informational POIs with no exploration checkpoint.
   additionalCompletionCheckpoints?: readonly string[]
-  infoCheckpoints?: Readonly<Record<string, string>>
-  infoJournalSteps?: Readonly<Record<string, string>>
+  infoCheckpoints?: Readonly<Record<string, string>> // Maps a POI interaction id to the checkpoint it reaches.
 }
 
 export type ModuleMapStartup = {
@@ -189,14 +200,20 @@ export type ModuleMapSettings = {
   >
   defaultPoisVisible?: boolean
   modulePoisVisible?: boolean
-  activityMapLinkPlacement?: 'outsideActivity' | 'insideActivity'
   activityReminderKey?: ParseKeys<ModuleTranslationNamespace>
   startup?: ModuleMapStartup
+}
+
+// The name and short blurb a launcher card shows for a part of the expedition.
+export type ModuleSectionInfo = {
+  titleKey: string
+  descriptionKey: string
 }
 
 export type ModuleMap = {
   settings: ModuleMapSettings
   pois: readonly ModuleMapPoi[]
+  info?: ModuleSectionInfo // Names the map on the launcher; omit to use the generic label.
 }
 
 export interface LearningModule {
@@ -207,13 +224,17 @@ export interface LearningModule {
   titleKey: ModuleInfo['titleKey']
   descriptionKey: ModuleInfo['descriptionKey']
   estimatedMinutes: ModuleInfo['estimatedMinutes']
-  startDestination: ModuleSettings['startDestination']
   journalImage: ModuleSettings['journalImage']
   // section for journal entry initia limge here - descriptionIMg can get set
-  checkpoints: readonly string[]
+  checkpoints: readonly string[] // Every checkpoint id this module accepts, required or optional.
   map?: ModuleMap
   activityPage?: LazyExoticComponent<ModuleActivityComponent>
-  journalEntries: Readonly<Record<string, JournalEntryDefinition>>
+  activityInfo?: ModuleSectionInfo // Names the activity on the launcher; give every activity a name.
+  journalEntries: Readonly<Record<string, JournalEntryDefinition>> // Keyed by entry id; the expedition completes when all entries do.
+  objectives?: ModuleObjectives // Guidance layered over the journal; omit for open-ended modules.
+  quizzes?: readonly QuizDefinition[] // A single quiz opens directly; several show a list.
+  fieldwork?: readonly FieldworkDefinition[] // Game-like sessions; a single one opens directly.
+  requirements?: ModuleRequirements // Checkpoints needed before the map or activity opens; quizzes and fieldwork carry their own.
   loadActivityPage?: ModuleActivityLoader
   preload?: ModulePreloader
 }

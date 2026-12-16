@@ -1,0 +1,63 @@
+/**
+  File: module.ts | Author: Chace Nielson
+  Date Created: Dec 16, 2026
+  Date Updated: Dec 16, 2026
+
+  Description:
+  - Assemble the testing module's metadata, journal, objectives, quizzes, activity, and fieldwork.
+
+  Usage:
+  - Imported by the shared module registry in development builds only.
+
+  Notes:
+  - The activity page and fieldwork page remain lazy-loaded.
+  - One module that exercises every feature so each can be tested with arbitrary data.
+ */
+
+// React
+import { lazy } from 'react'
+
+// Application code
+import type { ModuleDefinition } from '@/modules/types'
+import { testingMapSettings } from './data/map-settings'
+import { testingModuleSettings } from './data/moduleSettings'
+import { testingObjectives } from './data/objectives'
+import { testingQuizzes } from './data/quizzes'
+import { testingMapPois } from './data-pois/pois'
+import { testingCheckpoints } from './journal/checkpoints'
+import { testingJournalEntries } from './journal/entries'
+
+const loadActivityPage = () => import('./activity-page/ActivityPage')
+
+export const testingModule: ModuleDefinition = {
+  ...testingModuleSettings,
+  checkpoints: testingCheckpoints,
+  map: {
+    settings: testingMapSettings,
+    pois: testingMapPois,
+    info: { titleKey: 'explore.title', descriptionKey: 'explore.description' },
+  },
+  activityPage: lazy(loadActivityPage),
+  activityInfo: {
+    titleKey: 'activity.title',
+    descriptionKey: 'activity.description',
+  },
+  loadActivityPage,
+  journalEntries: testingJournalEntries,
+  objectives: testingObjectives,
+  quizzes: testingQuizzes,
+  fieldwork: [
+    {
+      id: 'stub',
+      titleKey: 'fieldwork.stub.title',
+      descriptionKey: 'fieldwork.stub.description',
+      page: lazy(() => import('./fieldwork/FieldworkStub')),
+    },
+    {
+      id: 'stub-two',
+      titleKey: 'fieldwork.stub-two.title',
+      descriptionKey: 'fieldwork.stub-two.description',
+      page: lazy(() => import('./fieldwork/FieldworkStubTwo')),
+    },
+  ],
+}

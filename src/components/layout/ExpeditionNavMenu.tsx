@@ -1,0 +1,131 @@
+/**
+  File: ExpeditionNavMenu.tsx | Author: Chace Nielson
+  Date Created: Dec 16, 2026
+  Date Updated: Dec 16, 2026
+
+  Description:
+  - Show a navbar menu with the current expedition's icon and name above links to each of its parts.
+
+  Usage:
+  - Rendered by Navbar; it renders nothing without an expedition to show.
+
+  Notes:
+  - The expedition is the one in the URL, or else the one the learner can continue.
+  - Panel styling mirrors the developer tools menu but uses the application theme.
+  - Escape, an outside press, or choosing a link closes the menu.
+ */
+
+// React
+import { useEffect, useId, useRef, useState } from 'react'
+
+// Localization
+import { useTranslation } from 'react-i18next'
+
+// Routing
+import { Link, useLocation } from 'react-router-dom'
+
+// Application code
+import { ModuleSectionIcon } from '@/components/modules/ModuleSectionIcon'
+import { getModuleSections } from '@/modules/moduleSections'
+import { visibleModules } from '@/modules/registry'
+import { useContinuableExpedition } from '@/modules/useContinuableExpedition'
+
+export function ExpeditionNavMenu() {
+  const { t, i18n } = useTranslation('global')
+  const { pathname } = useLocation()
+  const continuable = useContinuableExpedition()
+  const [isOpen, setIsOpen] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const menuId = useId()
+  const routeModuleId = pathname.match(/^\/expeditions\/([^/]+)/)?.[1]
+  const module =
+    visibleModules.find((entry) => entry.id === routeModuleId) ??
+    continuable?.module
+
+  useEffect(() => {
+    if (!isOpen) return
+
+    const closeOnOutsidePress = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setIsOpen(false)
+    }
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setIsOpen(false)
+      triggerRef.current?.focus()
+    }
+
+    document.addEventListener('pointerdown', closeOnOutsidePress)
+    document.addEventListener('keydown', closeOnEscape)
+
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutsidePress)
+      document.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [isOpen])
+
+  if (!module) return null
+
+  const ModuleIcon = module.icon
+  const moduleTitle = i18n.t(module.titleKey, {
+    ns: module.translationNamespace,
+    defaultValue: module.titleKey,
+  })
+  const isCurrent = (sectionId: string, path: string) =>
+    sectionId === 'overview' ? pathname === path : pathname.startsWith(path)
+
+  return (
+    <div ref={rootRef} className="relative">
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-expanded={isOpen}
+        aria-controls={menuId}
+        aria-label={t('sections.label')}
+        className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-line bg-surface px-3 font-semibold text-ink hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        onClick={() => setIsOpen((open) => !open)}
+      >
+        <ModuleIcon className="size-6 shrink-0 text-pine" />
+        {t('sections.menu')}
+        <span aria-hidden="true" className="text-xs">
+          ▾
+        </span>
+      </button>
+      {isOpen && (
+        <nav
+          id={menuId}
+          aria-label={t('sections.label')}
+          className="absolute top-full left-0 z-(--z-content-popover) mt-2 w-80 max-w-[calc(100vw-2rem)] space-y-2 rounded-2xl border border-line bg-surface p-3 shadow-xl"
+        >
+          <div className="flex min-w-0 items-center gap-3 border-b border-line px-2 pb-3">
+            <ModuleIcon className="size-8 shrink-0 text-pine" />
+            <span className="min-w-0 font-semibold wrap-anywhere">
+              {moduleTitle}
+            </span>
+          </div>
+          <ul className="space-y-1">
+            {getModuleSections(module).map((section) => {
+              const isCurrentSection = isCurrent(section.id, section.path)
+
+              return (
+                <li key={section.id}>
+                  <Link
+                    to={section.path}
+                    aria-current={isCurrentSection ? 'page' : undefined}
+                    className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors hover:bg-canvas motion-reduce:transition-none ${
+                      isCurrentSection ? 'bg-canvas text-pine' : 'text-ink'
+                    }`}
+                    onClick={() => setIsOpen(false)}
+                  >
+                    <ModuleSectionIcon section={section.id} />
+                    {t(`sections.${section.id}`)}
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+      )}
+    </div>
+  )
+}

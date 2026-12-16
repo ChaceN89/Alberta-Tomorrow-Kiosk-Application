@@ -1,33 +1,30 @@
 /**
   File: getModuleProgress.ts | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
-  - Derive a module's completed checkpoint count and status.
+  - Derive journal entry counts and expedition status from saved checkpoints.
 
   Usage:
-  - Shared by progress selectors and change notifications.
+  - Called by getExpeditionProgress and the progress provider's change notifications.
 
   Notes:
-  - Completion counts include only ids declared by the module.
+  - An expedition is complete when every journal entry is complete.
  */
 
 // Application code
 import type { LearningModule } from '@/modules/types'
 import type { ExpeditionProgress, ExpeditionProgressData } from '../types'
-import { isCheckpointComplete } from './isCheckpointComplete'
+import { getCompletedEntryIds } from './entryRequirements'
 
-// Derive completion counts and status from a module's saved checkpoints.
 export function getModuleProgress(
   module: LearningModule,
   progress: ExpeditionProgressData,
 ): ExpeditionProgress {
   const record = progress[module.id]
-  const total = module.checkpoints.length
-  const completed = module.checkpoints.filter((checkpointId) =>
-    isCheckpointComplete(progress, module.id, checkpointId),
-  ).length
+  const total = Object.keys(module.journalEntries).length
+  const completed = getCompletedEntryIds(module, record).length
 
   return {
     completed,

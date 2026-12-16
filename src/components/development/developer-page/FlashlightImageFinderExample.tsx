@@ -18,7 +18,7 @@ import { useTranslation } from 'react-i18next'
 
 // Application code
 import { FlashlightImageFinder } from '@/module-tools/flashlight-image-finder/components/FlashlightImageFinder'
-import { foxDenFlashlightImage } from '@/modules/testing-foxes-of-alberta/data/images'
+import { foxDenFlashlightImage } from '@/modules/expeditions/testing-module-1/data/images'
 
 export function FlashlightImageFinderExample() {
   const { i18n } = useTranslation('global')
@@ -29,13 +29,13 @@ export function FlashlightImageFinderExample() {
     'fox-den-flashlight-entrance-2': 'Entrance 2',
   }
   const targets = foxDenFlashlightImage.hotspots.map((hotspot) => {
-    const id = hotspot.journalDiscoveryId
+    const id = hotspot.checkpointId
 
     return {
       id,
       label: targetLabels[id] ?? 'Search area',
       description: i18n.t(hotspot.description, {
-        ns: 'wildlifeFinder',
+        ns: 'testing',
         defaultValue: hotspot.description,
       }),
       position: hotspot.position,
@@ -68,7 +68,7 @@ export function FlashlightImageFinderExample() {
         <FlashlightImageFinder
           imageSrc={foxDenFlashlightImage.src}
           imageAlt={i18n.t(foxDenFlashlightImage.viewer.alt, {
-            ns: 'wildlifeFinder',
+            ns: 'testing',
             defaultValue: foxDenFlashlightImage.viewer.alt,
           })}
           title="Search the fox-den illustration"

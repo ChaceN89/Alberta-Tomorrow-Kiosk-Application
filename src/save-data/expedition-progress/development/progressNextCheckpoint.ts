@@ -1,27 +1,27 @@
 /**
   File: progressNextCheckpoint.ts | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Nov 5, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
-  - Record the next incomplete checkpoint in a module.
+  - Complete the next unfinished journal entry for a module.
 
   Usage:
   - Exposed through the expedition progress context for developer tools.
 
   Notes:
-  - Advances the first incomplete checkpoint in the module's declared order.
+  - Each required checkpoint is reached through the learner-facing action, so events fire normally.
  */
 
 // Application code
 import { visibleModules } from '@/modules/registry'
 import type { ExpeditionProgressData } from '../types'
+import { getNextIncompleteEntry } from './entryCheckpoints'
 
-// Complete the first checkpoint not yet recorded for a module.
 export function progressNextCheckpoint(
   moduleId: string,
   current: ExpeditionProgressData,
-  completeCheckpoint: (moduleId: string, checkpointId: string) => void,
+  reachCheckpoint: (moduleId: string, checkpointId: string) => void,
 ): boolean {
   const module = visibleModules.find((entry) => entry.id === moduleId)
 
@@ -30,13 +30,13 @@ export function progressNextCheckpoint(
     return false
   }
 
-  const currentCheckpoints = current[moduleId]?.checkpoints
-  const checkpointId = module.checkpoints.find(
-    (id) => currentCheckpoints?.[id] === undefined,
-  )
+  const entry = getNextIncompleteEntry(module, current[moduleId])
 
-  if (!checkpointId) return false
+  if (!entry) return false
 
-  completeCheckpoint(moduleId, checkpointId)
+  for (const checkpointId of entry.requiredCheckpoints) {
+    reachCheckpoint(moduleId, checkpointId)
+  }
+
   return true
 }

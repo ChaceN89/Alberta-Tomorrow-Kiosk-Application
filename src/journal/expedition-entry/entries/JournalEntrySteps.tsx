@@ -1,7 +1,7 @@
 /**
   File: JournalEntrySteps.tsx | Author: Chace Nielson
   Date Created: Dec 14, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Render journal steps beside the media controls that record them.
@@ -24,30 +24,30 @@ import type { TrackMediaAssetDefinition } from '@/modules/types'
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
 import type { JournalEntry } from './types'
 
-type TrackWithJournalSteps = TrackMediaAssetDefinition & {
-  journalSteps: NonNullable<TrackMediaAssetDefinition['journalSteps']>
+type TrackWithCheckpoints = TrackMediaAssetDefinition & {
+  checkpoints: NonNullable<TrackMediaAssetDefinition['checkpoints']>
 }
 
 type JournalEntryStepsProps = {
   entry: JournalEntry
   moduleId: string
-  isJournalEntryStepComplete: (moduleId: string, stepId: string) => boolean
+  isCheckpointReached: (moduleId: string, checkpointId: string) => boolean
 }
 
 export function JournalEntrySteps({
   entry,
   moduleId,
-  isJournalEntryStepComplete,
+  isCheckpointReached,
 }: JournalEntryStepsProps) {
   const { t } = useTranslation('journal')
-  const { recordJournalEntryStep } = useExpeditionProgress()
+  const { reachCheckpoint } = useExpeditionProgress()
   const stepTracks = entry.media.filter(
-    (media): media is TrackWithJournalSteps =>
-      media.type === 'track' && media.journalSteps !== undefined,
+    (media): media is TrackWithCheckpoints =>
+      media.type === 'track' && media.checkpoints !== undefined,
   )
   const associatedStepIds = new Set(
-    stepTracks.flatMap(({ journalSteps }) =>
-      [journalSteps.onStart, journalSteps.onEnd].filter(
+    stepTracks.flatMap(({ checkpoints }) =>
+      [checkpoints.onStart, checkpoints.onEnd].filter(
         (stepId): stepId is string => stepId !== undefined,
       ),
     ),
@@ -57,7 +57,7 @@ export function JournalEntrySteps({
   )
 
   const renderStep = (step: JournalEntry['steps'][number]) => {
-    const isComplete = isJournalEntryStepComplete(moduleId, step.id)
+    const isComplete = isCheckpointReached(moduleId, step.id)
 
     return (
       <li key={step.id} className="flex items-start gap-2">
@@ -78,9 +78,9 @@ export function JournalEntrySteps({
   return (
     <ul className="space-y-3">
       {stepTracks.map((track) => {
-        const journalSteps = track.journalSteps
-        const startStepId = journalSteps.onStart
-        const endStepId = journalSteps.onEnd
+        const checkpoints = track.checkpoints
+        const startStepId = checkpoints.onStart
+        const endStepId = checkpoints.onEnd
         const trackStepIds = [startStepId, endStepId].filter(
           (stepId): stepId is string => stepId !== undefined,
         )
@@ -111,12 +111,12 @@ export function JournalEntrySteps({
                 track={track.track}
                 onStart={
                   startStepId
-                    ? () => recordJournalEntryStep(moduleId, startStepId)
+                    ? () => reachCheckpoint(moduleId, startStepId)
                     : undefined
                 }
                 onEnd={
                   endStepId
-                    ? () => recordJournalEntryStep(moduleId, endStepId)
+                    ? () => reachCheckpoint(moduleId, endStepId)
                     : undefined
                 }
               />

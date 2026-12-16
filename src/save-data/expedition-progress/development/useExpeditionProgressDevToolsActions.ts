@@ -29,7 +29,7 @@ type ExpeditionProgressRef = {
 type UseExpeditionProgressDevToolsActionsOptions = {
   progressRef: ExpeditionProgressRef
   commitProgress: CommitProgress
-  completeCheckpoint: (moduleId: string, checkpointId: string) => void
+  reachCheckpoint: (moduleId: string, checkpointId: string) => void
   notifyChange: NotifyProgressChange
   clearProgress: () => Promise<boolean>
   resetProgress: (isAvailable: boolean) => void
@@ -38,7 +38,7 @@ type UseExpeditionProgressDevToolsActionsOptions = {
 export function useExpeditionProgressDevToolsActions({
   progressRef,
   commitProgress,
-  completeCheckpoint,
+  reachCheckpoint,
   notifyChange,
   clearProgress,
   resetProgress,
@@ -60,9 +60,9 @@ export function useExpeditionProgressDevToolsActions({
       developmentActions.progressNextCheckpoint(
         moduleId,
         progressRef.current,
-        completeCheckpoint,
+        reachCheckpoint,
       ),
-    [completeCheckpoint, progressRef],
+    [reachCheckpoint, progressRef],
   )
 
   const progressAllNextCheckpoints = useCallback(

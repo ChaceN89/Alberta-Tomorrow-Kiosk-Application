@@ -1,0 +1,289 @@
+{
+  "title": "Module d’essai",
+  "description": "Une expédition réservée au développement qui utilise toutes les fonctionnalités avec du contenu d’exemple.",
+  "overviewDescription": "Essayez les outils multimédias, une page d’activité, une session de travail sur le terrain fictive et deux questionnaires. Tout ce qui se trouve ici est un exemple de données pour les tests.",
+  "category": "Essai",
+  "backToOverview": "Retour aux détails de l’expédition",
+  "journal": {
+    "entries": [
+      {
+        "id": "map-poi",
+        "section": "Carte",
+        "title": "Un point sur la carte",
+        "summary": "Vous avez visité le point d’intérêt sur la carte de l’expédition."
+      },
+      {
+        "id": "listening",
+        "section": "Multimédia",
+        "title": "Exercice d’écoute",
+        "summary": "Écoutez une chanson, une narration et un son d’animal. Enregistrez les quatre étapes d’écoute pour compléter cette note.",
+        "steps": [
+          {
+            "id": "song-started",
+            "title": "L’écoute commence",
+            "summary": "Vous avez commencé à écouter la chanson d’exemple."
+          },
+          {
+            "id": "song-finished",
+            "title": "La chanson en entier",
+            "summary": "Vous avez écouté la chanson d’exemple jusqu’à la fin."
+          },
+          {
+            "id": "narration-finished",
+            "title": "Une voix du terrain",
+            "summary": "Vous avez terminé d’écouter la narration d’exemple."
+          },
+          {
+            "id": "red-fox-sound-started",
+            "title": "Un son d’animal",
+            "summary": "Vous avez commencé à écouter l’enregistrement d’un son d’animal."
+          }
+        ]
+      },
+      {
+        "id": "video",
+        "section": "Multimédia",
+        "title": "Vidéo d’exemple",
+        "summary": "Vous avez regardé la vidéo d’exemple jusqu’à la fin."
+      },
+      {
+        "id": "field-note",
+        "section": "Visionneuse",
+        "imageAlt": "Une feuille de papier ligné contenant une courte liste.",
+        "title": "Une note de terrain",
+        "summary": "Vous avez lu une courte note de terrain d’exemple."
+      },
+      {
+        "id": "fox-family",
+        "section": "Visionneuse",
+        "title": "Une famille de renards",
+        "summary": "Vous avez observé de près une image d’exemple. Ses points d’intérêt sont des découvertes facultatives."
+      },
+      {
+        "id": "oil-barrel",
+        "section": "Visionneuse",
+        "title": "Un modèle de baril de pétrole",
+        "summary": "Vous avez fait pivoter un modèle 3D d’exemple."
+      },
+      {
+        "id": "den-search",
+        "section": "Recherche à la lampe torche",
+        "title": "Une lumière dans la tanière",
+        "summary": "Vous avez ouvert une recherche à la lampe torche. Chaque endroit trouvé est ajouté à cette note, et les quatre sont obligatoires."
+      },
+      {
+        "id": "activity",
+        "section": "Expériences",
+        "title": "Activité d’essai",
+        "summary": "Vous avez terminé la page d’activité d’essai."
+      },
+      {
+        "id": "fieldwork",
+        "section": "Expériences",
+        "title": "Travail sur le terrain fictif",
+        "summary": "Vous avez visité la session de travail sur le terrain d’exemple."
+      },
+      {
+        "id": "basics-quiz",
+        "section": "Questionnaires",
+        "title": "Questionnaire de base réussi",
+        "summary": "Vous avez réussi le questionnaire de base : questions à choix multiples et à sélection multiple."
+      },
+      {
+        "id": "advanced-quiz",
+        "section": "Questionnaires",
+        "title": "Questionnaire avancé réussi",
+        "summary": "Vous avez réussi le questionnaire avancé : réponses courtes à saisir."
+      }
+    ]
+  },
+  "den": {
+    "instructions": "Déplacez la lampe torche sur le schéma de la tanière pour trouver ses chambres et ses entrées.",
+    "targets": {
+      "den": "Tanière",
+      "foodChamber": "Chambre à provisions",
+      "entrance1": "Entrée 1",
+      "entrance2": "Entrée 2"
+    }
+  },
+  "activity": {
+    "title": "Activité d’essai",
+    "description": "Ouvrez chacun des exemples ci-dessous pour atteindre ses points de contrôle, puis terminez l’activité.",
+    "finish": {
+      "heading": "Terminer l’activité",
+      "button": "Marquer l’activité comme terminée",
+      "done": "Activité terminée"
+    }
+  },
+  "fieldwork": {
+    "stub": {
+      "title": "Travail sur le terrain fictif",
+      "description": "Une session pratique d’exemple qui remplace un vrai travail sur le terrain, avec sa propre disposition plein écran."
+    },
+    "stub-two": {
+      "title": "Deuxième travail sur le terrain fictif",
+      "description": "Une deuxième session pratique d’exemple, pour que la liste du travail sur le terrain contienne plus d’un élément."
+    }
+  },
+  "explore": {
+    "title": "Carte d’essai",
+    "description": "Utilisez la carte pour trouver le point d’essai et voir comment fonctionnent les découvertes sur la carte."
+  },
+  "poi": {
+    "testing": {
+      "title": "Point d’essai",
+      "description": "Un point d’intérêt d’exemple sur la carte de l’expédition. Des couches de carte et des points d’intérêt à découvrir y seront ajoutés plus tard."
+    }
+  },
+  "objectives": {
+    "visitPoi": {
+      "title": "Visiter le point sur la carte",
+      "description": "Commencez par la carte et sélectionnez le point d’intérêt."
+    },
+    "mediaTour": {
+      "title": "Explorer les exemples multimédias",
+      "description": "Ouvrez chaque exemple sur la page d’activité, dans l’ordre de votre choix."
+    },
+    "listen": { "title": "Écouter les extraits audio" },
+    "readNote": { "title": "Lire la note de terrain" },
+    "viewFamily": { "title": "Observer la famille de renards" },
+    "searchDen": { "title": "Fouiller la tanière à la lampe torche" },
+    "inspectBarrel": { "title": "Faire pivoter le baril de pétrole" },
+    "watchVideo": { "title": "Regarder la vidéo (facultatif)" },
+    "finishActivity": {
+      "title": "Terminer l’activité d’essai",
+      "description": "Marquez l’activité comme terminée après avoir essayé les exemples."
+    },
+    "visitFieldwork": {
+      "title": "Visiter la session de travail sur le terrain",
+      "description": "Ouvrez le travail sur le terrain fictif depuis la page de l’expédition."
+    },
+    "quizzes": { "title": "Répondre aux questionnaires" },
+    "passBasics": { "title": "Réussir le questionnaire de base" },
+    "passAdvanced": { "title": "Réussir le questionnaire avancé (facultatif)" }
+  },
+  "quizzes": {
+    "basics": {
+      "title": "Questionnaire de base",
+      "description": "Répondez au questionnaire pour tester vos connaissances sur l’habitat, l’alimentation et les signes de présence des renards.",
+      "questions": {
+        "swift-fox-habitat": {
+          "prompt": "Quel habitat est le plus étroitement associé aux renards véloces dans le sud-est de l’Alberta ?",
+          "options": {
+            "boreal-forest": "La forêt boréale",
+            "shortgrass-prairie": "La prairie à herbes courtes ouverte",
+            "boreal-wetlands": "Les milieux humides boréaux"
+          },
+          "correct": "C’est exact ! Les renards véloces sont adaptés à la prairie à herbes courtes ouverte.",
+          "tryAgain": "Pas tout à fait. Cherchez un habitat de prairie ouverte et sèche dans le sud de l’Alberta."
+        },
+        "red-fox-diet": {
+          "prompt": "Que mangent les renards roux ?",
+          "options": {
+            "large-animals-only": "Seulement de grands animaux",
+            "small-animals-and-plants": "De petits animaux et des plantes, y compris des fruits",
+            "grass-only": "Seulement de l’herbe"
+          },
+          "correct": "C’est exact ! Les renards roux ont une alimentation variée de petits animaux et de plantes.",
+          "tryAgain": "Pas tout à fait. Les renards roux mangent des aliments d’origine animale et végétale."
+        },
+        "fox-signs": {
+          "prompt": "Lesquels de ces éléments sont des signes de la présence d’un renard ? Sélectionnez tout ce qui s’applique.",
+          "options": {
+            "tracks": "De petites empreintes ovales",
+            "dens": "Des terriers dans un sol sec",
+            "barks": "De courts aboiements et jappements",
+            "palm-trees": "Des palmiers"
+          },
+          "correct": "C’est exact ! Les empreintes, les tanières et les aboiements sont tous des signes de la présence d’un renard.",
+          "tryAgain": "Pas tout à fait. Choisissez chaque signe de la présence d’un renard, et aucun autre."
+        },
+        "den-parts": {
+          "prompt": "Lesquels de ces éléments font partie d’une tanière de renard ? Sélectionnez tout ce qui s’applique.",
+          "options": {
+            "entrance": "Une entrée",
+            "food-chamber": "Une chambre à provisions",
+            "swimming-pool": "Une piscine"
+          },
+          "correct": "C’est exact ! Une tanière comprend des entrées et une chambre à provisions.",
+          "tryAgain": "Pas tout à fait. Pensez à ce dont une tanière a besoin pour s’abriter et garder de la nourriture."
+        }
+      }
+    },
+    "advanced": {
+      "title": "Questionnaire avancé",
+      "description": "Répondez au questionnaire pour tester vos connaissances sur les renards avec des réponses courtes à saisir.",
+      "questions": {
+        "kit-name": {
+          "prompt": "Comment appelle-t-on un bébé renard ?",
+          "acceptedAnswers": [
+            "renardeau",
+            "renardeaux",
+            "petit",
+            "petits",
+            "un renardeau",
+            "des renardeaux"
+          ],
+          "correct": "C’est exact ! Un bébé renard s’appelle un renardeau.",
+          "tryAgain": "Pas tout à fait. Essayez un autre mot pour désigner un jeune renard."
+        },
+        "tail-tip": {
+          "prompt": "De quelle couleur est le bout de la queue d’un renard roux ?",
+          "acceptedAnswers": ["blanc", "blanche"],
+          "correct": "C’est exact ! Le renard roux a le bout de la queue blanc.",
+          "tryAgain": "Pas tout à fait. Pensez au contraire du noir."
+        }
+      }
+    }
+  },
+  "media": {
+    "foxFamily": {
+      "title": "Une famille de renards",
+      "description": "Quatre jeunes renards s’arrêtent ensemble sous la douce lumière de la prairie. En restant proches, les renardeaux peuvent se reposer en sécurité tout en explorant leur environnement.",
+      "alt": "Quatre jeunes renards assis ensemble dans l’herbe sèche.",
+      "hotspots": {
+        "first": "Les oreilles attentives du renardeau l’aident à repérer les sons à proximité pendant que la famille se repose.",
+        "second": "Les renardeaux restent proches dans l’herbe et partagent un moment de calme."
+      }
+    },
+    "foxMessage": {
+      "title": "Une note de terrain",
+      "subtitle": "Un moment tranquille dans la prairie",
+      "body": "Les renardeaux roulent dans l’herbe pendant que leur mère les surveille tout près. Ils apprennent les odeurs et les sons de leur milieu, une petite aventure à la fois."
+    },
+    "foxList": {
+      "title": "Une liste de terrain",
+      "subtitle": "Quatre signes de la présence d’un renard",
+      "body": "1. Traces : de petites empreintes ovales à quatre doigts, avec de minuscules marques de griffes.\n2. Tanières : des terriers creusés dans un sol sec et bien drainé.\n3. Sons : de courts aboiements et jappements, souvent au crépuscule.\n4. Queues : une queue touffue qui aide le renard à garder son équilibre et à se tenir au chaud.",
+      "tracksImageAlt": "Deux empreintes noires de pattes de renard.",
+      "denImageAlt": "Un schéma d’une tanière de renard : deux entrées, une chambre à provisions et la tanière elle-même, large de 3 à 6 mètres et profonde de 1 à 2,5 mètres."
+    },
+    "foxDenFlashlight": {
+      "title": "Schéma d’une tanière de renard",
+      "description": "Explorez la chambre abritée, la chambre à provisions et les entrées de la tanière.",
+      "alt": "Schéma d’une tanière de renard à explorer à la lampe torche.",
+      "hotspots": {
+        "den": "La tanière est une chambre abritée où les renards se reposent et élèvent leurs petits.",
+        "foodChamber": "La chambre à provisions sert à garder de la nourriture dans la tanière.",
+        "entrance1": "L’entrée 1 offre aux renards une voie d’accès à la tanière ou de sortie.",
+        "entrance2": "L’entrée 2 offre aux renards une autre voie d’accès à la tanière ou de sortie."
+      }
+    },
+    "oilBarrel": {
+      "title": "Modèle de baril de pétrole",
+      "description": "Ouvrez et faites pivoter un baril de pétrole texturé en 3D tout en découvrant les sables bitumineux de l’Alberta.",
+      "hotspots": {
+        "upper": "Texte provisoire : ce point indique la partie supérieure du baril. Remplacez-le par l’information que les joueurs doivent découvrir.",
+        "lower": "Texte provisoire : ce point indique la partie inférieure du baril. Remplacez-le par l’information que les joueurs doivent découvrir."
+      }
+    },
+    "audio": {
+      "song": "Chanson d’essai",
+      "narration": "Narration d’essai",
+      "redFoxSound": "Cri du renard roux"
+    },
+    "video": {
+      "title": "Paysages naturels | Alberta Tomorrow"
+    }
+  }
+}

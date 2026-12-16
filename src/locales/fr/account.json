@@ -170,6 +170,8 @@
     "editComingSoon": "Modifier le profil — bientôt offert",
     "logIn": "Se connecter à votre compte",
     "preferences": "Préférences",
+    "language": "Langue",
+    "languageDescription": "Choisissez la langue utilisée sur tout le site. Elle est mémorisée sur cet appareil.",
     "darkMode": "Mode sombre",
     "darkModeDescription": "Utiliser le thème sombre sur cet appareil.",
     "autoStartTutorials": "Démarrer automatiquement le tutoriel du camp de base",

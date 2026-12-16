@@ -15,7 +15,7 @@
     "errorTitle": "La carte n’a pas pu être préparée",
     "errorDescription": "Certains éléments de la carte n’ont pas pu terminer leur chargement. Vérifiez votre connexion et réessayez.",
     "retry": "Réessayer",
-    "back": "Retour à l’accueil"
+    "back": "Retour au camp de base"
   },
   "view": {
     "title": "Vue de la carte",
@@ -194,12 +194,10 @@
     "open": "Ouvrir la navigation de la carte",
     "close": "Fermer la navigation de la carte",
     "resetView": "Réinitialiser la vue de la carte",
-    "home": "Accueil",
+    "home": "Camp de base",
     "defaultMap": "Carte de base",
     "moduleActivity": "Retour à l’activité de l’expédition",
     "currentExpedition": "Expédition : {{moduleName}}",
-    "expeditionActivity": "Activité de l’expédition",
-    "expeditionOverview": "Aperçu de l’expédition",
     "expeditions": "Expéditions",
     "selectUndiscovered": "Choisir une expédition non découverte comme destination",
     "expeditionMap": "Carte : {{moduleName}}"

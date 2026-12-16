@@ -23,9 +23,11 @@ export function resetSiteTutorialFlags() {
 export async function resetSite(
   resetExpeditionProgress: () => Promise<void>,
   resetDiscoveries: () => Promise<boolean>,
+  clearSession: () => Promise<boolean>,
 ) {
   if (!(await resetDiscoveries())) return false
   await resetExpeditionProgress()
+  await clearSession()
   resetSiteTutorialFlags()
   window.location.assign('/base-camp')
   return true

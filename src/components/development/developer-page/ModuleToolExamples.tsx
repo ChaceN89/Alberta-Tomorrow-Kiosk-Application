@@ -14,6 +14,7 @@
  */
 
 // Application code
+import { CheckpointExamples } from './CheckpointExamples'
 import { MapInfoPanelExample } from './MapInfoPanelExample'
 import { FlashlightImageFinderExample } from './FlashlightImageFinderExample'
 import { MediaPlayerExamples } from './MediaPlayerExamples'
@@ -22,6 +23,7 @@ import { MediaViewerExamples } from './MediaViewerExamples'
 export function ModuleToolExamples() {
   return (
     <div className="space-y-10">
+      <CheckpointExamples />
       <MediaViewerExamples />
       <MediaPlayerExamples />
       <FlashlightImageFinderExample />

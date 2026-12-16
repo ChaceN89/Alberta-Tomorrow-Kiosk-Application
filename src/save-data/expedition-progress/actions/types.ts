@@ -1,21 +1,25 @@
 /**
   File: types.ts | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Nov 5, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
-  - Define callbacks shared by progress operations.
+  - Define the callbacks progress actions use to save changes and publish events.
 
   Usage:
-  - Imported by operations that update progress or publish a change.
+  - The progress provider supplies these callbacks to every action.
 
   Notes:
-  - These callbacks keep domain operations independent of React state.
+  - Actions stay pure functions of the current progress plus these callbacks.
  */
 
 // Application code
 import type { LearningModule } from '@/modules/types'
-import type { ExpeditionProgressChange, ExpeditionProgressData } from '../types'
+import type {
+  CheckpointReached,
+  ExpeditionProgressChange,
+  ExpeditionProgressData,
+} from '../types'
 
 export type CommitProgress = (next: ExpeditionProgressData) => void
 
@@ -24,3 +28,5 @@ export type NotifyProgressChange = (
   kind: ExpeditionProgressChange['kind'],
   next: ExpeditionProgressData,
 ) => void
+
+export type NotifyCheckpointReached = (event: CheckpointReached) => void

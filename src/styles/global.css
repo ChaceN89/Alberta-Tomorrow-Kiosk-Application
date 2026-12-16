@@ -58,6 +58,7 @@
   inside the media player stage.
 */
 @theme static {
+  --z-site-navbar: 30;
   --z-content-popover: 10;
   --z-map-flight-plane: 1;
   --z-map-flight-tint: 2;

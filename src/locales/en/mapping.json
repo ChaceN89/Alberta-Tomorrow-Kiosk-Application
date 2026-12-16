@@ -15,7 +15,7 @@
     "errorTitle": "The map could not be prepared",
     "errorDescription": "Some map content could not finish loading. Check your connection and try again.",
     "retry": "Retry",
-    "back": "Back to home"
+    "back": "Back to Base Camp"
   },
   "view": {
     "title": "Map view",
@@ -194,12 +194,10 @@
     "open": "Open map navigation",
     "close": "Close map navigation",
     "resetView": "Reset map view",
-    "home": "Home",
+    "home": "Base Camp",
     "defaultMap": "Base map",
     "moduleActivity": "Back to expedition activity",
     "currentExpedition": "Expedition: {{moduleName}}",
-    "expeditionActivity": "Expedition activity",
-    "expeditionOverview": "Expedition overview",
     "expeditions": "Expeditions",
     "selectUndiscovered": "Select an undiscovered expedition as your destination",
     "expeditionMap": "{{moduleName}} map"

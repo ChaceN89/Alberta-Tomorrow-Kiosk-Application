@@ -1,10 +1,11 @@
 /**
   File: ExpeditionProgressProvider.tsx | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Own expedition progress state and persist it through the selected repository.
+  - Publish progress changes and checkpoint-reached events to subscribers.
 
   Usage:
   - Wrap application consumers and provide a loading fallback while data loads.
@@ -34,7 +35,11 @@ import {
 } from './useExpeditionProgress'
 import { ExpeditionProgressDevToolsContext } from '../development/useExpeditionProgressDevTools'
 import { useExpeditionProgressDevToolsActions } from '../development/useExpeditionProgressDevToolsActions'
-import type { ExpeditionProgressChange, ExpeditionProgressData } from '../types'
+import type {
+  CheckpointReached,
+  ExpeditionProgressChange,
+  ExpeditionProgressData,
+} from '../types'
 
 type ExpeditionProgressProviderProps = {
   children: ReactNode
@@ -59,6 +64,9 @@ export function ExpeditionProgressProvider({
   const writeQueueRef = useRef(Promise.resolve())
   const listenersRef = useRef(
     new Set<(change: ExpeditionProgressChange) => void>(),
+  )
+  const reachedListenersRef = useRef(
+    new Set<(event: CheckpointReached) => void>(),
   )
 
   // Hydrate the provider before exposing pages that read or update progress.
@@ -146,6 +154,21 @@ export function ExpeditionProgressProvider({
     [],
   )
 
+  // Register a subscriber for checkpoint-reached events, including repeat visits.
+  const subscribeToCheckpointReached = useCallback(
+    (listener: (event: CheckpointReached) => void) => {
+      reachedListenersRef.current.add(listener)
+      return () => reachedListenersRef.current.delete(listener)
+    },
+    [],
+  )
+
+  const notifyCheckpointReached = useCallback((event: CheckpointReached) => {
+    for (const listener of reachedListenersRef.current) {
+      listener(event)
+    }
+  }, [])
+
   // Start the specified expedition if it has not started yet.
   const startExpedition = useCallback(
     (moduleId: string) =>
@@ -158,51 +181,27 @@ export function ExpeditionProgressProvider({
     [commitProgress, notifyChange],
   )
 
-  // Record a checkpoint completion for a module.
-  const completeCheckpoint = useCallback(
+  // Record that a checkpoint was reached; repeat visits still publish an event.
+  const reachCheckpoint = useCallback(
     (moduleId: string, checkpointId: string) => {
-      progressActions.completeCheckpoint(
+      progressActions.reachCheckpoint(
         moduleId,
         checkpointId,
         progressRef.current,
         commitProgress,
         notifyChange,
+        notifyCheckpointReached,
       )
     },
-    [commitProgress, notifyChange],
+    [commitProgress, notifyChange, notifyCheckpointReached],
   )
 
-  const unlockCheckpoint = useCallback(
-    (moduleId: string, checkpointId: string) => {
-      progressActions.unlockCheckpoint(
+  // Reveal a journal entry before any of its checkpoints are reached.
+  const unlockEntry = useCallback(
+    (moduleId: string, entryId: string) => {
+      progressActions.unlockEntry(
         moduleId,
-        checkpointId,
-        progressRef.current,
-        commitProgress,
-        notifyChange,
-      )
-    },
-    [commitProgress, notifyChange],
-  )
-
-  const recordJournalDiscovery = useCallback(
-    (moduleId: string, discoveryId: string) => {
-      progressActions.recordJournalDiscovery(
-        moduleId,
-        discoveryId,
-        progressRef.current,
-        commitProgress,
-        notifyChange,
-      )
-    },
-    [commitProgress, notifyChange],
-  )
-
-  const recordJournalEntryStep = useCallback(
-    (moduleId: string, stepId: string) => {
-      progressActions.recordJournalEntryStep(
-        moduleId,
-        stepId,
+        entryId,
         progressRef.current,
         commitProgress,
         notifyChange,
@@ -212,38 +211,28 @@ export function ExpeditionProgressProvider({
   )
 
   // Check whether a checkpoint is present in the saved progress.
-  const isCheckpointComplete = useCallback(
+  const isCheckpointReached = useCallback(
     (moduleId: string, checkpointId: string) =>
-      progressActions.isCheckpointComplete(progress, moduleId, checkpointId),
+      progressActions.isCheckpointReached(progress, moduleId, checkpointId),
     [progress],
   )
 
-  const isCheckpointUnlocked = useCallback(
-    (moduleId: string, checkpointId: string) =>
-      progressActions.isCheckpointUnlocked(progress, moduleId, checkpointId),
+  const isEntryComplete = useCallback(
+    (moduleId: string, entryId: string) =>
+      progressActions.isEntryComplete(progress, moduleId, entryId),
     [progress],
   )
 
-  const isJournalDiscoveryComplete = useCallback(
-    (moduleId: string, discoveryId: string) =>
-      progressActions.isJournalDiscoveryComplete(
-        progress,
-        moduleId,
-        discoveryId,
-      ),
-    [progress],
-  )
-
-  const isJournalEntryStepComplete = useCallback(
-    (moduleId: string, stepId: string) =>
-      progressActions.isJournalEntryStepComplete(progress, moduleId, stepId),
+  const isEntryUnlocked = useCallback(
+    (moduleId: string, entryId: string) =>
+      progressActions.isEntryUnlocked(progress, moduleId, entryId),
     [progress],
   )
 
   // Get the saved checkpoint ids for one module.
-  const getCompletedCheckpoints = useCallback(
+  const getReachedCheckpoints = useCallback(
     (moduleId: string) =>
-      progressActions.getCompletedCheckpoints(progress, moduleId),
+      progressActions.getReachedCheckpoints(progress, moduleId),
     [progress],
   )
 
@@ -284,16 +273,14 @@ export function ExpeditionProgressProvider({
       isStorageAvailable,
       resetExpeditionProgress,
       subscribeToChanges,
+      subscribeToCheckpointReached,
       startExpedition,
-      unlockCheckpoint,
-      completeCheckpoint,
-      isCheckpointComplete,
-      isCheckpointUnlocked,
-      getCompletedCheckpoints,
-      recordJournalDiscovery,
-      isJournalDiscoveryComplete,
-      recordJournalEntryStep,
-      isJournalEntryStepComplete,
+      reachCheckpoint,
+      unlockEntry,
+      isCheckpointReached,
+      isEntryComplete,
+      isEntryUnlocked,
+      getReachedCheckpoints,
       getExpeditionProgress,
     }),
     [
@@ -301,16 +288,14 @@ export function ExpeditionProgressProvider({
       isStorageAvailable,
       resetExpeditionProgress,
       subscribeToChanges,
+      subscribeToCheckpointReached,
       startExpedition,
-      unlockCheckpoint,
-      completeCheckpoint,
-      isCheckpointComplete,
-      isCheckpointUnlocked,
-      getCompletedCheckpoints,
-      recordJournalDiscovery,
-      isJournalDiscoveryComplete,
-      recordJournalEntryStep,
-      isJournalEntryStepComplete,
+      reachCheckpoint,
+      unlockEntry,
+      isCheckpointReached,
+      isEntryComplete,
+      isEntryUnlocked,
+      getReachedCheckpoints,
       getExpeditionProgress,
     ],
   )
@@ -318,7 +303,7 @@ export function ExpeditionProgressProvider({
   const devToolsContextValue = useExpeditionProgressDevToolsActions({
     progressRef,
     commitProgress,
-    completeCheckpoint,
+    reachCheckpoint,
     notifyChange,
     clearProgress,
     resetProgress,

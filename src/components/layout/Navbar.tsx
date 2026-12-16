@@ -1,17 +1,17 @@
 /**
   File: Navbar.tsx | Author: Chace Nielson
   Date Created: Oct 28, 2026
-  Date Updated: Dec 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
-  - Render the app brand, navigation actions, language switcher, and module preload progress.
+  - Render the app brand, navigation actions, expedition menu, and module preload progress.
   - Keep journal access available throughout the app and tutorial access on the home page.
 
   Usage:
   - Rendered by Layout above the routed page content.
 
   Notes:
-  - Reuses the shared Dropdown for language selection.
+  - Language is chosen in the profile preferences, not here.
  */
 
 // Localization
@@ -27,16 +27,18 @@ import logo from '@/assets/expedition.svg'
 import { useTutorial } from '@/tutorials/useTutorial'
 import { useJournal } from '@/journal/context/useJournal'
 import { useModulePreload } from '@/modules/useModulePreload'
-import { Dropdown } from '@/components/shared/Dropdown'
 import { HelpIcon } from '@/components/icons/HelpIcon'
 import { JournalIcon } from '@/components/icons/JournalIcon'
 import { MapIcon } from '@/components/icons/MapIcon'
 import { PlaneIcon } from '@/components/icons/PlaneIcon'
+import { TentIcon } from '@/components/icons/TentIcon'
 import { Tooltip } from '@/components/shared/Tooltip'
 import { useAccountProfile } from '@/auth/useAccountProfile'
+import { useAutoHideNavbar } from './useAutoHideNavbar'
+import { ExpeditionNavMenu } from './ExpeditionNavMenu'
 
 export function Navbar() {
-  const { t, i18n } = useTranslation('global')
+  const { t } = useTranslation('global')
   const { t: tJournal } = useTranslation('journal')
   const { pathname } = useLocation()
   const { state: preloadState } = useModulePreload()
@@ -44,14 +46,15 @@ export function Navbar() {
   const { restartTutorial } = useTutorial()
   const { avatarUrl, handleAvatarImageError } = useAccountProfile()
   const isExperienceEntryRoute = ['/', '/login', '/register'].includes(pathname)
-  const languages = [
-    { id: 'en', label: t('language.en') },
-    { id: 'fr', label: t('language.fr') },
-  ]
-  const currentLanguage = i18n.resolvedLanguage ?? 'en'
+  const { isHidden, reveal } = useAutoHideNavbar()
 
   return (
-    <header className="border-b border-line bg-surface">
+    <header
+      onFocusCapture={reveal}
+      className={`sticky top-0 z-(--z-site-navbar) border-b border-line bg-surface transition-transform duration-300 ease-in-out motion-reduce:transition-none ${
+        isHidden ? '-translate-y-full' : 'translate-y-0'
+      }`}
+    >
       <div className="mx-auto flex max-w-app flex-wrap items-center justify-between gap-4 px-6 py-4">
         <Link
           to="/"
@@ -65,13 +68,17 @@ export function Navbar() {
             aria-label={t('navigation.label')}
             className="flex items-center gap-4"
           >
-            <Link
-              to="/base-camp"
-              className="text-link"
-              aria-current={pathname === '/base-camp' ? 'page' : undefined}
-            >
-              {t('navigation.baseCamp')}
-            </Link>
+            <ExpeditionNavMenu />
+            <Tooltip text={t('navigation.baseCamp')}>
+              <Link
+                to="/base-camp"
+                className="button-secondary size-12 shrink-0 p-0"
+                aria-label={t('navigation.baseCamp')}
+                aria-current={pathname === '/base-camp' ? 'page' : undefined}
+              >
+                <TentIcon className="size-6" />
+              </Link>
+            </Tooltip>
             {!isExperienceEntryRoute && (
               <>
                 <Tooltip text={t('navigation.exploreMap')}>
@@ -81,7 +88,7 @@ export function Navbar() {
                     aria-label={t('navigation.exploreMap')}
                     aria-current={pathname === '/explore' ? 'page' : undefined}
                   >
-                    <MapIcon />
+                    <MapIcon className="size-6" />
                   </Link>
                 </Tooltip>
                 <Tooltip text={t('navigation.flyoverMap')}>
@@ -90,21 +97,24 @@ export function Navbar() {
                     className="button-secondary size-12 shrink-0 p-0"
                     aria-label={t('navigation.flyoverMap')}
                   >
-                    <PlaneIcon />
+                    <PlaneIcon className="size-6" />
                   </Link>
                 </Tooltip>
-                <button
-                  type="button"
-                  data-tutorial="journal-button"
-                  className="button-secondary min-h-12 gap-2 px-4 py-2"
-                  aria-label={tJournal('openLabel')}
-                  onClick={() =>
-                    openJournal(pathname.match(/^\/expeditions\/([^/]+)/)?.[1])
-                  }
-                >
-                  <JournalIcon />
-                  {tJournal('open')}
-                </button>
+                <Tooltip text={tJournal('openLabel')}>
+                  <button
+                    type="button"
+                    data-tutorial="journal-button"
+                    className="button-secondary size-12 shrink-0 p-0"
+                    aria-label={tJournal('openLabel')}
+                    onClick={() =>
+                      openJournal(
+                        pathname.match(/^\/expeditions\/([^/]+)/)?.[1],
+                      )
+                    }
+                  >
+                    <JournalIcon className="size-6" />
+                  </button>
+                </Tooltip>
                 {pathname === '/base-camp' && (
                   <button
                     type="button"
@@ -133,13 +143,6 @@ export function Navbar() {
               />
             </Link>
           </nav>
-          <Dropdown
-            ariaLabel={t('language.label')}
-            items={languages}
-            onSelect={(language) => void i18n.changeLanguage(language.id)}
-            selectedId={currentLanguage}
-            triggerLabel={currentLanguage.toUpperCase()}
-          />
         </div>
       </div>
       <div className="h-1 w-full">

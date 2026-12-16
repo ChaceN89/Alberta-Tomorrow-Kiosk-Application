@@ -13,13 +13,40 @@
     "profile": "Profil",
     "exploreMap": "Explorer la carte de base",
     "flyoverMap": "Survoler l’Alberta",
-    "returnHome": "Retour à l'accueil",
+    "returnHome": "Retour au camp de base",
     "startTutorial": "Démarrer le tutoriel du camp de base",
     "skip": "Aller au contenu principal",
     "label": "Navigation principale"
   },
-  "explore": {
-    "openActivity": "Explorer cette expédition"
+  "sections": {
+    "label": "Sections de l’expédition",
+    "menu": "Expédition",
+    "overview": "Aperçu de l’expédition",
+    "explore": "Explorer la carte",
+    "activity": "Activité",
+    "fieldwork": "Travail sur le terrain",
+    "quizzes": "Questionnaires"
+  },
+  "launcher": {
+    "empty": "Rien dans cette expédition n’est encore prêt à être ouvert.",
+    "types": {
+      "explore": "Explorer",
+      "activity": "Activité",
+      "fieldwork": "Travail sur le terrain",
+      "quiz": "Questionnaire"
+    },
+    "actions": {
+      "explore": "Ouvrir la carte",
+      "activity": "Ouvrir l’activité",
+      "fieldwork": "Commencer le travail",
+      "quiz": "Répondre au questionnaire"
+    },
+    "requires": "À atteindre d’abord :",
+    "lockedItem": "{{label}} (verrouillé)",
+    "lockedTitle": "Cette partie n’est pas encore ouverte",
+    "lockedDescription": "Atteignez ces points de contrôle dans l’expédition pour l’ouvrir :",
+    "quizListTitle": "Questionnaires",
+    "fieldworkListTitle": "Sessions de travail sur le terrain"
   },
   "footer": {
     "credit": "Alberta Expeditions fait partie de la plateforme éducative d’<brandLink>Alberta Tomorrow</brandLink>.",
@@ -49,7 +76,7 @@
   "notFound": {
     "title": "On dirait que nous nous sommes égarés.",
     "description": "Cette page n'est pas sur notre carte. Retournons en Alberta.",
-    "backToAlberta": "Retourner en Alberta"
+    "backToAlberta": "Retour au camp de base"
   },
   "moduleNotFound": {
     "title": "Impossible de trouver cette activité.",

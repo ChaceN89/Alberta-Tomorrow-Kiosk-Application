@@ -29,6 +29,7 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '@/auth/useAuth'
 import { NOTIFICATION_TOASTER_ID } from '@/components/toasts/toasterIds'
 import { useExpeditionProgressDevTools } from '@/save-data/expedition-progress/development/useExpeditionProgressDevTools'
+import { useExpeditionSession } from '@/save-data/expedition-session'
 import { useModulePreload } from '@/modules/useModulePreload'
 import { useTutorial } from '@/tutorials/useTutorial'
 import { markBaseCampTutorialCompleted } from '@/save-data/tutorial-progress/baseCampTutorialStorage'
@@ -186,6 +187,7 @@ export function DisplayTesting() {
     resetExpeditionProgress,
     startAllExpeditions,
   } = useExpeditionProgressDevTools()
+  const { clearSession } = useExpeditionSession()
   const [menuOpen, setMenuOpen] = useState(false)
   const [openGroups, setOpenGroups] = useState<Record<DevMenuGroupId, boolean>>(
     () =>
@@ -308,6 +310,7 @@ export function DisplayTesting() {
   const confirmReset = async () => {
     if (pendingReset === 'journal') {
       await resetExpeditionProgress()
+      await clearSession()
       toast('Journal progress reset.', {
         toasterId: NOTIFICATION_TOASTER_ID,
       })
@@ -325,7 +328,13 @@ export function DisplayTesting() {
         )
       }
     } else if (pendingReset === 'site') {
-      if (!(await resetSite(resetExpeditionProgress, resetDiscoveries))) {
+      if (
+        !(await resetSite(
+          resetExpeditionProgress,
+          resetDiscoveries,
+          clearSession,
+        ))
+      ) {
         toast.error(
           "Progress can't be saved in this browser, so it will be lost when you leave this page.",
           {

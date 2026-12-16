@@ -107,7 +107,7 @@ export function JournalTitlePage({
       {!hasEntries && (
         <div className="space-y-3 rounded-xl border border-dashed border-line p-4">
           <p className="font-semibold">{t('about.empty')}</p>
-          <Link className="button" to="/" onClick={onNavigate}>
+          <Link className="button" to="/base-camp" onClick={onNavigate}>
             {t('about.browse')}
           </Link>
         </div>

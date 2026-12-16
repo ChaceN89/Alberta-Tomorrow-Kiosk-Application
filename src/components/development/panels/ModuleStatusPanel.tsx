@@ -124,7 +124,11 @@ function ModuleStatusItem({
         </Link>
         <Link
           className="button dev-module-button"
-          to={getModuleActivityPath(module.id)}
+          to={
+            module.activityPage
+              ? getModuleActivityPath(module.id)
+              : getModuleOverviewPath(module.id)
+          }
           onClick={() => {
             startExpedition(module.id)
             onClose()

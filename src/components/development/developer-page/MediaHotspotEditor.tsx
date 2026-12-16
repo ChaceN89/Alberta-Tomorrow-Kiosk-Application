@@ -45,7 +45,7 @@ export function MediaHotspotEditor() {
     addMessageHotspot,
     addModelHotspot,
     updateDraftId,
-    updateJournalDiscoveryId,
+    updateCheckpointId,
     changeMediaType,
     resetDrafts,
     removeDraft,
@@ -121,7 +121,7 @@ export function MediaHotspotEditor() {
           onSelect={setSelectedId}
           onRemove={removeDraft}
           onUpdateId={updateDraftId}
-          onUpdateJournalDiscoveryId={updateJournalDiscoveryId}
+          onUpdateCheckpointId={updateCheckpointId}
           onPreview={openPreview}
           onCopy={copyHotspotStructure}
         />

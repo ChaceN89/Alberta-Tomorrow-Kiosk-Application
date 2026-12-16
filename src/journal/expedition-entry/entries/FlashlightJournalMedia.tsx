@@ -1,7 +1,7 @@
 /**
   File: FlashlightJournalMedia.tsx | Author: Chace Nielson
   Date Created: Dec 14, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Launch a journal image through the flashlight finder instead of the media viewer.
@@ -39,18 +39,14 @@ export function FlashlightJournalMedia({
   onOpenViewer,
   translate,
 }: FlashlightJournalMediaProps) {
-  const {
-    unlockCheckpoint,
-    recordJournalDiscovery,
-    recordJournalEntryStep,
-    isJournalDiscoveryComplete,
-  } = useExpeditionProgress()
+  const { unlockEntry, reachCheckpoint, isCheckpointReached } =
+    useExpeditionProgress()
   const tool = entry.tool
 
   if (tool?.type !== 'flashlightImageFinder') return null
 
   const targets = media.hotspots.flatMap((hotspot) => {
-    const id = hotspot.journalDiscoveryId
+    const id = hotspot.checkpointId
     if (!id) return []
 
     return [
@@ -64,7 +60,7 @@ export function FlashlightJournalMedia({
     ]
   })
   const initialFoundTargetIds = entry.requiredDiscoveries.filter((id) =>
-    isJournalDiscoveryComplete(module.id, id),
+    isCheckpointReached(module.id, id),
   )
   const isSearchComplete =
     entry.requiredDiscoveries.length > 0 &&
@@ -85,11 +81,11 @@ export function FlashlightJournalMedia({
       initialFoundTargetIds={initialFoundTargetIds}
       allowReset={false}
       onOpen={() => {
-        unlockCheckpoint(module.id, entry.id)
-        const onOpenStep = media.journalSteps?.onOpen
-        if (onOpenStep) recordJournalEntryStep(module.id, onOpenStep)
+        unlockEntry(module.id, entry.id)
+        const onOpenCheckpoint = media.checkpoints?.onOpen
+        if (onOpenCheckpoint) reachCheckpoint(module.id, onOpenCheckpoint)
       }}
-      onTargetFound={(id) => recordJournalDiscovery(module.id, id)}
+      onTargetFound={(id) => reachCheckpoint(module.id, id)}
       renderTrigger={(openFinder) => (
         <PaperclipFrame>
           <button

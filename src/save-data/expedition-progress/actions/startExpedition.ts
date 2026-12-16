@@ -1,21 +1,22 @@
 /**
   File: startExpedition.ts | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
-  - Start an expedition if it has not already been started.
+  - Create an empty expedition record for a module that has not started.
 
   Usage:
-  - Called by the expedition progress provider.
+  - Called by the progress provider when a learner first engages with an expedition.
 
   Notes:
-  - Starting an existing expedition leaves its original start time unchanged.
+  - Existing records are left unchanged.
  */
 
 // Application code
 import { visibleModules } from '@/modules/registry'
 import type { ExpeditionProgressData } from '../types'
+import { createExpeditionRecord } from '../createExpeditionRecord'
 import type { CommitProgress, NotifyProgressChange } from './types'
 
 // Start an expedition that has not already been recorded.
@@ -31,13 +32,7 @@ export function startExpedition(
 
   const next = {
     ...current,
-    [moduleId]: {
-      startedAt: new Date().toISOString(),
-      unlockedCheckpoints: {},
-      checkpoints: {},
-      journalDiscoveries: {},
-      journalEntrySteps: {},
-    },
+    [moduleId]: createExpeditionRecord(new Date().toISOString()),
   }
   commitProgress(next)
   notifyChange(module, 'started', next)

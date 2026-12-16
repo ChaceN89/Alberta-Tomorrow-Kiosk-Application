@@ -1,7 +1,7 @@
 /**
   File: JournalEntryMediaList.tsx | Author: Chace Nielson
   Date Created: Nov 6, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Render a journal entry's tracks, viewer attachments, or configured tool.
@@ -50,13 +50,12 @@ export function JournalEntryMediaList({
 }: JournalEntryMediaListProps) {
   const { t: tJournal, i18n } = useTranslation('journal')
   const { openImage, openMessage, openModel } = useMediaViewer()
-  const { recordJournalDiscovery, recordJournalEntryStep } =
-    useExpeditionProgress()
+  const { reachCheckpoint } = useExpeditionProgress()
   const translate = (key: string) =>
     i18n.t(key, { ns: module.translationNamespace, defaultValue: key })
-  const recordDiscovery = (hotspot: MediaHotspotCopy) => {
-    if (hotspot.journalDiscoveryId) {
-      recordJournalDiscovery(module.id, hotspot.journalDiscoveryId)
+  const reachHotspotCheckpoint = (hotspot: MediaHotspotCopy) => {
+    if (hotspot.checkpointId) {
+      reachCheckpoint(module.id, hotspot.checkpointId)
     }
   }
   const getViewerLabel = (
@@ -84,9 +83,9 @@ export function JournalEntryMediaList({
     media: Exclude<MediaAssetDefinition, { type: 'track' }>,
     origin: Element,
   ) => {
-    const onOpenStep = media.journalSteps?.onOpen
-    const onOpen = onOpenStep
-      ? () => recordJournalEntryStep(module.id, onOpenStep)
+    const onOpenCheckpoint = media.checkpoints?.onOpen
+    const onOpen = onOpenCheckpoint
+      ? () => reachCheckpoint(module.id, onOpenCheckpoint)
       : undefined
 
     if (media.type === 'image') {
@@ -109,8 +108,8 @@ export function JournalEntryMediaList({
         {
           origin,
           onOpen,
-          onHotspotHover: recordDiscovery,
-          onHotspotSelect: recordDiscovery,
+          onHotspotHover: reachHotspotCheckpoint,
+          onHotspotSelect: reachHotspotCheckpoint,
         },
       )
       return
@@ -120,8 +119,8 @@ export function JournalEntryMediaList({
       openMessage(translateMessageViewerContent(media.content, translate), {
         origin,
         onOpen,
-        onHotspotHover: recordDiscovery,
-        onHotspotSelect: recordDiscovery,
+        onHotspotHover: reachHotspotCheckpoint,
+        onHotspotSelect: reachHotspotCheckpoint,
       })
       return
     }
@@ -138,8 +137,8 @@ export function JournalEntryMediaList({
       {
         origin,
         onOpen,
-        onHotspotHover: recordDiscovery,
-        onHotspotSelect: recordDiscovery,
+        onHotspotHover: reachHotspotCheckpoint,
+        onHotspotSelect: reachHotspotCheckpoint,
       },
     )
   }
@@ -153,9 +152,9 @@ export function JournalEntryMediaList({
       {media.map((item, index) => {
         const label = item.type === 'track' ? '' : getViewerLabel(item)
         const startStepId =
-          item.type === 'track' ? item.journalSteps?.onStart : undefined
+          item.type === 'track' ? item.checkpoints?.onStart : undefined
         const endStepId =
-          item.type === 'track' ? item.journalSteps?.onEnd : undefined
+          item.type === 'track' ? item.checkpoints?.onEnd : undefined
         const thumbnail =
           item.type === 'image'
             ? (item.thumbnail ?? item.src)
@@ -181,12 +180,12 @@ export function JournalEntryMediaList({
                   track={item.track}
                   onStart={
                     startStepId
-                      ? () => recordJournalEntryStep(module.id, startStepId)
+                      ? () => reachCheckpoint(module.id, startStepId)
                       : undefined
                   }
                   onEnd={
                     endStepId
-                      ? () => recordJournalEntryStep(module.id, endStepId)
+                      ? () => reachCheckpoint(module.id, endStepId)
                       : undefined
                   }
                 />

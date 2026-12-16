@@ -1,7 +1,7 @@
 /**
   File: ExploreMapNavBar.tsx | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Provide map navigation, module links, and journal access outside the map.
@@ -23,21 +23,22 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 // Application code
-import { ActivityIcon } from '@/components/icons/ActivityIcon'
-import { HomeIcon } from '@/components/icons/HomeIcon'
+import { ModuleSectionIcon } from '@/components/modules/ModuleSectionIcon'
+import { TentIcon } from '@/components/icons/TentIcon'
 import { JournalIcon } from '@/components/icons/JournalIcon'
 import { MapIcon } from '@/components/icons/MapIcon'
 import { MapResetIcon } from '@/components/icons/MapResetIcon'
-import { OverviewIcon } from '@/components/icons/OverviewIcon'
 import { CloseButton } from '@/components/shared/CloseButton'
 import { Tooltip } from '@/components/shared/Tooltip'
 import { useJournal } from '@/journal/context/useJournal'
 import { ALBERTA_JOURNAL_PAGE_ID } from '@/journal/journal-ui/journalPages'
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
 import { modules, visibleModules } from '@/modules/registry'
-import { getModuleExplorePath, getModuleOverviewPath } from '@/modules/routes'
+import { getModuleSections } from '@/modules/moduleSections'
+import { getModuleExplorePath } from '@/modules/routes'
 import { useMapControls } from './MapControlsContext'
 import { MapActivityReturn } from './MapActivityReturn'
+import { MapExpeditionRailButtons } from './MapExpeditionRailButtons'
 
 type ExploreMapNavigationProps = {
   moduleId?: string
@@ -50,6 +51,7 @@ export function ExploreMapNavBar({
 }: ExploreMapNavigationProps) {
   const { t, i18n } = useTranslation('mapping')
   const { t: tJournal } = useTranslation('journal')
+  const { t: tGlobal } = useTranslation('global')
   const { openJournal } = useJournal()
   const {
     isMapReady,
@@ -181,6 +183,7 @@ export function ExploreMapNavBar({
             isNavigationOpen={isOpen}
           />
         )}
+        {currentModule && <MapExpeditionRailButtons module={currentModule} />}
       </div>
 
       <div
@@ -218,11 +221,11 @@ export function ExploreMapNavBar({
             <ul className="space-y-2">
               <li>
                 <Link
-                  to="/"
+                  to="/base-camp"
                   className={navigationLinkClassName}
                   onClick={() => setIsOpen(false)}
                 >
-                  <HomeIcon className="size-5 shrink-0 text-pine" />
+                  <TentIcon className="size-5 shrink-0 text-pine" />
                   <span>{t('navigation.home')}</span>
                 </Link>
               </li>
@@ -262,28 +265,23 @@ export function ExploreMapNavBar({
                   })}
                 </h3>
                 <ul className="space-y-2">
-                  {activityPath && (
-                    <li>
-                      <Link
-                        to={activityPath}
-                        className={navigationLinkClassName}
-                        onClick={() => setIsOpen(false)}
-                      >
-                        <ActivityIcon className="size-5 shrink-0 text-pine" />
-                        <span>{t('navigation.expeditionActivity')}</span>
-                      </Link>
-                    </li>
-                  )}
-                  <li>
-                    <Link
-                      to={getModuleOverviewPath(moduleId)}
-                      className={navigationLinkClassName}
-                      onClick={() => setIsOpen(false)}
-                    >
-                      <OverviewIcon className="size-5 shrink-0 text-pine" />
-                      <span>{t('navigation.expeditionOverview')}</span>
-                    </Link>
-                  </li>
+                  {getModuleSections(currentModule)
+                    .filter((section) => section.id !== 'explore')
+                    .map((section) => (
+                      <li key={section.id}>
+                        <Link
+                          to={section.path}
+                          className={navigationLinkClassName}
+                          onClick={() => setIsOpen(false)}
+                        >
+                          <ModuleSectionIcon
+                            section={section.id}
+                            className="size-5 shrink-0 text-pine"
+                          />
+                          <span>{tGlobal(`sections.${section.id}`)}</span>
+                        </Link>
+                      </li>
+                    ))}
                 </ul>
               </section>
             )}

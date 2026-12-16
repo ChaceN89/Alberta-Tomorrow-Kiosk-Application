@@ -167,29 +167,26 @@ export function useMediaHotspotEditor() {
     setCopyStatus(null)
   }
 
-  const updateJournalDiscoveryId = (
-    draftId: string,
-    journalDiscoveryId: string,
-  ) => {
+  const updateCheckpointId = (draftId: string, checkpointId: string) => {
     setDrafts((current) =>
       current.map((draft) => {
         if (draft.draftId !== draftId) return draft
-        const nextDiscoveryId = journalDiscoveryId.trim() || undefined
+        const nextDiscoveryId = checkpointId.trim() || undefined
         if (draft.mediaType === 'image') {
           return {
             ...draft,
-            hotspot: { ...draft.hotspot, journalDiscoveryId: nextDiscoveryId },
+            hotspot: { ...draft.hotspot, checkpointId: nextDiscoveryId },
           }
         }
         if (draft.mediaType === 'message') {
           return {
             ...draft,
-            hotspot: { ...draft.hotspot, journalDiscoveryId: nextDiscoveryId },
+            hotspot: { ...draft.hotspot, checkpointId: nextDiscoveryId },
           }
         }
         return {
           ...draft,
-          hotspot: { ...draft.hotspot, journalDiscoveryId: nextDiscoveryId },
+          hotspot: { ...draft.hotspot, checkpointId: nextDiscoveryId },
         }
       }),
     )
@@ -298,7 +295,7 @@ export function useMediaHotspotEditor() {
     addMessageHotspot,
     addModelHotspot,
     updateDraftId,
-    updateJournalDiscoveryId,
+    updateCheckpointId,
     changeMediaType,
     resetDrafts,
     removeDraft,

@@ -1,7 +1,7 @@
 /**
   File: ModuleCard.tsx | Author: Chace Nielson
   Date Created: Oct 28, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Show expedition details, progress, and actions in the home list.
@@ -21,6 +21,8 @@ import { Link } from 'react-router-dom'
 
 // Application code
 import { useJournal } from '@/journal/context/useJournal'
+import { JournalIcon } from '@/components/icons/JournalIcon'
+import { Tooltip } from '@/components/shared/Tooltip'
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
 import { modules } from '@/modules/registry'
 import { getModuleOverviewPath } from '@/modules/routes'
@@ -64,14 +66,16 @@ export function ModuleCard({ module }: ModuleCardProps) {
           {tHome('exploreModule')}
         </Link>
         {progress.status !== 'notStarted' && (
-          <button
-            type="button"
-            className="button-secondary"
-            aria-label={tJournal('viewJournalFor', { title })}
-            onClick={() => openJournal(module.id)}
-          >
-            {tJournal('viewJournal')}
-          </button>
+          <Tooltip text={tJournal('viewJournalFor', { title })}>
+            <button
+              type="button"
+              className="button-secondary size-12 shrink-0 p-0"
+              aria-label={tJournal('viewJournalFor', { title })}
+              onClick={() => openJournal(module.id)}
+            >
+              <JournalIcon />
+            </button>
+          </Tooltip>
         )}
       </div>
     </li>

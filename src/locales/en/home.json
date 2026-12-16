@@ -5,5 +5,23 @@
   "exploreAlberta": "Explore the Alberta map",
   "flyoverAlberta": "Fly over Alberta",
   "exploreModule": "Explore this expedition",
-  "moduleDuration": "About {{count}} minutes"
+  "moduleDuration": "About {{count}} minutes",
+  "continue": {
+    "title": "Continue your expedition",
+    "where": "{{module}} · {{place}}",
+    "button": "Continue",
+    "dismiss": "Not now",
+    "abandon": "Abandon expedition",
+    "abandonTitle": "Abandon this expedition?",
+    "abandonDescription": "{{module}} will no longer be offered when you return to Base Camp. Your journal progress is kept, and you can start it again from its expedition page.",
+    "abandonCancel": "Keep it",
+    "abandonConfirm": "Yes, abandon",
+    "places": {
+      "overview": "Expedition page",
+      "explore": "The map",
+      "activity": "The activity",
+      "quiz": "Quiz: {{title}}",
+      "fieldwork": "Fieldwork: {{title}}"
+    }
+  }
 }

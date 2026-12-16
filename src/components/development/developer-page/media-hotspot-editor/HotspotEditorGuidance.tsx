@@ -61,10 +61,10 @@ export function HotspotEditorGuidance({
         to both English and French locale files.
       </p>
       <p className="text-sm text-muted">
-        Use the optional Journal discovery ID field only for hotspots that
-        should save a journal bullet when hovered or selected. The ID is copied
-        with the hotspot; discoveries are separate from main expedition
-        checkpoints and do not affect expedition completion.
+        Use the optional Checkpoint ID field only for hotspots that should reach
+        a checkpoint when hovered or selected. The ID is copied with the
+        hotspot. The checkpoint stays optional unless the journal entry lists it
+        in its required checkpoints.
       </p>
       <pre className="overflow-x-auto rounded-md bg-canvas p-3 text-xs">
         <code>{hotspotStructure}</code>

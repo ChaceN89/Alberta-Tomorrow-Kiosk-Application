@@ -10,7 +10,7 @@
   - Rendered by DeveloperPage inside the app's MediaViewerProvider.
 
   Notes:
-  - The image and model use assets already included by the wildlife and geology modules.
+  - The image and model use the testing module's sample assets.
  */
 
 // Localization
@@ -18,8 +18,8 @@ import { useTranslation } from 'react-i18next'
 
 // Application code
 import { useMediaViewer } from '@/module-tools/media-viewer/hooks/useMediaViewer'
-import { oilBarrelModelAsset } from '@/modules/testing-geology/data/models'
-import { foxFamilyImage } from '@/modules/testing-foxes-of-alberta/data/images'
+import { oilBarrelModelAsset } from '@/modules/expeditions/testing-module-1/data/models'
+import { foxFamilyImage } from '@/modules/expeditions/testing-module-1/data/images'
 import { translateMediaHotspots } from '@/modules/utils/translateMediaHotspots'
 
 export function MediaViewerExamples() {
@@ -68,8 +68,7 @@ export function MediaViewerExamples() {
                 alt: 'A fox family resting together.',
                 hotspots: translateMediaHotspots(
                   foxFamilyImage.hotspots,
-                  (key) =>
-                    i18n.t(key, { ns: 'wildlifeFinder', defaultValue: key }),
+                  (key) => i18n.t(key, { ns: 'testing', defaultValue: key }),
                 ),
               },
               { origin: event.currentTarget },
@@ -86,10 +85,10 @@ export function MediaViewerExamples() {
               {
                 ...oilBarrelModelAsset.content,
                 title: 'Oil barrel',
-                description: 'A sample 3D model from the geology activity.',
+                description: 'A sample 3D model from the testing module.',
                 hotspots: translateMediaHotspots(
                   oilBarrelModelAsset.content.hotspots,
-                  (key) => i18n.t(key, { ns: 'geology', defaultValue: key }),
+                  (key) => i18n.t(key, { ns: 'testing', defaultValue: key }),
                 ),
               },
               { origin: event.currentTarget },

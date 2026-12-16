@@ -39,7 +39,7 @@ export function NotFound() {
         </p>
         <h1 id="not-found-title">{t('notFound.title')}</h1>
         <p className="text-muted">{t('notFound.description')}</p>
-        <Link to="/" className="button">
+        <Link to="/base-camp" className="button">
           {t('notFound.backToAlberta')}
         </Link>
       </div>

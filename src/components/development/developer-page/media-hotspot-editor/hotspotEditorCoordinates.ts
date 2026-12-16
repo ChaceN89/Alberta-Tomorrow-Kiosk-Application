@@ -1,7 +1,7 @@
 /**
   File: hotspotEditorCoordinates.ts | Author: Chace Nielson
   Date Created: Dec 14, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Convert pointer coordinates into normalized media-surface positions.

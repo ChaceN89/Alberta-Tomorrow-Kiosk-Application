@@ -15,6 +15,7 @@
 
 // Application code
 import { ModuleNotFound } from '@/components/modules/ModuleNotFound'
+import { ModuleDestinationGate } from '@/components/modules/ModuleDestinationGate'
 import { ExploreMapExperience } from '@/mapping/ExploreMapExperience'
 import { visibleModules } from '@/modules/registry'
 
@@ -22,7 +23,7 @@ import { visibleModules } from '@/modules/registry'
 import { Navigate, useParams } from 'react-router-dom'
 
 // Application code
-import { getModuleStartPath } from '@/modules/routes'
+import { getModuleOverviewPath } from '@/modules/routes'
 
 export function ExploreMap() {
   const { moduleId } = useParams()
@@ -40,15 +41,19 @@ export function ExploreMap() {
     return <ModuleNotFound />
   }
 
+  // modules without a map return to their launcher
   if (!module.map) {
-    return (
-      <Navigate
-        to={getModuleStartPath(module.id, module.startDestination)}
-        replace
-      />
-    )
+    return <Navigate to={getModuleOverviewPath(module.id)} replace />
   }
 
-  // module found, render the module explore map with the module's specific settings
-  return <ExploreMapExperience module={module} />
+  // module found, render the module explore map once its requirements are reached
+  return (
+    <ModuleDestinationGate
+      module={module}
+      destination={{ type: 'explore' }}
+      isFullScreen
+    >
+      <ExploreMapExperience module={module} />
+    </ModuleDestinationGate>
+  )
 }

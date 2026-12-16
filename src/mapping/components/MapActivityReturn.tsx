@@ -43,14 +43,14 @@ type MapActivityReturnProps = {
 }
 
 export function MapActivityReturn(props: MapActivityReturnProps) {
-  const { getCompletedCheckpoints } = useExpeditionProgress()
+  const { getReachedCheckpoints } = useExpeditionProgress()
   const reminderKey = props.module?.map?.settings.activityReminderKey
   const eligible =
     !!props.module &&
     !!reminderKey &&
     hasCompletedMapWithActivityRemaining(
       props.module,
-      getCompletedCheckpoints(props.module.id),
+      getReachedCheckpoints(props.module.id),
     )
   return (
     <ActivityReturnLink

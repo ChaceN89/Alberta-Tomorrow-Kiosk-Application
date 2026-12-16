@@ -10,13 +10,13 @@
   - Rendered by DeveloperPage inside the app's AudioPlayerProvider.
 
   Notes:
-  - Reuses sample media already included by the residential schools and geology modules.
+  - Reuses the sample media defined by the testing module.
  */
 
 // Application code
 import { TrackPlayButton } from '@/module-tools/media-player/components/TrackPlayButton'
-import { geologyVideos } from '@/modules/testing-geology/data/videos'
-import { bloodSchoolAudioAsset } from '@/modules/testing-residential-schools/data/audio'
+import { testingVideo } from '@/modules/expeditions/testing-module-1/data/videos'
+import { songAsset } from '@/modules/expeditions/testing-module-1/data/audio'
 import { banffDirectVideoAsset } from '@/mapping/POIs/poi-points/banff'
 import { calgaryDirectVideoAsset } from '@/mapping/POIs/poi-points/calgary'
 
@@ -36,14 +36,12 @@ export function MediaPlayerExamples() {
       <div className="grid gap-4 md:grid-cols-2">
         <article className="panel space-y-3 p-5 md:p-6">
           <h3 className="font-semibold">Play audio sample</h3>
-          <TrackPlayButton track={bloodSchoolAudioAsset.track} />
+          <TrackPlayButton track={songAsset.track} />
         </article>
-        {geologyVideos.map((video) => (
-          <article key={video.track.id} className="panel space-y-3 p-5 md:p-6">
-            <h3 className="font-semibold">Play YouTube sample</h3>
-            <TrackPlayButton track={video.track} />
-          </article>
-        ))}
+        <article className="panel space-y-3 p-5 md:p-6">
+          <h3 className="font-semibold">Play YouTube sample</h3>
+          <TrackPlayButton track={testingVideo.track} />
+        </article>
         <article className="panel space-y-3 p-5 md:p-6">
           <h3 className="font-semibold">Portrait direct video — Banff</h3>
           <TrackPlayButton track={banffDirectVideoAsset.track} />

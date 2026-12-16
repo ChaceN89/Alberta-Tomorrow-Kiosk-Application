@@ -24,6 +24,7 @@ import { useTranslation } from 'react-i18next'
 
 // Application code
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
+import { useReportDestination } from '@/save-data/expedition-session'
 import type { LearningModule } from '@/modules/types'
 import type { MapPoi } from './components/MapPoiMarker'
 import { AlbertaMap } from './AlbertaMap'
@@ -45,23 +46,23 @@ export function ExploreMapExperience({ module }: ExploreMapExperienceProps) {
   const [searchParams] = useSearchParams()
   const {
     startExpedition,
-    completeCheckpoint,
-    unlockCheckpoint,
-    recordJournalEntryStep,
-    getCompletedCheckpoints,
+    reachCheckpoint,
+    getReachedCheckpoints,
     getExpeditionProgress,
   } = useExpeditionProgress()
   const moduleName = module ? tModule(module.titleKey) : ''
   const moduleMap = module?.map
-  const completedCheckpoints = useMemo(
-    () => (module ? getCompletedCheckpoints(module.id) : []),
-    [getCompletedCheckpoints, module],
+  const reachedCheckpoints = useMemo(
+    () => (module ? getReachedCheckpoints(module.id) : []),
+    [getReachedCheckpoints, module],
   )
   const language = i18n.resolvedLanguage
 
   useEffect(() => {
     if (module) startExpedition(module.id)
   }, [module, startExpedition])
+
+  useReportDestination(module?.id, { type: 'explore' })
 
   const modulePois = useMemo<MapPoi[]>(() => {
     if (!module) return []
@@ -85,39 +86,23 @@ export function ExploreMapExperience({ module }: ExploreMapExperienceProps) {
             }),
             isComplete:
               selectedCheckpointId !== undefined &&
-              completedCheckpoints.includes(selectedCheckpointId) &&
+              reachedCheckpoints.includes(selectedCheckpointId) &&
               (poi.additionalCompletionCheckpoints ?? []).every(
-                (checkpointId) => completedCheckpoints.includes(checkpointId),
+                (checkpointId) => reachedCheckpoints.includes(checkpointId),
               ),
             onActivate: selectedCheckpointId
-              ? () => {
-                  const requiresSteps =
-                    (module.journalEntries[selectedCheckpointId]?.requiredSteps
-                      ?.length ?? 0) > 0
-
-                  if (requiresSteps) {
-                    unlockCheckpoint(module.id, selectedCheckpointId)
-                  } else {
-                    completeCheckpoint(module.id, selectedCheckpointId)
-                  }
-                }
+              ? () => reachCheckpoint(module.id, selectedCheckpointId)
               : undefined,
             info: (
               <PoiContent
                 onInteraction={(interactionId) => {
-                  const stepId = poi.infoJournalSteps?.[interactionId]
-                  if (stepId) {
-                    recordJournalEntryStep(module.id, stepId)
-                    return
-                  }
-
                   const checkpointId = poi.infoCheckpoints?.[interactionId]
                   if (!checkpointId) {
                     throw new Error(
                       `No checkpoint is configured for POI interaction "${interactionId}" on "${poi.id}".`,
                     )
                   }
-                  completeCheckpoint(module.id, checkpointId)
+                  reachCheckpoint(module.id, checkpointId)
                 }}
               />
             ),
@@ -125,16 +110,7 @@ export function ExploreMapExperience({ module }: ExploreMapExperienceProps) {
         ]
       }) ?? []
     )
-  }, [
-    moduleMap,
-    module,
-    completedCheckpoints,
-    completeCheckpoint,
-    unlockCheckpoint,
-    recordJournalEntryStep,
-    i18n,
-    language,
-  ])
+  }, [moduleMap, module, reachedCheckpoints, reachCheckpoint, i18n, language])
 
   return (
     <main className="relative h-dvh w-full overflow-hidden">

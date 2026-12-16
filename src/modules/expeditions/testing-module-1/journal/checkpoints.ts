@@ -1,0 +1,78 @@
+/**
+  File: checkpoints.ts | Author: Chace Nielson
+  Date Created: Dec 16, 2026
+  Date Updated: Dec 16, 2026
+
+  Description:
+  - Name every checkpoint the testing module accepts, required and optional.
+
+  Usage:
+  - Journal entries, objectives, quizzes, and media definitions import these ids.
+
+  Notes:
+  - Checkpoints are atomic findings; journal entries decide which ones they require.
+  - The hotspot checkpoints are optional discoveries unless an entry requires them.
+ */
+
+// Reached by selecting the point of interest on the module map.
+export const mapPoiVisitedCheckpoint = 'map-poi-visited'
+
+// Listening: one entry requires all four.
+export const songStartedCheckpoint = 'song-started'
+export const songFinishedCheckpoint = 'song-finished'
+export const narrationFinishedCheckpoint = 'narration-finished'
+export const redFoxSoundStartedCheckpoint = 'red-fox-sound-started'
+
+// One-to-one: opening the media reaches the checkpoint.
+export const fieldNoteOpenedCheckpoint = 'field-note-opened'
+export const foxFamilyViewedCheckpoint = 'fox-family-viewed'
+export const oilBarrelViewedCheckpoint = 'oil-barrel-viewed'
+export const videoFinishedCheckpoint = 'video-finished'
+
+// Optional discoveries attached to the fox family image hotspots.
+export const foxFamilyCubOneCheckpoint = 'fox-family-cub-one'
+export const foxFamilyCubTwoCheckpoint = 'fox-family-cub-two'
+
+// Required discoveries in the flashlight search of the fox den.
+export const denDenCheckpoint = 'fox-den-flashlight-den'
+export const denFoodChamberCheckpoint = 'fox-den-flashlight-food-chamber'
+export const denEntranceOneCheckpoint = 'fox-den-flashlight-entrance-1'
+export const denEntranceTwoCheckpoint = 'fox-den-flashlight-entrance-2'
+
+// Reached by the testing activity page, fieldwork stub, and quizzes.
+export const activityCompletedCheckpoint = 'activity-completed'
+export const fieldworkVisitedCheckpoint = 'fieldwork-visited'
+export const fieldworkTwoVisitedCheckpoint = 'fieldwork-two-visited'
+export const basicsQuizPassedCheckpoint = 'basics-quiz-passed'
+export const advancedQuizPassedCheckpoint = 'advanced-quiz-passed'
+
+export const listeningCheckpoints = [
+  songStartedCheckpoint,
+  songFinishedCheckpoint,
+  narrationFinishedCheckpoint,
+  redFoxSoundStartedCheckpoint,
+] as const
+
+export const denSearchCheckpoints = [
+  denDenCheckpoint,
+  denFoodChamberCheckpoint,
+  denEntranceOneCheckpoint,
+  denEntranceTwoCheckpoint,
+] as const
+
+export const testingCheckpoints = [
+  mapPoiVisitedCheckpoint,
+  ...listeningCheckpoints,
+  fieldNoteOpenedCheckpoint,
+  foxFamilyViewedCheckpoint,
+  foxFamilyCubOneCheckpoint,
+  foxFamilyCubTwoCheckpoint,
+  ...denSearchCheckpoints,
+  oilBarrelViewedCheckpoint,
+  videoFinishedCheckpoint,
+  activityCompletedCheckpoint,
+  fieldworkVisitedCheckpoint,
+  fieldworkTwoVisitedCheckpoint,
+  basicsQuizPassedCheckpoint,
+  advancedQuizPassedCheckpoint,
+] as const

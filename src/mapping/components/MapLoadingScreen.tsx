@@ -60,7 +60,7 @@ export function MapLoadingScreen({
             {t('loading.retry')}
           </button>
         )}
-        <Link to="/" className="button-secondary min-h-12">
+        <Link to="/base-camp" className="button-secondary min-h-12">
           {t('loading.back')}
         </Link>
       </div>

@@ -31,10 +31,7 @@ type HotspotEditorDraftPanelProps = {
   onSelect: (id: string) => void
   onRemove: (id: string) => void
   onUpdateId: (draftId: string, id: string) => void
-  onUpdateJournalDiscoveryId: (
-    draftId: string,
-    journalDiscoveryId: string,
-  ) => void
+  onUpdateCheckpointId: (draftId: string, checkpointId: string) => void
   onPreview: (event: MouseEvent<HTMLButtonElement>) => void
   onCopy: () => void
 }
@@ -68,7 +65,7 @@ export function HotspotEditorDraftPanel({
   onSelect,
   onRemove,
   onUpdateId,
-  onUpdateJournalDiscoveryId,
+  onUpdateCheckpointId,
   onPreview,
   onCopy,
 }: HotspotEditorDraftPanelProps) {
@@ -100,14 +97,6 @@ export function HotspotEditorDraftPanel({
                 <p className="flex flex-wrap items-baseline gap-x-1">
                   <span className="font-semibold">{index + 1}:</span>
                   <code className="break-all">{hotspot.id}</code>
-                  {hotspot.journalDiscoveryId && (
-                    <span>
-                      | Journal:{' '}
-                      <code className="break-all">
-                        {hotspot.journalDiscoveryId}
-                      </code>
-                    </span>
-                  )}
                   {hotspot.checkpointId && (
                     <span>
                       | Checkpoint:{' '}
@@ -147,7 +136,7 @@ export function HotspotEditorDraftPanel({
         <ol className="space-y-2">
           {drafts.map((draft, index) => {
             const idInputId = `hotspot-id-${draft.draftId}`
-            const discoveryInputId = `journal-discovery-id-${draft.draftId}`
+            const discoveryInputId = `checkpoint-id-${draft.draftId}`
             const idErrorId = `${idInputId}-error`
             const hasInvalidId = invalidDraftIds.has(draft.draftId)
 
@@ -215,13 +204,13 @@ export function HotspotEditorDraftPanel({
                         htmlFor={discoveryInputId}
                         className="text-xs font-medium"
                       >
-                        Journal ID
+                        Checkpoint ID
                       </label>
-                      <Tooltip text="Optional. Leave blank unless hovering over or selecting this hotspot should unlock a journal bullet.">
+                      <Tooltip text="Optional. Leave blank unless hovering over or selecting this hotspot should reach a checkpoint.">
                         <button
                           type="button"
                           className="flex size-6 shrink-0 items-center justify-center rounded-full text-xs text-muted hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-                          aria-label="About journal discovery IDs"
+                          aria-label="About checkpoint IDs"
                         >
                           ?
                         </button>
@@ -231,10 +220,10 @@ export function HotspotEditorDraftPanel({
                       id={discoveryInputId}
                       type="text"
                       autoComplete="off"
-                      value={draft.hotspot.journalDiscoveryId ?? ''}
+                      value={draft.hotspot.checkpointId ?? ''}
                       className="form-control min-h-10 text-sm"
                       onChange={(event) =>
-                        onUpdateJournalDiscoveryId(
+                        onUpdateCheckpointId(
                           draft.draftId,
                           event.currentTarget.value,
                         )

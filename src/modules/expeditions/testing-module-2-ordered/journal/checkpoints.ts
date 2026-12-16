@@ -1,0 +1,33 @@
+/**
+  File: checkpoints.ts | Author: Chace Nielson
+  Date Created: Dec 16, 2026
+  Date Updated: Dec 16, 2026
+
+  Description:
+  - Name every checkpoint the ordered testing module accepts.
+
+  Usage:
+  - Entries, quizzes, objectives, media, and unlock requirements import these ids.
+
+  Notes:
+  - Ids are unique to this module even though the sample media is shared with testing module 1.
+  - The chain: the open activity unlocks the gate quiz, which unlocks fieldwork, which unlocks the final quiz.
+ */
+
+export const fieldNoteOpenedCheckpoint = 'ordered-field-note-opened'
+export const foxFamilyViewedCheckpoint = 'ordered-fox-family-viewed'
+export const foxFamilyCubOneCheckpoint = 'ordered-fox-family-cub-one'
+export const foxFamilyCubTwoCheckpoint = 'ordered-fox-family-cub-two'
+export const gateQuizPassedCheckpoint = 'ordered-gate-quiz-passed'
+export const fieldworkVisitedCheckpoint = 'ordered-fieldwork-visited'
+export const finalQuizPassedCheckpoint = 'ordered-final-quiz-passed'
+
+export const orderedCheckpoints = [
+  fieldNoteOpenedCheckpoint,
+  foxFamilyViewedCheckpoint,
+  foxFamilyCubOneCheckpoint,
+  foxFamilyCubTwoCheckpoint,
+  gateQuizPassedCheckpoint,
+  fieldworkVisitedCheckpoint,
+  finalQuizPassedCheckpoint,
+] as const

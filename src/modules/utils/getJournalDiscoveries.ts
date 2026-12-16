@@ -1,16 +1,17 @@
 /**
   File: getJournalDiscoveries.ts | Author: Chace Nielson
   Date Created: Dec 14, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
-  - Collect optional journal discoveries from a journal entry's media hotspots.
+  - Collect the checkpoints attached to a journal entry's media hotspots.
 
   Usage:
-  - Used to validate discoveries and render found details in journal entries.
+  - Used to validate hotspot checkpoints and render found details in journal entries.
 
   Notes:
-  - Hotspots are opt-in through journalDiscoveryId.
+  - Hotspots are opt-in through checkpointId.
+  - A hotspot checkpoint is an optional discovery unless the entry lists it in requiredCheckpoints.
  */
 
 // Application code
@@ -39,10 +40,10 @@ export function getJournalDiscoveries(
     }
 
     for (const hotspot of hotspots) {
-      if (!hotspot.journalDiscoveryId) continue
+      if (!hotspot.checkpointId) continue
 
       discoveries.push({
-        id: hotspot.journalDiscoveryId,
+        id: hotspot.checkpointId,
         description: hotspot.description,
       })
     }

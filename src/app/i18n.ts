@@ -17,6 +17,9 @@
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
 
+// Application code
+import { getSavedLanguage } from './language/languagePreference'
+
 // English resources
 import enDevelopment from '@/locales/en/development.json'
 import enGlobal from '@/locales/en/global.json'
@@ -26,12 +29,10 @@ import enHome from '@/locales/en/home.json'
 import enAcknowledgements from '@/locales/en/acknowledgements.json'
 import enTutorials from '@/locales/en/tutorials.json'
 import enJournal from '@/locales/en/journal.json'
-import enGeology from '@/locales/en/module.geology.json'
-import enFrankSlide from '@/locales/en/module.frankSlide.json'
+import enTesting from '@/locales/en/module.testing.json'
+import enTestingOrdered from '@/locales/en/module.testingOrdered.json'
 import enModuleTools from '@/locales/en/moduleTools.json'
 import enMapping from '@/locales/en/mapping.json'
-import enResidentialSchool from '@/locales/en/module.residentialSchools.json'
-import enWildlifeFinder from '@/locales/en/module.wildlifeFinder.json'
 
 // French resources
 import frDevelopment from '@/locales/fr/development.json'
@@ -42,12 +43,10 @@ import frHome from '@/locales/fr/home.json'
 import frAcknowledgements from '@/locales/fr/acknowledgements.json'
 import frTutorials from '@/locales/fr/tutorials.json'
 import frJournal from '@/locales/fr/journal.json'
-import frGeology from '@/locales/fr/module.geology.json'
-import frFrankSlide from '@/locales/fr/module.frankSlide.json'
+import frTesting from '@/locales/fr/module.testing.json'
+import frTestingOrdered from '@/locales/fr/module.testingOrdered.json'
 import frModuleTools from '@/locales/fr/moduleTools.json'
 import frMapping from '@/locales/fr/mapping.json'
-import frResidentialSchool from '@/locales/fr/module.residentialSchools.json'
-import frWildlifeFinder from '@/locales/fr/module.wildlifeFinder.json'
 
 // Extend i18next with typed resources for better autocompletion and type safety.
 declare module 'i18next' {
@@ -58,16 +57,14 @@ declare module 'i18next' {
       global: typeof enGlobal // English global resources
       account: typeof enAccount
       funfacts: typeof enFunfacts // English funfacts resources
-      frankSlide: typeof enFrankSlide // English Frank Slide module resources
-      geology: typeof enGeology // English geology module resources
       home: typeof enHome // English home resources
       acknowledgements: typeof enAcknowledgements
       tutorials: typeof enTutorials // English tutorial resources
       journal: typeof enJournal // English journal resources
       mapping: typeof enMapping // English mapping resources
       moduleTools: typeof enModuleTools // English shared module tool resources
-      residentialSchool: typeof enResidentialSchool // English residential school module resources
-      wildlifeFinder: typeof enWildlifeFinder // English wildlife finder module resources
+      testing: typeof enTesting // English testing module resources
+      testingOrdered: typeof enTestingOrdered // English ordered testing module resources
     }
   }
 }
@@ -80,32 +77,28 @@ void i18n.use(initReactI18next).init({
       global: enGlobal,
       account: enAccount,
       funfacts: enFunfacts,
-      frankSlide: enFrankSlide,
-      geology: enGeology,
       home: enHome,
       acknowledgements: enAcknowledgements,
       tutorials: enTutorials,
       journal: enJournal,
       mapping: enMapping,
       moduleTools: enModuleTools,
-      residentialSchool: enResidentialSchool,
-      wildlifeFinder: enWildlifeFinder,
+      testing: enTesting,
+      testingOrdered: enTestingOrdered,
     },
     fr: {
       development: frDevelopment,
       global: frGlobal,
       account: frAccount,
       funfacts: frFunfacts,
-      frankSlide: frFrankSlide,
-      geology: frGeology,
       home: frHome,
       acknowledgements: frAcknowledgements,
       tutorials: frTutorials,
       journal: frJournal,
       mapping: frMapping,
       moduleTools: frModuleTools,
-      residentialSchool: frResidentialSchool,
-      wildlifeFinder: frWildlifeFinder,
+      testing: frTesting,
+      testingOrdered: frTestingOrdered,
     },
   },
   ns: [
@@ -119,13 +112,11 @@ void i18n.use(initReactI18next).init({
     'mapping',
     'moduleTools',
     'funfacts',
-    'frankSlide',
-    'geology',
-    'wildlifeFinder',
-    'residentialSchool',
+    'testing',
+    'testingOrdered',
   ],
   defaultNS: 'home',
-  lng: 'en',
+  lng: getSavedLanguage(),
   fallbackLng: 'en',
   supportedLngs: ['en', 'fr'],
   interpolation: { escapeValue: false },

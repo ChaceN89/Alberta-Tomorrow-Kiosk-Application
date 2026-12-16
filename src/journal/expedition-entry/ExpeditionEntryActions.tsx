@@ -20,7 +20,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 // Application code
-import { getModuleActivityPath } from '@/modules/routes'
+import { getModuleOverviewPath } from '@/modules/routes'
 import type { ExpeditionProgress } from '@/save-data/expedition-progress'
 
 type ExpeditionEntryActionsProps = {
@@ -29,7 +29,7 @@ type ExpeditionEntryActionsProps = {
   onNavigate: () => void
 }
 
-// Provide the module's activity link from the journal.
+// Provide the module's launcher link from the journal.
 export function ExpeditionEntryActions({
   moduleId,
   progress,
@@ -41,7 +41,7 @@ export function ExpeditionEntryActions({
   return (
     <Link
       className="button"
-      to={getModuleActivityPath(moduleId)}
+      to={getModuleOverviewPath(moduleId)}
       onClick={onNavigate}
     >
       {t(progress.status === 'complete' ? 'revisit' : 'continue')}

@@ -170,6 +170,8 @@
     "editComingSoon": "Edit profile — coming soon",
     "logIn": "Log in to your account",
     "preferences": "Preferences",
+    "language": "Language",
+    "languageDescription": "Choose the language used across the site. It is remembered on this device.",
     "darkMode": "Dark mode",
     "darkModeDescription": "Use the darker colour theme on this device.",
     "autoStartTutorials": "Automatically start the Base Camp tutorial",

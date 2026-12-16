@@ -1,24 +1,29 @@
 /**
   File: completeModule.ts | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
-  - Complete every checkpoint in a module and notify progress subscribers.
+  - Complete every journal entry in a module and notify progress subscribers.
 
   Usage:
   - Exposed through the expedition progress context for developer tools.
 
   Notes:
-  - None.
+  - Do not use this development action in learner-facing flows.
  */
 
 // Application code
 import { visibleModules } from '@/modules/registry'
 import type { ExpeditionProgressData } from '../types'
 import type { CommitProgress, NotifyProgressChange } from '../actions/types'
+import { createExpeditionRecord } from '../createExpeditionRecord'
+import {
+  getAllRequiredCheckpointIds,
+  withCheckpoints,
+} from './entryCheckpoints'
 
-// Complete every checkpoint in one module and notify listeners.
+// Reach every required checkpoint in one module and notify listeners.
 export function completeModule(
   moduleId: string,
   current: ExpeditionProgressData,
@@ -32,41 +37,21 @@ export function completeModule(
     return false
   }
 
-  if (module.checkpoints.length === 0) return false
+  const ids = getAllRequiredCheckpointIds(module)
+  if (ids.length === 0) return false
 
   const record = current[moduleId]
   const timestamp = new Date().toISOString()
-  const checkpoints = { ...record?.checkpoints }
-  const journalEntrySteps = { ...record?.journalEntrySteps }
-  let hasChanges = !record
+  const checkpoints = withCheckpoints(record?.checkpoints ?? {}, ids, timestamp)
 
-  for (const checkpointId of module.checkpoints) {
-    if (checkpoints[checkpointId] !== undefined) continue
-
-    checkpoints[checkpointId] = timestamp
-    hasChanges = true
-  }
-
-  for (const entry of Object.values(module.journalEntries)) {
-    for (const stepId of entry.requiredSteps ?? []) {
-      if (journalEntrySteps[stepId] !== undefined) continue
-
-      journalEntrySteps[stepId] = timestamp
-      hasChanges = true
-    }
-  }
-
-  if (!hasChanges) return false
+  if (record && ids.every((id) => record.checkpoints[id])) return false
 
   const next = {
     ...current,
-    [moduleId]: {
-      startedAt: record?.startedAt ?? timestamp,
-      unlockedCheckpoints: record?.unlockedCheckpoints ?? {},
+    [moduleId]: createExpeditionRecord(record?.startedAt ?? timestamp, {
+      ...record,
       checkpoints,
-      journalDiscoveries: record?.journalDiscoveries ?? {},
-      journalEntrySteps,
-    },
+    }),
   }
   commitProgress(next)
   notifyChange(module, 'updated', next)
