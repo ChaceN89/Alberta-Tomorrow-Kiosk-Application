@@ -30,9 +30,7 @@ import type { MapPoi } from './components/MapPoiMarker'
 import { AlbertaMap } from './AlbertaMap'
 import { MapActionControls } from './components/MapActionControls'
 import { ExploreMapNavBar } from './components/ExploreMapNavBar'
-import { MapControls } from './components/MapControls'
 import { ModuleTitleBar } from './components/ModuleTitleBar'
-import { getModuleActivityPath } from '@/modules/routes'
 
 type ExploreMapExperienceProps = {
   module?: LearningModule
@@ -123,7 +121,6 @@ export function ExploreMapExperience({ module }: ExploreMapExperienceProps) {
         moduleStartup={moduleMap?.settings.startup}
         startFlyover={!module && searchParams.get('flyover') === 'true'}
       >
-        <MapControls />
         {module && (
           <ModuleTitleBar
             key={module.id}
@@ -133,12 +130,7 @@ export function ExploreMapExperience({ module }: ExploreMapExperienceProps) {
           />
         )}
         <MapActionControls />
-        <ExploreMapNavBar
-          moduleId={module?.id}
-          activityPath={
-            module?.activityPage ? getModuleActivityPath(module.id) : undefined
-          }
-        />
+        <ExploreMapNavBar moduleId={module?.id} />
       </AlbertaMap>
     </main>
   )

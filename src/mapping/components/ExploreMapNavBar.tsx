@@ -23,6 +23,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 // Application code
+import { ExpeditionNavMenu } from '@/components/layout/ExpeditionNavMenu'
 import { ModuleSectionIcon } from '@/components/modules/ModuleSectionIcon'
 import { TentIcon } from '@/components/icons/TentIcon'
 import { JournalIcon } from '@/components/icons/JournalIcon'
@@ -36,19 +37,14 @@ import { useExpeditionProgress } from '@/save-data/expedition-progress'
 import { modules, visibleModules } from '@/modules/registry'
 import { getModuleSections } from '@/modules/moduleSections'
 import { getModuleExplorePath } from '@/modules/routes'
+import { MapControls } from './MapControls'
 import { useMapControls } from './MapControlsContext'
-import { MapActivityReturn } from './MapActivityReturn'
-import { MapExpeditionRailButtons } from './MapExpeditionRailButtons'
 
 type ExploreMapNavigationProps = {
   moduleId?: string
-  activityPath?: string
 }
 
-export function ExploreMapNavBar({
-  moduleId,
-  activityPath,
-}: ExploreMapNavigationProps) {
+export function ExploreMapNavBar({ moduleId }: ExploreMapNavigationProps) {
   const { t, i18n } = useTranslation('mapping')
   const { t: tJournal } = useTranslation('journal')
   const { t: tGlobal } = useTranslation('global')
@@ -110,56 +106,57 @@ export function ExploreMapNavBar({
   return (
     <>
       <div className="absolute top-4 left-4 z-(--z-content-popover) flex flex-col items-start gap-2">
-        <Tooltip
-          text={isOpen ? t('navigation.close') : t('navigation.open')}
-          placement="right"
-        >
-          <button
-            ref={triggerRef}
-            type="button"
-            className="flex size-12 items-center justify-center rounded-full border border-line bg-surface text-pine shadow-lg hover:bg-canvas"
-            aria-label={isOpen ? t('navigation.close') : t('navigation.open')}
-            aria-expanded={isOpen}
-            aria-controls={navigationId}
-            onClick={() => setIsOpen((open) => !open)}
-          >
-            {isOpen ? (
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                className="size-6"
-              >
-                <path d="m6 6 12 12M18 6 6 18" />
-              </svg>
-            ) : (
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                className="size-6"
-              >
-                <path d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            )}
-          </button>
-        </Tooltip>
-        <Tooltip text={tJournal('openLabel')} placement="right">
-          <button
-            type="button"
-            className="flex size-12 items-center justify-center rounded-full border border-line bg-surface text-pine shadow-lg hover:bg-canvas"
-            aria-label={tJournal('openLabel')}
-            onClick={() => openJournal(moduleId ?? ALBERTA_JOURNAL_PAGE_ID)}
-          >
-            <JournalIcon className="size-6" />
-          </button>
-        </Tooltip>
+        <div className="flex items-center gap-2">
+          <Tooltip text={isOpen ? t('navigation.close') : t('navigation.open')}>
+            <button
+              ref={triggerRef}
+              type="button"
+              className="flex size-12 items-center justify-center rounded-full border border-line bg-surface text-pine shadow-lg hover:bg-canvas"
+              aria-label={isOpen ? t('navigation.close') : t('navigation.open')}
+              aria-expanded={isOpen}
+              aria-controls={navigationId}
+              onClick={() => setIsOpen((open) => !open)}
+            >
+              {isOpen ? (
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  className="size-6"
+                >
+                  <path d="m6 6 12 12M18 6 6 18" />
+                </svg>
+              ) : (
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  className="size-6"
+                >
+                  <path d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              )}
+            </button>
+          </Tooltip>
+          <Tooltip text={tJournal('openLabel')}>
+            <button
+              type="button"
+              className="flex size-12 items-center justify-center rounded-full border border-line bg-surface text-pine shadow-lg hover:bg-canvas"
+              aria-label={tJournal('openLabel')}
+              onClick={() => openJournal(moduleId ?? ALBERTA_JOURNAL_PAGE_ID)}
+            >
+              <JournalIcon className="size-6" />
+            </button>
+          </Tooltip>
+          {moduleId && <ExpeditionNavMenu variant="rail" />}
+        </div>
+        <MapControls />
         <Tooltip text={t('navigation.resetView')} placement="right">
           <button
             type="button"
@@ -176,14 +173,6 @@ export function ExploreMapNavBar({
             <MapResetIcon className="size-6" />
           </button>
         </Tooltip>
-        {activityPath && (
-          <MapActivityReturn
-            module={currentModule}
-            activityPath={activityPath}
-            isNavigationOpen={isOpen}
-          />
-        )}
-        {currentModule && <MapExpeditionRailButtons module={currentModule} />}
       </div>
 
       <div

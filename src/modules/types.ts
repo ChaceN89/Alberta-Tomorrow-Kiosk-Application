@@ -200,7 +200,6 @@ export type ModuleMapSettings = {
   >
   defaultPoisVisible?: boolean
   modulePoisVisible?: boolean
-  activityReminderKey?: ParseKeys<ModuleTranslationNamespace>
   startup?: ModuleMapStartup
 }
 

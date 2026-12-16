@@ -188,15 +188,12 @@
     "select": "{{count}} lieux d’intérêt à proximité. Zoomez pour les séparer."
   },
   "navigation": {
-    "mapCompleteTitle": "Exploration de la carte terminée!",
-    "dismissReminder": "Fermer",
     "label": "Navigation de la carte",
     "open": "Ouvrir la navigation de la carte",
     "close": "Fermer la navigation de la carte",
     "resetView": "Réinitialiser la vue de la carte",
     "home": "Camp de base",
     "defaultMap": "Carte de base",
-    "moduleActivity": "Retour à l’activité de l’expédition",
     "currentExpedition": "Expédition : {{moduleName}}",
     "expeditions": "Expéditions",
     "selectUndiscovered": "Choisir une expédition non découverte comme destination",

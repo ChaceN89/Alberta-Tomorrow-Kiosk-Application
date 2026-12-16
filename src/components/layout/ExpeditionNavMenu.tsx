@@ -7,10 +7,11 @@
   - Show a navbar menu with the current expedition's icon and name above links to each of its parts.
 
   Usage:
-  - Rendered by Navbar; it renders nothing without an expedition to show.
+  - Rendered by Navbar and by the explore map's left rail; it renders nothing without an expedition to show.
 
   Notes:
-  - The expedition is the one in the URL, or else the one the learner can continue.
+  - The expedition is the one in the URL. The navbar also falls back to the one the learner can continue.
+  - The rail variant is a round icon-only button that matches the other map rail buttons.
   - Panel styling mirrors the developer tools menu but uses the application theme.
   - Escape, an outside press, or choosing a link closes the menu.
  */
@@ -30,7 +31,13 @@ import { getModuleSections } from '@/modules/moduleSections'
 import { visibleModules } from '@/modules/registry'
 import { useContinuableExpedition } from '@/modules/useContinuableExpedition'
 
-export function ExpeditionNavMenu() {
+type ExpeditionNavMenuProps = {
+  variant?: 'navbar' | 'rail'
+}
+
+export function ExpeditionNavMenu({
+  variant = 'navbar',
+}: ExpeditionNavMenuProps) {
   const { t, i18n } = useTranslation('global')
   const { pathname } = useLocation()
   const continuable = useContinuableExpedition()
@@ -41,7 +48,7 @@ export function ExpeditionNavMenu() {
   const routeModuleId = pathname.match(/^\/expeditions\/([^/]+)/)?.[1]
   const module =
     visibleModules.find((entry) => entry.id === routeModuleId) ??
-    continuable?.module
+    (variant === 'navbar' ? continuable?.module : undefined)
 
   useEffect(() => {
     if (!isOpen) return
@@ -82,14 +89,22 @@ export function ExpeditionNavMenu() {
         aria-expanded={isOpen}
         aria-controls={menuId}
         aria-label={t('sections.label')}
-        className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-line bg-surface px-3 font-semibold text-ink hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        className={
+          variant === 'rail'
+            ? 'flex size-12 items-center justify-center rounded-full border border-line bg-surface text-pine shadow-lg hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus'
+            : 'inline-flex min-h-12 items-center gap-2 rounded-lg border border-line bg-surface px-3 font-semibold text-ink hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus'
+        }
         onClick={() => setIsOpen((open) => !open)}
       >
         <ModuleIcon className="size-6 shrink-0 text-pine" />
-        {t('sections.menu')}
-        <span aria-hidden="true" className="text-xs">
-          ▾
-        </span>
+        {variant === 'navbar' && (
+          <>
+            {t('sections.menu')}
+            <span aria-hidden="true" className="text-xs">
+              ▾
+            </span>
+          </>
+        )}
       </button>
       {isOpen && (
         <nav

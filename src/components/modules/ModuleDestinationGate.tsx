@@ -29,7 +29,7 @@ import { MissingCheckpointList } from './MissingCheckpointList'
 import { ModuleSectionLinks } from './ModuleSectionLinks'
 
 type ModuleDestinationGateProps = {
-  module: LearningModule
+  module?: LearningModule // Without a module there is nothing to lock, so the children always render.
   destination: ModuleDestination
   children: ReactNode
   isFullScreen?: boolean // Center the locked panel on a page without the site layout.
@@ -43,11 +43,13 @@ export function ModuleDestinationGate({
 }: ModuleDestinationGateProps) {
   const { t } = useTranslation('global')
   const { isCheckpointReached } = useExpeditionProgress()
-  const missing = getMissingCheckpoints(module, destination, (id) =>
-    isCheckpointReached(module.id, id),
-  )
+  const missing = module
+    ? getMissingCheckpoints(module, destination, (id) =>
+        isCheckpointReached(module.id, id),
+      )
+    : []
 
-  if (missing.length === 0) return <>{children}</>
+  if (!module || missing.length === 0) return <>{children}</>
 
   const lockedPanel = (
     <section
