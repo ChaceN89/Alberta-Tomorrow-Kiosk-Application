@@ -4,7 +4,7 @@
   Date Updated: Dec 17, 2026
 
   Description:
-  - List the municipal boundary layers shown on the base map.
+  - List the layers shown on the base map: municipal boundaries and Alberta's natural regions.
 
   Usage:
   - Used by the base "Alberta" study area.
@@ -16,6 +16,8 @@
  */
 
 // Application code
+import { indigenousLandsGroup, municipalitiesGroup } from './layerGroups'
+import { naturalRegionLayers } from './sharedNaturalRegionLayers'
 import type { MapLayerDefinition } from './types'
 
 // Assets
@@ -28,6 +30,7 @@ import reservesUrl from '@/assets/map-layers/municipal/reserves.geojson?url'
 export const baseMapLayers = [
   {
     id: 'base-counties',
+    group: municipalitiesGroup,
     titleKey: 'baseLayers.counties',
     kind: 'polygon',
     dataUrl: countiesUrl,
@@ -35,6 +38,7 @@ export const baseMapLayers = [
   },
   {
     id: 'base-reserves',
+    group: indigenousLandsGroup,
     titleKey: 'baseLayers.reserves',
     kind: 'polygon',
     dataUrl: reservesUrl,
@@ -42,6 +46,7 @@ export const baseMapLayers = [
   },
   {
     id: 'base-cities',
+    group: municipalitiesGroup,
     titleKey: 'baseLayers.cities',
     kind: 'polygon',
     dataUrl: citiesUrl,
@@ -49,6 +54,7 @@ export const baseMapLayers = [
   },
   {
     id: 'base-towns',
+    group: municipalitiesGroup,
     titleKey: 'baseLayers.towns',
     kind: 'polygon',
     dataUrl: townsUrl,
@@ -56,9 +62,11 @@ export const baseMapLayers = [
   },
   {
     id: 'base-villages',
+    group: municipalitiesGroup,
     titleKey: 'baseLayers.villages',
     kind: 'polygon',
     dataUrl: villagesUrl,
     color: '#eab308',
   },
+  ...naturalRegionLayers,
 ] as const satisfies readonly MapLayerDefinition[]

@@ -21,6 +21,7 @@ import type { MapPoiTranslationNamespace } from '@/modules/types'
 import type { StudyArea } from './types'
 
 export type StudyAreaContextValue = {
+  mapKey: string // Module id, or "base" for the base map; keys the saved settings.
   areas: readonly StudyArea[]
   activeArea: StudyArea
   namespace: MapPoiTranslationNamespace // Translation namespace for the areas' keys.

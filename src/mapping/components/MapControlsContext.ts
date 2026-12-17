@@ -38,6 +38,7 @@ export type MapControlsProps = {
   isAlbertaBoundaryEnabled: boolean
   isAlbertaBoundaryWallEnabled: boolean
   onResetMapView: () => void
+  onResetGlobalSettings: () => void // Forgets saved global choices and restores defaults.
   defaultPoisVisible?: boolean
   modulePoisVisible?: boolean
   moduleEntriesVisible?: boolean
@@ -70,6 +71,7 @@ export type MapControllerControlsProps = Omit<
   | 'poiClusterRadius'
   | 'onPoiClusterRadiusChange'
   | 'onResetMapView'
+  | 'onResetGlobalSettings'
   | 'isResettingMap'
   | 'isFlyoverPaused'
   | 'onSelectModuleEntry'

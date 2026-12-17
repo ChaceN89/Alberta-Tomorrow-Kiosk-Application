@@ -167,14 +167,6 @@
   },
   "layers": {
     "swiftFoxRange": "Swift fox range",
-    "pipelines": "Pipelines (sample)",
-    "regions": {
-      "boreal": "Boreal",
-      "shield": "Canadian Shield",
-      "foothills": "Foothills",
-      "grassland": "Grassland",
-      "parkland": "Parkland",
-      "mountain": "Rocky Mountain"
-    }
+    "pipelines": "Pipelines (sample)"
   }
 }

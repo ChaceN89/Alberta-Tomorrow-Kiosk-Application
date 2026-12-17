@@ -19,6 +19,7 @@ import { useTranslation } from 'react-i18next'
 // Application code
 import { LocalExpeditionDataSection } from '@/components/account/LocalExpeditionDataSection'
 import { ProfileInfoSection } from '@/components/account/ProfileInfoSection'
+import { ProfileMapSettingsSection } from '@/components/account/ProfileMapSettingsSection'
 import { ProfilePreferencesSection } from '@/components/account/ProfilePreferencesSection'
 import { SimulatorAccountLink } from '@/components/account/SimulatorAccountLink'
 import { TeacherStudentsSection } from '@/components/account/TeacherStudentsSection'
@@ -42,6 +43,7 @@ export function ProfilePage() {
       <ProfileInfoSection />
       <TeacherStudentsSection />
       <ProfilePreferencesSection />
+      <ProfileMapSettingsSection />
       <LocalExpeditionDataSection />
     </section>
   )

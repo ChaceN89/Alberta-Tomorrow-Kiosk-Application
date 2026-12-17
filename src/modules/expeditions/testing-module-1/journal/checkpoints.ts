@@ -17,6 +17,10 @@
 // Reached by selecting the point of interest on the module map.
 export const mapPoiVisitedCheckpoint = 'map-poi-visited'
 
+// Reached by selecting the two points of the Alberta-wide study area.
+export const flightPoiNorthVisitedCheckpoint = 'flight-poi-north-visited'
+export const flightPoiSouthVisitedCheckpoint = 'flight-poi-south-visited'
+
 // Listening: one entry requires all four.
 export const songStartedCheckpoint = 'song-started'
 export const songFinishedCheckpoint = 'song-finished'
@@ -80,6 +84,8 @@ export const testingActivityCheckpoints = [
 
 export const testingCheckpoints = [
   mapPoiVisitedCheckpoint,
+  flightPoiNorthVisitedCheckpoint,
+  flightPoiSouthVisitedCheckpoint,
   hotspotByronCreekCheckpoint,
   hotspotStarCreekCheckpoint,
   hotspotHiddenFallsCheckpoint,

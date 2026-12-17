@@ -174,14 +174,6 @@
   },
   "layers": {
     "swiftFoxRange": "Aire de répartition du renard véloce",
-    "pipelines": "Pipelines (échantillon)",
-    "regions": {
-      "boreal": "Boréale",
-      "shield": "Bouclier canadien",
-      "foothills": "Contreforts",
-      "grassland": "Prairie",
-      "parkland": "Forêt-parc",
-      "mountain": "Montagnes Rocheuses"
-    }
+    "pipelines": "Pipelines (échantillon)"
   }
 }

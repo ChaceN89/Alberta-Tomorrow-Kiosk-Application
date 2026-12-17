@@ -190,7 +190,15 @@
     "resetting": "Resetting…",
     "resetConfirmation": "Reset all local expedition progress, map discoveries, and tutorial completion? This cannot be undone.",
     "resetSuccess": "Local data was reset. Returning to Base Camp to start fresh.",
-    "resetError": "Some local data couldn't be reset. Please try again."
+    "resetError": "Some local data couldn't be reset. Please try again.",
+    "mapSettings": {
+      "title": "Map settings",
+      "description": "Your map choices are saved as you explore, so each map opens the way you left it. You can change them here or on the map.",
+      "saveSwitch": "Save my map settings",
+      "saveSwitchHelp": "Turn this off to stop saving and loading map choices. Your earlier choices are kept for when you turn it back on.",
+      "globalTitle": "Map global settings",
+      "resetArea": "Reset this map area"
+    }
   },
   "accountProfile": {
     "types": {

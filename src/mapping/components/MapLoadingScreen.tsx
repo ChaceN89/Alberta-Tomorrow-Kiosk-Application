@@ -55,14 +55,16 @@ export function MapLoadingScreen({
         <p role={hasError ? 'alert' : 'status'}>
           {t(hasError ? 'loading.errorDescription' : 'loading.description')}
         </p>
-        {hasError && (
-          <button type="button" className="button min-h-12" onClick={onRetry}>
-            {t('loading.retry')}
-          </button>
-        )}
-        <Link to="/base-camp" className="button-secondary min-h-12">
-          {t('loading.back')}
-        </Link>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          {hasError && (
+            <button type="button" className="button min-h-12" onClick={onRetry}>
+              {t('loading.retry')}
+            </button>
+          )}
+          <Link to="/base-camp" className="button-secondary min-h-12">
+            {t('loading.back')}
+          </Link>
+        </div>
       </div>
     </div>
   )

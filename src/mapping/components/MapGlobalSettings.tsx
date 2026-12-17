@@ -1,15 +1,17 @@
 /**
-  File: MapControls.tsx | Author: Chace Nielson
+  File: MapGlobalSettings.tsx | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Dec 16, 2026
+  Date Updated: Dec 17, 2026
 
   Description:
-  - Render a rail button that opens a panel of accessible map appearance and camera settings.
+  - Render the Map global settings: a rail button that opens a panel of map appearance and camera settings.
 
   Usage:
   - Rendered by ExploreMapNavBar in the left rail, from AlbertaMap state.
 
   Notes:
+  - These settings apply to every map and are saved for the player; the profile page shows the same values.
+  - Reset restores the defaults and forgets the saved choices.
   - Map behavior and settings remain owned by AlbertaMap.
   - The panel is conditionally rendered from a button instead of a native details element.
   - Escape or a press outside the panel closes it (useDismissiblePanel).
@@ -32,7 +34,7 @@ import {
 import { useMapControls } from './MapControlsContext'
 import { useDismissiblePanel } from './useDismissiblePanel'
 
-export function MapControls() {
+export function MapGlobalSettings() {
   const controls = useMapControls()
   const {
     hasMapError,
@@ -51,6 +53,7 @@ export function MapControls() {
     onAlbertaBoundaryChange,
     onAlbertaBoundaryWallChange,
     onPoiClusterRadiusChange,
+    onResetGlobalSettings,
   } = controls
   const { t } = useTranslation('mapping')
   const basemapSelectId = useId()
@@ -260,6 +263,15 @@ export function MapControls() {
                 {t('view.exaggerationHelp')}
               </p>
             </div>
+
+            <button
+              type="button"
+              className="mapping-controls__reset"
+              disabled={isDisabled}
+              onClick={onResetGlobalSettings}
+            >
+              {t('view.reset')}
+            </button>
           </div>
         </section>
       )}

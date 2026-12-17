@@ -133,6 +133,14 @@
     "testing": {
       "title": "Testing point",
       "description": "A sample point of interest on the expedition map. Map layers and hotspots will be added here later."
+    },
+    "flightNorth": {
+      "title": "Northern sample point",
+      "description": "A sample point in northern Alberta. Fly in to see it, then open the image."
+    },
+    "flightSouth": {
+      "title": "Southern sample point",
+      "description": "A sample point in southern Alberta. Fly in to see it, then open the image."
     }
   },
   "objectives": {
@@ -301,6 +309,10 @@
     "lundbreck": {
       "title": "Lundbreck Falls",
       "description": "A bounded view of the Crowsnest Pass foothills, with the falls to find."
+    },
+    "alberta": {
+      "title": "All of Alberta",
+      "description": "Fly across the whole province to find the two sample points."
     }
   },
   "hotspots": {

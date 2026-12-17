@@ -10,22 +10,17 @@
   - Used by the prairie and northern study areas.
 
   Notes:
-  - Prairie has the Swift Fox range; the north has Alberta's natural regions and a pipeline sample.
+  - Prairie has the Swift Fox range; the north has a pipeline sample and the shared natural regions.
   - Copy lives in module.testingOrdered.json under layers.
  */
 
 // Application code
+import { naturalRegionLayers } from '@/mapping/layers/sharedNaturalRegionLayers'
 import type { MapLayerDefinition } from '@/mapping/layers/types'
 
 // Assets
 import swiftFoxRangeUrl from '@/assets/map-layers/testing/swift-fox-range.geojson?url'
 import pipelinesUrl from '@/assets/map-layers/pipelines/north-peace.geojson?url'
-import borealUrl from '@/assets/map-layers/natural-regions/boreal.geojson?url'
-import shieldUrl from '@/assets/map-layers/natural-regions/canadian-shield.geojson?url'
-import foothillsUrl from '@/assets/map-layers/natural-regions/foothills.geojson?url'
-import grasslandUrl from '@/assets/map-layers/natural-regions/grassland.geojson?url'
-import parklandUrl from '@/assets/map-layers/natural-regions/parkland.geojson?url'
-import mountainUrl from '@/assets/map-layers/natural-regions/rocky-mountain.geojson?url'
 
 export const orderedPrairieLayers = [
   {
@@ -47,46 +42,5 @@ export const orderedNorthLayers = [
     color: '#dc2626',
     defaultVisible: true,
   },
-  {
-    id: 'ordered-region-boreal',
-    titleKey: 'layers.regions.boreal',
-    kind: 'polygon',
-    dataUrl: borealUrl,
-    color: '#15803d',
-  },
-  {
-    id: 'ordered-region-shield',
-    titleKey: 'layers.regions.shield',
-    kind: 'polygon',
-    dataUrl: shieldUrl,
-    color: '#64748b',
-  },
-  {
-    id: 'ordered-region-foothills',
-    titleKey: 'layers.regions.foothills',
-    kind: 'polygon',
-    dataUrl: foothillsUrl,
-    color: '#a16207',
-  },
-  {
-    id: 'ordered-region-grassland',
-    titleKey: 'layers.regions.grassland',
-    kind: 'polygon',
-    dataUrl: grasslandUrl,
-    color: '#ca8a04',
-  },
-  {
-    id: 'ordered-region-parkland',
-    titleKey: 'layers.regions.parkland',
-    kind: 'polygon',
-    dataUrl: parklandUrl,
-    color: '#65a30d',
-  },
-  {
-    id: 'ordered-region-mountain',
-    titleKey: 'layers.regions.mountain',
-    kind: 'polygon',
-    dataUrl: mountainUrl,
-    color: '#7c3aed',
-  },
+  ...naturalRegionLayers,
 ] as const satisfies readonly MapLayerDefinition[]

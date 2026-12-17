@@ -15,10 +15,25 @@
 
 // Application code
 import type { ModuleMapPoi } from '@/modules/types'
-import { mapPoiVisitedCheckpoint } from '../journal/checkpoints'
+import {
+  flightPoiNorthVisitedCheckpoint,
+  flightPoiSouthVisitedCheckpoint,
+  mapPoiVisitedCheckpoint,
+} from '../journal/checkpoints'
+import {
+  TestingFlightPoiNorthInfo,
+  TestingFlightPoiSouthInfo,
+} from './TestingFlightPoiInfo'
 import { TestingPoiInfo } from './TestingPoiInfo'
 
 export const testingPoiCoordinates: [number, number] = [-114.209, 49.582]
+
+export const testingFlightPoiNorthCoordinates: [number, number] = [
+  -111.38, 56.73,
+]
+export const testingFlightPoiSouthCoordinates: [number, number] = [
+  -112.84, 49.69,
+]
 
 export const testingMapPois = [
   {
@@ -35,5 +50,36 @@ export const testingMapPois = [
     },
     infoContent: TestingPoiInfo,
     poiSelectedCheckpointId: mapPoiVisitedCheckpoint,
+  },
+  // The two points of the Alberta-wide study area, reached by flying.
+  {
+    id: 'testingFlightPoiNorth',
+    titleKey: 'poi.flightNorth.title',
+    titleNamespace: 'testing',
+    iconCategory: 'naturalPlace',
+    coordinates: testingFlightPoiNorthCoordinates,
+    view: {
+      center: testingFlightPoiNorthCoordinates,
+      zoom: 10,
+      pitch: 55,
+      bearing: 0,
+    },
+    infoContent: TestingFlightPoiNorthInfo,
+    poiSelectedCheckpointId: flightPoiNorthVisitedCheckpoint,
+  },
+  {
+    id: 'testingFlightPoiSouth',
+    titleKey: 'poi.flightSouth.title',
+    titleNamespace: 'testing',
+    iconCategory: 'naturalPlace',
+    coordinates: testingFlightPoiSouthCoordinates,
+    view: {
+      center: testingFlightPoiSouthCoordinates,
+      zoom: 10,
+      pitch: 55,
+      bearing: 0,
+    },
+    infoContent: TestingFlightPoiSouthInfo,
+    poiSelectedCheckpointId: flightPoiSouthVisitedCheckpoint,
   },
 ] as const satisfies readonly ModuleMapPoi[]

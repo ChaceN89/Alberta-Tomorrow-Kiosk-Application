@@ -37,12 +37,15 @@ export function ensureTerrainSource(map: MapLibreMap) {
 
 // Function: Add a hillshade layer below labels when it is not already present.
 export function ensureHillshadeLayer(map: MapLibreMap) {
+  if (!map.getSource(terrainSettings.hillshadeSourceId)) {
+    map.addSource(terrainSettings.hillshadeSourceId, terrainSettings.source)
+  }
   if (!map.getLayer(terrainSettings.hillshadeLayerId)) {
     map.addLayer(
       {
         id: terrainSettings.hillshadeLayerId,
         type: 'hillshade',
-        source: terrainSettings.sourceId,
+        source: terrainSettings.hillshadeSourceId,
         layout: { visibility: 'visible' },
         paint: {
           'hillshade-exaggeration': 0.5,

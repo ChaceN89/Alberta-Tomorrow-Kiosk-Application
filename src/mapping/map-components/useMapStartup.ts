@@ -40,6 +40,39 @@ type MapStartupOptions = {
   isWallEnabled: boolean
 }
 
+// Function: Name every condition that still keeps the opening scene from being ready.
+function getStartupBlockers(map: MapLibreMap, current: MapStartupOptions) {
+  const wallNeeded =
+    current.isWallEnabled && albertaBoundarySettings.wallHeightMeters > 0
+  const boundaryNeeded = current.isBoundaryEnabled || wallNeeded
+  const checks: [string, boolean][] = [
+    ['setup', current.isSetupReady],
+    ['camera', current.isCameraReady],
+    ['points of interest', current.isPoiDataReady],
+    ['aircraft', !current.needsAircraft || current.isAircraftReady],
+    ['camera still moving', !map.isMoving()],
+    ['style loading', !!map.isStyleLoaded()],
+    ['tiles loading', !!map.areTilesLoaded()],
+    [
+      'terrain elevation',
+      !map.getTerrain() || map.isSourceLoaded(terrainSettings.sourceId),
+    ],
+    [
+      'Alberta boundary',
+      !boundaryNeeded ||
+        (!!map.getSource(albertaBoundarySettings.sourceId) &&
+          map.isSourceLoaded(albertaBoundarySettings.sourceId)),
+    ],
+    [
+      'boundary wall',
+      !wallNeeded ||
+        (!!map.getLayer(albertaBoundarySettings.wallLayerId) &&
+          isAlbertaBoundaryWallReady(map)),
+    ],
+  ]
+  return checks.filter(([, isReady]) => !isReady).map(([name]) => name)
+}
+
 export function useMapStartup(options: MapStartupOptions) {
   const [state, setState] = useState<
     'loading' | 'revealing' | 'waiting' | 'ready' | 'error'
@@ -56,10 +89,15 @@ export function useMapStartup(options: MapStartupOptions) {
   }, [])
   useEffect(() => {
     if (state !== 'loading') return
-    const timeout = window.setTimeout(
-      () => fail(new Error('Opening map scene timed out.')),
-      secondsToMilliseconds(mapLoadingSettings.startupTimeoutSeconds),
-    )
+    const timeout = window.setTimeout(() => {
+      const { map, ...rest } = latest.current
+      const blockers = map ? getStartupBlockers(map, { map, ...rest }) : ['map']
+      fail(
+        new Error(
+          `Opening map scene timed out. Still waiting for: ${blockers.join(', ') || 'nothing'}.`,
+        ),
+      )
+    }, secondsToMilliseconds(mapLoadingSettings.startupTimeoutSeconds))
     return () => window.clearTimeout(timeout)
   }, [fail, state])
 
@@ -73,25 +111,7 @@ export function useMapStartup(options: MapStartupOptions) {
       confirmationFrame = false
     }
     const check = () => {
-      const current = latest.current
-      const wallNeeded =
-        current.isWallEnabled && albertaBoundarySettings.wallHeightMeters > 0
-      const boundaryNeeded = current.isBoundaryEnabled || wallNeeded
-      const ready =
-        current.isSetupReady &&
-        current.isCameraReady &&
-        current.isPoiDataReady &&
-        (!current.needsAircraft || current.isAircraftReady) &&
-        !map.isMoving() &&
-        map.isStyleLoaded() &&
-        map.areTilesLoaded() &&
-        (!map.getTerrain() || map.isSourceLoaded(terrainSettings.sourceId)) &&
-        (!boundaryNeeded ||
-          (!!map.getSource(albertaBoundarySettings.sourceId) &&
-            map.isSourceLoaded(albertaBoundarySettings.sourceId))) &&
-        (!wallNeeded ||
-          (!!map.getLayer(albertaBoundarySettings.wallLayerId) &&
-            isAlbertaBoundaryWallReady(map)))
+      const ready = getStartupBlockers(map, latest.current).length === 0
       if (!ready) {
         invalidate()
         return

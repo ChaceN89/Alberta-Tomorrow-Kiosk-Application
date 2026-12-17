@@ -112,6 +112,14 @@ export function AcknowledgementsPage() {
           <p className="text-muted">
             {t('sources.municipalBoundaries.description')}
           </p>
+          <a
+            className="text-link text-link--compact"
+            href="https://open.canada.ca/data/en/dataset/88a5c41c-8fe3-4abd-bf61-392f4ca91dd0"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t('links.municipalBoundaries')}
+          </a>
         </section>
 
         <section

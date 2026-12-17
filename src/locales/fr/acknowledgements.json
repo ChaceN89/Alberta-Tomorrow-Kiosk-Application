@@ -17,11 +17,11 @@
     },
     "municipalBoundaries": {
       "title": "Limites municipales",
-      "description": "Les couches de limites municipales (villes, villes de moindre taille, villages et villages d’été, comtés et districts municipaux, ainsi que réserves et établissements autochtones) proviennent d’Altalis, gouvernement de l’Alberta, et sont simplifiées pour l’affichage."
+      "description": "Les couches de limites municipales (villes, villes de moindre taille, villages et villages d’été, comtés et districts municipaux, ainsi que réserves et établissements autochtones) proviennent de Property – Municipal Boundaries, distribuées par Altalis au nom d’Alberta Data Partnerships en vertu de l’Open Government Licence – Alberta. Elles sont simplifiées pour l’affichage."
     },
     "developmentData": {
-      "title": "Données cartographiques de développement",
-      "description": "Les couches des régions naturelles, de l’aire de répartition du renard véloce et des pipelines des expéditions de développement proviennent de données du gouvernement de l’Alberta et sont simplifiées pour l’affichage."
+      "title": "Données cartographiques utilisées par l’application",
+      "description": "La couche des régions naturelles, ainsi que les couches de l’aire de répartition du renard véloce et des pipelines des expéditions de développement, proviennent de données du gouvernement de l’Alberta et sont simplifiées pour l’affichage."
     },
     "mappingLibrary": {
       "title": "Logiciel cartographique",
@@ -34,6 +34,7 @@
     "openStreetMap": "Contributeurs et droits d’auteur d’OpenStreetMap",
     "esriWorldImagery": "Détails du service Esri World Imagery",
     "mapterhornAttribution": "Sources de données et licences de Mapterhorn",
-    "mapLibre": "MapLibre GL JS"
+    "mapLibre": "MapLibre GL JS",
+    "municipalBoundaries": "Property – Municipal Boundaries (catalogue du gouvernement ouvert du Canada)"
   }
 }

@@ -38,7 +38,7 @@ type UseMapPoiDataOptions = {
   modulePois: readonly MapPoi[]
   defaultPoisVisible: boolean
   modulePoisVisible: boolean
-  isBaseMap: boolean
+  moduleEntriesVisible: boolean
   isFlyoverActive: boolean
   mapInstance: MapLibreMap | null
   hasMapError: boolean
@@ -49,7 +49,7 @@ export function useMapPoiData({
   modulePois,
   defaultPoisVisible,
   modulePoisVisible,
-  isBaseMap,
+  moduleEntriesVisible,
   isFlyoverActive,
   mapInstance,
   hasMapError,
@@ -59,7 +59,7 @@ export function useMapPoiData({
   const { discoveries } = useAlbertaDiscoveries()
   const { getExpeditionProgress } = useExpeditionProgress()
   const [areModuleEntriesVisible, setAreModuleEntriesVisible] =
-    useState(isBaseMap)
+    useState(moduleEntriesVisible)
   const [areDefaultPoisVisible, setAreDefaultPoisVisible] =
     useState(defaultPoisVisible)
   const [areModulePoisVisible, setAreModulePoisVisible] =
@@ -182,7 +182,7 @@ export function useMapPoiData({
   const resetPoiSettings = () => {
     setAreDefaultPoisVisible(defaultPoisVisible)
     setAreModulePoisVisible(modulePoisVisible)
-    setAreModuleEntriesVisible(isBaseMap)
+    setAreModuleEntriesVisible(moduleEntriesVisible)
     setPoiClusterRadius(poiClusterSettings.defaultRadiusPixels)
   }
 

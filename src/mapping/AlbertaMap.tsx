@@ -45,6 +45,8 @@ import {
 import { useMapInfoPanel } from '@/module-tools/map-info-panel/hooks/useMapInfoPanel'
 import { getMovementBounds } from './study-areas/studyAreaBounds'
 import { useAreaMaxBounds } from './study-areas/useAreaMaxBounds'
+import { useMapSettings } from '@/save-data/map-settings'
+import { useGlobalMapSettingsSync } from './map-functions/useGlobalMapSettingsSync'
 import { useAlbertaMapController } from './map-functions/useAlbertaMapController'
 import type { ModuleMapStartup } from '@/modules/types'
 import type { StudyAreaBounds } from './study-areas/types'
@@ -70,12 +72,14 @@ type AlbertaMapProps = {
   modulePois?: readonly MapPoi[] // POIs specific to the module
   defaultPoisVisible?: boolean // Whether default POIs are visible
   modulePoisVisible?: boolean // Whether module-specific POIs are visible
+  moduleEntriesVisible?: boolean // Whether expedition starting points are visible
   moduleStartup?: ModuleMapStartup // Startup configuration for the active study area
   studyAreaId?: string // Switching areas re-runs the map's experience change and startup.
   studyAreaBounds?: StudyAreaBounds // Drawn as the area's edge; the camera and plane roam a little past it.
   isPlaneAvailable?: boolean // False disables the plane in the active study area.
   startFlyover?: boolean // One-time base-map launch requested by navigation.
-  mapContent?: ReactNode // Rendered inside the map, such as hotspots.
+  mapContent?: ReactNode // Rendered inside the map always, such as layers and 3D objects.
+  mapInteractiveContent?: ReactNode // Rendered inside the map except while flying, such as hotspots.
   children?: ReactNode
 }
 
@@ -99,15 +103,18 @@ function AlbertaMapScene({
   modulePois = EMPTY_MODULE_POIS,
   defaultPoisVisible = true,
   modulePoisVisible = true,
+  moduleEntriesVisible = !moduleId,
   moduleStartup,
   studyAreaId = '',
   studyAreaBounds,
   isPlaneAvailable = true,
   startFlyover = false,
   mapContent,
+  mapInteractiveContent,
   children,
   onRetry,
 }: AlbertaMapProps & { onRetry: () => void }) {
+  const { updateArea } = useMapSettings()
   const [isInteractive, setIsInteractive] = useState(false)
   const [isAircraftReady, setIsAircraftReady] = useState(false)
   // State for the currently active POI on the map
@@ -163,13 +170,19 @@ function AlbertaMapScene({
   // use map POI data hook to manage visible POIs and clustering
   const poiData = useMapPoiData({
     isFlyoverActive: flyover.phase !== 'off',
-    isBaseMap: !moduleId,
     modulePois,
     defaultPoisVisible,
     modulePoisVisible,
+    moduleEntriesVisible,
     mapInstance,
     hasMapError: controls.hasMapError,
     mapViewport: mapViewport.mapViewport,
+  })
+
+  const globalSettings = useGlobalMapSettingsSync({
+    controls,
+    setPoiClusterRadius: poiData.setPoiClusterRadius,
+    startSatellite: moduleStartup?.startSatellite,
   })
 
   const infoPoi = poiData.visiblePois.find((poi) => poi.id === infoPoiId)
@@ -219,12 +232,18 @@ function AlbertaMapScene({
         flyover.clearPoiFocus()
         poiData.resetPoiSettings()
       },
-      onPrepareExperience: prepareExperience,
+      onPrepareExperience: async () => {
+        const isReady = await prepareExperience()
+        if (isReady) await globalSettings.applySaved()
+        return isReady
+      },
       onResetMapSettings: async () => {
         closePanel({ restoreFocus: false })
         setActivePoiId(null)
         poiData.resetPoiSettings()
-        return resetMapSettings()
+        const isReset = await resetMapSettings()
+        if (isReset) await globalSettings.applySaved()
+        return isReset
       },
     })
 
@@ -459,6 +478,10 @@ function AlbertaMapScene({
     })
   }
 
+  // Remember the player's POI choices for this study area.
+  const saveArea = (patch: Parameters<typeof updateArea>[2]) =>
+    updateArea(moduleId ?? 'base', studyAreaId, patch)
+
   const mapControls = {
     ...controls,
     isPreparingFlyover,
@@ -483,7 +506,10 @@ function AlbertaMapScene({
     defaultPoisVisible: poiData.areDefaultPoisVisible,
     modulePoisVisible: poiData.areModulePoisVisible,
     moduleEntriesVisible: poiData.areModuleEntriesVisible,
-    onModuleEntriesChange: poiData.setAreModuleEntriesVisible,
+    onModuleEntriesChange: (isVisible: boolean) => {
+      poiData.setAreModuleEntriesVisible(isVisible)
+      saveArea({ moduleEntriesVisible: isVisible })
+    },
     onSelectModuleEntry: (entryModuleId: string) => {
       isExplicitPoiNavigation.current = true
       poiData.setAreModuleEntriesVisible(true)
@@ -491,9 +517,16 @@ function AlbertaMapScene({
     },
     hasModulePois: modulePois.length > 0,
     poiClusterRadius: poiData.poiClusterRadius,
-    onDefaultPoisChange: poiData.setAreDefaultPoisVisible,
-    onModulePoisChange: poiData.setAreModulePoisVisible,
-    onPoiClusterRadiusChange: poiData.setPoiClusterRadius,
+    onDefaultPoisChange: (isVisible: boolean) => {
+      poiData.setAreDefaultPoisVisible(isVisible)
+      saveArea({ defaultPoisVisible: isVisible })
+    },
+    onModulePoisChange: (isVisible: boolean) => {
+      poiData.setAreModulePoisVisible(isVisible)
+      saveArea({ modulePoisVisible: isVisible })
+    },
+    ...globalSettings.saveHandlers,
+    onResetGlobalSettings: () => void globalSettings.resetGlobalSettings(),
   }
 
   const handleMapLoad = (map: MapLibreMap) => {
@@ -526,6 +559,7 @@ function AlbertaMapScene({
           maxBounds={controls.isFlyoverEnabled ? undefined : cameraBounds}
           areaEdgeBounds={studyAreaBounds}
           mapContent={mapContent}
+          mapInteractiveContent={mapInteractiveContent}
           mapRefCallback={mapRefCallback}
           onMapLoad={handleMapLoad}
           onMapError={onMapError}

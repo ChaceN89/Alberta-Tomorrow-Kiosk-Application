@@ -108,7 +108,8 @@
         "title": "Vidéo du centre-ville de Calgary",
         "subtitle": "Calgary, Alberta"
       }
-    }
+    },
+    "reset": "Réinitialiser les paramètres de la carte"
   },
   "terrain": {
     "switchTo3d": "Passer au relief en 3D",
@@ -215,7 +216,7 @@
     "basePois": "Lieux d'intérêt",
     "basePoisHelp": "Afficher ou masquer les lieux partagés de l'Alberta.",
     "moduleEntries": "Points de départ des expéditions",
-    "moduleEntriesHelp": "Afficher où commence chaque expédition. Ils apparaissent en vol, et les noms sont révélés une fois l'expédition commencée.",
+    "moduleEntriesHelp": "Utilisez l’avion pour trouver les points de départ des expéditions sur la carte.",
     "expeditionPois": "Lieux d’intérêt de l’expédition",
     "expeditionPoisHelp": "Afficher ou masquer les points d'intérêt de cette expédition.",
     "hotspots": "Points à découvrir",
@@ -224,7 +225,13 @@
     "objects": "Objets 3D",
     "objectsHelp": "Afficher ou masquer les modèles 3D placés sur la carte.",
     "closeInfo": "Fermer les détails de la couche",
-    "moreNames": "{{count}} de plus"
+    "moreNames": "{{count}} de plus",
+    "reset": "Réinitialiser les couches de cette zone",
+    "allOn": "Tout activer",
+    "allOff": "Tout désactiver",
+    "allOnFor": "Activer toutes les couches : {{name}}",
+    "allOffFor": "Désactiver toutes les couches : {{name}}",
+    "groupCount": "{{on}} sur {{total}} activées"
   },
   "baseLayers": {
     "cities": "Villes",
@@ -232,5 +239,18 @@
     "villages": "Villages et villages d’été",
     "counties": "Comtés et districts municipaux",
     "reserves": "Réserves et établissements autochtones"
+  },
+  "naturalRegions": {
+    "boreal": "Boréale",
+    "shield": "Bouclier canadien",
+    "foothills": "Contreforts",
+    "grassland": "Prairie",
+    "parkland": "Forêt-parc",
+    "mountain": "Montagnes Rocheuses"
+  },
+  "layerGroups": {
+    "municipalities": "Municipalités",
+    "indigenousLands": "Terres autochtones",
+    "naturalRegions": "Régions naturelles"
   }
 }

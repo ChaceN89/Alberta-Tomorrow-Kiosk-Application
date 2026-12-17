@@ -24,6 +24,7 @@ import { useTranslation } from 'react-i18next'
 
 // Application code
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
+import { useMapSettings } from '@/save-data/map-settings'
 import { useReportDestination } from '@/save-data/expedition-session'
 import type { LearningModule } from '@/modules/types'
 import type { MapPoi } from './components/MapPoiMarker'
@@ -47,6 +48,7 @@ type ExploreMapExperienceProps = {
 
 export function ExploreMapExperience({ module }: ExploreMapExperienceProps) {
   const { t } = useTranslation('mapping')
+  const { getArea } = useMapSettings()
   const { t: tModule, i18n } = useTranslation(
     module?.translationNamespace ?? 'mapping',
   )
@@ -61,11 +63,14 @@ export function ExploreMapExperience({ module }: ExploreMapExperienceProps) {
   const moduleMap = module?.map
   const studyAreas = useStudyAreas(module)
   const area = studyAreas.activeArea
-  const layersState = useMapLayersState(
-    area.layers ?? [],
-    Boolean(area.hotspots),
-    Boolean(area.objects),
-  )
+  const savedArea = getArea(studyAreas.mapKey, area.id)
+  const layersState = useMapLayersState({
+    mapKey: studyAreas.mapKey,
+    areaId: area.id,
+    layers: area.layers ?? [],
+    hasHotspots: Boolean(area.hotspots),
+    hasObjects: Boolean(area.objects),
+  })
   const reachedCheckpoints = useMemo(
     () => (module ? getReachedCheckpoints(module.id) : []),
     [getReachedCheckpoints, module],
@@ -149,17 +154,26 @@ export function ExploreMapExperience({ module }: ExploreMapExperienceProps) {
             studyAreaId={area.id}
             studyAreaBounds={area.bounds}
             isPlaneAvailable={area.plane.enabled}
-            defaultPoisVisible={area.defaultPoisVisible}
-            modulePoisVisible={area.modulePoisVisible}
+            defaultPoisVisible={
+              savedArea.defaultPoisVisible ?? area.defaultPoisVisible
+            }
+            modulePoisVisible={
+              savedArea.modulePoisVisible ?? area.modulePoisVisible
+            }
+            moduleEntriesVisible={savedArea.moduleEntriesVisible ?? !module}
             moduleStartup={getStudyAreaStartup(area)}
             startFlyover={!module && searchParams.get('flyover') === 'true'}
             mapContent={
               <>
                 <MapLayerRenderer />
-                <LayerInspector />
                 {area.objects && layersState.areObjectsVisible && (
                   <MapObjectLayer objects={area.objects} />
                 )}
+              </>
+            }
+            mapInteractiveContent={
+              <>
+                <LayerInspector />
                 {module && area.hotspots && layersState.areHotspotsVisible && (
                   <MapHotspotLayer module={module} hotspots={area.hotspots} />
                 )}

@@ -108,7 +108,8 @@
         "title": "Downtown Calgary video",
         "subtitle": "Calgary, Alberta"
       }
-    }
+    },
+    "reset": "Reset map settings"
   },
   "terrain": {
     "switchTo3d": "Switch to 3D terrain",
@@ -215,7 +216,7 @@
     "basePois": "Places of interest",
     "basePoisHelp": "Show or hide shared Alberta places.",
     "moduleEntries": "Expedition starting points",
-    "moduleEntriesHelp": "Show where each expedition begins. They appear in flight, and names are revealed once you start the expedition.",
+    "moduleEntriesHelp": "Use the plane to find expedition starting points on the map.",
     "expeditionPois": "Expedition points of interest",
     "expeditionPoisHelp": "Show or hide the points of interest for this expedition.",
     "hotspots": "Hotspots",
@@ -224,7 +225,13 @@
     "objects": "3D objects",
     "objectsHelp": "Show or hide the 3D models placed on the map.",
     "closeInfo": "Close layer details",
-    "moreNames": "{{count}} more"
+    "moreNames": "{{count}} more",
+    "reset": "Reset layers for this area",
+    "allOn": "All on",
+    "allOff": "All off",
+    "allOnFor": "Turn on all {{name}} layers",
+    "allOffFor": "Turn off all {{name}} layers",
+    "groupCount": "{{on}} of {{total}} on"
   },
   "baseLayers": {
     "cities": "Cities",
@@ -232,5 +239,18 @@
     "villages": "Villages and summer villages",
     "counties": "Counties and municipal districts",
     "reserves": "Indigenous reserves and settlements"
+  },
+  "naturalRegions": {
+    "boreal": "Boreal",
+    "shield": "Canadian Shield",
+    "foothills": "Foothills",
+    "grassland": "Grassland",
+    "parkland": "Parkland",
+    "mountain": "Rocky Mountain"
+  },
+  "layerGroups": {
+    "municipalities": "Municipalities",
+    "indigenousLands": "Indigenous lands",
+    "naturalRegions": "Natural regions"
   }
 }

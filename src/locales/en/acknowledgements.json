@@ -17,11 +17,11 @@
     },
     "municipalBoundaries": {
       "title": "Municipal boundaries",
-      "description": "Municipal boundary layers (cities, towns, villages and summer villages, counties and municipal districts, and Indigenous reserves and settlements) come from Altalis, Government of Alberta, and are simplified for display."
+      "description": "Municipal boundary layers (cities, towns, villages and summer villages, counties and municipal districts, and Indigenous reserves and settlements) come from Property – Municipal Boundaries, distributed by Altalis on behalf of Alberta Data Partnerships under the Open Government Licence – Alberta. They are simplified for display."
     },
     "developmentData": {
-      "title": "Development map data",
-      "description": "The natural regions, Swift Fox range, and pipeline layers in the development expeditions come from Government of Alberta data and are simplified for display."
+      "title": "Map data used by the app",
+      "description": "The natural regions layer, and the Swift Fox range and pipeline layers in the development expeditions, come from Government of Alberta data and are simplified for display."
     },
     "mappingLibrary": {
       "title": "Mapping software",
@@ -34,6 +34,7 @@
     "openStreetMap": "OpenStreetMap contributors and copyright",
     "esriWorldImagery": "Esri World Imagery service details",
     "mapterhornAttribution": "Mapterhorn data sources and licenses",
-    "mapLibre": "MapLibre GL JS"
+    "mapLibre": "MapLibre GL JS",
+    "municipalBoundaries": "Property – Municipal Boundaries (Open Government Canada catalogue)"
   }
 }

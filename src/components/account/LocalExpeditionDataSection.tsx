@@ -22,6 +22,7 @@ import { useTranslation } from 'react-i18next'
 // Application code
 import { useAlbertaDiscoveries } from '@/save-data/alberta-discoveries/useAlbertaDiscoveries'
 import { useExpeditionProgress } from '@/save-data/expedition-progress/provider/useExpeditionProgress'
+import { useMapSettings } from '@/save-data/map-settings'
 import { resetTutorialProgress } from '@/save-data/tutorial-progress/resetTutorialProgress'
 import { useTutorial } from '@/tutorials/useTutorial'
 
@@ -29,6 +30,7 @@ export function LocalExpeditionDataSection() {
   const { t } = useTranslation('account')
   const { resetExpeditionProgress } = useExpeditionProgress()
   const { resetDiscoveries } = useAlbertaDiscoveries()
+  const { resetAll: resetMapSettings } = useMapSettings()
   const { restartTutorial } = useTutorial()
   const [isResetting, setIsResetting] = useState(false)
   const [resetMessage, setResetMessage] = useState('')
@@ -42,13 +44,15 @@ export function LocalExpeditionDataSection() {
     setResetFailed(false)
 
     try {
-      const [progressCleared, discoveriesCleared] = await Promise.all([
-        resetExpeditionProgress(),
-        resetDiscoveries(),
-      ])
+      const [progressCleared, discoveriesCleared, mapSettingsCleared] =
+        await Promise.all([
+          resetExpeditionProgress(),
+          resetDiscoveries(),
+          resetMapSettings(),
+        ])
       resetTutorialProgress()
 
-      if (!progressCleared || !discoveriesCleared) {
+      if (!progressCleared || !discoveriesCleared || !mapSettingsCleared) {
         setResetFailed(true)
         setResetMessage(t('profile.resetError'))
         return

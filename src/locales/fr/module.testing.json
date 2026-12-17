@@ -133,6 +133,14 @@
     "testing": {
       "title": "Point d’essai",
       "description": "Un point d’intérêt d’exemple sur la carte de l’expédition. Des couches de carte et des points d’intérêt à découvrir y seront ajoutés plus tard."
+    },
+    "flightNorth": {
+      "title": "Point d’exemple du nord",
+      "description": "Un point d’exemple dans le nord de l’Alberta. Survolez-le, puis ouvrez l’image."
+    },
+    "flightSouth": {
+      "title": "Point d’exemple du sud",
+      "description": "Un point d’exemple dans le sud de l’Alberta. Survolez-le, puis ouvrez l’image."
     }
   },
   "objectives": {
@@ -308,6 +316,10 @@
     "lundbreck": {
       "title": "Chutes Lundbreck",
       "description": "Une vue délimitée des contreforts du col Crowsnest, avec des chutes à trouver."
+    },
+    "alberta": {
+      "title": "Toute l’Alberta",
+      "description": "Survolez toute la province pour trouver les deux points d’exemple."
     }
   },
   "hotspots": {

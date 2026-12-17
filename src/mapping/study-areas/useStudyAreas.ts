@@ -32,6 +32,7 @@ export function useStudyAreas(module?: LearningModule): StudyAreaContextValue {
       : undefined) ?? areas[0]
 
   return {
+    mapKey,
     areas,
     activeArea,
     namespace: module?.translationNamespace ?? 'mapping',

@@ -65,7 +65,8 @@ type AlbertaMapCanvasProps = MapOverlayLayerProps & {
   maxZoom: number
   maxBounds?: StudyAreaBounds
   areaEdgeBounds?: StudyAreaBounds // Drawn as a line on the map.
-  mapContent?: ReactNode // Rendered inside the map while the plane is not flying.
+  mapContent?: ReactNode // Rendered inside the map, including while the plane flies.
+  mapInteractiveContent?: ReactNode // Rendered inside the map only while the plane is not flying.
   mapRefCallback: (map: MapRef | null) => void
   onMapLoad: (map: MapLibreMap) => void
   onMapError: (error: unknown) => void
@@ -96,6 +97,7 @@ export function AlbertaMapCanvas({
   maxBounds,
   areaEdgeBounds,
   mapContent,
+  mapInteractiveContent,
   mapRefCallback,
   onMapLoad,
   onMapError,
@@ -153,7 +155,8 @@ export function AlbertaMapCanvas({
           // customAttribution='<a href="https://maplibre.org/" target="_blank" rel="noopener">MapLibre</a>'
         /> */}
         <StudyAreaEdge bounds={areaEdgeBounds} />
-        {!overlayProps.isFlyoverActive && mapContent}
+        {mapContent}
+        {!overlayProps.isFlyoverActive && mapInteractiveContent}
         {overlayProps.isFlyoverActive ? (
           <FlyoverPoiLayer
             isExiting={isFlyoverExiting}

@@ -88,6 +88,13 @@ export const terrainSettings = {
   sourceId: 'alberta-terrain-dem',
 
   /*
+    MapLibre source ID for the elevation data that slope shading reads. It is a separate source
+    from the terrain one, because MapLibre warns when one source drives both and renders
+    better with two.
+  */
+  hillshadeSourceId: 'alberta-terrain-hillshade-dem',
+
+  /*
     MapLibre layer ID used when adding, toggling, and restoring slope shading.
     Keep this stable; renaming must stay consistent with all layer references.
   */

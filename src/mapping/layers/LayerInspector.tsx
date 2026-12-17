@@ -26,6 +26,7 @@ import { useTranslation } from 'react-i18next'
 
 // Application code
 import { useStudyAreaContext } from '../study-areas/StudyAreaContext'
+import { getLayerTitle } from './getLayerTitle'
 import { getLayerHits } from './layerHits'
 import type { LayerHit } from './layerHits'
 import { LayerInspectorPopup } from './LayerInspectorPopup'
@@ -95,10 +96,7 @@ export function LayerInspector() {
     return [
       {
         id: layer.id,
-        title: i18n.t(layer.titleKey, {
-          ns: namespace,
-          defaultValue: layer.titleKey,
-        }),
+        title: getLayerTitle(i18n, layer, namespace),
         names: hit.names,
       },
     ]

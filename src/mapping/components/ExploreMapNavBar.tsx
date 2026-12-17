@@ -40,7 +40,7 @@ import { getModuleSections } from '@/modules/moduleSections'
 import { getModuleExplorePath } from '@/modules/routes'
 import { MapLayersPanel } from '../layers/MapLayersPanel'
 import { StudyAreaPicker } from '../study-areas/StudyAreaPicker'
-import { MapControls } from './MapControls'
+import { MapGlobalSettings } from './MapGlobalSettings'
 import { useMapControls } from './MapControlsContext'
 
 type ExploreMapNavigationProps = {
@@ -166,7 +166,7 @@ export function ExploreMapNavBar({ moduleId }: ExploreMapNavigationProps) {
           </Tooltip>
           {moduleId && <ExpeditionNavMenu variant="rail" />}
         </div>
-        <MapControls />
+        <MapGlobalSettings />
         <Tooltip text={t('navigation.resetView')} placement="right">
           <button
             type="button"
