@@ -18,8 +18,7 @@
     "back": "Back to Base Camp"
   },
   "view": {
-    "title": "Map settings",
-    "controls": "Map settings",
+    "title": "Map Settings",
     "actions": "Map actions",
     "mode2d": "2D",
     "mode3d": "3D",
@@ -192,7 +191,7 @@
     "activeExpedition": "Active expedition",
     "otherExpeditions": "Other expeditions",
     "expeditions": "Expeditions",
-    "selectUndiscovered": "Select an undiscovered expedition as your destination",
+    "selectUndiscovered": "Undiscovered expedition",
     "expeditionMap": "{{moduleName}} map"
   },
   "studyAreas": {
@@ -201,7 +200,7 @@
       "description": "The whole province, with no limits on where you can look or fly."
     },
     "title": "Study areas",
-    "select": "Select a study area",
+    "select": "Select a Study Area",
     "selectDescription": "Each study area is a different way of viewing the map. Choosing one moves the map there and sets it up for that area.",
     "current": "Current study area"
   },
@@ -212,7 +211,7 @@
     "cluster": "{{count}} nearby hotspots. Zoom in to separate them."
   },
   "layers": {
-    "title": "Map layers",
+    "title": "Map Layers",
     "basePois": "Places of interest",
     "basePoisHelp": "Show or hide shared Alberta places.",
     "moduleEntries": "Expedition starting points",

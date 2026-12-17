@@ -19,7 +19,6 @@
   },
   "view": {
     "title": "Paramètres de la carte",
-    "controls": "Paramètres de la carte",
     "actions": "Actions de la carte",
     "mode2d": "2D",
     "mode3d": "3D",
@@ -192,7 +191,7 @@
     "activeExpedition": "Expédition active",
     "otherExpeditions": "Autres expéditions",
     "expeditions": "Expéditions",
-    "selectUndiscovered": "Choisir une expédition non découverte comme destination",
+    "selectUndiscovered": "Expédition non découverte",
     "expeditionMap": "Carte : {{moduleName}}"
   },
   "studyAreas": {

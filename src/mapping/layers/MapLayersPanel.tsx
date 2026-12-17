@@ -28,6 +28,7 @@ import { useTranslation } from 'react-i18next'
 // Application code
 import { LayersIcon } from '@/components/icons/LayersIcon'
 import { Tooltip } from '@/components/shared/Tooltip'
+import { RailPanel } from '../components/RailPanel'
 import { useDismissiblePanel } from '../components/useDismissiblePanel'
 import { useMapSettings } from '@/save-data/map-settings'
 import { useMapControls } from '../components/MapControlsContext'
@@ -76,78 +77,75 @@ export function MapLayersPanel() {
         </button>
       </Tooltip>
       {isOpen && (
-        <section
+        <RailPanel
           id={panelId}
-          aria-label={t('layers.title')}
-          className="mapping-controls__disclosure mapping-layers__panel shadow-xl"
+          titleId={`${panelId}-title`}
+          title={t('layers.title')}
         >
-          <h2 className="mapping-controls__title">{t('layers.title')}</h2>
-          <div className="mapping-controls__settings mapping-layers__settings">
-            {isBaseMap ? (
-              <>
-                <LayerToggle
-                  label={t('layers.basePois')}
-                  help={t('layers.basePoisHelp')}
-                  checked={controls.defaultPoisVisible ?? true}
-                  onChange={(value) => controls.onDefaultPoisChange?.(value)}
-                />
-                <LayerToggle
-                  label={t('layers.moduleEntries')}
-                  help={t('layers.moduleEntriesHelp')}
-                  checked={controls.moduleEntriesVisible ?? false}
-                  onChange={(value) => controls.onModuleEntriesChange?.(value)}
-                />
-              </>
-            ) : (
-              <>
-                {controls.hasModulePois && (
-                  <LayerToggle
-                    label={t('layers.expeditionPois')}
-                    help={t('layers.expeditionPoisHelp')}
-                    checked={controls.modulePoisVisible ?? true}
-                    onChange={(value) => controls.onModulePoisChange?.(value)}
-                  />
-                )}
-                {layers.hasObjects && (
-                  <LayerToggle
-                    label={t('layers.objects')}
-                    help={t('layers.objectsHelp')}
-                    checked={layers.areObjectsVisible}
-                    onChange={layers.setObjectsVisible}
-                  />
-                )}
-                {layers.hasHotspots && (
-                  <LayerToggle
-                    label={t('layers.hotspots')}
-                    help={t('layers.hotspotsHelp')}
-                    checked={layers.areHotspotsVisible}
-                    onChange={layers.setHotspotsVisible}
-                  />
-                )}
-              </>
-            )}
-            {layers.layers.length > 0 && (
-              <LayerList
-                layers={layers.layers}
-                getTitle={(layer) => getLayerTitle(i18n, layer, namespace)}
-                getGroupTitle={(group) =>
-                  getLayerGroupTitle(i18n, group, namespace)
-                }
-                getColor={layers.getLayerColor}
-                isVisible={layers.isLayerVisible}
-                onVisibleChange={layers.setLayerVisible}
-                onColorChange={layers.setLayerColor}
+          {isBaseMap ? (
+            <>
+              <LayerToggle
+                label={t('layers.basePois')}
+                help={t('layers.basePoisHelp')}
+                checked={controls.defaultPoisVisible ?? true}
+                onChange={(value) => controls.onDefaultPoisChange?.(value)}
               />
-            )}
-            <button
-              type="button"
-              className="mapping-controls__reset"
-              onClick={resetLayers}
-            >
-              {t('layers.reset')}
-            </button>
-          </div>
-        </section>
+              <LayerToggle
+                label={t('layers.moduleEntries')}
+                help={t('layers.moduleEntriesHelp')}
+                checked={controls.moduleEntriesVisible ?? false}
+                onChange={(value) => controls.onModuleEntriesChange?.(value)}
+              />
+            </>
+          ) : (
+            <>
+              {controls.hasModulePois && (
+                <LayerToggle
+                  label={t('layers.expeditionPois')}
+                  help={t('layers.expeditionPoisHelp')}
+                  checked={controls.modulePoisVisible ?? true}
+                  onChange={(value) => controls.onModulePoisChange?.(value)}
+                />
+              )}
+              {layers.hasObjects && (
+                <LayerToggle
+                  label={t('layers.objects')}
+                  help={t('layers.objectsHelp')}
+                  checked={layers.areObjectsVisible}
+                  onChange={layers.setObjectsVisible}
+                />
+              )}
+              {layers.hasHotspots && (
+                <LayerToggle
+                  label={t('layers.hotspots')}
+                  help={t('layers.hotspotsHelp')}
+                  checked={layers.areHotspotsVisible}
+                  onChange={layers.setHotspotsVisible}
+                />
+              )}
+            </>
+          )}
+          {layers.layers.length > 0 && (
+            <LayerList
+              layers={layers.layers}
+              getTitle={(layer) => getLayerTitle(i18n, layer, namespace)}
+              getGroupTitle={(group) =>
+                getLayerGroupTitle(i18n, group, namespace)
+              }
+              getColor={layers.getLayerColor}
+              isVisible={layers.isLayerVisible}
+              onVisibleChange={layers.setLayerVisible}
+              onColorChange={layers.setLayerColor}
+            />
+          )}
+          <button
+            type="button"
+            className="mapping-controls__reset"
+            onClick={resetLayers}
+          >
+            {t('layers.reset')}
+          </button>
+        </RailPanel>
       )}
     </div>
   )

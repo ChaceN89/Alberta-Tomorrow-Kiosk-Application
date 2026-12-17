@@ -32,6 +32,7 @@ import {
   terrainSettings,
 } from '@/mapping/map-settings/globalMapSettings'
 import { useMapControls } from './MapControlsContext'
+import { RailPanel } from './RailPanel'
 import { useDismissiblePanel } from './useDismissiblePanel'
 
 export function MapGlobalSettings() {
@@ -97,183 +98,179 @@ export function MapGlobalSettings() {
       )}
 
       {isOpen && (
-        <section
+        <RailPanel
           id={panelId}
-          aria-label={t('view.controls')}
-          className="mapping-controls__disclosure absolute top-0 left-full ml-2 w-96 max-w-[calc(100vw-6rem)] shadow-xl"
+          titleId={`${panelId}-title`}
+          title={t('view.title')}
         >
-          <h2 className="mapping-controls__title">{t('view.title')}</h2>
+          <div className="mapping-controls__field">
+            <label
+              className="mapping-controls__label"
+              htmlFor={basemapSelectId}
+            >
+              {t('view.basemapLabel')}
+            </label>
+            <select
+              id={basemapSelectId}
+              className="mapping-controls__select"
+              value={basemapStyleId}
+              disabled={isDisabled}
+              aria-describedby={basemapHelpId}
+              onChange={(event) =>
+                onBasemapStyleChange(event.currentTarget.value)
+              }
+            >
+              {basemapStyleSettings.styles.map((style) => (
+                <option key={style.id} value={style.id}>
+                  {t(style.labelKey)}
+                </option>
+              ))}
+            </select>
+            <p id={basemapHelpId} className="mapping-controls__help">
+              {t('view.basemapHelp')}
+            </p>
+          </div>
 
-          <div className="mapping-controls__settings">
-            <div className="mapping-controls__field">
+          <label
+            className="mapping-controls__check"
+            htmlFor={albertaBoundaryId}
+          >
+            <input
+              id={albertaBoundaryId}
+              type="checkbox"
+              checked={isAlbertaBoundaryEnabled}
+              disabled={isDisabled}
+              onChange={(event) =>
+                onAlbertaBoundaryChange(event.currentTarget.checked)
+              }
+            />
+            <span className="mapping-controls__check-copy">
+              <span className="mapping-controls__label">
+                {t('view.albertaBoundaryLabel')}
+              </span>
+              <span className="mapping-controls__help">
+                {t('view.albertaBoundaryHelp')}
+              </span>
+            </span>
+          </label>
+
+          <label
+            className="mapping-controls__check"
+            htmlFor={albertaBoundaryWallId}
+          >
+            <input
+              id={albertaBoundaryWallId}
+              type="checkbox"
+              checked={isAlbertaBoundaryWallEnabled}
+              disabled={isDisabled}
+              onChange={(event) =>
+                onAlbertaBoundaryWallChange(event.currentTarget.checked)
+              }
+            />
+            <span className="mapping-controls__check-copy">
+              <span className="mapping-controls__label">
+                {t('view.albertaBoundaryWallLabel')}
+              </span>
+              <span className="mapping-controls__help">
+                {t('view.albertaBoundaryWallHelp')}
+              </span>
+            </span>
+          </label>
+
+          <div className="mapping-controls__field">
+            <div className="mapping-controls__range-heading">
               <label
                 className="mapping-controls__label"
-                htmlFor={basemapSelectId}
+                htmlFor={poiClusterRadiusId}
               >
-                {t('view.basemapLabel')}
+                {t('view.poiClusterRadiusLabel')}
               </label>
-              <select
-                id={basemapSelectId}
-                className="mapping-controls__select"
-                value={basemapStyleId}
-                disabled={isDisabled}
-                aria-describedby={basemapHelpId}
-                onChange={(event) =>
-                  onBasemapStyleChange(event.currentTarget.value)
-                }
-              >
-                {basemapStyleSettings.styles.map((style) => (
-                  <option key={style.id} value={style.id}>
-                    {t(style.labelKey)}
-                  </option>
-                ))}
-              </select>
-              <p id={basemapHelpId} className="mapping-controls__help">
-                {t('view.basemapHelp')}
-              </p>
+              <output htmlFor={poiClusterRadiusId}>
+                {poiClusterRadius === 0
+                  ? t('view.poiClusterRadiusOff')
+                  : t('view.poiClusterRadiusValue', {
+                      value: poiClusterRadius,
+                    })}
+              </output>
             </div>
-
-            <label
-              className="mapping-controls__check"
-              htmlFor={albertaBoundaryId}
-            >
-              <input
-                id={albertaBoundaryId}
-                type="checkbox"
-                checked={isAlbertaBoundaryEnabled}
-                disabled={isDisabled}
-                onChange={(event) =>
-                  onAlbertaBoundaryChange(event.currentTarget.checked)
-                }
-              />
-              <span className="mapping-controls__check-copy">
-                <span className="mapping-controls__label">
-                  {t('view.albertaBoundaryLabel')}
-                </span>
-                <span className="mapping-controls__help">
-                  {t('view.albertaBoundaryHelp')}
-                </span>
-              </span>
-            </label>
-
-            <label
-              className="mapping-controls__check"
-              htmlFor={albertaBoundaryWallId}
-            >
-              <input
-                id={albertaBoundaryWallId}
-                type="checkbox"
-                checked={isAlbertaBoundaryWallEnabled}
-                disabled={isDisabled}
-                onChange={(event) =>
-                  onAlbertaBoundaryWallChange(event.currentTarget.checked)
-                }
-              />
-              <span className="mapping-controls__check-copy">
-                <span className="mapping-controls__label">
-                  {t('view.albertaBoundaryWallLabel')}
-                </span>
-                <span className="mapping-controls__help">
-                  {t('view.albertaBoundaryWallHelp')}
-                </span>
-              </span>
-            </label>
-
-            <div className="mapping-controls__field">
-              <div className="mapping-controls__range-heading">
-                <label
-                  className="mapping-controls__label"
-                  htmlFor={poiClusterRadiusId}
-                >
-                  {t('view.poiClusterRadiusLabel')}
-                </label>
-                <output htmlFor={poiClusterRadiusId}>
-                  {poiClusterRadius === 0
-                    ? t('view.poiClusterRadiusOff')
-                    : t('view.poiClusterRadiusValue', {
-                        value: poiClusterRadius,
-                      })}
-                </output>
-              </div>
-              <input
-                id={poiClusterRadiusId}
-                className="mapping-controls__range"
-                type="range"
-                min={poiClusterSettings.minRadiusPixels}
-                max={poiClusterSettings.maxRadiusPixels}
-                step={poiClusterSettings.radiusStepPixels}
-                value={poiClusterRadius}
-                disabled={isDisabled}
-                onChange={(event) =>
-                  onPoiClusterRadiusChange(Number(event.currentTarget.value))
-                }
-              />
-              <p className="mapping-controls__help">
-                {t('view.poiClusterRadiusHelp')}
-              </p>
-            </div>
-
-            <label className="mapping-controls__check" htmlFor={hillshadeId}>
-              <input
-                id={hillshadeId}
-                type="checkbox"
-                checked={isHillshadeEnabled}
-                disabled={isDisabled}
-                onChange={(event) =>
-                  onHillshadeChange(event.currentTarget.checked)
-                }
-              />
-              <span className="mapping-controls__check-copy">
-                <span className="mapping-controls__label">
-                  {t('view.hillshadeLabel')}
-                </span>
-                <span className="mapping-controls__help">
-                  {t('view.hillshadeHelp')}
-                </span>
-              </span>
-            </label>
-
-            <div className="mapping-controls__field">
-              <div className="mapping-controls__range-heading">
-                <label
-                  className="mapping-controls__label"
-                  htmlFor={exaggerationId}
-                >
-                  {t('view.exaggerationLabel')}
-                </label>
-                <output htmlFor={exaggerationId}>
-                  {t('view.exaggerationValue', { value: terrainExaggeration })}
-                </output>
-              </div>
-              <input
-                id={exaggerationId}
-                className="mapping-controls__range"
-                type="range"
-                min={terrainSettings.exaggerationMin}
-                max={terrainSettings.exaggerationMax}
-                step={terrainSettings.exaggerationStep}
-                value={terrainExaggeration}
-                disabled={isDisabled}
-                aria-describedby={exaggerationHelpId}
-                onChange={(event) =>
-                  onTerrainExaggerationChange(Number(event.currentTarget.value))
-                }
-              />
-              <p id={exaggerationHelpId} className="mapping-controls__help">
-                {t('view.exaggerationHelp')}
-              </p>
-            </div>
-
-            <button
-              type="button"
-              className="mapping-controls__reset"
+            <input
+              id={poiClusterRadiusId}
+              className="mapping-controls__range"
+              type="range"
+              min={poiClusterSettings.minRadiusPixels}
+              max={poiClusterSettings.maxRadiusPixels}
+              step={poiClusterSettings.radiusStepPixels}
+              value={poiClusterRadius}
               disabled={isDisabled}
-              onClick={onResetGlobalSettings}
-            >
-              {t('view.reset')}
-            </button>
+              onChange={(event) =>
+                onPoiClusterRadiusChange(Number(event.currentTarget.value))
+              }
+            />
+            <p className="mapping-controls__help">
+              {t('view.poiClusterRadiusHelp')}
+            </p>
           </div>
-        </section>
+
+          <label className="mapping-controls__check" htmlFor={hillshadeId}>
+            <input
+              id={hillshadeId}
+              type="checkbox"
+              checked={isHillshadeEnabled}
+              disabled={isDisabled}
+              onChange={(event) =>
+                onHillshadeChange(event.currentTarget.checked)
+              }
+            />
+            <span className="mapping-controls__check-copy">
+              <span className="mapping-controls__label">
+                {t('view.hillshadeLabel')}
+              </span>
+              <span className="mapping-controls__help">
+                {t('view.hillshadeHelp')}
+              </span>
+            </span>
+          </label>
+
+          <div className="mapping-controls__field">
+            <div className="mapping-controls__range-heading">
+              <label
+                className="mapping-controls__label"
+                htmlFor={exaggerationId}
+              >
+                {t('view.exaggerationLabel')}
+              </label>
+              <output htmlFor={exaggerationId}>
+                {t('view.exaggerationValue', { value: terrainExaggeration })}
+              </output>
+            </div>
+            <input
+              id={exaggerationId}
+              className="mapping-controls__range"
+              type="range"
+              min={terrainSettings.exaggerationMin}
+              max={terrainSettings.exaggerationMax}
+              step={terrainSettings.exaggerationStep}
+              value={terrainExaggeration}
+              disabled={isDisabled}
+              aria-describedby={exaggerationHelpId}
+              onChange={(event) =>
+                onTerrainExaggerationChange(Number(event.currentTarget.value))
+              }
+            />
+            <p id={exaggerationHelpId} className="mapping-controls__help">
+              {t('view.exaggerationHelp')}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            className="mapping-controls__reset"
+            disabled={isDisabled}
+            onClick={onResetGlobalSettings}
+          >
+            {t('view.reset')}
+          </button>
+        </RailPanel>
       )}
     </div>
   )

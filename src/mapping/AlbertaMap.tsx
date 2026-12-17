@@ -510,11 +510,6 @@ function AlbertaMapScene({
       poiData.setAreModuleEntriesVisible(isVisible)
       saveArea({ moduleEntriesVisible: isVisible })
     },
-    onSelectModuleEntry: (entryModuleId: string) => {
-      isExplicitPoiNavigation.current = true
-      poiData.setAreModuleEntriesVisible(true)
-      setActivePoiId(`module-entry:${entryModuleId}`)
-    },
     hasModulePois: modulePois.length > 0,
     poiClusterRadius: poiData.poiClusterRadius,
     onDefaultPoisChange: (isVisible: boolean) => {

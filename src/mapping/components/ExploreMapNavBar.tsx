@@ -29,7 +29,6 @@ import { TentIcon } from '@/components/icons/TentIcon'
 import { JournalIcon } from '@/components/icons/JournalIcon'
 import { MapIcon } from '@/components/icons/MapIcon'
 import { MapResetIcon } from '@/components/icons/MapResetIcon'
-import { CloseButton } from '@/components/shared/CloseButton'
 import { Tooltip } from '@/components/shared/Tooltip'
 import { useJournal } from '@/journal/context/useJournal'
 import { ALBERTA_JOURNAL_PAGE_ID } from '@/journal/journal-ui/journalPages'
@@ -40,6 +39,9 @@ import { getModuleSections } from '@/modules/moduleSections'
 import { getModuleExplorePath } from '@/modules/routes'
 import { MapLayersPanel } from '../layers/MapLayersPanel'
 import { StudyAreaPicker } from '../study-areas/StudyAreaPicker'
+import { MapModeButtons } from './MapModeButtons'
+import { RailPanel } from './RailPanel'
+import { useDismissiblePanel } from './useDismissiblePanel'
 import { MapGlobalSettings } from './MapGlobalSettings'
 import { useMapControls } from './MapControlsContext'
 
@@ -58,13 +60,13 @@ export function ExploreMapNavBar({ moduleId }: ExploreMapNavigationProps) {
     isTerrainTransitioning,
     isResettingMap,
     onResetMapView,
-    onSelectModuleEntry,
   } = useMapControls()
   const { getExpeditionProgress, isCheckpointReached } = useExpeditionProgress()
   const [isOpen, setIsOpen] = useState(false)
   const navigationId = useId()
   const triggerRef = useRef<HTMLButtonElement>(null)
   const navigationRef = useRef<HTMLElement>(null)
+  const rootRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!isOpen) return
@@ -72,28 +74,10 @@ export function ExploreMapNavBar({ moduleId }: ExploreMapNavigationProps) {
     navigationRef.current?.querySelector<HTMLElement>('a')?.focus()
   }, [isOpen])
 
-  useEffect(() => {
-    if (!isOpen) return
-
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return
-
-      event.preventDefault()
-      setIsOpen(false)
-      triggerRef.current?.focus()
-    }
-
-    document.addEventListener('keydown', closeOnEscape)
-    return () => document.removeEventListener('keydown', closeOnEscape)
-  }, [isOpen])
-
-  const closeNavigation = () => {
-    setIsOpen(false)
-    triggerRef.current?.focus()
-  }
+  useDismissiblePanel(isOpen, setIsOpen, rootRef, triggerRef)
 
   const navigationLinkClassName =
-    'group flex min-h-12 items-center gap-3 rounded-xl px-4 font-semibold text-ink transition duration-150 ease-out hover:-translate-y-0.5 hover:bg-canvas hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine motion-reduce:transform-none motion-reduce:transition-none'
+    'flex min-h-12 items-center gap-3 rounded-xl px-4 font-semibold text-ink hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine'
   const currentNavigationItemClassName =
     'flex min-h-12 cursor-default items-center gap-3 rounded-xl bg-canvas px-4 font-semibold text-pine'
   const currentModule = modules.find((module) => module.id === moduleId)
@@ -117,43 +101,189 @@ export function ExploreMapNavBar({ moduleId }: ExploreMapNavigationProps) {
     <>
       <div className="absolute top-4 left-4 z-(--z-content-popover) flex flex-col items-start gap-2">
         <div className="flex items-center gap-2">
-          <Tooltip text={isOpen ? t('navigation.close') : t('navigation.open')}>
-            <button
-              ref={triggerRef}
-              type="button"
-              className="flex size-12 items-center justify-center rounded-full border border-line bg-surface text-pine shadow-lg hover:bg-canvas"
-              aria-label={isOpen ? t('navigation.close') : t('navigation.open')}
-              aria-expanded={isOpen}
-              aria-controls={navigationId}
-              onClick={() => setIsOpen((open) => !open)}
+          <div ref={rootRef} className="relative">
+            <Tooltip
+              text={isOpen ? t('navigation.close') : t('navigation.open')}
             >
-              {isOpen ? (
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  className="size-6"
-                >
-                  <path d="m6 6 12 12M18 6 6 18" />
-                </svg>
-              ) : (
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  className="size-6"
-                >
-                  <path d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              )}
-            </button>
-          </Tooltip>
+              <button
+                ref={triggerRef}
+                type="button"
+                className="flex size-12 items-center justify-center rounded-full border border-line bg-surface text-pine shadow-lg hover:bg-canvas"
+                aria-label={
+                  isOpen ? t('navigation.close') : t('navigation.open')
+                }
+                aria-expanded={isOpen}
+                aria-controls={navigationId}
+                onClick={() => setIsOpen((open) => !open)}
+              >
+                {isOpen ? (
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    className="size-6"
+                  >
+                    <path d="m6 6 12 12M18 6 6 18" />
+                  </svg>
+                ) : (
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    className="size-6"
+                  >
+                    <path d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                )}
+              </button>
+            </Tooltip>
+            {isOpen && (
+              <RailPanel
+                as="nav"
+                panelRef={navigationRef}
+                id={navigationId}
+                titleId={`${navigationId}-title`}
+                title={t('title')}
+              >
+                <ul className="space-y-2">
+                  <li>
+                    <Link
+                      to="/base-camp"
+                      className={navigationLinkClassName}
+                      onClick={() => setIsOpen(false)}
+                    >
+                      <TentIcon className="size-5 shrink-0 text-pine" />
+                      <span>{t('navigation.home')}</span>
+                    </Link>
+                  </li>
+                  <li>
+                    {moduleId ? (
+                      <Link
+                        to="/explore"
+                        className={navigationLinkClassName}
+                        onClick={() => setIsOpen(false)}
+                      >
+                        <MapIcon className="size-5 shrink-0 text-pine" />
+                        <span>{t('navigation.defaultMap')}</span>
+                      </Link>
+                    ) : (
+                      <span
+                        aria-current="page"
+                        className={currentNavigationItemClassName}
+                      >
+                        <MapIcon className="size-5 shrink-0" />
+                        <span>{t('navigation.defaultMap')}</span>
+                      </span>
+                    )}
+                  </li>
+                </ul>
+
+                {moduleId && currentModule && currentModuleName && (
+                  <section
+                    aria-labelledby={`${navigationId}-current-expedition`}
+                    className="border-t border-line pt-4"
+                  >
+                    <h3
+                      id={`${navigationId}-current-expedition`}
+                      className="px-4 text-lg font-bold text-pine"
+                    >
+                      {t('navigation.activeExpedition')}
+                    </h3>
+                    <p className="mb-2 px-4 font-semibold wrap-anywhere text-ink">
+                      {currentModuleName}
+                    </p>
+                    <ul className="space-y-2">
+                      {getModuleSections(currentModule)
+                        .filter((section) => section.id !== 'explore')
+                        .map((section) => (
+                          <li key={section.id}>
+                            <Link
+                              to={section.path}
+                              className={navigationLinkClassName}
+                              onClick={() => setIsOpen(false)}
+                            >
+                              <ModuleSectionIcon
+                                section={section.id}
+                                className="size-5 shrink-0 text-pine"
+                              />
+                              <span>{tGlobal(`sections.${section.id}`)}</span>
+                            </Link>
+                          </li>
+                        ))}
+                    </ul>
+                  </section>
+                )}
+
+                {mapModules.length > 0 && (
+                  <section
+                    aria-labelledby={`${navigationId}-expeditions`}
+                    className="border-t border-line pt-4"
+                  >
+                    <h3
+                      id={`${navigationId}-expeditions`}
+                      className="mb-2 px-4 text-lg font-bold text-pine"
+                    >
+                      {t(
+                        moduleId
+                          ? 'navigation.otherExpeditions'
+                          : 'navigation.expeditions',
+                      )}
+                    </h3>
+                    <ul className="space-y-2">
+                      {mapModules.map((module) => {
+                        const ModuleIcon = module.icon
+                        const moduleName = i18n.t(module.titleKey, {
+                          ns: module.translationNamespace,
+                        })
+                        const isUndiscovered =
+                          getExpeditionProgress(module).status === 'notStarted'
+
+                        return (
+                          <li key={module.id}>
+                            {isUndiscovered ? (
+                              <span className="flex min-h-12 cursor-default items-center gap-3 rounded-xl px-4 font-semibold text-ink select-none">
+                                <ModuleIcon className="size-6 shrink-0 text-pine" />
+                                <span
+                                  className="mapping-poi-title--concealed"
+                                  aria-hidden="true"
+                                >
+                                  {t('moduleEntry.title', {
+                                    name: moduleName,
+                                  })}
+                                </span>
+                                <span className="sr-only">
+                                  {t('navigation.selectUndiscovered')}
+                                </span>
+                              </span>
+                            ) : (
+                              <Link
+                                to={getModuleExplorePath(module.id)}
+                                className={navigationLinkClassName}
+                                onClick={() => setIsOpen(false)}
+                              >
+                                <ModuleIcon className="size-6 shrink-0 text-pine" />
+                                <span>
+                                  {t('navigation.expeditionMap', {
+                                    moduleName,
+                                  })}
+                                </span>
+                              </Link>
+                            )}
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  </section>
+                )}
+              </RailPanel>
+            )}
+          </div>
           <Tooltip text={tJournal('openLabel')}>
             <button
               type="button"
@@ -164,13 +294,14 @@ export function ExploreMapNavBar({ moduleId }: ExploreMapNavigationProps) {
               <JournalIcon className="size-6" />
             </button>
           </Tooltip>
+          <MapModeButtons />
           {moduleId && <ExpeditionNavMenu variant="rail" />}
         </div>
         <MapGlobalSettings />
         <Tooltip text={t('navigation.resetView')} placement="right">
           <button
             type="button"
-            className="flex size-12 items-center justify-center rounded-full border border-line bg-surface text-pine shadow-lg hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex size-12 items-center justify-center rounded-full border border-ink bg-ink text-surface shadow-lg hover:bg-pine-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50"
             aria-label={t('navigation.resetView')}
             disabled={
               !isMapReady ||
@@ -185,173 +316,6 @@ export function ExploreMapNavBar({ moduleId }: ExploreMapNavigationProps) {
         </Tooltip>
         <MapLayersPanel />
         <StudyAreaPicker />
-      </div>
-
-      <div
-        aria-hidden={!isOpen}
-        inert={!isOpen}
-        className={`absolute inset-0 z-(--z-content-popover) ${
-          isOpen ? 'pointer-events-auto' : 'pointer-events-none'
-        }`}
-      >
-        <button
-          type="button"
-          tabIndex={-1}
-          aria-label={t('navigation.close')}
-          className={`absolute inset-0 bg-ink/35 transition-opacity motion-reduce:transition-none ${
-            isOpen ? 'opacity-100' : 'opacity-0'
-          }`}
-          onClick={closeNavigation}
-        />
-        <nav
-          ref={navigationRef}
-          id={navigationId}
-          aria-label={t('navigation.label')}
-          className={`absolute inset-y-0 left-0 flex w-[min(26rem,calc(100%-2.5rem))] flex-col border-r border-line bg-surface p-5 shadow-2xl transition-transform motion-reduce:transition-none ${
-            isOpen ? 'translate-x-0' : '-translate-x-full'
-          }`}
-        >
-          <div className="mb-3 flex items-center justify-between gap-4">
-            <h2 className="text-xl">{t('title')}</h2>
-            <CloseButton
-              label={t('navigation.close')}
-              onClick={closeNavigation}
-            />
-          </div>
-          <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-2">
-            <ul className="space-y-2">
-              <li>
-                <Link
-                  to="/base-camp"
-                  className={navigationLinkClassName}
-                  onClick={() => setIsOpen(false)}
-                >
-                  <TentIcon className="size-5 shrink-0 text-pine" />
-                  <span>{t('navigation.home')}</span>
-                </Link>
-              </li>
-              <li>
-                {moduleId ? (
-                  <Link
-                    to="/explore"
-                    className={navigationLinkClassName}
-                    onClick={() => setIsOpen(false)}
-                  >
-                    <MapIcon className="size-5 shrink-0 text-pine" />
-                    <span>{t('navigation.defaultMap')}</span>
-                  </Link>
-                ) : (
-                  <span
-                    aria-current="page"
-                    className={currentNavigationItemClassName}
-                  >
-                    <MapIcon className="size-5 shrink-0" />
-                    <span>{t('navigation.defaultMap')}</span>
-                  </span>
-                )}
-              </li>
-            </ul>
-
-            {moduleId && currentModule && currentModuleName && (
-              <section
-                aria-labelledby={`${navigationId}-current-expedition`}
-                className="mt-6 border-t border-line pt-5"
-              >
-                <h3
-                  id={`${navigationId}-current-expedition`}
-                  className="px-4 text-lg font-bold text-pine"
-                >
-                  {t('navigation.activeExpedition')}
-                </h3>
-                <p className="mb-2 px-4 font-semibold wrap-anywhere text-ink">
-                  {currentModuleName}
-                </p>
-                <ul className="space-y-2">
-                  {getModuleSections(currentModule)
-                    .filter((section) => section.id !== 'explore')
-                    .map((section) => (
-                      <li key={section.id}>
-                        <Link
-                          to={section.path}
-                          className={navigationLinkClassName}
-                          onClick={() => setIsOpen(false)}
-                        >
-                          <ModuleSectionIcon
-                            section={section.id}
-                            className="size-5 shrink-0 text-pine"
-                          />
-                          <span>{tGlobal(`sections.${section.id}`)}</span>
-                        </Link>
-                      </li>
-                    ))}
-                </ul>
-              </section>
-            )}
-
-            {mapModules.length > 0 && (
-              <section
-                aria-labelledby={`${navigationId}-expeditions`}
-                className="mt-6 border-t border-line pt-5"
-              >
-                <h3
-                  id={`${navigationId}-expeditions`}
-                  className="mb-2 px-4 text-lg font-bold text-pine"
-                >
-                  {t(
-                    moduleId
-                      ? 'navigation.otherExpeditions'
-                      : 'navigation.expeditions',
-                  )}
-                </h3>
-                <ul className="space-y-2">
-                  {mapModules.map((module) => {
-                    const ModuleIcon = module.icon
-                    const moduleName = i18n.t(module.titleKey, {
-                      ns: module.translationNamespace,
-                    })
-                    const isUndiscovered =
-                      getExpeditionProgress(module).status === 'notStarted'
-
-                    return (
-                      <li key={module.id}>
-                        {isUndiscovered ? (
-                          <button
-                            type="button"
-                            className={`${navigationLinkClassName} w-full text-left`}
-                            aria-label={t('navigation.selectUndiscovered')}
-                            onClick={() => {
-                              onSelectModuleEntry(module.id)
-                              closeNavigation()
-                            }}
-                          >
-                            <ModuleIcon className="size-6 shrink-0 text-pine" />
-                            <span
-                              className="mapping-poi-title--concealed"
-                              aria-hidden="true"
-                            >
-                              {t('moduleEntry.title', { name: moduleName })}
-                            </span>
-                          </button>
-                        ) : (
-                          <Link
-                            to={getModuleExplorePath(module.id)}
-                            className={navigationLinkClassName}
-                            onClick={() => setIsOpen(false)}
-                          >
-                            <ModuleIcon className="size-6 shrink-0 text-pine" />
-                            <span>
-                              {t('navigation.expeditionMap', { moduleName })}
-                            </span>
-                          </Link>
-                        )}
-                      </li>
-                    )
-                  })}
-                </ul>
-              </section>
-            )}
-          </div>
-        </nav>
       </div>
     </>
   )

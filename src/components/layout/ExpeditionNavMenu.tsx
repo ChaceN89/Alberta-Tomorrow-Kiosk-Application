@@ -33,6 +33,7 @@ import { getModuleSections } from '@/modules/moduleSections'
 import { getModuleSectionStatus } from '@/modules/moduleSectionStatus'
 import { visibleModules } from '@/modules/registry'
 import { useContinuableExpedition } from '@/modules/useContinuableExpedition'
+import { RailPanel } from '@/mapping/components/RailPanel'
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
 
 type ExpeditionNavMenuProps = {
@@ -86,6 +87,50 @@ export function ExpeditionNavMenu({
   const isCurrent = (sectionId: string, path: string) =>
     sectionId === 'overview' ? pathname === path : pathname.startsWith(path)
 
+  const sectionList = (
+    <ul className="space-y-1">
+      {getModuleSections(module).map((section) => {
+        const isCurrentSection = isCurrent(section.id, section.path)
+        const status = getModuleSectionStatus(
+          module,
+          section.id,
+          (checkpointId) => isCheckpointReached(module.id, checkpointId),
+        )
+        const rowClassName =
+          'flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium'
+
+        return (
+          <li key={section.id}>
+            {status.isLocked ? (
+              <button
+                type="button"
+                disabled
+                className={`${rowClassName} cursor-not-allowed text-muted opacity-70`}
+              >
+                <ModuleSectionIcon section={section.id} />
+                {t(`sections.${section.id}`)}
+                <SectionStatusMark status={status} />
+              </button>
+            ) : (
+              <Link
+                to={section.path}
+                aria-current={isCurrentSection ? 'page' : undefined}
+                className={`${rowClassName} transition-colors hover:bg-canvas motion-reduce:transition-none ${
+                  isCurrentSection ? 'bg-canvas text-pine' : 'text-ink'
+                }`}
+                onClick={() => setIsOpen(false)}
+              >
+                <ModuleSectionIcon section={section.id} />
+                {t(`sections.${section.id}`)}
+                <SectionStatusMark status={status} />
+              </Link>
+            )}
+          </li>
+        )
+      })}
+    </ul>
+  )
+
   return (
     <div ref={rootRef} className="relative">
       <button
@@ -111,61 +156,32 @@ export function ExpeditionNavMenu({
           </>
         )}
       </button>
-      {isOpen && (
-        <nav
-          id={menuId}
-          aria-label={t('sections.label')}
-          className="absolute top-full left-0 z-(--z-content-popover) mt-2 w-80 max-w-[calc(100vw-2rem)] space-y-2 rounded-2xl border border-line bg-surface p-3 shadow-xl"
-        >
-          <div className="flex min-w-0 items-center gap-3 border-b border-line px-2 pb-3">
-            <ModuleIcon className="size-8 shrink-0 text-pine" />
-            <span className="min-w-0 font-semibold wrap-anywhere">
-              {moduleTitle}
-            </span>
-          </div>
-          <ul className="space-y-1">
-            {getModuleSections(module).map((section) => {
-              const isCurrentSection = isCurrent(section.id, section.path)
-              const status = getModuleSectionStatus(
-                module,
-                section.id,
-                (checkpointId) => isCheckpointReached(module.id, checkpointId),
-              )
-              const rowClassName =
-                'flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium'
-
-              return (
-                <li key={section.id}>
-                  {status.isLocked ? (
-                    <button
-                      type="button"
-                      disabled
-                      className={`${rowClassName} cursor-not-allowed text-muted opacity-70`}
-                    >
-                      <ModuleSectionIcon section={section.id} />
-                      {t(`sections.${section.id}`)}
-                      <SectionStatusMark status={status} />
-                    </button>
-                  ) : (
-                    <Link
-                      to={section.path}
-                      aria-current={isCurrentSection ? 'page' : undefined}
-                      className={`${rowClassName} transition-colors hover:bg-canvas motion-reduce:transition-none ${
-                        isCurrentSection ? 'bg-canvas text-pine' : 'text-ink'
-                      }`}
-                      onClick={() => setIsOpen(false)}
-                    >
-                      <ModuleSectionIcon section={section.id} />
-                      {t(`sections.${section.id}`)}
-                      <SectionStatusMark status={status} />
-                    </Link>
-                  )}
-                </li>
-              )
-            })}
-          </ul>
-        </nav>
-      )}
+      {isOpen &&
+        (variant === 'rail' ? (
+          <RailPanel
+            as="nav"
+            id={menuId}
+            titleId={`${menuId}-title`}
+            title={moduleTitle}
+            icon={<ModuleIcon className="size-8 shrink-0 text-pine" />}
+          >
+            {sectionList}
+          </RailPanel>
+        ) : (
+          <nav
+            id={menuId}
+            aria-label={t('sections.label')}
+            className="absolute top-full left-0 z-(--z-content-popover) mt-2 w-80 max-w-[calc(100vw-2rem)] space-y-2 rounded-2xl border border-line bg-surface p-3 shadow-xl"
+          >
+            <div className="flex min-w-0 items-center gap-3 border-b border-line px-2 pb-3">
+              <ModuleIcon className="size-8 shrink-0 text-pine" />
+              <span className="min-w-0 font-semibold wrap-anywhere">
+                {moduleTitle}
+              </span>
+            </div>
+            {sectionList}
+          </nav>
+        ))}
     </div>
   )
 }

@@ -137,7 +137,34 @@ html::-webkit-scrollbar {
   height: 0;
 }
 
-/* Slim scrollbar for inner scroll areas (journal, queue lists); the page's own scrollbar stays hidden. */
+/*
+  One slim scrollbar for every scrolling area, so panels, dialogs, lists and the journal match.
+  The page's own scrollbar stays hidden (see html above); the overlay scrollbar replaces it.
+*/
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--color-line);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
+}
+
+/* Kept so existing scroll areas that name it keep working; every area now looks the same. */
 @utility scrollbar-thin {
   scrollbar-width: thin;
   scrollbar-color: var(--color-line) transparent;

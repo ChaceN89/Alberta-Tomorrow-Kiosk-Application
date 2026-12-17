@@ -52,7 +52,6 @@ export type MapControlsProps = {
   onDefaultPoisChange?: (enabled: boolean) => void
   onModulePoisChange?: (enabled: boolean) => void
   onModuleEntriesChange?: (enabled: boolean) => void
-  onSelectModuleEntry: (moduleId: string) => void
   onPoiClusterRadiusChange: (radius: number) => void
   onToggleTerrain: () => void
   onToggleFlyover: () => void
@@ -74,7 +73,6 @@ export type MapControllerControlsProps = Omit<
   | 'onResetGlobalSettings'
   | 'isResettingMap'
   | 'isFlyoverPaused'
-  | 'onSelectModuleEntry'
   | 'isPreparingFlyover'
   | 'isPlaneAvailable'
 >

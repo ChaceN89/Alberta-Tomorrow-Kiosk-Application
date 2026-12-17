@@ -24,6 +24,7 @@ import { useTranslation } from 'react-i18next'
 // Application code
 import { StudyAreaIcon } from '@/components/icons/StudyAreaIcon'
 import { Tooltip } from '@/components/shared/Tooltip'
+import { RailPanel } from '../components/RailPanel'
 import { useDismissiblePanel } from '../components/useDismissiblePanel'
 import { useMapControls } from '../components/MapControlsContext'
 import { useStudyAreaContext } from './StudyAreaContext'
@@ -61,20 +62,13 @@ export function StudyAreaPicker() {
         </button>
       </Tooltip>
       {isOpen && (
-        <section
+        <RailPanel
           id={panelId}
-          aria-labelledby={`${panelId}-title`}
-          className="mapping-controls__disclosure absolute top-0 left-full ml-2 w-96 max-w-[calc(100vw-6rem)] shadow-xl"
+          titleId={`${panelId}-title`}
+          title={t('studyAreas.select')}
+          description={t('studyAreas.selectDescription')}
         >
-          <div className="space-y-1 border-b border-line p-3">
-            <h2 id={`${panelId}-title`} className="text-base text-pine">
-              {t('studyAreas.select')}
-            </h2>
-            <p className="text-sm text-muted">
-              {t('studyAreas.selectDescription')}
-            </p>
-          </div>
-          <ul className="space-y-1 p-2">
+          <ul className="space-y-1">
             {areas.map((area) => {
               const isActive = area.id === activeArea.id
 
@@ -107,7 +101,7 @@ export function StudyAreaPicker() {
               )
             })}
           </ul>
-        </section>
+        </RailPanel>
       )}
     </div>
   )

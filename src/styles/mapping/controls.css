@@ -107,32 +107,6 @@
   overflow-wrap: anywhere;
 }
 
-.mapping-controls__disclosure {
-  overflow: hidden;
-  border: 1px solid var(--color-line);
-  border-radius: 0.875rem;
-  background: var(--color-surface);
-  color: var(--color-ink);
-}
-
-.mapping-controls__title {
-  display: flex;
-  min-height: 3rem;
-  align-items: center;
-  padding: 0.625rem 0.875rem;
-  color: var(--color-pine);
-  font-weight: 700;
-}
-
-.mapping-controls__settings {
-  display: grid;
-  max-height: min(65dvh, 38rem);
-  gap: 0.875rem;
-  overflow-y: auto;
-  border-top: 1px solid var(--color-line);
-  padding: 0.875rem;
-}
-
 .mapping-controls__field {
   display: grid;
   gap: 0.4rem;
@@ -213,47 +187,6 @@
   gap: 0.5rem;
 }
 
-.mapping-actions__button {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 3rem;
-  border: 1px solid var(--color-line);
-  border-radius: 9999px;
-  background: var(--color-surface);
-  padding: 0.625rem 1rem;
-  color: var(--color-pine);
-  box-shadow: 0 0.5rem 1.25rem rgb(23 46 41 / 18%);
-  font: inherit;
-  font-weight: 700;
-  text-align: center;
-  white-space: nowrap;
-  transition:
-    background-color 150ms ease,
-    color 150ms ease,
-    border-color 150ms ease,
-    transform 180ms ease,
-    box-shadow 180ms ease;
-}
-
-.mapping-actions__button:hover:not(:disabled) {
-  background: var(--color-canvas);
-}
-
-.mapping-actions__flyover[aria-pressed='false']:hover:not(:disabled) {
-  transform: translateY(-0.15rem) scale(1.03);
-  box-shadow: 0 0.75rem 1.5rem rgb(23 46 41 / 24%);
-}
-
-.mapping-actions__button[aria-pressed='true'] {
-  border-color: var(--color-ink);
-  background: var(--color-ink);
-  color: var(--color-surface);
-}
-
-.mapping-actions__button:disabled,
 .mapping-controls__select:disabled,
 .mapping-controls__range:disabled,
 .mapping-controls__check input:disabled {
@@ -280,8 +213,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mapping-module-title-bar__chevron,
-  .mapping-actions__button {
+  .mapping-module-title-bar__chevron {
     animation: none;
     transition: none;
   }
@@ -396,33 +328,68 @@
   outline-offset: 2px;
 }
 
-/* The layers panel reaches from just below the top row of rail buttons to the bottom of the map. */
-.mapping-layers__panel {
+/*
+  Every rail dropdown (menu, map settings, layers, study areas, expedition sections) opens in the
+  same place: from just below the top row of buttons, as tall as its content, up to just above
+  the bottom of the screen. A title sits on top and the body scrolls.
+*/
+.mapping-rail-panel {
   position: fixed;
   top: 4.75rem;
-  bottom: 8rem; /* Leaves the bottom-left action buttons uncovered. */
   left: 4.5rem;
   display: flex;
   width: 24rem;
   max-width: calc(100vw - 5.5rem);
+  max-height: calc(100dvh - 5.75rem);
   flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 0.875rem;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: 0 1.25rem 1.5rem -0.5rem rgb(23 46 41 / 22%);
 }
 
-.mapping-layers__settings {
+/* Title, an optional description, then the underline that separates them from the content. */
+.mapping-rail-panel__header {
+  flex: 0 0 auto;
+  border-bottom: 1px solid var(--color-line);
+  padding: 0.625rem 0.875rem;
+}
+
+.mapping-rail-panel__title {
   display: flex;
-  max-height: none;
-  min-height: 0;
-  flex: 1 1 auto;
-  flex-direction: column;
+  min-height: 2rem;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-pine);
+  font-weight: 700;
 }
 
-/* Rows keep their full height and the panel scrolls, instead of shrinking and overlapping. */
-.mapping-layers__settings > * {
+.mapping-rail-panel__description {
+  margin-top: 0.125rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/* Rows keep their full height and the body scrolls, instead of shrinking and overlapping. */
+.mapping-rail-panel__body {
+  display: flex;
+  min-height: 0;
+  flex: 0 1 auto;
+  flex-direction: column;
+  gap: 0.875rem;
+  overflow-y: auto;
+  padding: 0.875rem;
+}
+
+.mapping-rail-panel__body > * {
   flex-shrink: 0;
 }
 
-.mapping-layers__settings .mapping-controls__reset {
-  justify-self: start;
+.mapping-rail-panel .mapping-controls__reset {
+  align-self: flex-start;
 }
 
 .mapping-layers__group {
