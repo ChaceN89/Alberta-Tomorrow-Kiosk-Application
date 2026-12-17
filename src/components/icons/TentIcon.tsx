@@ -4,13 +4,13 @@
   Date Updated: Dec 16, 2026
 
   Description:
-  - Render the tent icon that stands for Base Camp.
+  - Render the tent icon that stands for Base Camp: a tepee-style tent with crossed poles and a door.
 
   Usage:
   - Place inside a link or button with an accessible label supplied by the caller.
 
   Notes:
-  - Uses the shared outlined, current-color icon style.
+  - The tent body is solid with the door cut out; the poles and ground line use the shared stroke style.
  */
 
 // Application code
@@ -23,8 +23,13 @@ type TentIconProps = {
 export function TentIcon({ className = 'size-5' }: TentIconProps) {
   return (
     <Icon className={className}>
-      <path d="m3 20 9-16 9 16Z" />
-      <path d="m9.5 20 2.5-5 2.5 5M12 4v11" />
+      <path d="M9.5 3.5 13.5 8M14.5 3.5l-4 4.5" />
+      <path
+        fillRule="evenodd"
+        fill="currentColor"
+        d="M12 7 4.2 20.5h15.6Zm0 5.8c-1.7 2.1-2.5 4.8-2.7 7.7h5.4c-.2-2.9-1-5.6-2.7-7.7Z"
+      />
+      <path d="M2.5 20.5h19" />
     </Icon>
   )
 }
