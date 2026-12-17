@@ -23,9 +23,14 @@ import { orderedModuleSettings } from './data/moduleSettings'
 import { orderedObjectives } from './data/objectives'
 import { orderedQuizzes } from './data/quizzes'
 import {
+  fieldNoteOpenedCheckpoint,
+  fieldworkVisitedCheckpoint,
+  foxFamilyViewedCheckpoint,
   gateQuizPassedCheckpoint,
   orderedCheckpoints,
 } from './journal/checkpoints'
+import { orderedMapSettings } from './data/map-settings'
+import { orderedMapPois } from './data-pois/pois'
 import { orderedJournalEntries } from './journal/entries'
 
 const loadActivityPage = () => import('./activity-page/ActivityPage')
@@ -33,10 +38,16 @@ const loadActivityPage = () => import('./activity-page/ActivityPage')
 export const orderedTestingModule: ModuleDefinition = {
   ...orderedModuleSettings,
   checkpoints: orderedCheckpoints,
+  map: {
+    settings: orderedMapSettings,
+    pois: orderedMapPois,
+    info: { titleKey: 'explore.title', descriptionKey: 'explore.description' },
+  },
   activityPage: lazy(loadActivityPage),
   activityInfo: {
     titleKey: 'activity.title',
     descriptionKey: 'activity.description',
+    progressCheckpoints: [fieldNoteOpenedCheckpoint, foxFamilyViewedCheckpoint],
   },
   loadActivityPage,
   journalEntries: orderedJournalEntries,
@@ -48,6 +59,7 @@ export const orderedTestingModule: ModuleDefinition = {
       titleKey: 'fieldwork.stub.title',
       descriptionKey: 'fieldwork.stub.description',
       requiresCheckpoints: [gateQuizPassedCheckpoint],
+      completionCheckpointId: fieldworkVisitedCheckpoint,
       page: lazy(() => import('./fieldwork/FieldworkStub')),
     },
   ],

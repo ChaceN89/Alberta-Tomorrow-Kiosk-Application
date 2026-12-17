@@ -194,7 +194,8 @@
     "resetView": "Reset map view",
     "home": "Base Camp",
     "defaultMap": "Base map",
-    "currentExpedition": "Expedition: {{moduleName}}",
+    "activeExpedition": "Active expedition",
+    "otherExpeditions": "Other expeditions",
     "expeditions": "Expeditions",
     "selectUndiscovered": "Select an undiscovered expedition as your destination",
     "expeditionMap": "{{moduleName}} map"

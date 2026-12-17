@@ -24,7 +24,12 @@ import { testingModuleSettings } from './data/moduleSettings'
 import { testingObjectives } from './data/objectives'
 import { testingQuizzes } from './data/quizzes'
 import { testingMapPois } from './data-pois/pois'
-import { testingCheckpoints } from './journal/checkpoints'
+import {
+  fieldworkTwoVisitedCheckpoint,
+  fieldworkVisitedCheckpoint,
+  testingActivityCheckpoints,
+  testingCheckpoints,
+} from './journal/checkpoints'
 import { testingJournalEntries } from './journal/entries'
 
 const loadActivityPage = () => import('./activity-page/ActivityPage')
@@ -41,6 +46,7 @@ export const testingModule: ModuleDefinition = {
   activityInfo: {
     titleKey: 'activity.title',
     descriptionKey: 'activity.description',
+    progressCheckpoints: testingActivityCheckpoints,
   },
   loadActivityPage,
   journalEntries: testingJournalEntries,
@@ -51,12 +57,14 @@ export const testingModule: ModuleDefinition = {
       id: 'stub',
       titleKey: 'fieldwork.stub.title',
       descriptionKey: 'fieldwork.stub.description',
+      completionCheckpointId: fieldworkVisitedCheckpoint,
       page: lazy(() => import('./fieldwork/FieldworkStub')),
     },
     {
       id: 'stub-two',
       titleKey: 'fieldwork.stub-two.title',
       descriptionKey: 'fieldwork.stub-two.description',
+      completionCheckpointId: fieldworkTwoVisitedCheckpoint,
       page: lazy(() => import('./fieldwork/FieldworkStubTwo')),
     },
   ],

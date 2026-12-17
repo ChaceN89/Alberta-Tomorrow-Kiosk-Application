@@ -35,6 +35,7 @@ import { useJournal } from '@/journal/context/useJournal'
 import { ALBERTA_JOURNAL_PAGE_ID } from '@/journal/journal-ui/journalPages'
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
 import { modules, visibleModules } from '@/modules/registry'
+import { getMissingCheckpoints } from '@/modules/destinationRequirements'
 import { getModuleSections } from '@/modules/moduleSections'
 import { getModuleExplorePath } from '@/modules/routes'
 import { MapControls } from './MapControls'
@@ -57,7 +58,7 @@ export function ExploreMapNavBar({ moduleId }: ExploreMapNavigationProps) {
     onResetMapView,
     onSelectModuleEntry,
   } = useMapControls()
-  const { getExpeditionProgress } = useExpeditionProgress()
+  const { getExpeditionProgress, isCheckpointReached } = useExpeditionProgress()
   const [isOpen, setIsOpen] = useState(false)
   const navigationId = useId()
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -99,8 +100,15 @@ export function ExploreMapNavBar({ moduleId }: ExploreMapNavigationProps) {
         ns: currentModule.translationNamespace,
       })
     : undefined
+  // Unstarted expeditions stay concealed until found on the map; started ones list only once their map is open to the learner.
   const mapModules = visibleModules.filter(
-    (module) => module.id !== moduleId && module.map,
+    (module) =>
+      module.id !== moduleId &&
+      module.map &&
+      (getExpeditionProgress(module).status === 'notStarted' ||
+        getMissingCheckpoints(module, { type: 'explore' }, (checkpointId) =>
+          isCheckpointReached(module.id, checkpointId),
+        ).length === 0),
   )
 
   return (
@@ -195,18 +203,18 @@ export function ExploreMapNavBar({ moduleId }: ExploreMapNavigationProps) {
           ref={navigationRef}
           id={navigationId}
           aria-label={t('navigation.label')}
-          className={`absolute inset-y-0 left-0 flex w-[min(21rem,calc(100%-2.5rem))] flex-col border-r border-line bg-surface p-5 shadow-2xl transition-transform motion-reduce:transition-none ${
+          className={`absolute inset-y-0 left-0 flex w-[min(26rem,calc(100%-2.5rem))] flex-col border-r border-line bg-surface p-5 shadow-2xl transition-transform motion-reduce:transition-none ${
             isOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
         >
-          <div className="mb-6 flex items-center justify-between gap-4">
+          <div className="mb-3 flex items-center justify-between gap-4">
             <h2 className="text-xl">{t('title')}</h2>
             <CloseButton
               label={t('navigation.close')}
               onClick={closeNavigation}
             />
           </div>
-          <div className="min-h-0 flex-1 overflow-y-auto p-2">
+          <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-2">
             <ul className="space-y-2">
               <li>
                 <Link
@@ -247,12 +255,13 @@ export function ExploreMapNavBar({ moduleId }: ExploreMapNavigationProps) {
               >
                 <h3
                   id={`${navigationId}-current-expedition`}
-                  className="mb-2 px-4 text-sm font-bold text-pine"
+                  className="px-4 text-lg font-bold text-pine"
                 >
-                  {t('navigation.currentExpedition', {
-                    moduleName: currentModuleName,
-                  })}
+                  {t('navigation.activeExpedition')}
                 </h3>
+                <p className="mb-2 px-4 font-semibold wrap-anywhere text-ink">
+                  {currentModuleName}
+                </p>
                 <ul className="space-y-2">
                   {getModuleSections(currentModule)
                     .filter((section) => section.id !== 'explore')
@@ -282,9 +291,13 @@ export function ExploreMapNavBar({ moduleId }: ExploreMapNavigationProps) {
               >
                 <h3
                   id={`${navigationId}-expeditions`}
-                  className="mb-2 px-4 text-xs font-bold uppercase tracking-wide text-muted"
+                  className="mb-2 px-4 text-lg font-bold text-pine"
                 >
-                  {t('navigation.expeditions')}
+                  {t(
+                    moduleId
+                      ? 'navigation.otherExpeditions'
+                      : 'navigation.expeditions',
+                  )}
                 </h3>
                 <ul className="space-y-2">
                   {mapModules.map((module) => {

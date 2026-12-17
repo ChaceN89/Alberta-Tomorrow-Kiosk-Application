@@ -96,6 +96,7 @@ export type FieldworkDefinition = {
   titleKey: string
   descriptionKey?: string
   requiresCheckpoints?: readonly string[] // Checkpoints that must be reached before this session opens.
+  completionCheckpointId?: string // Reached when the session is done; it counts toward the fieldwork progress.
   page: LazyExoticComponent<ComponentType<ModuleFieldworkProps>>
 }
 
@@ -209,6 +210,11 @@ export type ModuleSectionInfo = {
   descriptionKey: string
 }
 
+// Activity naming plus the checkpoints that count toward its progress.
+export type ModuleActivityInfo = ModuleSectionInfo & {
+  progressCheckpoints?: readonly string[]
+}
+
 export type ModuleMap = {
   settings: ModuleMapSettings
   pois: readonly ModuleMapPoi[]
@@ -228,7 +234,7 @@ export interface LearningModule {
   checkpoints: readonly string[] // Every checkpoint id this module accepts, required or optional.
   map?: ModuleMap
   activityPage?: LazyExoticComponent<ModuleActivityComponent>
-  activityInfo?: ModuleSectionInfo // Names the activity on the launcher; give every activity a name.
+  activityInfo?: ModuleActivityInfo // Names the activity on the launcher; give every activity a name.
   journalEntries: Readonly<Record<string, JournalEntryDefinition>> // Keyed by entry id; the expedition completes when all entries do.
   objectives?: ModuleObjectives // Guidance layered over the journal; omit for open-ended modules.
   quizzes?: readonly QuizDefinition[] // A single quiz opens directly; several show a list.

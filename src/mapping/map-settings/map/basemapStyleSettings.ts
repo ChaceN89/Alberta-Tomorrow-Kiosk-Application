@@ -25,6 +25,24 @@ const SATELLITE_SOURCE_ID = 'alberta-satellite'
 
 const SATELLITE_LAYER_ID = 'alberta-satellite-imagery'
 
+const SATELLITE_BACKGROUND_LAYER_ID = 'alberta-satellite-background'
+
+/*
+  Colour shown behind imagery tiles that have not loaded yet, instead of white squares.
+  It only appears while tiles load, so it never changes how loaded imagery looks.
+
+  Lighter (e.g. '#6b7a52'): blends with bright prairie imagery.
+  Darker (e.g. '#2f3a2b'): blends with forest and mountain imagery.
+*/
+const SATELLITE_LOADING_COLOR = '#47543c'
+
+/*
+  Milliseconds a newly loaded imagery tile takes to fade in.
+  Shorter (e.g. 0): tiles pop in immediately, so gaps close faster but look harsher.
+  Longer (e.g. 300): tiles blend in softly, but the loading colour shows longer.
+*/
+const SATELLITE_TILE_FADE_MILLISECONDS = 120
+
 const SATELLITE_SOURCE: RasterSourceSpecification = {
   type: 'raster',
 
@@ -68,11 +86,20 @@ const SATELLITE_BASEMAP_STYLE: StyleSpecification = {
 
   layers: [
     {
+      id: SATELLITE_BACKGROUND_LAYER_ID,
+
+      type: 'background',
+
+      paint: { 'background-color': SATELLITE_LOADING_COLOR },
+    },
+    {
       id: SATELLITE_LAYER_ID,
 
       type: 'raster',
 
       source: SATELLITE_SOURCE_ID,
+
+      paint: { 'raster-fade-duration': SATELLITE_TILE_FADE_MILLISECONDS },
     },
   ],
 }

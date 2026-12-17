@@ -31,6 +31,7 @@ import { getDestinationPath } from '@/modules/routes'
 import { getMissingCheckpoints } from '@/modules/destinationRequirements'
 import type { ModuleSectionId } from '@/modules/moduleSections'
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
+import { LockIcon } from '@/components/icons/LockIcon'
 import { MissingCheckpointList } from './MissingCheckpointList'
 import { ModuleSectionIcon } from './ModuleSectionIcon'
 
@@ -97,7 +98,7 @@ export function LauncherItem({
             disabled
             aria-label={t('launcher.lockedItem', { label: title })}
           >
-            <span aria-hidden="true">🔒</span>
+            <LockIcon />
             {actionLabel}
           </button>
         ) : isReady ? (

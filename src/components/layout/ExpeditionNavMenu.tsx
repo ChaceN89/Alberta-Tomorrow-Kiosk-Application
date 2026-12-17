@@ -13,6 +13,7 @@
   - The expedition is the one in the URL. The navbar also falls back to the one the learner can continue.
   - The rail variant is a round icon-only button that matches the other map rail buttons.
   - Panel styling mirrors the developer tools menu but uses the application theme.
+  - Each row ends with a lock, a checkmark, or an X/Y count; locked rows are disabled.
   - Escape, an outside press, or choosing a link closes the menu.
  */
 
@@ -27,9 +28,12 @@ import { Link, useLocation } from 'react-router-dom'
 
 // Application code
 import { ModuleSectionIcon } from '@/components/modules/ModuleSectionIcon'
+import { SectionStatusMark } from '@/components/modules/SectionStatusMark'
 import { getModuleSections } from '@/modules/moduleSections'
+import { getModuleSectionStatus } from '@/modules/moduleSectionStatus'
 import { visibleModules } from '@/modules/registry'
 import { useContinuableExpedition } from '@/modules/useContinuableExpedition'
+import { useExpeditionProgress } from '@/save-data/expedition-progress'
 
 type ExpeditionNavMenuProps = {
   variant?: 'navbar' | 'rail'
@@ -41,6 +45,7 @@ export function ExpeditionNavMenu({
   const { t, i18n } = useTranslation('global')
   const { pathname } = useLocation()
   const continuable = useContinuableExpedition()
+  const { isCheckpointReached } = useExpeditionProgress()
   const [isOpen, setIsOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -121,20 +126,40 @@ export function ExpeditionNavMenu({
           <ul className="space-y-1">
             {getModuleSections(module).map((section) => {
               const isCurrentSection = isCurrent(section.id, section.path)
+              const status = getModuleSectionStatus(
+                module,
+                section.id,
+                (checkpointId) => isCheckpointReached(module.id, checkpointId),
+              )
+              const rowClassName =
+                'flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium'
 
               return (
                 <li key={section.id}>
-                  <Link
-                    to={section.path}
-                    aria-current={isCurrentSection ? 'page' : undefined}
-                    className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors hover:bg-canvas motion-reduce:transition-none ${
-                      isCurrentSection ? 'bg-canvas text-pine' : 'text-ink'
-                    }`}
-                    onClick={() => setIsOpen(false)}
-                  >
-                    <ModuleSectionIcon section={section.id} />
-                    {t(`sections.${section.id}`)}
-                  </Link>
+                  {status.isLocked ? (
+                    <button
+                      type="button"
+                      disabled
+                      className={`${rowClassName} cursor-not-allowed text-muted opacity-70`}
+                    >
+                      <ModuleSectionIcon section={section.id} />
+                      {t(`sections.${section.id}`)}
+                      <SectionStatusMark status={status} />
+                    </button>
+                  ) : (
+                    <Link
+                      to={section.path}
+                      aria-current={isCurrentSection ? 'page' : undefined}
+                      className={`${rowClassName} transition-colors hover:bg-canvas motion-reduce:transition-none ${
+                        isCurrentSection ? 'bg-canvas text-pine' : 'text-ink'
+                      }`}
+                      onClick={() => setIsOpen(false)}
+                    >
+                      <ModuleSectionIcon section={section.id} />
+                      {t(`sections.${section.id}`)}
+                      <SectionStatusMark status={status} />
+                    </Link>
+                  )}
                 </li>
               )
             })}

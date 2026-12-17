@@ -60,6 +60,17 @@ export const denSearchCheckpoints = [
   denEntranceTwoCheckpoint,
 ] as const
 
+// Everything the sampler activity page can reach; together they make up its progress.
+export const testingActivityCheckpoints = [
+  ...listeningCheckpoints,
+  fieldNoteOpenedCheckpoint,
+  foxFamilyViewedCheckpoint,
+  ...denSearchCheckpoints,
+  oilBarrelViewedCheckpoint,
+  videoFinishedCheckpoint,
+  activityCompletedCheckpoint,
+] as const
+
 export const testingCheckpoints = [
   mapPoiVisitedCheckpoint,
   ...listeningCheckpoints,

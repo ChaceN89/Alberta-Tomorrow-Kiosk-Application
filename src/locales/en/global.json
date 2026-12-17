@@ -19,6 +19,9 @@
     "label": "Main navigation"
   },
   "sections": {
+    "locked": "Locked",
+    "complete": "Complete",
+    "progress": "{{done}} of {{total}} done",
     "label": "Expedition sections",
     "menu": "Expedition",
     "overview": "Expedition overview",

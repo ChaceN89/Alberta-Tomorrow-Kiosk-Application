@@ -39,6 +39,20 @@
       }
     ]
   },
+  "explore": {
+    "title": "Carte d’essai ordonnée",
+    "description": "Utilisez la carte pour visiter deux points d’intérêt d’exemple. Ils ne sont pas nécessaires pour terminer l’expédition."
+  },
+  "poi": {
+    "one": {
+      "title": "Premier point ordonné",
+      "description": "Le premier point d’intérêt d’exemple sur la carte de l’expédition ordonnée."
+    },
+    "two": {
+      "title": "Deuxième point ordonné",
+      "description": "Le deuxième point d’intérêt d’exemple sur la carte de l’expédition ordonnée."
+    }
+  },
   "activity": {
     "title": "Activité ordonnée",
     "description": "Ouvrez chaque exemple pour atteindre les points de contrôle qui ouvrent le questionnaire d’accès."

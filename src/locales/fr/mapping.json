@@ -194,7 +194,8 @@
     "resetView": "Réinitialiser la vue de la carte",
     "home": "Camp de base",
     "defaultMap": "Carte de base",
-    "currentExpedition": "Expédition : {{moduleName}}",
+    "activeExpedition": "Expédition active",
+    "otherExpeditions": "Autres expéditions",
     "expeditions": "Expéditions",
     "selectUndiscovered": "Choisir une expédition non découverte comme destination",
     "expeditionMap": "Carte : {{moduleName}}"

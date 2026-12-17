@@ -62,8 +62,12 @@ export const mapLoadingSettings = {
     Smaller (e.g. 5): with the same viewport, allows 100, using less memory but
     potentially downloading tiles again sooner when looking back.
     Only retains visited tiles in memory; does not load unseen areas or survive reloads.
+    A bigger cache also keeps the blurrier low-zoom parent tiles MapLibre draws while
+    sharper tiles are still loading, so revisited areas show less white while zooming.
+    Each cached satellite tile is roughly 0.25 MB of video memory and each terrain tile
+    roughly 1 MB, so raise this together with tileCacheMaxSize in small steps.
   */
-  tileCacheZoomLevels: 10,
+  tileCacheZoomLevels: 40,
 
   /*
     Upper limit on the number of offscreen tiles retained for each map source.
@@ -72,6 +76,8 @@ export const mapLoadingSettings = {
     Larger (e.g. 1024): can retain more visited tiles, reducing reloads when looking back.
     Smaller (e.g. 128): caps retention sooner, using less memory but risking more reloads.
     Raising this only helps when the tileCacheZoomLevels allowance would exceed the cap.
+    At 1024 a heavily explored session can hold a few hundred megabytes per source;
+    lower it first if a school device runs short of memory.
   */
-  tileCacheMaxSize: 512,
+  tileCacheMaxSize: 1024,
 }

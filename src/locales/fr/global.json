@@ -19,6 +19,9 @@
     "label": "Navigation principale"
   },
   "sections": {
+    "locked": "Verrouillé",
+    "complete": "Terminé",
+    "progress": "{{done}} sur {{total}} terminé",
     "label": "Sections de l’expédition",
     "menu": "Expédition",
     "overview": "Aperçu de l’expédition",

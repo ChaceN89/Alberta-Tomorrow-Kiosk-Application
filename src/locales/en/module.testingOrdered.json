@@ -39,6 +39,20 @@
       }
     ]
   },
+  "explore": {
+    "title": "Ordered testing map",
+    "description": "Use the map to visit two sample points of interest. They are not required to finish the expedition."
+  },
+  "poi": {
+    "one": {
+      "title": "First ordered point",
+      "description": "The first sample point of interest on the ordered expedition map."
+    },
+    "two": {
+      "title": "Second ordered point",
+      "description": "The second sample point of interest on the ordered expedition map."
+    }
+  },
   "activity": {
     "title": "Ordered activity",
     "description": "Open each sample to reach the checkpoints that unlock the gate quiz."
