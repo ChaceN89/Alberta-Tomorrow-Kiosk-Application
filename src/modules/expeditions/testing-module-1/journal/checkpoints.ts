@@ -44,6 +44,10 @@ export const hotspotHiddenFallsCheckpoint = 'hotspot-hidden-falls'
 export const hotspotFieldNoteCheckpoint = 'hotspot-field-note'
 export const hotspotOilBarrelCheckpoint = 'hotspot-oil-barrel'
 
+// Reached by showing and inspecting the testing study area's sample layer.
+export const sampleLayerShownCheckpoint = 'sample-layer-shown'
+export const sampleLayerInspectedCheckpoint = 'sample-layer-inspected'
+
 // Required discoveries in the flashlight search of the fox den.
 export const denDenCheckpoint = 'fox-den-flashlight-den'
 export const denFoodChamberCheckpoint = 'fox-den-flashlight-food-chamber'
@@ -71,6 +75,19 @@ export const denSearchCheckpoints = [
   denEntranceTwoCheckpoint,
 ] as const
 
+export const testingMapRequiredCheckpoints = [
+  mapPoiVisitedCheckpoint,
+  hotspotByronCreekCheckpoint,
+  hotspotStarCreekCheckpoint,
+  hotspotHiddenFallsCheckpoint,
+  hotspotFieldNoteCheckpoint,
+  hotspotOilBarrelCheckpoint,
+  sampleLayerShownCheckpoint,
+  sampleLayerInspectedCheckpoint,
+  flightPoiNorthVisitedCheckpoint,
+  flightPoiSouthVisitedCheckpoint,
+] as const
+
 // Everything the sampler activity page can reach; together they make up its progress.
 export const testingActivityCheckpoints = [
   ...listeningCheckpoints,
@@ -91,6 +108,8 @@ export const testingCheckpoints = [
   hotspotHiddenFallsCheckpoint,
   hotspotFieldNoteCheckpoint,
   hotspotOilBarrelCheckpoint,
+  sampleLayerShownCheckpoint,
+  sampleLayerInspectedCheckpoint,
   ...listeningCheckpoints,
   fieldNoteOpenedCheckpoint,
   foxFamilyViewedCheckpoint,

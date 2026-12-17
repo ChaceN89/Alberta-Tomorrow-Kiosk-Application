@@ -167,6 +167,13 @@
     "residentialSchool": "Residential school",
     "interpretiveCentre": "Visitor or interpretive centre"
   },
+  "objectives": {
+    "guidanceLabel": "Next objective guidance",
+    "findTarget": "Find {{title}} on the map.",
+    "openLayers": "Open Map Layers in the left rail, then explore the layer described above.",
+    "openStudyAreas": "Open Study Areas in the left rail and look for {{title}}.",
+    "openExpeditionMenu": "Open the expedition menu and choose the next destination."
+  },
   "poiMarkerLabel": "{{name}}, {{category}}",
   "poiCycle": {
     "label": "Point of interest selector",

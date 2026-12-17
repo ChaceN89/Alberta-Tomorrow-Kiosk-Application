@@ -11,7 +11,7 @@
 
   Notes:
   - Each stage unlocks the next, matching the destination requirements.
-  - The activity stage has two free-order sub-objectives.
+  - Two map areas lead into one aggregate activity objective, then quiz and fieldwork stages.
  */
 
 // Application code
@@ -19,6 +19,13 @@ import type { ModuleObjectives } from '@/objectives/types'
 import {
   fieldNoteOpenedCheckpoint,
   fieldworkVisitedCheckpoint,
+  mapPoiNorthVisitedCheckpoint,
+  mapPoiOneVisitedCheckpoint,
+  mapPoiTwoVisitedCheckpoint,
+  pipelinesInspectedCheckpoint,
+  pipelinesShownCheckpoint,
+  swiftFoxRangeInspectedCheckpoint,
+  foxFamilyViewedCheckpoint,
 } from '../journal/checkpoints'
 import { finalQuiz, gateQuiz } from './quizzes'
 
@@ -26,26 +33,96 @@ export const orderedObjectives: ModuleObjectives = {
   order: 'sequential',
   items: [
     {
-      id: 'explore-activity',
-      titleKey: 'objectives.exploreActivity.title',
-      descriptionKey: 'objectives.exploreActivity.description',
+      id: 'explore-prairie',
+      titleKey: 'objectives.explorePrairie.title',
+      descriptionKey: 'objectives.explorePrairie.description',
       childOrder: 'any',
-      destination: { type: 'activity' },
+      destination: { type: 'explore', studyAreaId: 'prairie' },
       children: [
         {
-          id: 'read-note',
-          titleKey: 'objectives.readNote.title',
+          id: 'visit-prairie-one',
+          titleKey: 'objectives.visitPrairieOne.title',
           condition: {
             type: 'checkpoint',
-            checkpointId: fieldNoteOpenedCheckpoint,
+            checkpointId: mapPoiOneVisitedCheckpoint,
+          },
+          mapTarget: {
+            type: 'poi',
+            poiId: 'orderedPoiOne',
+            studyAreaId: 'prairie',
           },
         },
         {
-          id: 'view-family',
-          titleKey: 'objectives.viewFamily.title',
-          condition: { type: 'entry', entryId: 'fox-family' },
+          id: 'visit-prairie-two',
+          titleKey: 'objectives.visitPrairieTwo.title',
+          condition: {
+            type: 'checkpoint',
+            checkpointId: mapPoiTwoVisitedCheckpoint,
+          },
+          mapTarget: {
+            type: 'poi',
+            poiId: 'orderedPoiTwo',
+            studyAreaId: 'prairie',
+          },
+        },
+        {
+          id: 'inspect-swift-fox-range',
+          titleKey: 'objectives.inspectSwiftFoxRange.title',
+          condition: {
+            type: 'checkpoint',
+            checkpointId: swiftFoxRangeInspectedCheckpoint,
+          },
         },
       ],
+    },
+    {
+      id: 'explore-north',
+      titleKey: 'objectives.exploreNorth.title',
+      descriptionKey: 'objectives.exploreNorth.description',
+      childOrder: 'any',
+      destination: { type: 'explore', studyAreaId: 'north' },
+      children: [
+        {
+          id: 'visit-north-poi',
+          titleKey: 'objectives.visitNorthPoi.title',
+          condition: {
+            type: 'checkpoint',
+            checkpointId: mapPoiNorthVisitedCheckpoint,
+          },
+          mapTarget: {
+            type: 'poi',
+            poiId: 'orderedPoiNorth',
+            studyAreaId: 'north',
+          },
+        },
+        {
+          id: 'show-pipelines',
+          titleKey: 'objectives.showPipelines.title',
+          condition: {
+            type: 'checkpoint',
+            checkpointId: pipelinesShownCheckpoint,
+          },
+          controlHint: 'layers',
+        },
+        {
+          id: 'inspect-pipelines',
+          titleKey: 'objectives.inspectPipelines.title',
+          condition: {
+            type: 'checkpoint',
+            checkpointId: pipelinesInspectedCheckpoint,
+          },
+        },
+      ],
+    },
+    {
+      id: 'complete-activity',
+      titleKey: 'objectives.completeActivity.title',
+      descriptionKey: 'objectives.completeActivity.description',
+      condition: {
+        type: 'checkpoints',
+        checkpointIds: [fieldNoteOpenedCheckpoint, foxFamilyViewedCheckpoint],
+      },
+      destination: { type: 'activity' },
     },
     {
       id: 'pass-gate',

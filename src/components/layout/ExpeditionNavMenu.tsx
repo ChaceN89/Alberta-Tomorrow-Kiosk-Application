@@ -35,6 +35,9 @@ import { visibleModules } from '@/modules/registry'
 import { useContinuableExpedition } from '@/modules/useContinuableExpedition'
 import { RailPanel } from '@/mapping/components/RailPanel'
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
+import { ObjectiveControlAttention } from '@/objectives/components/ObjectiveControlAttention'
+import { useObjectiveGuideContext } from '@/objectives/ObjectiveGuideContext'
+import { useModuleObjectiveGuide } from '@/objectives/useModuleObjectiveGuide'
 
 type ExpeditionNavMenuProps = {
   variant?: 'navbar' | 'rail'
@@ -47,6 +50,7 @@ export function ExpeditionNavMenu({
   const { pathname } = useLocation()
   const continuable = useContinuableExpedition()
   const { isCheckpointReached } = useExpeditionProgress()
+  const objectiveGuide = useObjectiveGuideContext()
   const [isOpen, setIsOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -55,6 +59,11 @@ export function ExpeditionNavMenu({
   const module =
     visibleModules.find((entry) => entry.id === routeModuleId) ??
     (variant === 'navbar' ? continuable?.module : undefined)
+  const moduleObjectiveGuide = useModuleObjectiveGuide(module)
+  const objectiveSection =
+    moduleObjectiveGuide?.destination?.type === 'quiz'
+      ? 'quizzes'
+      : moduleObjectiveGuide?.destination?.type
 
   useEffect(() => {
     if (!isOpen) return
@@ -91,6 +100,8 @@ export function ExpeditionNavMenu({
     <ul className="space-y-1">
       {getModuleSections(module).map((section) => {
         const isCurrentSection = isCurrent(section.id, section.path)
+        const isObjectiveSection =
+          objectiveSection === section.id && !isCurrentSection
         const status = getModuleSectionStatus(
           module,
           section.id,
@@ -107,6 +118,14 @@ export function ExpeditionNavMenu({
                 disabled
                 className={`${rowClassName} cursor-not-allowed text-muted opacity-70`}
               >
+                {isObjectiveSection && (
+                  <span
+                    className="grid size-5 shrink-0 place-items-center rounded-full bg-focus text-xs font-bold text-surface"
+                    aria-hidden="true"
+                  >
+                    !
+                  </span>
+                )}
                 <ModuleSectionIcon section={section.id} />
                 {t(`sections.${section.id}`)}
                 <SectionStatusMark status={status} />
@@ -120,6 +139,14 @@ export function ExpeditionNavMenu({
                 }`}
                 onClick={() => setIsOpen(false)}
               >
+                {isObjectiveSection && (
+                  <span
+                    className="grid size-5 shrink-0 place-items-center rounded-full bg-focus text-xs font-bold text-surface"
+                    aria-hidden="true"
+                  >
+                    !
+                  </span>
+                )}
                 <ModuleSectionIcon section={section.id} />
                 {t(`sections.${section.id}`)}
                 <SectionStatusMark status={status} />
@@ -141,12 +168,15 @@ export function ExpeditionNavMenu({
         aria-label={t('sections.label')}
         className={
           variant === 'rail'
-            ? 'flex size-12 items-center justify-center rounded-full border border-line bg-surface text-pine shadow-lg hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus'
+            ? 'relative flex size-12 items-center justify-center rounded-full border border-line bg-surface text-pine shadow-lg hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus'
             : 'inline-flex min-h-12 items-center gap-2 rounded-lg border border-line bg-surface px-3 font-semibold text-ink hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus'
         }
         onClick={() => setIsOpen((open) => !open)}
       >
         <ModuleIcon className="size-6 shrink-0 text-pine" />
+        {variant === 'rail' && objectiveGuide?.controlHint === 'expedition' && (
+          <ObjectiveControlAttention />
+        )}
         {variant === 'navbar' && (
           <>
             {t('sections.menu')}

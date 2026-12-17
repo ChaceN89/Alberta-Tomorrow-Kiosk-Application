@@ -21,6 +21,11 @@ import type { MapLayerDefinition } from '@/mapping/layers/types'
 // Assets
 import swiftFoxRangeUrl from '@/assets/map-layers/testing/swift-fox-range.geojson?url'
 import pipelinesUrl from '@/assets/map-layers/pipelines/north-peace.geojson?url'
+import {
+  pipelinesInspectedCheckpoint,
+  pipelinesShownCheckpoint,
+  swiftFoxRangeInspectedCheckpoint,
+} from '../journal/checkpoints'
 
 export const orderedPrairieLayers = [
   {
@@ -30,6 +35,7 @@ export const orderedPrairieLayers = [
     dataUrl: swiftFoxRangeUrl,
     color: '#f59e0b',
     defaultVisible: true,
+    checkpoints: { onInspect: swiftFoxRangeInspectedCheckpoint },
   },
 ] as const satisfies readonly MapLayerDefinition[]
 
@@ -40,7 +46,11 @@ export const orderedNorthLayers = [
     kind: 'line',
     dataUrl: pipelinesUrl,
     color: '#dc2626',
-    defaultVisible: true,
+    defaultVisible: false,
+    checkpoints: {
+      onShow: pipelinesShownCheckpoint,
+      onInspect: pipelinesInspectedCheckpoint,
+    },
   },
   ...naturalRegionLayers,
 ] as const satisfies readonly MapLayerDefinition[]

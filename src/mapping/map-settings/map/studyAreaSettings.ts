@@ -55,4 +55,8 @@ export const studyAreaSettings = {
   // Colours of the edge line; light with a dark casing so it reads on any basemap.
   edgeLineColor: '#fbbf24',
   edgeCasingColor: '#172e29',
+  wallHeightMeters: 5_000,
+  wallThicknessFraction: 0.004,
+  wallMinThicknessDegrees: 0.002,
+  wallOpacity: 0.18,
 }

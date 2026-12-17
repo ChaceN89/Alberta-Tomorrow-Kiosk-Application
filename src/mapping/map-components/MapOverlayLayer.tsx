@@ -18,11 +18,14 @@ import type { ReactNode, RefObject } from 'react'
 
 // Application code
 import { MapPoiSelector } from '../components/MapPoiSelector'
+import { ObjectiveGuidanceCard } from '@/objectives/components/ObjectiveGuidanceCard'
+import type { ObjectiveGuide } from '@/objectives'
 import { PlaneHud } from '../flyover/components/PlaneHud'
 import type { FlightState, FlightVisualState } from '../flyover/types'
 import type { MapPoi } from '../components/MapPoiMarker'
 
 export type MapOverlayLayerProps = {
+  objectiveGuide?: ObjectiveGuide | null
   isInteractive: boolean
   selectorPois: readonly MapPoi[]
   activePoiId: string | null
@@ -41,6 +44,7 @@ export type MapOverlayLayerProps = {
 }
 
 export function MapOverlayLayer({
+  objectiveGuide,
   isInteractive,
   selectorPois,
   activePoiId,
@@ -65,9 +69,16 @@ export function MapOverlayLayer({
         onSelect={onPoiSelect}
         onLocate={onPoiLocate}
       />
+      {objectiveGuide && (
+        <ObjectiveGuidanceCard
+          guide={objectiveGuide}
+          isVisible={isInteractive && infoPoiId === null}
+          isFlying={isFlyoverActive}
+          flightPositionRef={flightPositionRef}
+        />
+      )}
       <PlaneHud
-        activePoi={selectorPois.find((poi) => poi.id === activePoiId)}
-        isCompassVisible={infoPoiId === null}
+        pois={selectorPois}
         flightPositionRef={flightPositionRef}
         isActive={isFlyoverActive}
         isFreeLooking={isFreeLooking}

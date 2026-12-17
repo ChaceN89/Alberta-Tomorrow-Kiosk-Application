@@ -21,6 +21,7 @@ import { createPortal } from 'react-dom'
 
 // Application code
 import { DisplayTesting } from '@/components/development/dev-tools/DisplayTesting'
+import { GlobalObjectiveGuide } from '@/objectives/components/GlobalObjectiveGuide'
 import { ToastLayer } from './ToastLayer'
 
 function createGlobalOverlayHost() {
@@ -85,6 +86,7 @@ export function GlobalOverlayLayer({ mediaPlayer }: GlobalOverlayLayerProps) {
       <div id="global-media-player-root" className="contents">
         {mediaPlayer}
       </div>
+      <GlobalObjectiveGuide />
       {isDevelopment && (
         <div id="global-dev-tools-root" lang="en" className="contents">
           <DisplayTesting />

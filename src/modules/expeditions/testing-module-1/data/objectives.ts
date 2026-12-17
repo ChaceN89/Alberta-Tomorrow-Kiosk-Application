@@ -1,38 +1,143 @@
 /**
   File: objectives.ts | Author: Chace Nielson
   Date Created: Dec 16, 2026
-  Date Updated: Dec 16, 2026
+  Date Updated: Dec 17, 2026
 
   Description:
-  - Define the testing module's objective list: a sequential chain with a free-order group.
+  - Define the testing module's ordered objective flow across both study areas and destinations.
 
   Usage:
-  - Registered by the testing module definition; wording lives in module.testing.json under objectives.
+  - Registered by the testing module definition; wording lives in module.testing.json.
 
   Notes:
-  - Covers every condition type, sub-objectives, optional objectives, and destinations.
-  - The media tour is free order; the other stages are suggested one after another.
+  - Lundbreck demonstrates hotspots and layers; Alberta demonstrates flight objectives.
+  - Activity, fieldwork, and quiz groups remain destination-specific.
  */
 
 // Application code
 import type { ModuleObjectives } from '@/objectives/types'
-import { fieldNoteOpenedCheckpoint } from '../journal/checkpoints'
+import {
+  activityCompletedCheckpoint,
+  fieldNoteOpenedCheckpoint,
+  fieldworkTwoVisitedCheckpoint,
+  fieldworkVisitedCheckpoint,
+  flightPoiNorthVisitedCheckpoint,
+  flightPoiSouthVisitedCheckpoint,
+  hotspotByronCreekCheckpoint,
+  hotspotFieldNoteCheckpoint,
+  hotspotHiddenFallsCheckpoint,
+  hotspotOilBarrelCheckpoint,
+  hotspotStarCreekCheckpoint,
+  mapPoiVisitedCheckpoint,
+  sampleLayerInspectedCheckpoint,
+  sampleLayerShownCheckpoint,
+} from '../journal/checkpoints'
 import { advancedQuiz, basicsQuiz } from './quizzes'
+
+const lundbreckHotspotCheckpoints = [
+  hotspotByronCreekCheckpoint,
+  hotspotStarCreekCheckpoint,
+  hotspotHiddenFallsCheckpoint,
+  hotspotFieldNoteCheckpoint,
+  hotspotOilBarrelCheckpoint,
+]
 
 export const testingObjectives: ModuleObjectives = {
   order: 'sequential',
   items: [
     {
-      id: 'visit-poi',
-      titleKey: 'objectives.visitPoi.title',
-      descriptionKey: 'objectives.visitPoi.description',
-      condition: { type: 'entry', entryId: 'map-poi' },
-      destination: { type: 'explore' },
+      id: 'explore-lundbreck',
+      titleKey: 'objectives.exploreLundbreck.title',
+      descriptionKey: 'objectives.exploreLundbreck.description',
+      childOrder: 'any',
+      destination: { type: 'explore', studyAreaId: 'lundbreck' },
+      children: [
+        {
+          id: 'visit-poi',
+          titleKey: 'objectives.visitPoi.title',
+          condition: {
+            type: 'checkpoint',
+            checkpointId: mapPoiVisitedCheckpoint,
+          },
+          mapTarget: {
+            type: 'poi',
+            poiId: 'testingPoi',
+            studyAreaId: 'lundbreck',
+          },
+        },
+        {
+          id: 'use-map-layers',
+          titleKey: 'objectives.useMapLayers.title',
+          childOrder: 'sequential',
+          controlHint: 'layers',
+          children: [
+            {
+              id: 'show-sample-layer',
+              titleKey: 'objectives.showSampleLayer.title',
+              condition: {
+                type: 'checkpoint',
+                checkpointId: sampleLayerShownCheckpoint,
+              },
+            },
+            {
+              id: 'inspect-sample-layer',
+              titleKey: 'objectives.inspectSampleLayer.title',
+              condition: {
+                type: 'checkpoint',
+                checkpointId: sampleLayerInspectedCheckpoint,
+              },
+            },
+          ],
+        },
+        {
+          id: 'discover-hotspots',
+          titleKey: 'objectives.discoverHotspots.title',
+          condition: {
+            type: 'checkpoints',
+            checkpointIds: lundbreckHotspotCheckpoints,
+          },
+        },
+      ],
     },
     {
-      id: 'media-tour',
-      titleKey: 'objectives.mediaTour.title',
-      descriptionKey: 'objectives.mediaTour.description',
+      id: 'fly-alberta',
+      titleKey: 'objectives.flyAlberta.title',
+      descriptionKey: 'objectives.flyAlberta.description',
+      childOrder: 'any',
+      destination: { type: 'explore', studyAreaId: 'alberta' },
+      children: [
+        {
+          id: 'visit-flight-north',
+          titleKey: 'objectives.visitFlightNorth.title',
+          condition: {
+            type: 'checkpoint',
+            checkpointId: flightPoiNorthVisitedCheckpoint,
+          },
+          mapTarget: {
+            type: 'poi',
+            poiId: 'testingFlightPoiNorth',
+            studyAreaId: 'alberta',
+          },
+        },
+        {
+          id: 'visit-flight-south',
+          titleKey: 'objectives.visitFlightSouth.title',
+          condition: {
+            type: 'checkpoint',
+            checkpointId: flightPoiSouthVisitedCheckpoint,
+          },
+          mapTarget: {
+            type: 'poi',
+            poiId: 'testingFlightPoiSouth',
+            studyAreaId: 'alberta',
+          },
+        },
+      ],
+    },
+    {
+      id: 'complete-activity',
+      titleKey: 'objectives.completeActivity.title',
+      descriptionKey: 'objectives.completeActivity.description',
       childOrder: 'any',
       destination: { type: 'activity' },
       children: [
@@ -70,21 +175,41 @@ export const testingObjectives: ModuleObjectives = {
           condition: { type: 'entry', entryId: 'video' },
           required: false,
         },
+        {
+          id: 'finish-activity',
+          titleKey: 'objectives.finishActivity.title',
+          condition: {
+            type: 'checkpoint',
+            checkpointId: activityCompletedCheckpoint,
+          },
+        },
       ],
-    },
-    {
-      id: 'finish-activity',
-      titleKey: 'objectives.finishActivity.title',
-      descriptionKey: 'objectives.finishActivity.description',
-      condition: { type: 'entry', entryId: 'activity' },
-      destination: { type: 'activity' },
     },
     {
       id: 'visit-fieldwork',
       titleKey: 'objectives.visitFieldwork.title',
       descriptionKey: 'objectives.visitFieldwork.description',
-      condition: { type: 'entry', entryId: 'fieldwork' },
-      destination: { type: 'fieldwork', fieldworkId: 'stub' },
+      childOrder: 'any',
+      children: [
+        {
+          id: 'visit-first-fieldwork',
+          titleKey: 'objectives.visitFirstFieldwork.title',
+          condition: {
+            type: 'checkpoint',
+            checkpointId: fieldworkVisitedCheckpoint,
+          },
+          destination: { type: 'fieldwork', fieldworkId: 'stub' },
+        },
+        {
+          id: 'visit-second-fieldwork',
+          titleKey: 'objectives.visitSecondFieldwork.title',
+          condition: {
+            type: 'checkpoint',
+            checkpointId: fieldworkTwoVisitedCheckpoint,
+          },
+          destination: { type: 'fieldwork', fieldworkId: 'stub-two' },
+        },
+      ],
     },
     {
       id: 'quizzes',

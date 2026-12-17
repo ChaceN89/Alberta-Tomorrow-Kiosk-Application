@@ -31,6 +31,9 @@ import { Tooltip } from '@/components/shared/Tooltip'
 import { RailPanel } from '../components/RailPanel'
 import { useDismissiblePanel } from '../components/useDismissiblePanel'
 import { useMapSettings } from '@/save-data/map-settings'
+import { useExpeditionProgress } from '@/save-data/expedition-progress'
+import { ObjectiveControlAttention } from '@/objectives/components/ObjectiveControlAttention'
+import { useObjectiveGuideContext } from '@/objectives/ObjectiveGuideContext'
 import { useMapControls } from '../components/MapControlsContext'
 import { useStudyAreaContext } from '../study-areas/StudyAreaContext'
 import { getLayerGroupTitle, getLayerTitle } from './getLayerTitle'
@@ -45,6 +48,8 @@ export function MapLayersPanel() {
   const { resetArea } = useMapSettings()
   const layers = useMapLayersContext()
   const controls = useMapControls()
+  const { reachCheckpoint } = useExpeditionProgress()
+  const objectiveGuide = useObjectiveGuideContext()
   const [isOpen, setIsOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -60,6 +65,14 @@ export function MapLayersPanel() {
     controls.onModuleEntriesChange?.(isBaseMap)
     resetArea(mapKey, activeArea.id)
   }
+  const setLayerVisible = (layerId: string, isVisible: boolean) => {
+    layers.setLayerVisible(layerId, isVisible)
+    const layer = layers.layers.find((entry) => entry.id === layerId)
+    const checkpointId = layer?.checkpoints?.onShow
+    if (isVisible && checkpointId && namespace !== 'mapping') {
+      reachCheckpoint(mapKey, checkpointId)
+    }
+  }
 
   return (
     <div ref={rootRef} className="relative">
@@ -74,6 +87,11 @@ export function MapLayersPanel() {
           onClick={() => setIsOpen((open) => !open)}
         >
           <LayersIcon />
+          {objectiveGuide?.controlHint === 'layers' &&
+            (!objectiveGuide.studyArea ||
+              objectiveGuide.studyArea.id === activeArea.id) && (
+              <ObjectiveControlAttention />
+            )}
         </button>
       </Tooltip>
       {isOpen && (
@@ -134,7 +152,7 @@ export function MapLayersPanel() {
               }
               getColor={layers.getLayerColor}
               isVisible={layers.isLayerVisible}
-              onVisibleChange={layers.setLayerVisible}
+              onVisibleChange={setLayerVisible}
               onColorChange={layers.setLayerColor}
             />
           )}

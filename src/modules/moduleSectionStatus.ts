@@ -67,6 +67,12 @@ export function getModuleSectionStatus(
             ...(module.map?.studyAreas ?? []).flatMap((area) =>
               (area.hotspots ?? []).map((hotspot) => hotspot.checkpointId),
             ),
+            ...(module.map?.studyAreas ?? []).flatMap((area) =>
+              (area.layers ?? []).flatMap((layer) => [
+                layer.checkpoints?.onShow,
+                layer.checkpoints?.onInspect,
+              ]),
+            ),
           ],
           isReached,
         ),

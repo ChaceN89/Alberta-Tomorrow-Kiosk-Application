@@ -64,40 +64,66 @@ export function ProfileMapSettingsSection() {
 
       <ProfileGlobalMapSettings />
 
-      <details className="space-y-3">
-        <summary className="cursor-pointer font-semibold">
-          {tMapping('studyAreas.alberta.title')}
-        </summary>
-        {baseStudyAreas.map((area) => (
-          <ProfileMapAreaSettings
-            key={area.id}
-            mapKey="base"
-            area={area}
-            namespace="mapping"
-            hasModulePois={false}
-          />
-        ))}
-      </details>
-
-      {startedModules.map((module) => (
-        <details key={module.id} className="space-y-3">
-          <summary className="cursor-pointer font-semibold">
-            {i18n.t(module.titleKey, {
-              ns: module.translationNamespace,
-              defaultValue: module.titleKey,
-            })}
+      <section
+        aria-labelledby="profile-base-map-settings-heading"
+        className="space-y-3"
+      >
+        <h3
+          id="profile-base-map-settings-heading"
+          className="border-t border-line pt-4 text-xl"
+        >
+          {t('profile.mapSettings.baseTitle')}
+        </h3>
+        <details className="group space-y-3">
+          <summary className="cursor-pointer text-lg font-semibold group-open:text-xl">
+            {tMapping('studyAreas.alberta.title')}
           </summary>
-          {module.map?.studyAreas.map((area) => (
+          {baseStudyAreas.map((area) => (
             <ProfileMapAreaSettings
               key={area.id}
-              mapKey={module.id}
+              mapKey="base"
               area={area}
-              namespace={module.translationNamespace}
-              hasModulePois={(module.map?.pois.length ?? 0) > 0}
+              namespace="mapping"
+              hasModulePois={false}
             />
           ))}
         </details>
-      ))}
+      </section>
+
+      <section
+        aria-labelledby="profile-expedition-settings-heading"
+        className="space-y-3"
+      >
+        <h3
+          id="profile-expedition-settings-heading"
+          className="border-t border-line pt-4 text-xl"
+        >
+          {t('profile.mapSettings.expeditionTitle')}
+        </h3>
+        {startedModules.length > 0 ? (
+          startedModules.map((module) => (
+            <details key={module.id} className="group space-y-3">
+              <summary className="cursor-pointer text-lg font-semibold group-open:text-xl">
+                {i18n.t(module.titleKey, {
+                  ns: module.translationNamespace,
+                  defaultValue: module.titleKey,
+                })}
+              </summary>
+              {module.map?.studyAreas.map((area) => (
+                <ProfileMapAreaSettings
+                  key={area.id}
+                  mapKey={module.id}
+                  area={area}
+                  namespace={module.translationNamespace}
+                  hasModulePois={(module.map?.pois.length ?? 0) > 0}
+                />
+              ))}
+            </details>
+          ))
+        ) : (
+          <p className="text-muted">{t('profile.mapSettings.noExpeditions')}</p>
+        )}
+      </section>
     </section>
   )
 }

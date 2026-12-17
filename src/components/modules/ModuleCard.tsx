@@ -10,7 +10,7 @@
   - Module shared UI is used by module pages.
 
   Notes:
-  - None.
+  - The action uses a forward arrow to distinguish navigation from progress controls.
  */
 
 // Localization
@@ -62,8 +62,20 @@ export function ModuleCard({ module }: ModuleCardProps) {
         <ExpeditionStatusText progress={progress} />
       </p>
       <div className="flex flex-wrap gap-3">
-        <Link className="button" to={getModuleOverviewPath(module.id)}>
+        <Link className="button gap-2" to={getModuleOverviewPath(module.id)}>
           {tHome('exploreModule')}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="size-5"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
         </Link>
         {progress.status !== 'notStarted' && (
           <Tooltip text={tJournal('viewJournalFor', { title })}>

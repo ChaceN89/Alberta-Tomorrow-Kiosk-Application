@@ -38,9 +38,11 @@ export function ModuleLauncherSections({
   const isReached = (id: string) => isCheckpointReached(module.id, id)
   const getSectionProgress = (section: 'explore' | 'activity') =>
     getModuleSectionStatus(module, section, isReached).progress
-  // A single checkpoint shows a check once reached, and nothing before.
+  // Every single-checkpoint destination shows its zero-or-one data count.
   const getDoneProgress = (checkpointId?: string) =>
-    checkpointId && isReached(checkpointId) ? { done: 1, total: 1 } : undefined
+    checkpointId
+      ? { done: isReached(checkpointId) ? 1 : 0, total: 1 }
+      : undefined
   const translate = (key: string) =>
     i18n.t(key, { ns: module.translationNamespace, defaultValue: key })
   const translateOptional = (key?: string) => (key ? translate(key) : undefined)
@@ -54,7 +56,7 @@ export function ModuleLauncherSections({
   }
 
   return (
-    <LauncherList>
+    <LauncherList singleColumn>
       {module.map && (
         <LauncherItem
           module={module}

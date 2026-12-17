@@ -197,6 +197,9 @@
       "saveSwitch": "Enregistrer mes paramètres de carte",
       "saveSwitchHelp": "Désactivez cette option pour arrêter d’enregistrer et de charger vos choix de carte. Vos choix précédents sont conservés pour quand vous la réactiverez.",
       "globalTitle": "Paramètres généraux de la carte",
+      "baseTitle": "Paramètres de la carte de base",
+      "expeditionTitle": "Paramètres des expéditions",
+      "noExpeditions": "Commencez ou déverrouillez une expédition pour voir ses paramètres de carte ici.",
       "resetArea": "Réinitialiser cette zone de la carte"
     }
   },

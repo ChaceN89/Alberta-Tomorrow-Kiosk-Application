@@ -19,6 +19,9 @@ import type { QuizDefinition } from '@/module-tools/quiz-system/quizDefinition'
 import {
   advancedQuizPassedCheckpoint,
   basicsQuizPassedCheckpoint,
+  activityCompletedCheckpoint,
+  fieldworkTwoVisitedCheckpoint,
+  fieldworkVisitedCheckpoint,
 } from '../journal/checkpoints'
 
 export const basicsQuiz = {
@@ -27,6 +30,11 @@ export const basicsQuiz = {
   descriptionKey: 'quizzes.basics.description',
   passingScore: 0.75,
   passCheckpointId: basicsQuizPassedCheckpoint,
+  requiresCheckpoints: [
+    activityCompletedCheckpoint,
+    fieldworkVisitedCheckpoint,
+    fieldworkTwoVisitedCheckpoint,
+  ],
   questions: [
     {
       id: 'swift-fox-habitat',
@@ -57,6 +65,11 @@ export const advancedQuiz = {
   descriptionKey: 'quizzes.advanced.description',
   passingScore: 0.5,
   passCheckpointId: advancedQuizPassedCheckpoint,
+  requiresCheckpoints: [
+    activityCompletedCheckpoint,
+    fieldworkVisitedCheckpoint,
+    fieldworkTwoVisitedCheckpoint,
+  ],
   questions: [
     { id: 'kit-name', type: 'shortAnswer' },
     { id: 'tail-tip', type: 'shortAnswer' },

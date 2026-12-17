@@ -1,5 +1,5 @@
 {
-  "title": "Module d’essai",
+  "title": "Module d’essai 1",
   "description": "Une expédition réservée au développement qui utilise toutes les fonctionnalités avec du contenu d’exemple.",
   "overviewDescription": "Essayez les outils multimédias, une page d’activité, une session de travail sur le terrain fictive et deux questionnaires. Tout ce qui se trouve ici est un exemple de données pour les tests.",
   "category": "Essai",
@@ -127,7 +127,7 @@
   },
   "explore": {
     "title": "Carte d’essai",
-    "description": "Utilisez la carte pour trouver le point d’essai et voir comment fonctionnent les découvertes sur la carte."
+    "description": "Terminez la zone des chutes Lundbreck, puis volez vers les deux points d’exemple de l’Alberta."
   },
   "poi": {
     "testing": {
@@ -144,19 +144,46 @@
     }
   },
   "objectives": {
+    "exploreLundbreck": {
+      "title": "Terminer les chutes Lundbreck",
+      "description": "Visitez le point, utilisez la couche d’exemple et trouvez tous les points à découvrir."
+    },
     "visitPoi": {
       "title": "Visiter le point sur la carte",
       "description": "Commencez par la carte et sélectionnez le point d’intérêt."
     },
-    "mediaTour": {
-      "title": "Explorer les exemples multimédias",
-      "description": "Ouvrez chaque exemple sur la page d’activité, dans l’ordre de votre choix."
+    "useMapLayers": {
+      "title": "Utiliser l’exemple de couche cartographique",
+      "description": "Ouvrez le panneau Couches, activez les sentiers d’exemple, puis pointez un sentier pour l’examiner."
+    },
+    "showSampleLayer": {
+      "title": "Activer la couche des sentiers d’exemple"
+    },
+    "inspectSampleLayer": {
+      "title": "Examiner un sentier d’exemple"
+    },
+    "discoverHotspots": {
+      "title": "Trouver les cinq points à découvrir"
+    },
+    "flyAlberta": {
+      "title": "Explorer l’Alberta en avion",
+      "description": "Volez vers les deux objectifs d’exemple de la zone d’étude de l’Alberta."
+    },
+    "visitFlightNorth": {
+      "title": "Visiter le point d’exemple du nord"
+    },
+    "visitFlightSouth": {
+      "title": "Visiter le point d’exemple du sud"
+    },
+    "completeActivity": {
+      "title": "Terminer l’activité d’essai",
+      "description": "Explorez chaque exemple de la page d’activité, puis marquez l’activité comme terminée."
     },
     "listen": {
       "title": "Écouter les extraits audio"
     },
     "readNote": {
-      "title": "Lire la note de terrain"
+      "title": "Lire la note de terrain dans l’activité"
     },
     "viewFamily": {
       "title": "Observer la famille de renards"
@@ -175,8 +202,14 @@
       "description": "Marquez l’activité comme terminée après avoir essayé les exemples."
     },
     "visitFieldwork": {
-      "title": "Visiter la session de travail sur le terrain",
-      "description": "Ouvrez le travail sur le terrain fictif depuis la page de l’expédition."
+      "title": "Essayer les deux sessions de travail sur le terrain",
+      "description": "Ouvrez chaque exemple de travail sur le terrain après l’activité."
+    },
+    "visitFirstFieldwork": {
+      "title": "Visiter la première session de travail sur le terrain"
+    },
+    "visitSecondFieldwork": {
+      "title": "Visiter la deuxième session de travail sur le terrain"
     },
     "quizzes": {
       "title": "Répondre aux questionnaires"

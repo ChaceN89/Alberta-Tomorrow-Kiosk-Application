@@ -33,7 +33,6 @@ import type { ModuleSectionId } from '@/modules/moduleSections'
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
 import { LockIcon } from '@/components/icons/LockIcon'
 import type { ModuleSectionProgress } from '@/modules/moduleSectionStatus'
-import { SectionStatusMark } from './SectionStatusMark'
 import { MissingCheckpointList } from './MissingCheckpointList'
 import { ModuleSectionIcon } from './ModuleSectionIcon'
 
@@ -57,8 +56,18 @@ const iconSections: Record<LauncherItemType, ModuleSectionId> = {
 }
 
 // One shared white box that holds every launcher row in a two-column grid.
-export function LauncherList({ children }: { children: ReactNode }) {
-  return <ul className="panel grid gap-4 lg:grid-cols-2">{children}</ul>
+export function LauncherList({
+  children,
+  singleColumn = false,
+}: {
+  children: ReactNode
+  singleColumn?: boolean
+}) {
+  return (
+    <ul className={`panel grid gap-4 ${singleColumn ? '' : 'lg:grid-cols-2'}`}>
+      {children}
+    </ul>
+  )
 }
 
 export function LauncherItem({
@@ -78,6 +87,29 @@ export function LauncherItem({
   const isLocked = missing.length > 0
   const actionLabel = t(`launcher.actions.${type}`)
   const actionClassName = 'button shrink-0 gap-2'
+  const action = isLocked ? (
+    <button
+      type="button"
+      className={actionClassName}
+      disabled
+      aria-label={t('launcher.lockedItem', { label: title })}
+    >
+      <LockIcon />
+      {actionLabel}
+    </button>
+  ) : isReady ? (
+    <Link
+      className={actionClassName}
+      to={getDestinationPath(module.id, destination)}
+      aria-label={`${actionLabel}: ${title}`}
+    >
+      {actionLabel}
+    </Link>
+  ) : (
+    <button type="button" className={actionClassName} disabled>
+      {actionLabel}
+    </button>
+  )
 
   return (
     <li className="space-y-3 rounded-xl border border-line p-4">
@@ -87,38 +119,29 @@ export function LauncherItem({
             section={iconSections[type]}
             className="size-12 shrink-0 text-pine"
           />
-          <div className="min-w-0 space-y-1">
+          <div className="min-w-0 flex-1 space-y-1">
             <div className="flex items-center gap-2 text-sm font-semibold text-pine">
               <p>{t(`launcher.types.${type}`)}</p>
-              <SectionStatusMark status={{ isLocked: false, progress }} />
             </div>
             <h2 className="text-xl">{title}</h2>
             {description && <p className="text-muted">{description}</p>}
           </div>
         </div>
-        {isLocked ? (
-          <button
-            type="button"
-            className={actionClassName}
-            disabled
-            aria-label={t('launcher.lockedItem', { label: title })}
-          >
-            <LockIcon />
-            {actionLabel}
-          </button>
-        ) : isReady ? (
-          <Link
-            className={actionClassName}
-            to={getDestinationPath(module.id, destination)}
-            aria-label={`${actionLabel}: ${title}`}
-          >
-            {actionLabel}
-          </Link>
-        ) : (
-          <button type="button" className={actionClassName} disabled>
-            {actionLabel}
-          </button>
-        )}
+        <div
+          className={`ml-auto flex shrink-0 self-stretch flex-col items-end gap-3 ${
+            progress ? 'justify-between' : 'justify-center'
+          }`}
+        >
+          {progress && (
+            <p className="text-sm font-semibold text-muted tabular-nums">
+              {t('expedition.dataFoundProgress', {
+                found: progress.done,
+                total: progress.total,
+              })}
+            </p>
+          )}
+          {action}
+        </div>
       </div>
       {isLocked && (
         <div className="space-y-1">

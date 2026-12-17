@@ -4,7 +4,7 @@
   "description": "Explore the landscapes and wildlife that make Alberta unique. Choose an expedition to get started. This application is just placeholder content, and should not be considered a final version with historical/factual accuracy.",
   "exploreAlberta": "Explore the Alberta map",
   "flyoverAlberta": "Fly over Alberta",
-  "exploreModule": "Explore this expedition",
+  "exploreModule": "Explore Expedition",
   "moduleDuration": "About {{count}} minutes",
   "continue": {
     "title": "Continue your expedition",

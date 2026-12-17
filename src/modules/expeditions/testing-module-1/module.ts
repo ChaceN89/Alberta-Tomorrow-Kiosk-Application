@@ -30,6 +30,8 @@ import {
   fieldworkVisitedCheckpoint,
   testingActivityCheckpoints,
   testingCheckpoints,
+  activityCompletedCheckpoint,
+  testingMapRequiredCheckpoints,
 } from './journal/checkpoints'
 import { testingJournalEntries } from './journal/entries'
 
@@ -50,6 +52,9 @@ export const testingModule: ModuleDefinition = {
     descriptionKey: 'activity.description',
     progressCheckpoints: testingActivityCheckpoints,
   },
+  requirements: {
+    activity: testingMapRequiredCheckpoints,
+  },
   loadActivityPage,
   journalEntries: testingJournalEntries,
   objectives: testingObjectives,
@@ -59,6 +64,7 @@ export const testingModule: ModuleDefinition = {
       id: 'stub',
       titleKey: 'fieldwork.stub.title',
       descriptionKey: 'fieldwork.stub.description',
+      requiresCheckpoints: [activityCompletedCheckpoint],
       completionCheckpointId: fieldworkVisitedCheckpoint,
       page: lazy(() => import('./fieldwork/FieldworkStub')),
     },
@@ -66,6 +72,7 @@ export const testingModule: ModuleDefinition = {
       id: 'stub-two',
       titleKey: 'fieldwork.stub-two.title',
       descriptionKey: 'fieldwork.stub-two.description',
+      requiresCheckpoints: [activityCompletedCheckpoint],
       completionCheckpointId: fieldworkTwoVisitedCheckpoint,
       page: lazy(() => import('./fieldwork/FieldworkStubTwo')),
     },

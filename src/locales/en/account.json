@@ -197,6 +197,9 @@
       "saveSwitch": "Save my map settings",
       "saveSwitchHelp": "Turn this off to stop saving and loading map choices. Your earlier choices are kept for when you turn it back on.",
       "globalTitle": "Map global settings",
+      "baseTitle": "Base Map Settings",
+      "expeditionTitle": "Expedition Settings",
+      "noExpeditions": "Start or unlock an expedition to see its map settings here.",
       "resetArea": "Reset this map area"
     }
   },

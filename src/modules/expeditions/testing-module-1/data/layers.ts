@@ -16,6 +16,10 @@
 
 // Application code
 import type { MapLayerDefinition } from '@/mapping/layers/types'
+import {
+  sampleLayerInspectedCheckpoint,
+  sampleLayerShownCheckpoint,
+} from '../journal/checkpoints'
 
 // Assets
 import sampleTrailsUrl from '@/assets/map-layers/testing/sample-trails.geojson?url'
@@ -27,6 +31,10 @@ export const testingLayers = [
     kind: 'line',
     dataUrl: sampleTrailsUrl,
     color: '#f97316',
-    defaultVisible: true,
+    defaultVisible: false,
+    checkpoints: {
+      onShow: sampleLayerShownCheckpoint,
+      onInspect: sampleLayerInspectedCheckpoint,
+    },
   },
 ] as const satisfies readonly MapLayerDefinition[]

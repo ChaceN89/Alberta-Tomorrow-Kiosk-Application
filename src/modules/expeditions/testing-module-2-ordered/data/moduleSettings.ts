@@ -16,7 +16,7 @@
 // Application code
 import type { ModuleSettings } from '@/modules/types'
 import { StepsModuleIcon } from '@/components/icons/module-icons'
-import { foxFamilyImage } from '../../testing-module-1/data/images'
+import orderedJournalImage from '@/assets/devAssets/images/fox-tracks.png'
 
 export const orderedModuleSettings: ModuleSettings = {
   icon: StepsModuleIcon,
@@ -24,5 +24,5 @@ export const orderedModuleSettings: ModuleSettings = {
   titleKey: 'title',
   descriptionKey: 'description',
   estimatedMinutes: 5,
-  journalImage: foxFamilyImage.src,
+  journalImage: orderedJournalImage,
 }

@@ -1,7 +1,7 @@
 {
-  "title": "Module d’essai ordonné",
+  "title": "Module d’essai ordonné 2",
   "description": "Une expédition réservée au développement où chaque partie ouvre la suivante.",
-  "overviewDescription": "Commencez par l’activité. Ses notes ouvrent le questionnaire d’accès, qui ouvre la session de travail sur le terrain, qui ouvre le questionnaire final.",
+  "overviewDescription": "Commencez par la carte. Terminez les deux zones d’étude pour ouvrir l’activité, puis poursuivez avec le questionnaire d’accès, le travail sur le terrain et le questionnaire final.",
   "category": "Essai",
   "backToOverview": "Retour aux détails de l’expédition",
   "journal": {
@@ -41,7 +41,7 @@
   },
   "explore": {
     "title": "Carte d’essai ordonnée",
-    "description": "Utilisez la carte pour visiter deux points d’intérêt d’exemple. Ils ne sont pas nécessaires pour terminer l’expédition."
+    "description": "Terminez les zones d’étude de la prairie du Sud et du nord de l’Alberta en trouvant leurs points de carte et en examinant leurs couches."
   },
   "poi": {
     "one": {
@@ -68,15 +68,35 @@
     }
   },
   "objectives": {
-    "exploreActivity": {
-      "title": "Explorer l’activité",
-      "description": "Commencez ici. Ouvrez les deux exemples, dans l’ordre de votre choix, pour ouvrir le questionnaire d’accès."
+    "explorePrairie": {
+      "title": "Terminer la prairie du Sud",
+      "description": "Visitez les deux lieux d’intérêt et examinez l’aire du renard véloce."
     },
-    "readNote": {
-      "title": "Lire la note de terrain"
+    "visitPrairieOne": {
+      "title": "Visiter le premier point de la prairie du Sud"
     },
-    "viewFamily": {
-      "title": "Observer la famille de renards"
+    "visitPrairieTwo": {
+      "title": "Visiter le deuxième point de la prairie du Sud"
+    },
+    "inspectSwiftFoxRange": {
+      "title": "Examiner l’aire du renard véloce"
+    },
+    "exploreNorth": {
+      "title": "Terminer le nord de l’Alberta",
+      "description": "Changez de zone d’étude, visitez le point du Nord et examinez la couche des pipelines."
+    },
+    "visitNorthPoi": {
+      "title": "Visiter le point du nord de l’Alberta"
+    },
+    "showPipelines": {
+      "title": "Afficher la couche des pipelines"
+    },
+    "inspectPipelines": {
+      "title": "Examiner la couche des pipelines"
+    },
+    "completeActivity": {
+      "title": "Terminer le travail de l’activité",
+      "description": "Ouvrez tout le contenu de la page d’activité."
     },
     "passGate": {
       "title": "Réussir le questionnaire d’accès"

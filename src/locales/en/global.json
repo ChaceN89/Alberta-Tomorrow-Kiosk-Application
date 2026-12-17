@@ -30,6 +30,23 @@
     "fieldwork": "Fieldwork",
     "quizzes": "Quizzes"
   },
+  "objectives": {
+    "title": "Expedition objectives",
+    "optional": "Optional",
+    "progress": "{{completed}} of {{total}} complete"
+  },
+  "expedition": {
+    "dataFoundProgress": "Data Found: {{found}}/{{total}}",
+    "overviewProgress": "Expedition progress",
+    "journalEntriesComplete": "journal entries complete"
+  },
+  "objectiveGuide": {
+    "current": "Current objective",
+    "close": "Hide objective guidance",
+    "open": "Show objective: {{title}}",
+    "exploreHere": "Explore {{section}} to work on this objective.",
+    "nextDestination": "Use the Expedition menu to find the section for this objective."
+  },
   "launcher": {
     "empty": "Nothing in this expedition is ready to open yet.",
     "types": {
@@ -42,7 +59,8 @@
       "explore": "Open the map",
       "activity": "Open the activity",
       "fieldwork": "Start fieldwork",
-      "quiz": "Take the quiz"
+      "quiz": "Take the quiz",
+      "overview": "Open the expedition"
     },
     "requires": "Reach these first:",
     "lockedItem": "{{label}} (locked)",

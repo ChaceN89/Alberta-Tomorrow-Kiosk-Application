@@ -11,8 +11,7 @@
 
   Notes:
   - Dark buttons do something when pressed; light buttons open a dropdown.
-  - The icon shows where the button takes you: a flat map in 3D, a cube in 2D, a plane to fly,
-    and a return arrow while flying.
+  - The terrain button names the mode it takes you to; the plane button uses an action icon.
   - The 2D/3D button works while flying too: it leaves the plane first, then switches the view.
   - Map actions are provided by AlbertaMap through MapControlsContext.
  */
@@ -24,8 +23,6 @@ import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
 // Application code
-import { Map3dIcon } from '@/components/icons/Map3dIcon'
-import { MapIcon } from '@/components/icons/MapIcon'
 import { PlaneIcon } from '@/components/icons/PlaneIcon'
 import { ReturnIcon } from '@/components/icons/ReturnIcon'
 import { Tooltip } from '@/components/shared/Tooltip'
@@ -54,6 +51,7 @@ export function MapModeButtons() {
   const terrainLabel = t(
     isTerrainEnabled ? 'terrain.switchTo2d' : 'terrain.switchTo3d',
   )
+  const terrainModeLabel = t(isTerrainEnabled ? 'view.mode2d' : 'view.mode3d')
   const flyoverLabel = t(isFlyoverEnabled ? 'view.map' : 'view.flyover')
 
   // Switching the view while flying waits until the plane has landed.
@@ -88,13 +86,12 @@ export function MapModeButtons() {
           className={BUTTON_CLASS}
           disabled={isDisabled}
           aria-label={terrainLabel}
+          title={terrainLabel}
           onClick={switchTerrain}
         >
-          {isTerrainEnabled ? (
-            <MapIcon className="size-6" />
-          ) : (
-            <Map3dIcon className="size-6" />
-          )}
+          <span className="text-sm font-bold" aria-hidden="true">
+            {terrainModeLabel}
+          </span>
         </button>
       </Tooltip>
       {(isPlaneAvailable || isFlyoverEnabled) && (

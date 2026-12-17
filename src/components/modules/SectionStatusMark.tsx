@@ -44,7 +44,15 @@ export function SectionStatusMark({ status }: SectionStatusMarkProps) {
   if (progress.done >= progress.total) {
     return (
       <>
-        <CheckIcon className="ml-auto size-5 shrink-0 text-pine" />
+        <span
+          className="ml-auto flex shrink-0 items-center gap-1 text-sm font-semibold text-pine tabular-nums"
+          aria-hidden="true"
+        >
+          <CheckIcon className="size-5" />
+          <span>
+            {progress.done}/{progress.total}
+          </span>
+        </span>
         <span className="sr-only">{t('sections.complete')}</span>
       </>
     )

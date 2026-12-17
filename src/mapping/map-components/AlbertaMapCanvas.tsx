@@ -154,7 +154,10 @@ export function AlbertaMapCanvas({
           compact
           // customAttribution='<a href="https://maplibre.org/" target="_blank" rel="noopener">MapLibre</a>'
         /> */}
-        <StudyAreaEdge bounds={areaEdgeBounds} />
+        <StudyAreaEdge
+          bounds={areaEdgeBounds}
+          showWall={overlayProps.isFlyoverActive}
+        />
         {mapContent}
         {!overlayProps.isFlyoverActive && mapInteractiveContent}
         {overlayProps.isFlyoverActive ? (

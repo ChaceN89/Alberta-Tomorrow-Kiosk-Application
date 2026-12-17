@@ -4,7 +4,7 @@
   Date Updated: Dec 9, 2026
 
   Description:
-  - Keep map telemetry visible while limiting the controls panel to flyover mode.
+  - Keep map telemetry and the Alberta overview visible while flying.
 
   Usage:
   - Rendered by AlbertaMap for every flyover phase, including its exit transition.
@@ -16,7 +16,7 @@
 // Application code
 import { FlyoverControlPanel } from './FlyoverControlPanel'
 import { FlyoverTelemetry } from './FlyoverTelemetry'
-import { FlyoverPoiCompass } from './FlyoverPoiCompass'
+import { FlightMiniMap } from './FlightMiniMap'
 
 // React
 import type { RefObject } from 'react'
@@ -32,8 +32,7 @@ type PlaneHudProps = {
   speedMetersPerSecond: number
   latitude: number
   longitude: number
-  activePoi?: MapPoi
-  isCompassVisible: boolean
+  pois: readonly MapPoi[]
   flightPositionRef: RefObject<FlightState | null>
 }
 
@@ -44,16 +43,15 @@ export function PlaneHud({
   speedMetersPerSecond,
   latitude,
   longitude,
-  activePoi,
-  isCompassVisible,
+  pois,
   flightPositionRef,
 }: PlaneHudProps) {
   return (
     <>
-      {activePoi && (
-        <FlyoverPoiCompass
-          poi={activePoi}
-          isVisible={isActive && isCompassVisible}
+      {isActive && (
+        <FlightMiniMap
+          pois={pois}
+          isVisible={isActive}
           flightPositionRef={flightPositionRef}
         />
       )}

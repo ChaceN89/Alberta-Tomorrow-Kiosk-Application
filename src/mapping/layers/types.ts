@@ -33,4 +33,8 @@ export type MapLayerDefinition = {
   color: string // Starting colour; the player can change it.
   defaultVisible?: boolean // Layers start hidden unless this is true.
   nameProperty?: string // Feature property shown in the hover popup; defaults to "name".
+  checkpoints?: {
+    onShow?: string // Reached when the learner turns this layer on.
+    onInspect?: string // Reached when the learner inspects one of this layer's visible features.
+  }
 }

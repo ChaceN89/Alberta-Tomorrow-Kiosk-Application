@@ -1,5 +1,5 @@
 {
-  "title": "Testing module",
+  "title": "Testing Module 1",
   "description": "A development-only expedition that uses every feature with sample content.",
   "overviewDescription": "Try the media tools, an activity page, a fieldwork stub, and two quizzes. Everything here is sample data for testing.",
   "category": "Testing",
@@ -127,7 +127,7 @@
   },
   "explore": {
     "title": "Testing map",
-    "description": "Use the map to find the testing point and see how map discoveries work."
+    "description": "Complete the Lundbreck Falls study area, then fly to both Alberta sample points."
   },
   "poi": {
     "testing": {
@@ -144,19 +144,46 @@
     }
   },
   "objectives": {
+    "exploreLundbreck": {
+      "title": "Complete Lundbreck Falls",
+      "description": "Visit the point, use the sample layer, and find every map hotspot."
+    },
     "visitPoi": {
       "title": "Visit the point on the map",
       "description": "Start on the map and select the point of interest."
     },
-    "mediaTour": {
-      "title": "Explore the media samples",
-      "description": "Open each sample on the activity page, in any order."
+    "useMapLayers": {
+      "title": "Use the sample map layer",
+      "description": "Open the Layers panel, turn on the sample trails, then point at a trail to inspect it."
+    },
+    "showSampleLayer": {
+      "title": "Turn on the sample trails layer"
+    },
+    "inspectSampleLayer": {
+      "title": "Inspect a sample trail"
+    },
+    "discoverHotspots": {
+      "title": "Find all five map hotspots"
+    },
+    "flyAlberta": {
+      "title": "Explore Alberta by plane",
+      "description": "Fly to the two sample objectives in the Alberta study area."
+    },
+    "visitFlightNorth": {
+      "title": "Visit the northern sample point"
+    },
+    "visitFlightSouth": {
+      "title": "Visit the southern sample point"
+    },
+    "completeActivity": {
+      "title": "Complete the testing activity",
+      "description": "Explore every sample on the activity page, then mark the activity complete."
     },
     "listen": {
       "title": "Listen to the audio clips"
     },
     "readNote": {
-      "title": "Read the field note"
+      "title": "Read the field note in the activity"
     },
     "viewFamily": {
       "title": "Look at the fox family"
@@ -175,8 +202,14 @@
       "description": "Mark the activity complete once you have tried the samples."
     },
     "visitFieldwork": {
-      "title": "Visit the fieldwork session",
-      "description": "Open the fieldwork stub from the expedition page."
+      "title": "Try both fieldwork sessions",
+      "description": "Open each fieldwork sample after completing the activity."
+    },
+    "visitFirstFieldwork": {
+      "title": "Visit the first fieldwork session"
+    },
+    "visitSecondFieldwork": {
+      "title": "Visit the second fieldwork session"
     },
     "quizzes": {
       "title": "Take the quizzes"

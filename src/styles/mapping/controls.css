@@ -275,35 +275,43 @@
   outline-offset: 2px;
 }
 
-/* A soft ring that pulses a few times when the map opens, then stops. */
 .mapping-layers__button {
   position: relative;
 }
 
-.mapping-layers__button::after {
-  content: '';
+.objective-control-attention {
   position: absolute;
-  inset: 0;
+  top: -0.25rem;
+  inset-inline-end: -0.25rem;
+  z-index: 1;
+  display: grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  place-items: center;
   border-radius: 9999px;
-  border: 3px solid var(--color-flag);
-  opacity: 0;
+  border: 2px solid var(--color-surface);
+  background: var(--color-focus);
+  color: var(--color-surface);
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 0.125rem 0.375rem rgb(23 46 41 / 28%);
   pointer-events: none;
-  animation: mapping-layers-ping 1.4s ease-out 3 0.8s;
+  animation: objective-control-pulse 1.4s ease-in-out infinite;
 }
 
-@keyframes mapping-layers-ping {
-  0% {
-    opacity: 0.9;
-    transform: scale(1);
-  }
+@keyframes objective-control-pulse {
+  0%,
   100% {
-    opacity: 0;
-    transform: scale(1.7);
+    transform: scale(0.9);
+  }
+  50% {
+    transform: scale(1.08);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mapping-layers__button::after {
+  .objective-control-attention {
     animation: none;
   }
 }

@@ -4,13 +4,13 @@
   Date Updated: Dec 16, 2026
 
   Description:
-  - Assemble the ordered testing module: an open activity, then a gate quiz, fieldwork, and a final quiz.
+  - Assemble the ordered testing module: map study areas, activity, gate quiz, fieldwork, and final quiz.
 
   Usage:
   - Imported by the shared module registry in development builds only.
 
   Notes:
-  - The activity has no requirements, so a learner can always start; each later part needs the one before it.
+  - Completing both map areas unlocks the activity; each later part needs the one before it.
   - The activity page and fieldwork page remain lazy-loaded.
  */
 
@@ -27,7 +27,13 @@ import {
   fieldworkVisitedCheckpoint,
   foxFamilyViewedCheckpoint,
   gateQuizPassedCheckpoint,
+  mapPoiNorthVisitedCheckpoint,
+  mapPoiOneVisitedCheckpoint,
+  mapPoiTwoVisitedCheckpoint,
   orderedCheckpoints,
+  pipelinesInspectedCheckpoint,
+  pipelinesShownCheckpoint,
+  swiftFoxRangeInspectedCheckpoint,
 } from './journal/checkpoints'
 import { orderedMapSettings } from './data/map-settings'
 import { orderedStudyAreas } from './data/study-areas'
@@ -50,6 +56,16 @@ export const orderedTestingModule: ModuleDefinition = {
     titleKey: 'activity.title',
     descriptionKey: 'activity.description',
     progressCheckpoints: [fieldNoteOpenedCheckpoint, foxFamilyViewedCheckpoint],
+  },
+  requirements: {
+    activity: [
+      mapPoiOneVisitedCheckpoint,
+      mapPoiTwoVisitedCheckpoint,
+      swiftFoxRangeInspectedCheckpoint,
+      mapPoiNorthVisitedCheckpoint,
+      pipelinesShownCheckpoint,
+      pipelinesInspectedCheckpoint,
+    ],
   },
   loadActivityPage,
   journalEntries: orderedJournalEntries,

@@ -18,6 +18,10 @@
 export const mapPoiOneVisitedCheckpoint = 'ordered-map-poi-one-visited'
 export const mapPoiTwoVisitedCheckpoint = 'ordered-map-poi-two-visited'
 export const mapPoiNorthVisitedCheckpoint = 'ordered-map-poi-north-visited'
+export const swiftFoxRangeInspectedCheckpoint =
+  'ordered-swift-fox-range-inspected'
+export const pipelinesShownCheckpoint = 'ordered-pipelines-shown'
+export const pipelinesInspectedCheckpoint = 'ordered-pipelines-inspected'
 
 export const fieldNoteOpenedCheckpoint = 'ordered-field-note-opened'
 export const foxFamilyViewedCheckpoint = 'ordered-fox-family-viewed'
@@ -31,6 +35,9 @@ export const orderedCheckpoints = [
   mapPoiOneVisitedCheckpoint,
   mapPoiTwoVisitedCheckpoint,
   mapPoiNorthVisitedCheckpoint,
+  swiftFoxRangeInspectedCheckpoint,
+  pipelinesShownCheckpoint,
+  pipelinesInspectedCheckpoint,
   fieldNoteOpenedCheckpoint,
   foxFamilyViewedCheckpoint,
   foxFamilyCubOneCheckpoint,

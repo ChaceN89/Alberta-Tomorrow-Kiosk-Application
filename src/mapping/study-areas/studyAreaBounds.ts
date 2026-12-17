@@ -85,3 +85,60 @@ export function getEdgeLine(bounds: StudyAreaBounds) {
     },
   }
 }
+
+// Function: Four narrow polygons that form a raised wall along the drawn edge.
+export function getEdgeWalls(bounds: StudyAreaBounds) {
+  const [[west, south], [east, north]] = bounds
+  const { wallThicknessFraction, wallMinThicknessDegrees } = studyAreaSettings
+  const horizontalThickness = Math.max(
+    (north - south) * wallThicknessFraction,
+    wallMinThicknessDegrees,
+  )
+  const verticalThickness = Math.max(
+    (east - west) * wallThicknessFraction,
+    wallMinThicknessDegrees,
+  )
+  const polygon = (coordinates: readonly (readonly [number, number])[]) => ({
+    type: 'Feature' as const,
+    properties: {},
+    geometry: {
+      type: 'Polygon' as const,
+      coordinates: [
+        [...coordinates, coordinates[0]].map(([longitude, latitude]) => [
+          longitude,
+          latitude,
+        ]),
+      ],
+    },
+  })
+
+  return {
+    type: 'FeatureCollection' as const,
+    features: [
+      polygon([
+        [west, south],
+        [east, south],
+        [east, south + horizontalThickness],
+        [west, south + horizontalThickness],
+      ]),
+      polygon([
+        [west, north - horizontalThickness],
+        [east, north - horizontalThickness],
+        [east, north],
+        [west, north],
+      ]),
+      polygon([
+        [west, south],
+        [west + verticalThickness, south],
+        [west + verticalThickness, north],
+        [west, north],
+      ]),
+      polygon([
+        [east - verticalThickness, south],
+        [east, south],
+        [east, north],
+        [east - verticalThickness, north],
+      ]),
+    ],
+  }
+}

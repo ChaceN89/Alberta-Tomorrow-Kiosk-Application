@@ -19,10 +19,16 @@ import { useId, type ReactNode } from 'react'
 type DevPanelProps = {
   title: string
   onBack: () => void
+  backLabel?: string
   children: ReactNode
 }
 
-export function DevPanel({ title, onBack, children }: DevPanelProps) {
+export function DevPanel({
+  title,
+  onBack,
+  backLabel = 'Back to developer tools',
+  children,
+}: DevPanelProps) {
   const titleId = useId()
 
   return (
@@ -39,7 +45,7 @@ export function DevPanel({ title, onBack, children }: DevPanelProps) {
         <button
           type="button"
           className="flex size-11 shrink-0 items-center justify-center rounded-lg text-xl text-muted hover:bg-canvas"
-          aria-label="Back to developer tools"
+          aria-label={backLabel}
           onClick={onBack}
         >
           <span aria-hidden="true">→</span>

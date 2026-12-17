@@ -24,6 +24,8 @@ import { useTranslation } from 'react-i18next'
 // Application code
 import { StudyAreaIcon } from '@/components/icons/StudyAreaIcon'
 import { Tooltip } from '@/components/shared/Tooltip'
+import { ObjectiveControlAttention } from '@/objectives/components/ObjectiveControlAttention'
+import { useObjectiveGuideContext } from '@/objectives/ObjectiveGuideContext'
 import { RailPanel } from '../components/RailPanel'
 import { useDismissiblePanel } from '../components/useDismissiblePanel'
 import { useMapControls } from '../components/MapControlsContext'
@@ -34,6 +36,7 @@ export function StudyAreaPicker() {
   const { i18n } = useTranslation()
   const { areas, activeArea, namespace, selectArea } = useStudyAreaContext()
   const { isMapReady, isStyleLoading, isResettingMap } = useMapControls()
+  const objectiveGuide = useObjectiveGuideContext()
   const [isOpen, setIsOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -43,6 +46,9 @@ export function StudyAreaPicker() {
   if (areas.length < 2) return null
 
   const isDisabled = !isMapReady || isStyleLoading || isResettingMap
+  const shouldCallAttention =
+    objectiveGuide?.studyArea !== undefined &&
+    objectiveGuide.studyArea?.id !== activeArea.id
   const translate = (key: string) =>
     i18n.t(key, { ns: namespace, defaultValue: key })
 
@@ -52,13 +58,14 @@ export function StudyAreaPicker() {
         <button
           ref={triggerRef}
           type="button"
-          className="flex size-12 items-center justify-center rounded-full border border-line bg-surface text-pine shadow-lg hover:bg-canvas"
+          className="relative flex size-12 items-center justify-center rounded-full border border-line bg-surface text-pine shadow-lg hover:bg-canvas"
           aria-label={t('studyAreas.title')}
           aria-expanded={isOpen}
           aria-controls={panelId}
           onClick={() => setIsOpen((open) => !open)}
         >
           <StudyAreaIcon />
+          {shouldCallAttention && <ObjectiveControlAttention />}
         </button>
       </Tooltip>
       {isOpen && (
@@ -71,6 +78,8 @@ export function StudyAreaPicker() {
           <ul className="space-y-1">
             {areas.map((area) => {
               const isActive = area.id === activeArea.id
+              const isObjectiveArea =
+                !isActive && objectiveGuide?.studyArea?.id === area.id
 
               return (
                 <li key={area.id}>
@@ -84,7 +93,15 @@ export function StudyAreaPicker() {
                       setIsOpen(false)
                     }}
                   >
-                    <span className="block font-semibold">
+                    <span className="flex items-center gap-2 font-semibold">
+                      {isObjectiveArea && (
+                        <span
+                          className="grid size-5 shrink-0 place-items-center rounded-full bg-focus text-xs font-bold text-surface"
+                          aria-hidden="true"
+                        >
+                          !
+                        </span>
+                      )}
                       {translate(area.titleKey)}
                       {isActive && (
                         <span className="sr-only">

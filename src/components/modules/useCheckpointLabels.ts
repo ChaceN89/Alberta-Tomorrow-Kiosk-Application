@@ -20,6 +20,30 @@ import { useTranslation } from 'react-i18next'
 // Application code
 import type { LearningModule } from '@/modules/types'
 import type { LocalizedJournalEntry } from '@/journal/expedition-entry/entries/types'
+import type { ObjectiveDefinition } from '@/objectives/types'
+
+function findObjectiveCheckpoint(
+  items: readonly ObjectiveDefinition[],
+  checkpointId: string,
+): ObjectiveDefinition | undefined {
+  for (const item of items) {
+    if (
+      item.condition?.type === 'checkpoint' &&
+      item.condition.checkpointId === checkpointId
+    ) {
+      return item
+    }
+    if (
+      item.condition?.type === 'checkpoints' &&
+      item.condition.checkpointIds.includes(checkpointId)
+    ) {
+      return item
+    }
+    const child = findObjectiveCheckpoint(item.children ?? [], checkpointId)
+    if (child) return child
+  }
+  return undefined
+}
 
 export function useCheckpointLabels(module: LearningModule) {
   const { i18n } = useTranslation()
@@ -41,9 +65,19 @@ export function useCheckpointLabels(module: LearningModule) {
     const entryId = Object.entries(module.journalEntries).find(([, entry]) =>
       entry.requiredCheckpoints.includes(checkpointId),
     )?.[0]
+    const objective = findObjectiveCheckpoint(
+      module.objectives?.items ?? [],
+      checkpointId,
+    )
 
     return (
-      localized.find((entry) => entry.id === entryId)?.title ?? checkpointId
+      localized.find((entry) => entry.id === entryId)?.title ??
+      (objective
+        ? i18n.t(objective.titleKey, {
+            ns: module.translationNamespace,
+            defaultValue: objective.titleKey,
+          })
+        : checkpointId)
     )
   }
 }

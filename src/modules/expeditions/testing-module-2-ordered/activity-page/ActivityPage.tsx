@@ -10,7 +10,7 @@
   - Lazy-loaded as the ordered module's activity page; locked until fieldwork is visited.
 
   Notes:
-  - Dev-only sample page; the shared sampler does the work.
+  - The map-area objectives unlock this page; the shared sampler does the work.
  */
 
 // Application code

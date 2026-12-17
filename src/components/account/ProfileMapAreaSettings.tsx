@@ -51,7 +51,7 @@ export function ProfileMapAreaSettings({
 
   return (
     <section className="space-y-3 border-t border-line pt-3">
-      <h4 className="font-semibold">{translate(area.titleKey)}</h4>
+      <h4 className="text-lg font-semibold">{translate(area.titleKey)}</h4>
       {isBaseMap ? (
         <>
           <LayerToggle

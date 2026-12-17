@@ -49,6 +49,7 @@ import { useMapSettings } from '@/save-data/map-settings'
 import { useGlobalMapSettingsSync } from './map-functions/useGlobalMapSettingsSync'
 import { useAlbertaMapController } from './map-functions/useAlbertaMapController'
 import type { ModuleMapStartup } from '@/modules/types'
+import type { ObjectiveGuide } from '@/objectives'
 import type { StudyAreaBounds } from './study-areas/types'
 import type { MapPoi } from './components/MapPoiMarker'
 import { AlbertaMapCanvas } from './map-components/AlbertaMapCanvas'
@@ -69,6 +70,7 @@ import { secondsToMilliseconds } from './map-functions/mapAnimationFunctions'
 type AlbertaMapProps = {
   ariaLabel: string // Accessible label for the map container
   moduleId?: string // Optional module identifier for the map context
+  objectiveGuide?: ObjectiveGuide | null
   modulePois?: readonly MapPoi[] // POIs specific to the module
   defaultPoisVisible?: boolean // Whether default POIs are visible
   modulePoisVisible?: boolean // Whether module-specific POIs are visible
@@ -100,6 +102,7 @@ export function AlbertaMap(props: AlbertaMapProps) {
 function AlbertaMapScene({
   ariaLabel,
   moduleId,
+  objectiveGuide,
   modulePois = EMPTY_MODULE_POIS,
   defaultPoisVisible = true,
   modulePoisVisible = true,
@@ -547,6 +550,7 @@ function AlbertaMapScene({
           onAircraftError={failStartup}
           ariaLabel={ariaLabel}
           moduleId={moduleId}
+          objectiveGuide={objectiveGuide}
           initialMapView={initialMapView}
           mapStyle={mapStyle}
           minZoom={minZoom}

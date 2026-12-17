@@ -167,6 +167,13 @@
     "residentialSchool": "École résidentielle",
     "interpretiveCentre": "Centre d’interprétation ou centre d’accueil"
   },
+  "objectives": {
+    "guidanceLabel": "Conseils pour le prochain objectif",
+    "findTarget": "Trouvez {{title}} sur la carte.",
+    "openLayers": "Ouvrez Couches de carte dans la barre de gauche, puis explorez la couche indiquée ci-dessus.",
+    "openStudyAreas": "Ouvrez Zones d’étude dans la barre de gauche, puis recherchez {{title}}.",
+    "openExpeditionMenu": "Ouvrez le menu de l’expédition et choisissez la prochaine destination."
+  },
   "poiMarkerLabel": "{{name}}, catégorie : {{category}}",
   "poiCycle": {
     "label": "Sélecteur de lieu d’intérêt",

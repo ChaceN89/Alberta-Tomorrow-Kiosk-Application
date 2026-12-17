@@ -24,6 +24,8 @@ import { useTranslation } from 'react-i18next'
 
 // Application code
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
+import { useModuleObjectiveGuide } from '@/objectives'
+import { ObjectiveGuideContext } from '@/objectives/ObjectiveGuideContext'
 import { useMapSettings } from '@/save-data/map-settings'
 import { useReportDestination } from '@/save-data/expedition-session'
 import type { LearningModule } from '@/modules/types'
@@ -60,6 +62,7 @@ export function ExploreMapExperience({ module }: ExploreMapExperienceProps) {
     getExpeditionProgress,
   } = useExpeditionProgress()
   const moduleName = module ? tModule(module.titleKey) : ''
+  const objectiveGuide = useModuleObjectiveGuide(module)
   const moduleMap = module?.map
   const studyAreas = useStudyAreas(module)
   const area = studyAreas.activeArea
@@ -143,56 +146,64 @@ export function ExploreMapExperience({ module }: ExploreMapExperienceProps) {
 
   return (
     <main className="relative h-dvh w-full overflow-hidden">
-      <StudyAreaContext.Provider value={studyAreas}>
-        <MapLayersContext.Provider value={layersState}>
-          <AlbertaMap
-            ariaLabel={
-              module ? t('moduleMapLabel', { moduleName }) : t('mapLabel')
-            }
-            moduleId={module?.id}
-            modulePois={modulePois}
-            studyAreaId={area.id}
-            studyAreaBounds={area.bounds}
-            isPlaneAvailable={area.plane.enabled}
-            defaultPoisVisible={
-              savedArea.defaultPoisVisible ?? area.defaultPoisVisible
-            }
-            modulePoisVisible={
-              savedArea.modulePoisVisible ?? area.modulePoisVisible
-            }
-            moduleEntriesVisible={savedArea.moduleEntriesVisible ?? !module}
-            moduleStartup={getStudyAreaStartup(area)}
-            startFlyover={!module && searchParams.get('flyover') === 'true'}
-            mapContent={
-              <>
-                <MapLayerRenderer />
-                {area.objects && layersState.areObjectsVisible && (
-                  <MapObjectLayer objects={area.objects} />
-                )}
-              </>
-            }
-            mapInteractiveContent={
-              <>
-                <LayerInspector />
-                {module && area.hotspots && layersState.areHotspotsVisible && (
-                  <MapHotspotLayer module={module} hotspots={area.hotspots} />
-                )}
-              </>
-            }
-          >
-            {module && (
-              <ModuleTitleBar
-                key={module.id}
-                title={moduleName}
-                description={tModule('description')}
-                progress={getExpeditionProgress(module)}
-              />
-            )}
-            <MapActionControls />
-            <ExploreMapNavBar moduleId={module?.id} />
-          </AlbertaMap>
-        </MapLayersContext.Provider>
-      </StudyAreaContext.Provider>
+      <ObjectiveGuideContext.Provider value={objectiveGuide}>
+        <StudyAreaContext.Provider value={studyAreas}>
+          <MapLayersContext.Provider value={layersState}>
+            <AlbertaMap
+              ariaLabel={
+                module ? t('moduleMapLabel', { moduleName }) : t('mapLabel')
+              }
+              moduleId={module?.id}
+              objectiveGuide={objectiveGuide}
+              modulePois={modulePois}
+              studyAreaId={area.id}
+              studyAreaBounds={area.bounds}
+              isPlaneAvailable={area.plane.enabled}
+              defaultPoisVisible={
+                savedArea.defaultPoisVisible ?? area.defaultPoisVisible
+              }
+              modulePoisVisible={
+                savedArea.modulePoisVisible ?? area.modulePoisVisible
+              }
+              moduleEntriesVisible={savedArea.moduleEntriesVisible ?? !module}
+              moduleStartup={getStudyAreaStartup(area)}
+              startFlyover={!module && searchParams.get('flyover') === 'true'}
+              mapContent={
+                <>
+                  <MapLayerRenderer />
+                  <LayerInspector />
+                  {area.objects && layersState.areObjectsVisible && (
+                    <MapObjectLayer objects={area.objects} />
+                  )}
+                </>
+              }
+              mapInteractiveContent={
+                <>
+                  {module &&
+                    area.hotspots &&
+                    layersState.areHotspotsVisible && (
+                      <MapHotspotLayer
+                        module={module}
+                        hotspots={area.hotspots}
+                      />
+                    )}
+                </>
+              }
+            >
+              {module && (
+                <ModuleTitleBar
+                  key={module.id}
+                  title={moduleName}
+                  description={tModule('description')}
+                  progress={getExpeditionProgress(module)}
+                />
+              )}
+              <MapActionControls />
+              <ExploreMapNavBar moduleId={module?.id} />
+            </AlbertaMap>
+          </MapLayersContext.Provider>
+        </StudyAreaContext.Provider>
+      </ObjectiveGuideContext.Provider>
     </main>
   )
 }
