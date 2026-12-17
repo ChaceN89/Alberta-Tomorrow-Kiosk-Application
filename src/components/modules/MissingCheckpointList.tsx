@@ -15,6 +15,8 @@
 
 // Application code
 import type { LearningModule } from '@/modules/types'
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useCheckpointLabels } from './useCheckpointLabels'
 
 type MissingCheckpointListProps = {
@@ -27,12 +29,33 @@ export function MissingCheckpointList({
   checkpointIds,
 }: MissingCheckpointListProps) {
   const getLabel = useCheckpointLabels(module)
+  const { t } = useTranslation('global')
+  const [isExpanded, setIsExpanded] = useState(false)
+  const showAll = checkpointIds.length <= 5
+  const shownIds =
+    showAll || isExpanded ? checkpointIds : checkpointIds.slice(0, 4)
 
   return (
     <ul className="list-disc space-y-1 pl-5 text-sm text-muted">
-      {checkpointIds.map((id) => (
+      {shownIds.map((id) => (
         <li key={id}>{getLabel(id)}</li>
       ))}
+      {!showAll && (
+        <li className="list-none -ms-5">
+          <button
+            type="button"
+            className="min-h-8 text-left font-semibold text-pine underline decoration-current underline-offset-4 hover:text-pine-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            aria-expanded={isExpanded}
+            onClick={() => setIsExpanded((expanded) => !expanded)}
+          >
+            {isExpanded
+              ? t('launcher.fewerRequirements')
+              : t('launcher.moreRequirements', {
+                  count: checkpointIds.length - 4,
+                })}
+          </button>
+        </li>
+      )}
     </ul>
   )
 }

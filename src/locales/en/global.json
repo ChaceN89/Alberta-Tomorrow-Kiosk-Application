@@ -38,7 +38,9 @@
   "expedition": {
     "dataFoundProgress": "Data Found: {{found}}/{{total}}",
     "overviewProgress": "Expedition progress",
-    "journalEntriesComplete": "journal entries complete"
+    "journalEntriesComplete": "journal entries complete",
+    "showLayer": "Show {{title}}",
+    "inspectLayer": "Inspect {{title}}"
   },
   "objectiveGuide": {
     "current": "Current objective",
@@ -66,6 +68,8 @@
     "lockedItem": "{{label}} (locked)",
     "lockedTitle": "This part isn't open yet",
     "lockedDescription": "Reach these checkpoints in the expedition to open it:",
+    "moreRequirements": "{{count}} more",
+    "fewerRequirements": "Show less",
     "quizListTitle": "Quizzes",
     "fieldworkListTitle": "Fieldwork sessions"
   },

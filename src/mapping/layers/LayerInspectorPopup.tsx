@@ -26,7 +26,8 @@ type LayerInspectorPopupProps = {
   onClose: () => void
 }
 
-const MAX_NAMES_PER_LAYER = 6
+const SHOW_ALL_THRESHOLD = 5
+const COLLAPSED_NAMES_PER_LAYER = 4
 
 export function LayerInspectorPopup({
   coordinates,
@@ -65,15 +66,22 @@ export function LayerInspectorPopup({
               {section.title}
             </h3>
             <ul className="mt-1 space-y-0.5">
-              {section.names.slice(0, MAX_NAMES_PER_LAYER).map((name) => (
-                <li key={name} className="font-bold text-ink">
-                  {name}
-                </li>
-              ))}
-              {section.names.length > MAX_NAMES_PER_LAYER && (
+              {section.names
+                .slice(
+                  0,
+                  section.names.length <= SHOW_ALL_THRESHOLD
+                    ? section.names.length
+                    : COLLAPSED_NAMES_PER_LAYER,
+                )
+                .map((name) => (
+                  <li key={name} className="font-bold text-ink">
+                    {name}
+                  </li>
+                ))}
+              {section.names.length > SHOW_ALL_THRESHOLD && (
                 <li className="text-sm text-muted">
                   {t('layers.moreNames', {
-                    count: section.names.length - MAX_NAMES_PER_LAYER,
+                    count: section.names.length - COLLAPSED_NAMES_PER_LAYER,
                   })}
                 </li>
               )}

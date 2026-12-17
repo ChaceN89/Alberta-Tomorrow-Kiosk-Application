@@ -21,6 +21,7 @@ import { useTranslation } from 'react-i18next'
 import type { LearningModule } from '@/modules/types'
 import type { LocalizedJournalEntry } from '@/journal/expedition-entry/entries/types'
 import type { ObjectiveDefinition } from '@/objectives/types'
+import { getLayerTitle } from '@/mapping/layers/getLayerTitle'
 
 function findObjectiveCheckpoint(
   items: readonly ObjectiveDefinition[],
@@ -60,6 +61,46 @@ export function useCheckpointLabels(module: LearningModule) {
         (candidate) => candidate.id === checkpointId,
       )
       if (step) return step.title
+    }
+
+    const areas = module.map?.studyAreas ?? []
+    const poi = module.map?.pois.find(
+      (entry) =>
+        entry.poiSelectedCheckpointId === checkpointId ||
+        entry.additionalCompletionCheckpoints?.includes(checkpointId),
+    )
+    if (poi) {
+      return i18n.t(poi.titleKey, {
+        ns: poi.titleNamespace ?? module.translationNamespace,
+        defaultValue: poi.titleKey,
+      })
+    }
+
+    const marker = areas
+      .flatMap((area) => area.hotspots ?? [])
+      .find((entry) => entry.checkpointId === checkpointId)
+    if (marker) {
+      return i18n.t(marker.titleKey, {
+        ns: module.translationNamespace,
+        defaultValue: marker.titleKey,
+      })
+    }
+
+    for (const area of areas) {
+      const layer = area.layers?.find(
+        (entry) =>
+          entry.checkpoints?.onShow === checkpointId ||
+          entry.checkpoints?.onInspect === checkpointId,
+      )
+      if (layer) {
+        const title = getLayerTitle(i18n, layer, module.translationNamespace)
+        return i18n.t(
+          layer.checkpoints?.onShow === checkpointId
+            ? 'expedition.showLayer'
+            : 'expedition.inspectLayer',
+          { ns: 'global', title },
+        )
+      }
     }
 
     const entryId = Object.entries(module.journalEntries).find(([, entry]) =>

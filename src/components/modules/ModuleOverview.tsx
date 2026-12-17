@@ -43,7 +43,7 @@ export function ModuleOverview({ module }: ModuleOverviewProps) {
   const { t: tGlobal } = useTranslation('global')
   const { t: tJournal } = useTranslation('journal')
   const { state, preloadModule, isModuleReady } = useModulePreload()
-  const { getExpeditionProgress, getReachedCheckpoints } =
+  const { getExpeditionProgress, getReachedCheckpoints, startExpedition } =
     useExpeditionProgress()
   const { openJournal } = useJournal()
   const expeditionProgress = getExpeditionProgress(module)
@@ -102,31 +102,41 @@ export function ModuleOverview({ module }: ModuleOverviewProps) {
             </Link>
           </div>
         </div>
-        <div className="relative overflow-hidden rounded-2xl border border-line bg-canvas p-5 shadow-sm">
-          <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between bg-linear-to-t from-ink/90 to-transparent px-5 pt-16 pb-5">
-            <div className="text-surface">
-              <p className="text-xs font-bold tracking-wide uppercase">
-                {tGlobal('expedition.overviewProgress')}
-              </p>
-              <p className="text-sm font-semibold">
-                {expeditionProgress.completed}/{expeditionProgress.total}{' '}
-                {tGlobal('expedition.journalEntriesComplete')}
-              </p>
-            </div>
-            <ExpeditionPeak
-              progress={expeditionProgress}
-              className="size-24"
-              tone="inverse"
+        <button
+          type="button"
+          className="group relative w-full overflow-hidden rounded-2xl border-2 border-line bg-linear-to-b from-surface via-muted/25 to-muted/55 p-5 text-left shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          aria-label={tJournal('viewJournalFor', { title: t(module.titleKey) })}
+          onClick={() => {
+            startExpedition(module.id)
+            openJournal(module.id)
+          }}
+        >
+          <span className="relative block h-72 w-full overflow-hidden rounded-xl bg-canvas transition-transform duration-300 ease-out group-hover:scale-[1.05] group-focus-visible:scale-[1.03] motion-reduce:transition-none">
+            <img
+              src={module.journalImage}
+              alt=""
+              className="absolute inset-0 size-full object-cover"
+              loading="lazy"
+              decoding="async"
             />
-          </div>
-          <img
-            src={module.journalImage}
-            alt=""
-            className="h-72 w-full rounded-xl object-cover"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
+            <span className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between bg-linear-to-t from-ink/90 via-ink/45 to-transparent px-3 pt-24 pb-6">
+              <span className="ps-2 text-surface">
+                <span className="block text-xs font-bold tracking-wide uppercase">
+                  {tGlobal('expedition.overviewProgress')}
+                </span>
+                <span className="block text-sm font-semibold">
+                  {expeditionProgress.completed}/{expeditionProgress.total}{' '}
+                  {tGlobal('expedition.journalEntriesComplete')}
+                </span>
+              </span>
+              <ExpeditionPeak
+                progress={expeditionProgress}
+                className="size-24"
+                tone="inverse"
+              />
+            </span>
+          </span>
+        </button>
       </div>
       {isPreparing && (
         <p role="status" className="text-muted">
