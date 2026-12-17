@@ -12,7 +12,7 @@
   - Wrap application routes in MediaViewerProvider and call useMediaViewer in a module.
 
   Notes:
-  - The journal stays behind the viewer when both are requested.
+  - The journal stays behind the viewer when both are requested, unless a toast asks the viewer to close.
   - Motion lives in MediaViewer.css; CLOSE_DURATION_MS must match its closing animation.
   - The dialog, its bodies, and the dialog behavior are in components/ and hooks/.
  */
@@ -28,6 +28,7 @@ import {
 } from 'react'
 
 // Application code
+import { subscribeToCloseTransientOverlays } from '@/components/overlays/closeTransientOverlays'
 import { MediaViewerDialog } from '../components/MediaViewerDialog'
 import { MediaViewerContext } from './MediaViewerContext'
 import type {
@@ -137,9 +138,17 @@ export function MediaViewerProvider({ children }: MediaViewerProviderProps) {
 
   useEffect(() => clearCloseTimer, [clearCloseTimer])
 
+  // Close when something that must appear on top, such as the journal, asks for room.
+  const isOpen = content !== null
+  useEffect(
+    () =>
+      isOpen ? subscribeToCloseTransientOverlays(requestClose) : undefined,
+    [isOpen, requestClose],
+  )
+
   const value = useMemo(
-    () => ({ isOpen: content !== null, openMessage, openImage, openModel }),
-    [content, openImage, openMessage, openModel],
+    () => ({ isOpen, openMessage, openImage, openModel }),
+    [isOpen, openImage, openMessage, openModel],
   )
 
   return (

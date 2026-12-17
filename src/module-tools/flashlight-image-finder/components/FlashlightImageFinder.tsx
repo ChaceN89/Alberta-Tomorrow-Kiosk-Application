@@ -14,7 +14,7 @@
  */
 
 // React
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 // Localization
 import { useTranslation } from 'react-i18next'
@@ -23,6 +23,7 @@ import { useTranslation } from 'react-i18next'
 import { createPortal } from 'react-dom'
 
 // Application code
+import { subscribeToCloseTransientOverlays } from '@/components/overlays/closeTransientOverlays'
 import type { FlashlightImageFinderProps } from '../types'
 import { FlashlightImageFinderDialog } from './FlashlightImageFinderDialog'
 
@@ -46,6 +47,15 @@ export function FlashlightImageFinder({
   )
   const foundTargetIdsRef = useRef<ReadonlySet<string>>(
     new Set(initialFoundTargetIds),
+  )
+
+  // Close when something that must appear on top, such as the journal, asks for room.
+  useEffect(
+    () =>
+      isOpen
+        ? subscribeToCloseTransientOverlays(() => setOpen(false))
+        : undefined,
+    [isOpen],
   )
 
   const openFinder = () => {

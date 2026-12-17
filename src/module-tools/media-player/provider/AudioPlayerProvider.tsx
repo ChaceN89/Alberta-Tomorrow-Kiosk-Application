@@ -20,6 +20,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 
 // Application code
+import { subscribeToCloseTransientOverlays } from '@/components/overlays/closeTransientOverlays'
 import { NORMAL_RATE } from '../utils/playbackRates'
 import { useAudioPlayerQueue } from '../hooks/useAudioPlayerQueue'
 import { useAudioPlayerControls } from '../hooks/useAudioPlayerControls'
@@ -375,6 +376,15 @@ export function AudioPlayerProvider({ children }: AudioPlayerProviderProps) {
     setDuration(0)
     setPlaybackRate(NORMAL_RATE)
   }, [clearQueue, setFullscreen, setPanelOpen])
+
+  // Leave fullscreen, but keep playing, when something that must appear on top asks for room.
+  useEffect(
+    () =>
+      subscribeToCloseTransientOverlays(() => {
+        if (isFullscreenRef.current) setFullscreen(false)
+      }),
+    [setFullscreen],
+  )
 
   const advanceQueue = useCallback(() => {
     const next = takeNext()

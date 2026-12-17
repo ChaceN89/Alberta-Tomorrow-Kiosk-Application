@@ -31,6 +31,7 @@ import { useTranslation } from 'react-i18next'
 
 // Application code
 import { JournalToast } from '../journal-ui/JournalToast'
+import { closeTransientOverlays } from '@/components/overlays/closeTransientOverlays'
 import { NOTIFICATION_TOASTER_ID } from '@/components/toasts/toasterIds'
 import {
   useExpeditionProgress,
@@ -105,6 +106,8 @@ export function JournalProvider({ children }: JournalProviderProps) {
           moduleIcon={module.icon}
           progress={change.progress}
           onViewJournal={() => {
+            // Clear any viewer, flashlight, or fullscreen player so the journal is not opened behind it.
+            closeTransientOverlays()
             // The toast may outlive openJournal's pre-change progress snapshot.
             setActivePageId(module.id)
             setIsOpen(true)
