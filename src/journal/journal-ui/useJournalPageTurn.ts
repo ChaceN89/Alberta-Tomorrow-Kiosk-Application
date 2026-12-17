@@ -12,7 +12,8 @@
   Notes:
   - Direction follows page order only: moving to a later page turns forward, an earlier page back.
   - The distance lets the animation show a short stack of sheets when several pages are skipped.
-  - No turn is created while the journal is closed or when the player prefers reduced motion.
+  - No turn is created while the journal is closed, on the render that opens it (so opening straight to a page
+    does not animate), or when the player prefers reduced motion.
  */
 
 // React
@@ -40,15 +41,21 @@ export function useJournalPageTurn(
 ) {
   const [previousPage, setPreviousPage] = useState(activePage)
   const [turn, setTurn] = useState<PageTurn | null>(null)
+  const [wasOpen, setWasOpen] = useState(isOpen)
 
   // Adjusting state while rendering is the supported way to react to a changed value.
+  if (isOpen !== wasOpen) {
+    setWasOpen(isOpen)
+    if (!isOpen) setTurn(null)
+  }
+
   if (activePage.id !== previousPage.id) {
     const fromIndex = pages.findIndex((page) => page.id === previousPage.id)
     const toIndex = pages.findIndex((page) => page.id === activePage.id)
 
     setPreviousPage(activePage)
     setTurn(
-      isOpen && fromIndex >= 0 && !prefersReducedMotion()
+      isOpen && wasOpen && fromIndex >= 0 && !prefersReducedMotion()
         ? {
             from: previousPage,
             direction: toIndex > fromIndex ? 'forward' : 'back',

@@ -45,7 +45,8 @@ export function JournalModal() {
   const { t } = useTranslation('journal')
 
   // the opening and closing state of the journal modal
-  const { isOpen, closeJournal, activePageId, selectPage } = useJournal()
+  const { isOpen, openJournal, closeJournal, activePageId, selectPage } =
+    useJournal()
   const { isOpen: isMediaViewerOpen } = useMediaViewer()
   const { isFullscreen: isPlayerFullscreen } = useAudioPlayer()
   const isUnderlay = isMediaViewerOpen || isPlayerFullscreen
@@ -117,6 +118,39 @@ export function JournalModal() {
 
     setIsClosing(true)
   }
+
+  // The J key opens the journal where it was left, or closes it with the usual animation.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key.toLowerCase() !== 'j') return
+      if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return
+      if (isUnderlay) return
+
+      const target = event.target
+      if (
+        target instanceof Element &&
+        target.closest(
+          'input, textarea, select, [contenteditable="true"], [id$="-dev-tools-root"]',
+        )
+      ) {
+        return
+      }
+
+      // Leave other modal dialogs alone; the journal's own dialog is allowed.
+      const otherDialogOpen = Array.from(
+        document.querySelectorAll('dialog[open]'),
+      ).some((dialog) => dialog !== dialogRef.current)
+      if (otherDialogOpen) return
+
+      event.preventDefault()
+      if (isOpen) handleClose()
+      else openJournal()
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+
+    return () => window.removeEventListener('keydown', onKeyDown)
+  })
 
   return (
     <div

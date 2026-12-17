@@ -21,7 +21,9 @@ export function JournalAchievementsPage() {
 
   return (
     <section aria-labelledby="journal-achievements-title">
-      <h3 id="journal-achievements-title">{t('achievements.title')}</h3>
+      <h3 id="journal-achievements-title" className="text-3xl font-semibold">
+        {t('achievements.title')}
+      </h3>
     </section>
   )
 }

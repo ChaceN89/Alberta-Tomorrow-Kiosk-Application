@@ -22,10 +22,11 @@
  */
 :root {
   --font-journal: 'Patrick Hand', 'Segoe UI', system-ui, sans-serif;
-  --journal-line-height: 1.75rem; /* ruling spacing and text line height must match */
+  --journal-line-height: 2.25rem; /* ruling spacing and text line height must match */
   --journal-paper: #fbf7ea;
   --journal-rule: rgb(104 140 190 / 28%);
   --journal-margin: rgb(214 92 92 / 40%);
+  --journal-list: #dfece5; /* page list: a cool tone that stands apart from the warm paper */
   --journal-tab-journal: #e8c98d;
   --journal-tab-map: #c9bde6;
   --journal-tab-achievements: #f1b3a6;
@@ -51,6 +52,7 @@ html.dark {
   --journal-paper: #22352c;
   --journal-rule: rgb(150 190 220 / 14%);
   --journal-margin: rgb(240 130 130 / 30%);
+  --journal-list: #101a16;
   --journal-tab-journal: #7c6a40;
   --journal-tab-map: #5d4f7d;
   --journal-tab-achievements: #86584f;
@@ -59,9 +61,19 @@ html.dark {
 }
 
 /* Handwritten font for everything inside the journal. */
+/* Tailwind's text sizes are theme variables, so redefining them here enlarges every text-* class in the journal by 25%. */
 .journal-modal {
+  --text-xs: 0.9375rem;
+  --text-sm: 1.125rem;
+  --text-base: 1.25rem;
+  --text-lg: 1.4375rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: 2.375rem;
+  --text-4xl: 2.8125rem;
+
   font-family: var(--font-journal);
-  font-size: 1.125rem;
+  font-size: 1.375rem;
 }
 
 /* Paper colour plus the red margin line, which runs the full height of the notebook. */
@@ -178,7 +190,7 @@ html.dark {
   padding: 0 1.25rem;
   background: var(--journal-tab-color);
   color: var(--color-ink);
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   cursor: pointer;
   transition: min-height 120ms ease-out;
 }
@@ -211,7 +223,7 @@ html.dark {
 .journal-tab[aria-current='page'] {
   min-height: calc(3rem + 1px);
   font-weight: 700;
-  border: 2px solid var(--color-pine-dark);
+  border: 3px solid var(--color-ink);
   border-bottom: 0;
   cursor: default;
 }
@@ -311,4 +323,23 @@ html.dark {
   from {
     opacity: 1;
   }
+}
+
+/* The page list floats above the paper: cool colour, firm border, and a deep shadow. */
+.journal-page-list {
+  background: var(--journal-list);
+  border: 2px solid var(--color-ink);
+  box-shadow:
+    0 0.5rem 1rem rgb(0 0 0 / 28%),
+    0 1.5rem 3rem rgb(0 0 0 / 35%);
+}
+
+/* Short divider between items that stops before either edge. */
+.journal-page-list__item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-inline: 1.25rem;
+  bottom: 0;
+  height: 1px;
+  background: var(--color-line);
 }

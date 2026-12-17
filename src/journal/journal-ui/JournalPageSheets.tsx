@@ -29,7 +29,6 @@ import type { PageTurn } from './useJournalPageTurn'
 
 const MAX_SHEETS = 3
 const SHEET_STAGGER_MS = 60
-const SWITCHER_HEIGHT = '5.0625rem' // Matches the page switcher bar so blank sheets line up.
 
 type JournalPageSheetsProps = {
   pages: readonly JournalPage[]
@@ -42,30 +41,30 @@ type JournalPageSheetsProps = {
 
 type SheetFaceProps = {
   pages: readonly JournalPage[]
-  page: JournalPage | null // Null draws a blank sheet.
+  page: JournalPage | null // Null draws a blank sheet body.
+  fallbackPage: JournalPage // Sets the switcher bar of a blank sheet so every sheet is the same height.
   entryCount: number
   onNavigate: () => void
 }
 
-function SheetFace({ pages, page, entryCount, onNavigate }: SheetFaceProps) {
+function SheetFace({
+  pages,
+  page,
+  fallbackPage,
+  entryCount,
+  onNavigate,
+}: SheetFaceProps) {
   return (
     <div className="journal-paper journal-leaf flex h-full flex-col overflow-hidden rounded-2xl border border-line">
-      {page ? (
-        <JournalPageSwitcher
-          pages={pages}
-          activePage={page}
-          activeIndex={Math.max(
-            0,
-            pages.findIndex((entry) => entry.id === page.id),
-          )}
-          entryCount={entryCount}
-        />
-      ) : (
-        <div
-          className="journal-page-inset shrink-0 border-b border-line"
-          style={{ height: SWITCHER_HEIGHT }}
-        />
-      )}
+      <JournalPageSwitcher
+        pages={pages}
+        activePage={page ?? fallbackPage}
+        activeIndex={Math.max(
+          0,
+          pages.findIndex((entry) => entry.id === (page ?? fallbackPage).id),
+        )}
+        entryCount={entryCount}
+      />
       <div className="journal-page-viewport">
         <div className="journal-ruled journal-page-inset absolute inset-0 overflow-hidden p-4 md:p-6">
           {page && (
@@ -122,6 +121,7 @@ export function JournalPageSheets({
           <SheetFace
             pages={pages}
             page={slot === pageSlot ? flippingPage : null}
+            fallbackPage={flippingPage}
             entryCount={entryCount}
             onNavigate={onNavigate}
           />

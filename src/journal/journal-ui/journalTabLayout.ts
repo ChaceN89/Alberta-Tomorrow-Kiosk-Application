@@ -15,7 +15,7 @@
   - Widths are estimates in pixels that match the tab styles in journal-notebook.css.
   - Each extra row sits behind the one in front and rises 3.5rem higher.
  */
-const TEXT_TABS_WIDTH_PX = 340 // Journal, Map, and Achievements tabs plus their gaps.
+const TEXT_TABS_WIDTH_PX = 380 // Journal, Map, and Achievements tabs plus their gaps.
 const EXPEDITION_TAB_WIDTH_PX = 60 // A 56px icon tab plus its gap.
 const CLOSE_BUTTON_ALLOWANCE_PX = 112 // Space kept clear for the close button at the row's end.
 const TABS_LEFT_OFFSET_PX = 68 // The tab row starts 4.25rem inside the journal.

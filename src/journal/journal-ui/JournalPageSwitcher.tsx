@@ -148,7 +148,7 @@ export function JournalPageSwitcher({
             <ul
               id="journal-page-list"
               aria-label={t('expeditionList')}
-              className="absolute inset-x-0 top-full z-20 mt-1 max-h-[min(20rem,50dvh)] space-y-1 overflow-y-auto rounded-xl border border-line bg-surface p-2 shadow-xl"
+              className="journal-page-list absolute inset-x-0 top-full z-20 mt-2 max-h-[min(40rem,80dvh)] overflow-y-auto rounded-xl p-2 scrollbar-thin"
             >
               {pages.map((page, index) => {
                 const progress =
@@ -159,11 +159,14 @@ export function JournalPageSwitcher({
                   page.kind === 'expedition' ? page.module.icon : undefined
 
                 return (
-                  <li key={page.id ?? 'title-page'}>
+                  <li
+                    key={page.id ?? 'title-page'}
+                    className="journal-page-list__item relative"
+                  >
                     <button
                       type="button"
                       aria-current={index === activeIndex ? 'true' : undefined}
-                      className="flex min-h-12 w-full items-center gap-3 rounded-lg px-3 py-2 text-left hover:bg-canvas aria-current:bg-canvas aria-current:font-semibold"
+                      className="flex min-h-12 w-full items-center gap-3 rounded-lg px-3 py-2 text-left hover:bg-surface/70 aria-current:bg-surface aria-current:font-semibold"
                       onClick={() => goToPage(page)}
                     >
                       {ModuleIcon ? (

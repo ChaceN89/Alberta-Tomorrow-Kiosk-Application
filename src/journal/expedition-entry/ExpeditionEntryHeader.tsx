@@ -57,11 +57,11 @@ export function ExpeditionEntryHeader({
             {tJournal('percentageComplete', { percent: percentComplete })}
           </p>
         </div>
-        <div className="min-w-0 text-center">
-          <h3 className="text-xl font-semibold">
+        <div className="min-w-0 text-left">
+          <h3 className="text-3xl font-semibold">
             <ModuleTitle module={module} />
           </h3>
-          <p className="text-sm font-semibold text-pine">
+          <p className="text-lg font-semibold text-pine">
             <ExpeditionStatusText progress={progress} />
           </p>
         </div>
@@ -88,7 +88,7 @@ export function ExpeditionEntryHeader({
             alt=""
             loading="lazy"
             decoding="async"
-            className="h-32 w-52 rounded-md object-cover -rotate-3 transition-transform duration-200 ease-out group-hover:rotate-0 group-focus-visible:rotate-0 motion-reduce:transition-none"
+            className="h-45 w-73 rounded-md object-cover -rotate-3 transition-transform duration-200 ease-out group-hover:rotate-0 group-focus-visible:rotate-0 motion-reduce:transition-none"
           />
         </button>
       </PaperclipFrame>

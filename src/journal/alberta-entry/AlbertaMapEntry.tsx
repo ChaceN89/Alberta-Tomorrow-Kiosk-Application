@@ -34,7 +34,7 @@ export function AlbertaMapEntry({ onNavigate }: { onNavigate: () => void }) {
   return (
     <article className="space-y-5">
       <header className="space-y-2">
-        <h3 className="text-2xl font-semibold">{t('alberta.title')}</h3>
+        <h3 className="text-3xl font-semibold">{t('alberta.title')}</h3>
         <p className="text-muted">{t('alberta.description')}</p>
         <p className="font-semibold">
           {t('alberta.progress', { completed, total: BASE_POI_LIST.length })}
