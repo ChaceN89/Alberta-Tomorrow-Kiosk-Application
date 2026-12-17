@@ -4,6 +4,24 @@
   "description": "Explorez les paysages et la faune qui rendent l'Alberta unique. Choisissez une expédition pour commencer.",
   "exploreAlberta": "Explorer la carte de l’Alberta",
   "flyoverAlberta": "Survoler l’Alberta",
-  "exploreModule": "Découvrir cette expédition",
-  "moduleDuration": "Environ {{count}} minutes"
+  "exploreModule": "Explorer l’expédition",
+  "moduleDuration": "Environ {{count}} minutes",
+  "continue": {
+    "title": "Poursuivre votre expédition",
+    "where": "{{module}} · {{place}}",
+    "button": "Continuer",
+    "dismiss": "Plus tard",
+    "abandon": "Abandonner l’expédition",
+    "abandonTitle": "Abandonner cette expédition ?",
+    "abandonDescription": "{{module}} ne sera plus proposée à votre retour au camp de base. Votre progression dans le journal est conservée et vous pouvez la reprendre depuis la page de l’expédition.",
+    "abandonCancel": "La garder",
+    "abandonConfirm": "Oui, abandonner",
+    "places": {
+      "overview": "Page de l’expédition",
+      "explore": "La carte",
+      "activity": "L’activité",
+      "quiz": "Questionnaire : {{title}}",
+      "fieldwork": "Travail sur le terrain : {{title}}"
+    }
+  }
 }

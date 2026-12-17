@@ -12,6 +12,8 @@
   Notes:
   - Editing remains disabled until profile updates are implemented.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
 
 export function ProfileEditor() {

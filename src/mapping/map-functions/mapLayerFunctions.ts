@@ -1,7 +1,7 @@
 /**
   File: mapLayerFunctions.ts | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Create and control the shared map's custom sources and layers.
@@ -13,25 +13,16 @@
   - Basemap style layers are selected by their source-layer metadata.
   - Built-in place symbols are optional; Dark and Fiord omit them.
  */
+
+// Map library
 import type { Map as MapLibreMap } from 'maplibre-gl'
+
+// Application code
 import {
-  ALBERTA_BOUNDARY_COLOR,
-  ALBERTA_BOUNDARY_FILL_LAYER_ID,
-  ALBERTA_BOUNDARY_FILL_OPACITY,
-  ALBERTA_BOUNDARY_LINE_OPACITY,
-  ALBERTA_BOUNDARY_LINE_WIDTH,
-  ALBERTA_BOUNDARY_OUTLINE_LAYER_ID,
-  ALBERTA_BOUNDARY_SOURCE_ID,
-  ALBERTA_BOUNDARY_URL,
-  ALBERTA_BOUNDARY_WALL_HEIGHT_METERS,
-  ALBERTA_BOUNDARY_WALL_LAYER_ID,
-} from '../map-settings/mapSettings'
+  albertaBoundarySettings,
+  terrainSettings,
+} from '@/mapping/map-settings/globalMapSettings'
 import { createAlbertaBoundaryWallLayer } from './createAlbertaBoundaryWallLayer'
-import {
-  HILLSHADE_LAYER_ID,
-  TERRAIN_SOURCE,
-  TERRAIN_SOURCE_ID,
-} from '../map-settings/terrainSettings'
 
 // Function: Find the first symbol layer so custom imagery stays below labels.
 function getFirstSymbolLayerId(map: MapLibreMap) {
@@ -40,18 +31,21 @@ function getFirstSymbolLayerId(map: MapLibreMap) {
 
 // Function: Add the elevation source only when it is missing from the style.
 export function ensureTerrainSource(map: MapLibreMap) {
-  if (map.getSource(TERRAIN_SOURCE_ID)) return
-  map.addSource(TERRAIN_SOURCE_ID, TERRAIN_SOURCE)
+  if (map.getSource(terrainSettings.sourceId)) return
+  map.addSource(terrainSettings.sourceId, terrainSettings.source)
 }
 
 // Function: Add a hillshade layer below labels when it is not already present.
 export function ensureHillshadeLayer(map: MapLibreMap) {
-  if (!map.getLayer(HILLSHADE_LAYER_ID)) {
+  if (!map.getSource(terrainSettings.hillshadeSourceId)) {
+    map.addSource(terrainSettings.hillshadeSourceId, terrainSettings.source)
+  }
+  if (!map.getLayer(terrainSettings.hillshadeLayerId)) {
     map.addLayer(
       {
-        id: HILLSHADE_LAYER_ID,
+        id: terrainSettings.hillshadeLayerId,
         type: 'hillshade',
-        source: TERRAIN_SOURCE_ID,
+        source: terrainSettings.hillshadeSourceId,
         layout: { visibility: 'visible' },
         paint: {
           'hillshade-exaggeration': 0.5,
@@ -68,41 +62,41 @@ export function ensureHillshadeLayer(map: MapLibreMap) {
 
 // Function: Add the Alberta boundary source, fill, and outline layers.
 function ensureAlbertaBoundarySource(map: MapLibreMap) {
-  if (!map.getSource(ALBERTA_BOUNDARY_SOURCE_ID)) {
-    map.addSource(ALBERTA_BOUNDARY_SOURCE_ID, {
+  if (!map.getSource(albertaBoundarySettings.sourceId)) {
+    map.addSource(albertaBoundarySettings.sourceId, {
       type: 'geojson',
-      data: ALBERTA_BOUNDARY_URL,
+      data: albertaBoundarySettings.url,
     })
   }
 }
 
 function ensureAlbertaBoundaryLayers(map: MapLibreMap) {
   ensureAlbertaBoundarySource(map)
-  if (!map.getLayer(ALBERTA_BOUNDARY_FILL_LAYER_ID)) {
+  if (!map.getLayer(albertaBoundarySettings.fillLayerId)) {
     map.addLayer(
       {
-        id: ALBERTA_BOUNDARY_FILL_LAYER_ID,
+        id: albertaBoundarySettings.fillLayerId,
         type: 'fill',
-        source: ALBERTA_BOUNDARY_SOURCE_ID,
+        source: albertaBoundarySettings.sourceId,
         paint: {
-          'fill-color': ALBERTA_BOUNDARY_COLOR,
-          'fill-opacity': ALBERTA_BOUNDARY_FILL_OPACITY,
+          'fill-color': albertaBoundarySettings.color,
+          'fill-opacity': albertaBoundarySettings.fillOpacity,
         },
       },
       getFirstSymbolLayerId(map),
     )
   }
 
-  if (!map.getLayer(ALBERTA_BOUNDARY_OUTLINE_LAYER_ID)) {
+  if (!map.getLayer(albertaBoundarySettings.outlineLayerId)) {
     map.addLayer(
       {
-        id: ALBERTA_BOUNDARY_OUTLINE_LAYER_ID,
+        id: albertaBoundarySettings.outlineLayerId,
         type: 'line',
-        source: ALBERTA_BOUNDARY_SOURCE_ID,
+        source: albertaBoundarySettings.sourceId,
         paint: {
-          'line-color': ALBERTA_BOUNDARY_COLOR,
-          'line-width': ALBERTA_BOUNDARY_LINE_WIDTH,
-          'line-opacity': ALBERTA_BOUNDARY_LINE_OPACITY,
+          'line-color': albertaBoundarySettings.color,
+          'line-width': albertaBoundarySettings.lineWidthPixels,
+          'line-opacity': albertaBoundarySettings.lineOpacity,
         },
       },
       getFirstSymbolLayerId(map),
@@ -114,12 +108,12 @@ export function setAlbertaBoundaryWallVisibility(
   map: MapLibreMap,
   isVisible: boolean,
 ) {
-  if (isVisible && ALBERTA_BOUNDARY_WALL_HEIGHT_METERS > 0) {
+  if (isVisible && albertaBoundarySettings.wallHeightMeters > 0) {
     ensureAlbertaBoundarySource(map)
-    if (!map.getLayer(ALBERTA_BOUNDARY_WALL_LAYER_ID))
+    if (!map.getLayer(albertaBoundarySettings.wallLayerId))
       map.addLayer(createAlbertaBoundaryWallLayer())
-  } else if (map.getLayer(ALBERTA_BOUNDARY_WALL_LAYER_ID)) {
-    map.removeLayer(ALBERTA_BOUNDARY_WALL_LAYER_ID)
+  } else if (map.getLayer(albertaBoundarySettings.wallLayerId)) {
+    map.removeLayer(albertaBoundarySettings.wallLayerId)
   }
 }
 
@@ -134,8 +128,8 @@ export function setAlbertaBoundaryVisibility(
 
   const visibility = isVisible ? 'visible' : 'none'
   for (const layerId of [
-    ALBERTA_BOUNDARY_FILL_LAYER_ID,
-    ALBERTA_BOUNDARY_OUTLINE_LAYER_ID,
+    albertaBoundarySettings.fillLayerId,
+    albertaBoundarySettings.outlineLayerId,
   ]) {
     if (map.getLayer(layerId)) {
       map.setLayoutProperty(layerId, 'visibility', visibility)

@@ -12,8 +12,14 @@
   Notes:
   - Profile details are never submitted; school teacher lookups are read-only.
  */
+
+// React
 import { useState, type FormEvent } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { AnchoredCallout } from '@/components/overlays/AnchoredCallout'
 import { AccountCredentialsStep } from './steps/AccountCredentialsStep'
 import { AccountTypeStep } from './steps/AccountTypeStep'

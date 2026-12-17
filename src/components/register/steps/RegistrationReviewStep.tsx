@@ -12,7 +12,11 @@
   Notes:
   - Passwords and confirmation fields are never displayed.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { CURRICULUM_OPTIONS, type RegistrationDraft } from '../types'
 
 type RegistrationReviewStepProps = {

@@ -12,9 +12,17 @@
   Notes:
   - Targetless steps use a full-page dimmer; anchored steps cut out their target.
  */
+
+// React
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Assets
 import logo from '@/assets/expedition.svg'
+
+// Application code
 import { TargetSpotlight } from '@/components/overlays/TargetSpotlight'
 import { useTargetHighlight } from '@/components/overlays/useTargetHighlight'
 import { TutorialPopover } from '@/tutorials/components/TutorialPopover'

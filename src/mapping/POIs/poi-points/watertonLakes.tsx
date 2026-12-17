@@ -12,7 +12,11 @@
   Notes:
   - Coordinates use longitude, latitude order.
  */
+
+// Assets
 import watertonLakesSrc from '@/mapping/assets/waterton-lakes.jpg'
+
+// Application code
 import { BasePoiInfoContent } from '../poi-components/BasePoiInfoContent'
 import type { MapPoiDefinition } from '@/modules/types'
 import { defineImageMediaAsset } from '@/modules/defineImageMediaAsset'

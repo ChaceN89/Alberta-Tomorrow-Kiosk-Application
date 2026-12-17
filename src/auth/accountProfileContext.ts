@@ -12,7 +12,11 @@
   Notes:
   - None.
  */
+
+// React
 import { createContext } from 'react'
+
+// Application code
 import type { AccountProfile } from './accountProfileService'
 
 export type AccountProfileContextValue = {

@@ -57,6 +57,11 @@ src/
   assets/       Bundled local assets
 ```
 
+Import sections use short `//` group headings and blank lines between groups
+(for example, React, routing, map libraries, application code, assets, and styles).
+Keep the existing import order, especially for styles and startup side effects.
+Add individual import notes only when their purpose is not obvious from the name.
+
 React Router owns navigation. The registry supplies home-page metadata and
 lazy-loaded activities. Each `/expeditions/<id>` route shows module details;
 activities open at `/expeditions/<id>/activity`, and maps open at
@@ -121,12 +126,37 @@ activity state, but the expedition journal is kept (see below).
 
 ### Map loading
 
-Every map visit has a local **Preparing your map** screen. The map stays mounted
+Entering the explore routes from elsewhere has a local **Preparing your map**
+screen. Base exploration and module exploration share one mounted map through
+`ExploreMapExperience`. Client-side navigation between `/explore`,
+`/expeditions/:moduleId/explore`, and the activity explore route replaces the
+experience, not the MapLibre instance. Transitions close location details, exit
+flight, reset POI visibility for the destination, and move to its startup view.
+Module startup flight and explicit satellite settings still apply; other shared
+map settings are retained. Rapid navigation cancels obsolete camera/startup work.
+Leaving explore routes releases the map; browser refresh also recreates it.
+
+Satellite is the default basemap on fresh entry and reset. Modules can set
+`map.settings.startup.startSatellite: false` to start in Standard instead,
+including when entering from another map. With no explicit override, navigation
+between explore routes preserves the current basemap selection.
+
+The map retains recently viewed tiles using a viewport-scaled cache multiplier
+of 10 (MapLibre's default is 5), capped at 512 offscreen tiles per source.
+These limits live in `mapLoadingSettings.tileCacheZoomLevels` and
+`mapLoadingSettings.tileCacheMaxSize`; they are tile
+counts, not a total memory limit, and apply to terrain and vector sources too.
+Coarser pending tiles can finish loading during zoom-in to improve fallback
+coverage. This uses more memory and potentially more network traffic, but does
+not preload unseen areas or persist imagery across reloads. New areas, expired
+or evicted tiles, and imagery removed by a basemap switch can still need loading.
+
+On initial entry, the map stays mounted
 and renders underneath, including the main HUD and POI selector, so those elements
 are ready before the loading screen fades. Controls, tutorials, and keyboard
 shortcuts stay unavailable until the opening scene is ready. Flight-only UI,
 including the mini-map, still appears when plane mode starts. A spinner signals
-ongoing loading. The screen fades over one second, followed by a one-second pause
+ongoing loading. The screen fades over 500 ms, followed by a 500 ms pause
 before the module arrival animation or direct flight entry begins.
 
 Readiness requires setup, visible initial-view tiles, terrain,
@@ -137,11 +167,11 @@ Missing content or a 30-second timeout shows **Retry** and **Back to home**;
 retry recreates only the map and preserves saved progress. Later tile streaming
 does not reopen the startup screen.
 
-`src/mapping/map-settings/mapLoadingSettings.ts` configures the timeout, settling,
-`MAP_REVEAL_DURATION_MS` (1000 ms), `MAP_STARTUP_MOVEMENT_DELAY_MS` (1000 ms),
-and `MAP_TERRAIN_BUFFER_KM` (200 km). Terrain and hillshade tile
-requests use Alberta's bounding rectangle plus this buffer, with another
-`MAP_TERRAIN_EXTRA_WEST_BUFFER_KM` (200 km) westward into BC; tile-edge overlap
+`mapLoadingSettings` configures the timeout, readiness delay,
+`revealDurationSeconds` (0.5 s), and `startupMovementDelaySeconds` (0.5 s).
+Terrain and hillshade tile requests use Alberta's bounding rectangle plus
+`terrainSettings.bufferKm` (200 km), with another
+`terrainSettings.extraWestBufferKm` (200 km) westward into BC; tile-edge overlap
 is expected. This is not a polygon clip or a camera restriction. Basemap imagery
 still streams beyond those bounds, while terrain outside coverage is unavailable.
 Only the opening view is prepared, not all of Alberta.
@@ -151,9 +181,76 @@ Modules retain their overview-to-startup-camera animation after
 loading. Newly exposed areas stream during these visible camera transitions.
 Direct `/explore?flyover=true` launches and the fresh/reset base map's initial
 southern flight spawn share the altitude configured by
-`FLYOVER_LINK_START_ALTITUDE_METERS` in `src/mapping/map-settings/flyoverSettings.ts`.
+`flightTransitionSettings.linkStartAltitudeMeters`.
 Manual launches after navigating the map and module flights retain their
 3,000 m starting altitude.
+
+### Map settings
+
+[globalMapSettings.ts](src/mapping/map-settings/globalMapSettings.ts) is the
+public import point for map configuration. Each topic exports a named settings
+object; use Go to Definition to find its values and tuning examples.
+
+```ts
+import {
+  mapCameraSettings,
+  mapLoadingSettings,
+} from '@/mapping/map-settings/globalMapSettings'
+
+mapCameraSettings.poiNavigationDurationSeconds
+mapLoadingSettings.tileCacheMaxSize
+```
+
+Settings are organized by responsibility:
+
+```text
+src/mapping/map-settings/
+  globalMapSettings.ts
+  map/
+    cameraSettings.ts           Opening view, zoom/pitch limits, camera travel
+    basemapStyleSettings.ts     Background styles, imagery, default selection
+    mapLoadingSettings.ts       Startup readiness, reveal timing, tile caching
+    terrainSettings.ts          Terrain source, coverage, exaggeration, hillshade
+    albertaBoundarySettings.ts  Outline, raised wall, smoothing, visibility
+  pois/
+    poiClusterSettings.ts       Grouping controls and cluster-click navigation
+    flyoverPoiSettings.ts       Cylinders, labels, fading, visit detection
+  flyover/
+    flightMotionSettings.ts     Altitude limits, speed, throttle, steering
+    flightCameraSettings.ts     Chase camera, free look, terrain following
+    flightTransitionSettings.ts Spawning, entry/exit, POI travel and arrival
+    planeAppearanceSettings.ts  Model, sizing, alignment, visual motion
+```
+
+Consumers import groups, basemap helpers, and `BasemapStyleId` through the public
+entry point, not individual settings files. If one settings file needs another,
+it imports that sibling directly to avoid circular dependencies. These objects
+provide static configuration; current user selections remain in React state,
+and module-specific startup overrides remain in module definitions.
+
+Time-related settings use seconds with explicit suffixes:
+
+- `DurationSeconds`: animation length, including linear fades.
+- `DelaySeconds`: waiting before an action or confirming stable startup readiness.
+- `IntervalSeconds`: time between checks.
+- `SettleSeconds`: approximate time to complete 95% of an exponential adjustment
+  toward an unchanged target, not a guaranteed animation finish time.
+- `SmoothingSeconds`: label damping time, which is not the same as a 95% settling time.
+- `throttleSweepSeconds`: time to cross the requested throttle range at full input,
+  separate from actual acceleration.
+
+Larger timing values take longer; smaller values act sooner. Zero makes supported
+animations, settling, and label smoothing immediate; zero delays skip waiting,
+and zero update intervals check on each eligible frame/event. Keep the startup
+timeout and throttle sweep positive. Negative or non-finite times are invalid.
+Reduced-motion behavior is preserved. Timing defaults use readable values with
+at most two decimal places. Rounded settling and throttle times stay close to
+the original movement, rather than matching the previous response rates exactly.
+
+Browser timers and MapLibre receive milliseconds through helpers in
+[mapAnimationFunctions.ts](src/mapping/map-functions/mapAnimationFunctions.ts);
+CSS transitions use seconds directly. Distances, angles, speeds, sensitivities,
+opacity, and other non-time settings keep their natural units.
 
 ### Save data
 
@@ -182,6 +279,12 @@ It appears when map work finishes or on returning to an already-finished map,
 without adding saved flags. Map-only modules do not show it.
 Dismiss closes it early; its ten-second deadline starts on first display and
 does not restart if a panel or transition temporarily hides it.
+
+Shared base-map POIs are registered in
+[BasePOISettings.ts](src/mapping/POIs/BasePOISettings.ts), which owns their imports
+and list order. Add or remove shared POIs there; individual content remains in
+`src/mapping/POIs/poi-points/`. Consumers continue to use
+[BasePOIList.ts](src/mapping/POIs/BasePOIList.ts) for the list, ID types, and lookup helpers.
 
 Map-enabled modules must provide `map.settings.baseMapEntry` with coordinates and
 optional flight radius, cylinder height, and lens overrides. The map generates
@@ -596,16 +699,63 @@ Add theme values and custom breakpoints in that `@theme` block; the custom
 Prefer utilities and the small shared component classes. Controls have
 touch-friendly targets, visible keyboard focus, and reduced-motion support.
 
-Development tools (the gear menu: breakpoint guides, dark mode, module status,
+Development tools (the gear menu: breakpoint guides, performance, dark mode, module status,
 state previews, tutorials, and resets) live in `src/components/development/`.
 They render only when `VITE_ENVIRONMENT=development`, and the browser tab title
 is then prefixed with `Dev | `. The variable is read at **build time**, so
 change it in the Netlify environment settings and redeploy (clear the build
 cache if needed). Set it to anything else, or remove it, for a public production
 site. `.env.development` enables the tools for `npm run dev`. The breakpoint
-badge toggles both vertical breakpoint guides and a
-centered, translucent legend. The reusable `Dropdown` component powers the
-language selector and supports keyboard navigation.
+button cycles through off, guides, guides plus the current-breakpoint badge, and
+the current-breakpoint badge alone. Guides include vertical lines and a centered,
+translucent legend. The reusable `Dropdown` component powers the language
+selector and supports keyboard navigation.
+
+The developer menu groups profile and data, site progress, previews, and display
+controls into expandable sections. They start closed and their open/closed state
+is stored separately from learner data in the current tab's `sessionStorage`.
+It survives reloads but is cleared when the tab's browsing session ends. Tabs
+opened with an opener may inherit an initial copy; subsequent changes are separate.
+If session storage is unavailable, the controls still work until reload.
+
+Developer-only labels, instructions, accessibility text, and sample copy are
+plain English in their components, regardless of the site's selected language.
+Do not add developer UI copy to the locale files; the existing `development`
+resources are retained but no longer used. Module titles in developer panels and
+reference content in the hotspot editor also stay English. Shared learner-facing
+UI inside previews (loading/error screens, journal messages, and media controls)
+still follows the site language so French behavior can be tested.
+
+Developer menus, panels, and counters use their own dark, translucent theme in
+`src/components/development/development-tools.css`, independent of the app's
+light/dark setting. Application previews keep the real application colors inside
+their frame and render outside animated tool panels so their viewport sizing is
+not trapped by a transformed ancestor. Their header stays visible while long
+preview content scrolls; Escape, the close button, or the backdrop dismisses them.
+Journal toast examples cover starting an expedition, recording a checkpoint,
+completion, and long titles without changing saved progress. Their journal action
+opens the existing journal. **Clear preview toasts** and closing the panel dismiss
+only these sample toasts, never real application notifications.
+
+The **Performance** menu button shows a counter across application routes
+and app-managed overlays, independently of the breakpoint display. It reports
+animation-frame callback rate (FPS), average and worst frame intervals, and the
+number of intervals over 50 ms in a rolling one-second window of completed samples.
+Long intervals are included in full, even if they began before the window.
+The display updates at most four times per second; all sampling stops when the
+counter is off. Hidden tabs pause sampling and clear the window before resuming.
+Its non-interactive overlay stays above application previews.
+The meter skips backdrop blur to avoid adding that compositing work to every frame.
+Only its close button captures clicks or touch. The developer-menu Performance
+button cycles off, bottom right, bottom middle, bottom left, left middle, top left,
+top middle, top right, and right middle, then back to off. Top right leaves room for the gear;
+on narrow screens, top left/middle sit below it to keep both sets of controls
+reachable. Position stays selected across client-side navigation while enabled.
+Values estimate browser callback cadence, not GPU-presented frames or MapLibre
+render frequency, and a high-refresh display can legitimately exceed 60 FPS.
+The counter starts off, remains enabled across client-side navigation, and resets
+to off on a full page reload. Use the browser Performance profiler to investigate
+the cause of a slowdown; the overlay only helps identify when it happens.
 
 #### Source file headers
 

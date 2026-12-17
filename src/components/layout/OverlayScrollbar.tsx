@@ -12,8 +12,12 @@
   Notes:
   - None.
  */
+
+// React
 import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, PointerEvent } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
 
 type ScrollMetrics = {

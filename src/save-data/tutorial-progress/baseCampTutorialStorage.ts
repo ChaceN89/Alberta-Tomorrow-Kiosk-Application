@@ -12,6 +12,8 @@
   Notes:
   - This is a separate local tutorial flag, not expedition progress.
  */
+
+// Application code
 import { createTutorialProgressStorage } from './createTutorialProgressStorage'
 
 const baseCampTutorialStorage = createTutorialProgressStorage(

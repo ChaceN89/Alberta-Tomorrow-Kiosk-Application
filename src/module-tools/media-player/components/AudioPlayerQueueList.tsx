@@ -12,11 +12,17 @@
   Notes:
   - Track titles are supplied by the panel so localized media labels stay consistent.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { CloseIcon, MoveDownIcon, MoveUpIcon } from './AudioPlayerIcons'
 import { MusicNoteIcon } from '@/components/icons/MusicNoteIcon'
 import { VideoIcon } from '@/components/icons/VideoIcon'
 import type { MediaTrack, QueuedAudioTrack } from '../provider/types'
+
+// Assets
 import defaultAudioCover from '@/assets/default-audio-cover.svg'
 
 type AudioPlayerQueueListProps = {

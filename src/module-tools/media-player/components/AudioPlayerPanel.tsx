@@ -16,11 +16,23 @@
   - The player and scrollable queue have separate tabs; duplicate queue entries are removable.
   - Close flow, text lookup, and the queue, top bar, media, and confirm pieces are split out.
  */
+
+// React
 import { useEffect, useRef, useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Routing
 import { useLocation } from 'react-router-dom'
+
+// Application code
 import { useModalFocusTrap } from '@/components/overlays/useModalFocusTrap'
+
+// Styles
 import '@/styles/module-tool-styles/AudioPlayer.css'
+
+// Application code
 import { useAudioPlayer } from '../hooks/useAudioPlayer'
 import { useFullscreenScrollLock } from '../hooks/useFullscreenScrollLock'
 import { usePlayerClose } from '../hooks/usePlayerClose'

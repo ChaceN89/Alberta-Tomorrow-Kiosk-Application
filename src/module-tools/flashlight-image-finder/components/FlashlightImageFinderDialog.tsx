@@ -12,14 +12,22 @@
   Notes:
   - The caller owns found-target state and decides whether to record progress.
  */
+
+// React
 import { useEffect, useId, useRef, useState } from 'react'
 import type { AnimationEvent } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { CloseButton } from '@/components/shared/CloseButton'
 import { MapResetIcon } from '@/components/icons/MapResetIcon'
 import { useModalFocusTrap } from '@/components/overlays/useModalFocusTrap'
 import type { FlashlightImageFinderProps } from '../types'
 import { FlashlightImageStage } from './FlashlightImageStage'
+
+// Styles
 import '@/styles/module-tool-styles/FlashlightImageFinder.css'
 
 type FlashlightImageFinderDialogProps = Omit<

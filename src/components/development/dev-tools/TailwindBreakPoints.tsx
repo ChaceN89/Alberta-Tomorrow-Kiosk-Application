@@ -1,7 +1,7 @@
 /**
   File: TailwindBreakPoints.tsx | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Oct 29, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Render Tailwind breakpoint guides and their centered legend.
@@ -12,7 +12,8 @@
   Notes:
   - None.
  */
-import { useTranslation } from 'react-i18next'
+
+// Application code
 import type { TailwindBreakpoint, TailwindBreakpointName } from './breakpoints'
 
 type TailwindBreakPointsProps = {
@@ -27,7 +28,7 @@ const breakpointColors = {
   md: { dot: 'bg-orange-500', guide: 'border-orange-500' },
   lg: { dot: 'bg-green-500', guide: 'border-green-500' },
   xl: { dot: 'bg-blue-500', guide: 'border-blue-500' },
-  '2xl': { dot: 'bg-black', guide: 'border-black' },
+  '2xl': { dot: 'bg-slate-400', guide: 'border-slate-400' },
 } satisfies Record<TailwindBreakpointName, { dot: string; guide: string }>
 
 export function TailwindBreakPoints({
@@ -35,12 +36,10 @@ export function TailwindBreakPoints({
   currentBreakpoint,
   breakpoints,
 }: TailwindBreakPointsProps) {
-  const { t } = useTranslation('development')
-
   return (
     <>
       <span className="sr-only" aria-live="polite">
-        {t('currentBreakpoint', { breakpoint: currentBreakpoint })}
+        {`Current breakpoint: ${currentBreakpoint}`}
       </span>
       {visible && (
         <>
@@ -61,24 +60,24 @@ export function TailwindBreakPoints({
             })}
           </div>
           <section
-            aria-label={t('breakpointPanel')}
+            aria-label="Tailwind CSS breakpoints"
             className="pointer-events-none fixed inset-0 z-(--z-dev-guides) flex items-center justify-center p-4"
           >
-            <div className="max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-auto rounded-xl border border-line bg-surface p-4 text-ink shadow-lg">
+            <div className="dev-tools-surface max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-auto rounded-xl border border-line p-4 shadow-lg">
               <div className="mb-1 flex items-center justify-between gap-4">
                 <h2 className="text-base font-semibold">
-                  {t('breakpointPanel')}
+                  Tailwind CSS breakpoints
                 </h2>
                 <span
                   className="rounded-full bg-surface px-2 py-0.5 font-mono text-xs font-bold text-pine"
-                  aria-label={t('currentBreakpoint', {
-                    breakpoint: currentBreakpoint,
-                  })}
+                  aria-label={`Current breakpoint: ${currentBreakpoint}`}
                 >
                   {currentBreakpoint}
                 </span>
               </div>
-              <p className="mb-4 text-sm text-muted">{t('breakpointLegend')}</p>
+              <p className="mb-4 text-sm text-muted">
+                Vertical lines mark where each responsive size begins.
+              </p>
               <ul className="space-y-3">
                 {breakpoints.map((breakpoint) => {
                   const colors = breakpointColors[breakpoint.name]

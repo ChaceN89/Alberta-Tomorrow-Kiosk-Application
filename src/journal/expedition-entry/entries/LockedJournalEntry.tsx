@@ -12,7 +12,11 @@
   Notes:
   - The optional paperclip signals that media will be available when recorded.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { PaperclipIcon } from '@/components/icons/PaperclipIcon'
 
 type LockedJournalEntryProps = {

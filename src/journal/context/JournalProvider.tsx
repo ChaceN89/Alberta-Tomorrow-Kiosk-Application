@@ -1,7 +1,7 @@
 /**
   File: JournalProvider.tsx | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Control journal navigation and present notifications for progress changes.
@@ -12,6 +12,8 @@
   Notes:
   - Owns journal UI state; checkpoint progress and persistence stay in save-data.
  */
+
+// React
 import {
   useCallback,
   useEffect,
@@ -20,9 +22,16 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+
+// Notifications
 import { toast } from 'react-hot-toast'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { JournalToast } from '../journal-ui/JournalToast'
+import { closeTransientOverlays } from '@/components/overlays/closeTransientOverlays'
 import { NOTIFICATION_TOASTER_ID } from '@/components/toasts/toasterIds'
 import {
   useExpeditionProgress,
@@ -31,7 +40,10 @@ import {
 import { visibleModules } from '@/modules/registry'
 import type { LearningModule } from '@/modules/types'
 import { JournalContext } from './useJournal'
-import { ALBERTA_JOURNAL_PAGE_ID } from '../journal-ui/journalPages'
+import {
+  ACHIEVEMENTS_JOURNAL_PAGE_ID,
+  ALBERTA_JOURNAL_PAGE_ID,
+} from '../journal-ui/journalPages'
 
 type JournalProviderProps = {
   children: ReactNode
@@ -58,8 +70,9 @@ export function JournalProvider({ children }: JournalProviderProps) {
     (moduleId?: string) => {
       if (moduleId !== undefined) {
         setActivePageId(
-          moduleId === ALBERTA_JOURNAL_PAGE_ID
-            ? ALBERTA_JOURNAL_PAGE_ID
+          moduleId === ALBERTA_JOURNAL_PAGE_ID ||
+            moduleId === ACHIEVEMENTS_JOURNAL_PAGE_ID
+            ? moduleId
             : visibleModules.some((entry) => entry.id === moduleId) &&
                 progress[moduleId]
               ? moduleId
@@ -97,7 +110,11 @@ export function JournalProvider({ children }: JournalProviderProps) {
           moduleIcon={module.icon}
           progress={change.progress}
           onViewJournal={() => {
-            openJournal(module.id)
+            // Clear any viewer, flashlight, or fullscreen player so the journal is not opened behind it.
+            closeTransientOverlays()
+            // The toast may outlive openJournal's pre-change progress snapshot.
+            setActivePageId(module.id)
+            setIsOpen(true)
             toast.dismiss(toastId, NOTIFICATION_TOASTER_ID)
           }}
         />,
@@ -107,7 +124,7 @@ export function JournalProvider({ children }: JournalProviderProps) {
         },
       )
     },
-    [i18n, openJournal, t],
+    [i18n, t],
   )
 
   // Subscribe to expedition progress changes and show journal toasts accordingly
@@ -134,6 +151,7 @@ export function JournalProvider({ children }: JournalProviderProps) {
   const selectPage = useCallback((pageId: string | null) => {
     setActivePageId(
       pageId === ALBERTA_JOURNAL_PAGE_ID ||
+        pageId === ACHIEVEMENTS_JOURNAL_PAGE_ID ||
         (pageId !== null && visibleModules.some((entry) => entry.id === pageId))
         ? pageId
         : null,

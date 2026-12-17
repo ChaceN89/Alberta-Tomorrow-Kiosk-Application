@@ -13,8 +13,14 @@
   - The parent owns the open state so playback and closing can also dismiss it.
   - Escape closes the popover while it is open.
  */
+
+// React
 import { useEffect, useId } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { Tooltip } from '@/components/shared/Tooltip'
 import { VolumeIcon } from './AudioPlayerIcons'
 

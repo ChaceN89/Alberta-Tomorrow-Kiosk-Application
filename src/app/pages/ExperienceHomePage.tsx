@@ -12,9 +12,17 @@
   Notes:
   - Local play preserves the app's existing browser-stored progress.
  */
+
+// React
 import { useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Routing
 import { useNavigate } from 'react-router-dom'
+
+// Application code
 import { useAuth } from '@/auth/useAuth'
 import { ContinueLocallySection } from '@/components/experience-home/ContinueLocallySection'
 import { ExperienceAccountOptions } from '@/components/experience-home/ExperienceAccountOptions'

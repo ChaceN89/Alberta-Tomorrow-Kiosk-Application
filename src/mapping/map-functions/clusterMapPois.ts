@@ -1,10 +1,10 @@
 /**
   File: clusterMapPois.ts | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Oct 30, 2026
+  Date Updated: Dec 17, 2026
 
   Description:
-  - Group nearby POIs using their projected screen-space positions.
+  - Group nearby POIs and hotspots using their projected screen-space positions.
 
   Usage:
   - Used by AlbertaMap to render individual POIs or cluster markers.
@@ -12,7 +12,11 @@
   Notes:
   - Cluster membership is recalculated after map movement ends.
  */
+
+// Map library
 import type { Map as MapLibreMap } from 'maplibre-gl'
+
+// Application code
 import type { MapPoi } from '../components/MapPoiMarker'
 
 type ScreenPoint = {
@@ -20,19 +24,27 @@ type ScreenPoint = {
   y: number
 }
 
-export type PoiRenderGroup =
+// Anything with a map position can be clustered: POIs and hotspots.
+export type Clusterable = {
+  id: string
+  coordinates: [number, number]
+}
+
+export type RenderGroup<T extends Clusterable> =
   | {
       type: 'poi'
       id: string
-      poi: MapPoi
+      poi: T
     }
   | {
       type: 'cluster'
       id: string
-      pois: readonly MapPoi[]
+      pois: readonly T[]
       coordinates: [number, number]
       expansionZoom: number
     }
+
+export type PoiRenderGroup = RenderGroup<MapPoi>
 
 function getRoot(parents: number[], index: number): number {
   const parent = parents[index]
@@ -92,7 +104,9 @@ function getMaximumMstEdgeDistance(points: readonly ScreenPoint[]) {
   return maximumEdgeDistance
 }
 
-function createSinglePoiGroups(pois: readonly MapPoi[]): PoiRenderGroup[] {
+function createSinglePoiGroups<T extends Clusterable>(
+  pois: readonly T[],
+): RenderGroup<T>[] {
   return pois.map((poi) => ({
     type: 'poi',
     id: `poi:${poi.id}`,
@@ -100,12 +114,12 @@ function createSinglePoiGroups(pois: readonly MapPoi[]): PoiRenderGroup[] {
   }))
 }
 
-export function clusterMapPois(
-  pois: readonly MapPoi[],
+export function clusterMapPois<T extends Clusterable>(
+  pois: readonly T[],
   map: MapLibreMap | null,
   radius: number,
   currentZoom = map?.getZoom() ?? 0,
-): PoiRenderGroup[] {
+): RenderGroup<T>[] {
   if (!map || radius <= 0 || pois.length < 2) {
     return createSinglePoiGroups(pois)
   }

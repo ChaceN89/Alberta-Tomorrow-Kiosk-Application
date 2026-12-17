@@ -1,7 +1,7 @@
 /**
   File: useMapStartup.ts | Author: Chace Nielson
   Date Created: Nov 9, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Wait for a rendered opening scene before revealing the map and its controls.
@@ -12,21 +12,21 @@
   Notes:
   - Latches after the first reveal; later tile streaming does not reopen the gate.
  */
+
+// React
 import { useCallback, useEffect, useRef, useState } from 'react'
+
+// Map library
 import type { Map as MapLibreMap } from 'maplibre-gl'
+
+// Application code
 import {
-  ALBERTA_BOUNDARY_SOURCE_ID,
-  ALBERTA_BOUNDARY_WALL_HEIGHT_METERS,
-  ALBERTA_BOUNDARY_WALL_LAYER_ID,
-} from '../map-settings/mapSettings'
-import { TERRAIN_SOURCE_ID } from '../map-settings/terrainSettings'
-import {
-  MAP_REVEAL_DURATION_MS,
-  MAP_STARTUP_SETTLE_MS,
-  MAP_STARTUP_TIMEOUT_MS,
-  MAP_STARTUP_MOVEMENT_DELAY_MS,
-} from '../map-settings/mapLoadingSettings'
+  albertaBoundarySettings,
+  mapLoadingSettings,
+  terrainSettings,
+} from '@/mapping/map-settings/globalMapSettings'
 import { isAlbertaBoundaryWallReady } from '../map-functions/createAlbertaBoundaryWallLayer'
+import { secondsToMilliseconds } from '../map-functions/mapAnimationFunctions'
 
 type MapStartupOptions = {
   onReady: () => void
@@ -38,6 +38,39 @@ type MapStartupOptions = {
   isAircraftReady: boolean
   isBoundaryEnabled: boolean
   isWallEnabled: boolean
+}
+
+// Function: Name every condition that still keeps the opening scene from being ready.
+function getStartupBlockers(map: MapLibreMap, current: MapStartupOptions) {
+  const wallNeeded =
+    current.isWallEnabled && albertaBoundarySettings.wallHeightMeters > 0
+  const boundaryNeeded = current.isBoundaryEnabled || wallNeeded
+  const checks: [string, boolean][] = [
+    ['setup', current.isSetupReady],
+    ['camera', current.isCameraReady],
+    ['points of interest', current.isPoiDataReady],
+    ['aircraft', !current.needsAircraft || current.isAircraftReady],
+    ['camera still moving', !map.isMoving()],
+    ['style loading', !!map.isStyleLoaded()],
+    ['tiles loading', !!map.areTilesLoaded()],
+    [
+      'terrain elevation',
+      !map.getTerrain() || map.isSourceLoaded(terrainSettings.sourceId),
+    ],
+    [
+      'Alberta boundary',
+      !boundaryNeeded ||
+        (!!map.getSource(albertaBoundarySettings.sourceId) &&
+          map.isSourceLoaded(albertaBoundarySettings.sourceId)),
+    ],
+    [
+      'boundary wall',
+      !wallNeeded ||
+        (!!map.getLayer(albertaBoundarySettings.wallLayerId) &&
+          isAlbertaBoundaryWallReady(map)),
+    ],
+  ]
+  return checks.filter(([, isReady]) => !isReady).map(([name]) => name)
 }
 
 export function useMapStartup(options: MapStartupOptions) {
@@ -56,10 +89,15 @@ export function useMapStartup(options: MapStartupOptions) {
   }, [])
   useEffect(() => {
     if (state !== 'loading') return
-    const timeout = window.setTimeout(
-      () => fail(new Error('Opening map scene timed out.')),
-      MAP_STARTUP_TIMEOUT_MS,
-    )
+    const timeout = window.setTimeout(() => {
+      const { map, ...rest } = latest.current
+      const blockers = map ? getStartupBlockers(map, { map, ...rest }) : ['map']
+      fail(
+        new Error(
+          `Opening map scene timed out. Still waiting for: ${blockers.join(', ') || 'nothing'}.`,
+        ),
+      )
+    }, secondsToMilliseconds(mapLoadingSettings.startupTimeoutSeconds))
     return () => window.clearTimeout(timeout)
   }, [fail, state])
 
@@ -73,31 +111,17 @@ export function useMapStartup(options: MapStartupOptions) {
       confirmationFrame = false
     }
     const check = () => {
-      const current = latest.current
-      const wallNeeded =
-        current.isWallEnabled && ALBERTA_BOUNDARY_WALL_HEIGHT_METERS > 0
-      const boundaryNeeded = current.isBoundaryEnabled || wallNeeded
-      const ready =
-        current.isSetupReady &&
-        current.isCameraReady &&
-        current.isPoiDataReady &&
-        (!current.needsAircraft || current.isAircraftReady) &&
-        !map.isMoving() &&
-        map.isStyleLoaded() &&
-        map.areTilesLoaded() &&
-        (!map.getTerrain() || map.isSourceLoaded(TERRAIN_SOURCE_ID)) &&
-        (!boundaryNeeded ||
-          (!!map.getSource(ALBERTA_BOUNDARY_SOURCE_ID) &&
-            map.isSourceLoaded(ALBERTA_BOUNDARY_SOURCE_ID))) &&
-        (!wallNeeded ||
-          (!!map.getLayer(ALBERTA_BOUNDARY_WALL_LAYER_ID) &&
-            isAlbertaBoundaryWallReady(map)))
+      const ready = getStartupBlockers(map, latest.current).length === 0
       if (!ready) {
         invalidate()
         return
       }
       stableSince ??= performance.now()
-      if (performance.now() - stableSince < MAP_STARTUP_SETTLE_MS) return
+      if (
+        performance.now() - stableSince <
+        secondsToMilliseconds(mapLoadingSettings.startupReadyDelaySeconds)
+      )
+        return
       if (!confirmationFrame) {
         confirmationFrame = true
         map.triggerRepaint()
@@ -122,7 +146,7 @@ export function useMapStartup(options: MapStartupOptions) {
     if (state !== 'revealing') return
     const timer = window.setTimeout(() => {
       setState('waiting')
-    }, MAP_REVEAL_DURATION_MS)
+    }, secondsToMilliseconds(mapLoadingSettings.revealDurationSeconds))
     return () => window.clearTimeout(timer)
   }, [state])
 
@@ -131,7 +155,7 @@ export function useMapStartup(options: MapStartupOptions) {
     const timer = window.setTimeout(() => {
       setState('ready')
       latest.current.onReady()
-    }, MAP_STARTUP_MOVEMENT_DELAY_MS)
+    }, secondsToMilliseconds(mapLoadingSettings.startupMovementDelaySeconds))
     return () => window.clearTimeout(timer)
   }, [state])
 

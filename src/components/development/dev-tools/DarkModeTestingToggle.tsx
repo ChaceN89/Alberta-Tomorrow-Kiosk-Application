@@ -1,7 +1,7 @@
 /**
   File: DarkModeTestingToggle.tsx | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Oct 23, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Toggle the document theme from the development tools menu.
@@ -12,11 +12,11 @@
   Notes:
   - None.
  */
+
+// React
 import { useState } from 'react'
-import { useTranslation } from 'react-i18next'
 
 export function DarkModeTestingToggle() {
-  const { t } = useTranslation('development')
   const [isDarkMode, setIsDarkMode] = useState(() =>
     document.documentElement.classList.contains('dark'),
   )
@@ -30,13 +30,13 @@ export function DarkModeTestingToggle() {
   return (
     <button
       type="button"
-      aria-label={t(isDarkMode ? 'lightMode' : 'darkMode')}
+      aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
       aria-pressed={isDarkMode}
       onClick={toggleDarkMode}
       className="dev-tool-menu-button"
     >
       <span aria-hidden="true">{isDarkMode ? '☾' : '☀'}</span>
-      {t(isDarkMode ? 'lightMode' : 'darkMode')}
+      {isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
     </button>
   )
 }

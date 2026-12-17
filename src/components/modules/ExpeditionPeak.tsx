@@ -13,17 +13,25 @@
   Notes:
   - None.
  */
+
+// React
 import { useId } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import type { ExpeditionProgress } from '@/save-data/expedition-progress'
 
 type ExpeditionPeakProps = {
   progress: ExpeditionProgress
   className?: string
+  tone?: 'default' | 'inverse'
 }
 
 type ExpeditionStatusTextProps = {
   progress: ExpeditionProgress
+  showProgress?: boolean
 }
 
 const PEAK_PATH = 'M4 40 19 14l7 11 5-7 13 22Z'
@@ -33,11 +41,17 @@ const PEAK_BASE = 40
 export function ExpeditionPeak({
   progress,
   className = 'size-12',
+  tone = 'default',
 }: ExpeditionPeakProps) {
   const clipId = useId().replace(/:/g, '')
   const ratio = progress.total === 0 ? 0 : progress.completed / progress.total
   const fillHeight = (PEAK_BASE - PEAK_TOP) * ratio
-  const color = progress.status === 'notStarted' ? 'text-muted' : 'text-pine'
+  const color =
+    tone === 'inverse'
+      ? 'text-surface'
+      : progress.status === 'notStarted'
+        ? 'text-muted'
+        : 'text-pine'
 
   return (
     <svg
@@ -80,13 +94,17 @@ export function ExpeditionPeak({
   )
 }
 
-export function ExpeditionStatusText({ progress }: ExpeditionStatusTextProps) {
+export function ExpeditionStatusText({
+  progress,
+  showProgress = true,
+}: ExpeditionStatusTextProps) {
   const { t } = useTranslation('journal')
 
   return (
     <span>
       {t(`status.${progress.status}`)}
-      {progress.status === 'inProgress' &&
+      {showProgress &&
+        progress.status === 'inProgress' &&
         ` · ${t('progress', {
           completed: progress.completed,
           total: progress.total,

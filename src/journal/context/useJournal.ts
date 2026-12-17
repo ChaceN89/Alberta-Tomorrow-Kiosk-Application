@@ -12,6 +12,8 @@
   Notes:
   - Throws when consumed outside JournalProvider so missing setup is explicit.
  */
+
+// React
 import { createContext, useContext } from 'react'
 
 type JournalContextValue = {

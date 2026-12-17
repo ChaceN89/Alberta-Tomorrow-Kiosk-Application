@@ -1,22 +1,24 @@
 /**
   File: startAllExpeditions.ts | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
-  - Start every visible expedition that has not already been started.
+  - Start every visible expedition that has no saved record.
 
   Usage:
   - Exposed through the expedition progress context for developer tools.
 
   Notes:
-  - None.
+  - Do not use this development action in learner-facing flows.
  */
+
+// Application code
 import { visibleModules } from '@/modules/registry'
 import type { ExpeditionProgressData } from '../types'
 import type { CommitProgress } from '../actions/types'
+import { createExpeditionRecord } from '../createExpeditionRecord'
 
-// Start each visible expedition that has no saved record.
 export function startAllExpeditions(
   current: ExpeditionProgressData,
   commitProgress: CommitProgress,
@@ -28,13 +30,7 @@ export function startAllExpeditions(
   for (const module of visibleModules) {
     if (current[module.id]) continue
 
-    next[module.id] = {
-      startedAt: timestamp,
-      unlockedCheckpoints: {},
-      checkpoints: {},
-      journalDiscoveries: {},
-      journalEntrySteps: {},
-    }
+    next[module.id] = createExpeditionRecord(timestamp)
     hasChanges = true
   }
 

@@ -13,13 +13,61 @@
     "profile": "Profile",
     "exploreMap": "Explore the base map",
     "flyoverMap": "Fly over Alberta",
-    "returnHome": "Return home",
+    "returnHome": "Return to Base Camp",
     "startTutorial": "Start the Base Camp tutorial",
     "skip": "Skip to main content",
     "label": "Main navigation"
   },
-  "explore": {
-    "openActivity": "Explore this expedition"
+  "sections": {
+    "locked": "Locked",
+    "complete": "Complete",
+    "progress": "{{done}} of {{total}} done",
+    "label": "Expedition sections",
+    "menu": "Expedition",
+    "overview": "Expedition overview",
+    "explore": "Explore map",
+    "activity": "Activity",
+    "fieldwork": "Fieldwork",
+    "quizzes": "Quizzes"
+  },
+  "objectives": {
+    "title": "Expedition objectives",
+    "optional": "Optional",
+    "progress": "{{completed}} of {{total}} complete"
+  },
+  "expedition": {
+    "dataFoundProgress": "Data Found: {{found}}/{{total}}",
+    "overviewProgress": "Expedition progress",
+    "journalEntriesComplete": "journal entries complete"
+  },
+  "objectiveGuide": {
+    "current": "Current objective",
+    "close": "Hide objective guidance",
+    "open": "Show objective: {{title}}",
+    "exploreHere": "Explore {{section}} to work on this objective.",
+    "nextDestination": "Use the Expedition menu to find the section for this objective."
+  },
+  "launcher": {
+    "empty": "Nothing in this expedition is ready to open yet.",
+    "types": {
+      "explore": "Explore",
+      "activity": "Activity",
+      "fieldwork": "Fieldwork",
+      "quiz": "Quiz"
+    },
+    "actions": {
+      "explore": "Open the map",
+      "activity": "Open the activity",
+      "fieldwork": "Start fieldwork",
+      "quiz": "Take the quiz",
+      "overview": "Open the expedition"
+    },
+    "requires": "Reach these first:",
+    "lockedItem": "{{label}} (locked)",
+    "lockedTitle": "This part isn't open yet",
+    "lockedDescription": "Reach these checkpoints in the expedition to open it:",
+    "quizListTitle": "Quizzes",
+    "fieldworkListTitle": "Fieldwork sessions"
   },
   "footer": {
     "credit": "Alberta Expeditions is part of <brandLink>Alberta Tomorrow's</brandLink> educational platform.",
@@ -49,7 +97,7 @@
   "notFound": {
     "title": "Looks like we've wandered off track.",
     "description": "This page isn't on our map. Let's get you back to Alberta.",
-    "backToAlberta": "Take me back to Alberta"
+    "backToAlberta": "Return to Base Camp"
   },
   "moduleNotFound": {
     "title": "We couldn't find that activity.",

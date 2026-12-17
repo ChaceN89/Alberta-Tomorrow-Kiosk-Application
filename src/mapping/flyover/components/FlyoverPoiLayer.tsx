@@ -1,7 +1,7 @@
 /**
   File: FlyoverPoiLayer.tsx | Author: Chace Nielson
   Date Created: Nov 9, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Render flight POI cylinders and elevated, distance-faded marker buttons.
@@ -14,18 +14,23 @@
   - The volume renderer shares MapLibre's GL context and frame loop.
   - Style diffs preserve custom layers; keep cylinders above restored basemap layers.
  */
+
+// React
 import { useEffect, useEffectEvent, useRef } from 'react'
 import type { RefObject } from 'react'
 import { createPortal } from 'react-dom'
+
+// Map library
 import { useMap } from 'react-map-gl/maplibre'
 import { MercatorCoordinate } from 'maplibre-gl'
+
+// 3D libraries
 import { Matrix4, Vector4 } from 'three'
+
+// Application code
 import { MapPoiMarkerButton, type MapPoi } from '../../components/MapPoiMarker'
 import type { FlightState } from '../types'
-import {
-  FLYOVER_POI_INSIDE_TINT_OPACITY,
-  FLYOVER_POI_LABEL_TOP_PADDING_PIXELS,
-} from '../../map-settings/flyoverPoiSettings'
+import { flyoverPoiSettings } from '@/mapping/map-settings/globalMapSettings'
 import {
   getPoiColor,
   getPoiHeights,
@@ -129,7 +134,7 @@ export function FlyoverPoiLayer({
       const tetherColor = getComputedStyle(map.getContainer())
         .getPropertyValue('--color-pine')
         .trim()
-      const minimumTop = FLYOVER_POI_LABEL_TOP_PADDING_PIXELS
+      const minimumTop = flyoverPoiSettings.labelTopPaddingPixels
       const bounds: FlightPoiLabelBounds[] = []
       for (const poi of pois) {
         const element = elements.current.get(poi.id)
@@ -302,7 +307,7 @@ export function FlyoverPoiLayer({
       const tint = tintRef.current
       if (tint) {
         tint.style.opacity = insidePoi
-          ? String(FLYOVER_POI_INSIDE_TINT_OPACITY)
+          ? String(flyoverPoiSettings.insideTintOpacity)
           : '0'
         tint.style.backgroundColor = insidePoi
           ? getPoiColor(insidePoi, insidePoi.id === getActivePoiId())

@@ -12,7 +12,11 @@
   Notes:
   - Hidden and inert while compact so its buttons are not reachable.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { Tooltip } from '@/components/shared/Tooltip'
 import { CloseIcon, ExitFullscreenIcon } from './AudioPlayerIcons'
 

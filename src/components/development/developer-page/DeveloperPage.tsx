@@ -1,7 +1,7 @@
 /**
   File: DeveloperPage.tsx | Author: Chace Nielson
   Date Created: Nov 6, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Showcase the shared module tools with working examples.
@@ -12,15 +12,17 @@
   Notes:
   - Individual examples live in separate components beside this page.
  */
+
+// React
 import { useRef, useState, type KeyboardEvent } from 'react'
-import { useTranslation } from 'react-i18next'
+
+// Application code
 import { MediaHotspotEditor } from './MediaHotspotEditor'
 import { ModuleToolExamples } from './ModuleToolExamples'
 
 type DeveloperSection = 'examples' | 'media-viewer'
 
 export function DeveloperPage() {
-  const { t } = useTranslation('development')
   const [activeSection, setActiveSection] =
     useState<DeveloperSection>('media-viewer')
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
@@ -28,8 +30,8 @@ export function DeveloperPage() {
     id: DeveloperSection
     label: string
   }[] = [
-    { id: 'media-viewer', label: t('mediaHotspotEditor') },
-    { id: 'examples', label: t('examplesSection') },
+    { id: 'media-viewer', label: 'Media viewer hotspot editor' },
+    { id: 'examples', label: 'Examples' },
   ]
 
   const handleTabKeyDown = (
@@ -55,15 +57,17 @@ export function DeveloperPage() {
   }
 
   return (
-    <div className="space-y-8">
+    <div lang="en" className="space-y-8">
       <header className="space-y-3">
-        <p className="font-semibold text-pine">{t('moduleTools')}</p>
-        <h1>{t('developerPageTitle')}</h1>
-        <p className="text-lg text-muted">{t('developerPageDescription')}</p>
+        <p className="font-semibold text-pine">Module tools</p>
+        <h1>Development workspace</h1>
+        <p className="text-lg text-muted">
+          Test shared application tools without opening an expedition.
+        </p>
       </header>
       <nav
         role="tablist"
-        aria-label={t('developerSections')}
+        aria-label="Development sections"
         className="flex flex-wrap gap-2 border-b border-line"
       >
         {sections.map((section, index) => (

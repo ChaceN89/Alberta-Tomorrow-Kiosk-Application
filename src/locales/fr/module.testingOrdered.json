@@ -1,0 +1,199 @@
+{
+  "title": "Module d’essai ordonné 2",
+  "description": "Une expédition réservée au développement où chaque partie ouvre la suivante.",
+  "overviewDescription": "Commencez par la carte. Terminez les deux zones d’étude pour ouvrir l’activité, puis poursuivez avec le questionnaire d’accès, le travail sur le terrain et le questionnaire final.",
+  "category": "Essai",
+  "backToOverview": "Retour aux détails de l’expédition",
+  "journal": {
+    "entries": [
+      {
+        "id": "field-note",
+        "section": "Étape 1",
+        "imageAlt": "Une feuille de papier ligné contenant une courte liste.",
+        "title": "Une note de terrain",
+        "summary": "Vous avez lu une courte note de terrain d’exemple."
+      },
+      {
+        "id": "fox-family",
+        "section": "Étape 1",
+        "title": "Une famille de renards",
+        "summary": "Vous avez observé de près une image d’exemple. Ses repères sont des découvertes facultatives."
+      },
+      {
+        "id": "gate-quiz",
+        "section": "Étape 2",
+        "title": "Questionnaire d’accès réussi",
+        "summary": "Vous avez réussi le questionnaire d’accès, qui exigeait d’abord les notes de l’activité."
+      },
+      {
+        "id": "fieldwork",
+        "section": "Étape 3",
+        "title": "Travail sur le terrain visité",
+        "summary": "Vous avez visité la session de travail sur le terrain, qui exigeait d’abord le questionnaire d’accès."
+      },
+      {
+        "id": "final-quiz",
+        "section": "Étape 4",
+        "title": "Questionnaire final réussi",
+        "summary": "Vous avez réussi le questionnaire final, qui exigeait d’abord la visite du travail sur le terrain."
+      }
+    ]
+  },
+  "explore": {
+    "title": "Carte d’essai ordonnée",
+    "description": "Terminez les zones d’étude de la prairie du Sud et du nord de l’Alberta en trouvant leurs points de carte et en examinant leurs couches."
+  },
+  "poi": {
+    "one": {
+      "title": "Premier point ordonné",
+      "description": "Le premier point d’intérêt d’exemple sur la carte de l’expédition ordonnée."
+    },
+    "two": {
+      "title": "Deuxième point ordonné",
+      "description": "Le deuxième point d’intérêt d’exemple sur la carte de l’expédition ordonnée."
+    },
+    "north": {
+      "title": "Point du nord",
+      "description": "Le troisième point d’intérêt d’exemple, près de High Level dans le nord de l’Alberta."
+    }
+  },
+  "activity": {
+    "title": "Activité ordonnée",
+    "description": "Ouvrez chaque exemple pour atteindre les points de contrôle qui ouvrent le questionnaire d’accès."
+  },
+  "fieldwork": {
+    "stub": {
+      "title": "Travail sur le terrain ordonné",
+      "description": "Une session pratique d’exemple qui remplace un vrai travail sur le terrain. La visiter ouvre le questionnaire final."
+    }
+  },
+  "objectives": {
+    "explorePrairie": {
+      "title": "Terminer la prairie du Sud",
+      "description": "Visitez les deux lieux d’intérêt et examinez l’aire du renard véloce."
+    },
+    "visitPrairieOne": {
+      "title": "Visiter le premier point de la prairie du Sud"
+    },
+    "visitPrairieTwo": {
+      "title": "Visiter le deuxième point de la prairie du Sud"
+    },
+    "inspectSwiftFoxRange": {
+      "title": "Examiner l’aire du renard véloce"
+    },
+    "exploreNorth": {
+      "title": "Terminer le nord de l’Alberta",
+      "description": "Changez de zone d’étude, visitez le point du Nord et examinez la couche des pipelines."
+    },
+    "visitNorthPoi": {
+      "title": "Visiter le point du nord de l’Alberta"
+    },
+    "showPipelines": {
+      "title": "Afficher la couche des pipelines"
+    },
+    "inspectPipelines": {
+      "title": "Examiner la couche des pipelines"
+    },
+    "completeActivity": {
+      "title": "Terminer le travail de l’activité",
+      "description": "Ouvrez tout le contenu de la page d’activité."
+    },
+    "passGate": {
+      "title": "Réussir le questionnaire d’accès"
+    },
+    "visitFieldwork": {
+      "title": "Visiter la session de travail sur le terrain",
+      "description": "Ouverte après la réussite du questionnaire d’accès."
+    },
+    "passFinal": {
+      "title": "Réussir le questionnaire final"
+    }
+  },
+  "quizzes": {
+    "gate": {
+      "title": "Questionnaire d’accès",
+      "description": "Répondez au questionnaire pour tester ce que vous avez trouvé dans l’activité.",
+      "questions": {
+        "swift-fox-habitat": {
+          "prompt": "Quel habitat est le plus étroitement associé aux renards véloces dans le sud-est de l’Alberta ?",
+          "options": {
+            "boreal-forest": "La forêt boréale",
+            "shortgrass-prairie": "La prairie à herbes courtes ouverte",
+            "boreal-wetlands": "Les milieux humides boréaux"
+          },
+          "correct": "C’est exact ! Les renards véloces sont adaptés à la prairie à herbes courtes ouverte.",
+          "tryAgain": "Pas tout à fait. Cherchez un habitat de prairie ouverte et sèche dans le sud de l’Alberta."
+        },
+        "red-fox-diet": {
+          "prompt": "Que mangent les renards roux ?",
+          "options": {
+            "large-animals-only": "Seulement de grands animaux",
+            "small-animals-and-plants": "De petits animaux et des plantes, y compris des fruits",
+            "grass-only": "Seulement de l’herbe"
+          },
+          "correct": "C’est exact ! Les renards roux ont une alimentation variée de petits animaux et de plantes.",
+          "tryAgain": "Pas tout à fait. Les renards roux mangent des aliments d’origine animale et végétale."
+        }
+      }
+    },
+    "final": {
+      "title": "Questionnaire final",
+      "description": "Répondez au questionnaire pour tester vos connaissances sur les tanières et les renardeaux.",
+      "questions": {
+        "den-parts": {
+          "prompt": "Lesquels de ces éléments font partie d’une tanière de renard ? Sélectionnez tout ce qui s’applique.",
+          "options": {
+            "entrance": "Une entrée",
+            "food-chamber": "Une chambre à provisions",
+            "swimming-pool": "Une piscine"
+          },
+          "correct": "C’est exact ! Une tanière comprend des entrées et une chambre à provisions.",
+          "tryAgain": "Pas tout à fait. Pensez à ce dont une tanière a besoin pour s’abriter et garder de la nourriture."
+        },
+        "kit-name": {
+          "prompt": "Comment appelle-t-on un bébé renard ?",
+          "acceptedAnswers": [
+            "renardeau",
+            "renardeaux",
+            "petit",
+            "petits",
+            "un renardeau",
+            "des renardeaux"
+          ],
+          "correct": "C’est exact ! Un bébé renard s’appelle un renardeau.",
+          "tryAgain": "Pas tout à fait. Essayez un autre mot pour désigner un jeune renard."
+        }
+      }
+    }
+  },
+  "media": {
+    "foxFamily": {
+      "title": "Une famille de renards",
+      "description": "Quatre jeunes renards s’arrêtent ensemble sous la douce lumière de la prairie. En restant proches, les renardeaux peuvent se reposer en sécurité tout en explorant leur environnement.",
+      "alt": "Quatre jeunes renards assis ensemble dans l’herbe sèche.",
+      "hotspots": {
+        "first": "Les oreilles attentives du renardeau l’aident à repérer les sons à proximité pendant que la famille se repose.",
+        "second": "Les renardeaux restent proches dans l’herbe et partagent un moment de calme."
+      }
+    },
+    "foxMessage": {
+      "title": "Une note de terrain",
+      "subtitle": "Un moment tranquille dans la prairie",
+      "body": "Les renardeaux roulent dans l’herbe pendant que leur mère les surveille tout près. Ils apprennent les odeurs et les sons de leur milieu, une petite aventure à la fois."
+    }
+  },
+  "studyAreas": {
+    "prairie": {
+      "title": "Prairie du sud",
+      "description": "L’aire de répartition du renard véloce au sud-est, où se trouvent les deux premiers points."
+    },
+    "north": {
+      "title": "Nord de l’Alberta",
+      "description": "L’extrême nord autour de High Level, avec toute l’Alberta à parcourir."
+    }
+  },
+  "layers": {
+    "swiftFoxRange": "Aire de répartition du renard véloce",
+    "pipelines": "Pipelines (échantillon)"
+  }
+}

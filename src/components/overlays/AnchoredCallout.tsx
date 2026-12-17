@@ -12,7 +12,11 @@
   Notes:
   - The target receives a red highlight only while this callout is mounted.
  */
+
+// React
 import { useRef } from 'react'
+
+// Application code
 import { getVerticalPopoverPosition } from './anchorPositioning'
 import { useAnchorMeasurement } from './useAnchorMeasurement'
 import { useTargetHighlight } from './useTargetHighlight'

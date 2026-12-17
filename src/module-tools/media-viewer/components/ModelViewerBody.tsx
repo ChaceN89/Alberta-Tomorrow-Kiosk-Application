@@ -12,6 +12,8 @@
   Notes:
   - The journal uses a static preview and only loads the model after it is opened.
  */
+
+// Application code
 import type { MediaHotspotCopy, ModelViewerContent } from '../provider/types'
 import { ModelViewerCanvas } from './ModelViewerCanvas'
 

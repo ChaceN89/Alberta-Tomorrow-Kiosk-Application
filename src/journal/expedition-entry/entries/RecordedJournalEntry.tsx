@@ -1,7 +1,7 @@
 /**
   File: RecordedJournalEntry.tsx | Author: Chace Nielson
   Date Created: Nov 5, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Render an unlocked entry with its media, progress, and discovered details.
@@ -12,7 +12,11 @@
   Notes:
   - Attachments are rendered from the module's journal manifest.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import type { LearningModule } from '@/modules/types'
 import { JournalEntryMediaList } from './JournalEntryMediaList'
 import { JournalEntrySteps } from './JournalEntrySteps'
@@ -23,8 +27,7 @@ type RecordedJournalEntryProps = {
   module: LearningModule
   isInSection: boolean
   isComplete: boolean
-  isJournalDiscoveryComplete: (moduleId: string, discoveryId: string) => boolean
-  isJournalEntryStepComplete: (moduleId: string, stepId: string) => boolean
+  isCheckpointReached: (moduleId: string, checkpointId: string) => boolean
 }
 
 // Show an unlocked entry with its media, progress, and discovered details.
@@ -33,23 +36,26 @@ export function RecordedJournalEntry({
   module,
   isInSection,
   isComplete,
-  isJournalDiscoveryComplete,
-  isJournalEntryStepComplete,
+  isCheckpointReached,
 }: RecordedJournalEntryProps) {
   // The status labels are shared across all module journals.
   const { t } = useTranslation('journal')
   const { i18n } = useTranslation()
   const discoveredDetails = entry.discoveries.filter((discovery) =>
-    isJournalDiscoveryComplete(module.id, discovery.id),
+    isCheckpointReached(module.id, discovery.id),
   )
   const foundRequiredDiscoveryCount = entry.requiredDiscoveries.filter((id) =>
-    isJournalDiscoveryComplete(module.id, id),
+    isCheckpointReached(module.id, id),
   ).length
   const completedSteps = entry.requiredSteps.filter((stepId) =>
-    isJournalEntryStepComplete(module.id, stepId),
+    isCheckpointReached(module.id, stepId),
   ).length
+  // Tracks with checkpoints are shown beside their steps; without steps they stay with the other media.
   const mediaAttachments = entry.media.filter(
-    (media) => media.type !== 'track' || media.journalSteps === undefined,
+    (media) =>
+      media.type !== 'track' ||
+      media.checkpoints === undefined ||
+      entry.steps.length === 0,
   )
   const mediaOnRight = mediaAttachments.slice(0, 2)
   const mediaBelow = mediaAttachments.slice(2)
@@ -121,7 +127,7 @@ export function RecordedJournalEntry({
               <JournalEntrySteps
                 entry={entry}
                 moduleId={module.id}
-                isJournalEntryStepComplete={isJournalEntryStepComplete}
+                isCheckpointReached={isCheckpointReached}
               />
             </div>
           )}

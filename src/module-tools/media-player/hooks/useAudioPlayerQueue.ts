@@ -12,7 +12,11 @@
   Notes:
   - The queue ref keeps consecutive playback actions in sync with rendered state.
  */
+
+// React
 import { useCallback, useRef, useState } from 'react'
+
+// Application code
 import type {
   AudioPlayCallbacks,
   MediaTrack,

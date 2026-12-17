@@ -1,7 +1,7 @@
 /**
   File: flightPoiLabelLayout.ts | Author: Chace Nielson
   Date Created: Nov 9, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Separate background flight labels sideways or upward without moving POIs.
@@ -12,22 +12,18 @@
   Notes:
   - Bounded offsets and release padding keep dense groups stable near edges.
  */
-import {
-  FLYOVER_POI_LABEL_GAP_PIXELS,
-  FLYOVER_POI_LABEL_MAX_OFFSET_PIXELS,
-  FLYOVER_POI_LABEL_MAX_LIFT_PIXELS,
-  FLYOVER_POI_LABEL_MOVE_DURATION_MS,
-  FLYOVER_POI_LABEL_TOP_PULL_PIXELS,
-  FLYOVER_POI_LABEL_TOP_FADE_PIXELS,
-} from '../../map-settings/flyoverPoiSettings'
+
+// Application code
+import { flyoverPoiSettings } from '@/mapping/map-settings/globalMapSettings'
+import { secondsToMilliseconds } from '../../map-functions/mapAnimationFunctions'
 
 export function getFlightPoiLabelTopOpacity(projectedBottom: number) {
   const progress = Math.max(
     0,
     Math.min(
       1,
-      (projectedBottom + FLYOVER_POI_LABEL_TOP_PULL_PIXELS) /
-        FLYOVER_POI_LABEL_TOP_FADE_PIXELS,
+      (projectedBottom + flyoverPoiSettings.labelTopPullPixels) /
+        flyoverPoiSettings.labelTopFadePixels,
     ),
   )
   return progress * progress * (3 - 2 * progress)
@@ -60,7 +56,10 @@ export function layoutFlightPoiLabels(
   reducedMotion: boolean,
   minimumTop = 16,
 ) {
-  const gap = FLYOVER_POI_LABEL_GAP_PIXELS
+  const smoothingMs = secondsToMilliseconds(
+    flyoverPoiSettings.labelSmoothingSeconds,
+  )
+  const gap = flyoverPoiSettings.labelGapPixels
   const placed: FlightPoiLabelBounds[] = []
   let isAnimating = false
   const ids = new Set(labels.map(({ id }) => id))
@@ -78,7 +77,7 @@ export function layoutFlightPoiLabels(
       velocity: 0,
       liftVelocity: 0,
     }
-    const limit = FLYOVER_POI_LABEL_MAX_OFFSET_PIXELS
+    const limit = flyoverPoiSettings.labelMaxOffsetPixels
     const minimum = Math.max(-limit, gap + label.width / 2 - label.x)
     const maximum = Math.min(
       limit,
@@ -92,7 +91,7 @@ export function layoutFlightPoiLabels(
     const maxLift = Math.max(
       0,
       Math.min(
-        FLYOVER_POI_LABEL_MAX_LIFT_PIXELS,
+        flyoverPoiSettings.labelMaxLiftPixels,
         label.bottom - label.height - minimumTop,
       ),
     )
@@ -162,9 +161,8 @@ export function layoutFlightPoiLabels(
       target: number,
       velocity: number,
     ): [number, number] => {
-      if (reducedMotion || FLYOVER_POI_LABEL_MOVE_DURATION_MS <= 0)
-        return [target, 0]
-      const omega = 2 / FLYOVER_POI_LABEL_MOVE_DURATION_MS
+      if (reducedMotion || smoothingMs === 0) return [target, 0]
+      const omega = 2 / smoothingMs
       const dt = Math.min(32, Math.max(0, elapsedMs))
       const change = current - target
       const step = (velocity + omega * change) * dt

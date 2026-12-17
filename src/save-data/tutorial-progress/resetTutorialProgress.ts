@@ -12,6 +12,8 @@
   Notes:
   - Tutorial flags remain browser-local until account synchronization is implemented.
  */
+
+// Application code
 import { resetBaseCampTutorial } from './baseCampTutorialStorage'
 
 export function resetTutorialProgress(): void {

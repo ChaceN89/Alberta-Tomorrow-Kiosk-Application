@@ -12,6 +12,8 @@
   Notes:
   - Decorative; the account option provides the accessible name.
  */
+
+// Application code
 import { Icon } from '../Icon'
 
 type StudentAccountIconProps = {

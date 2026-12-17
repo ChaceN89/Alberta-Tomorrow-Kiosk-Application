@@ -12,7 +12,11 @@
   Notes:
   - Guests use a local explorer avatar; accounts without an uploaded image use the default.
  */
+
+// React
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
+
+// Application code
 import {
   fetchAccountProfile,
   fetchProfileAvatarUrl,

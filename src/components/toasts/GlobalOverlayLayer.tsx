@@ -1,7 +1,7 @@
 /**
   File: GlobalOverlayLayer.tsx | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Keep the media player, developer tools, and toasts in one persistent global layer.
@@ -13,10 +13,15 @@
   - The host is shown once and never moves when other overlays open or close.
   - Keep global overlays out of native modal dialogs, which make outside content inert.
  */
+
+// React
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+
+// Application code
 import { DisplayTesting } from '@/components/development/dev-tools/DisplayTesting'
+import { GlobalObjectiveGuide } from '@/objectives/components/GlobalObjectiveGuide'
 import { ToastLayer } from './ToastLayer'
 
 function createGlobalOverlayHost() {
@@ -81,8 +86,9 @@ export function GlobalOverlayLayer({ mediaPlayer }: GlobalOverlayLayerProps) {
       <div id="global-media-player-root" className="contents">
         {mediaPlayer}
       </div>
+      <GlobalObjectiveGuide />
       {isDevelopment && (
-        <div id="global-dev-tools-root" className="contents">
+        <div id="global-dev-tools-root" lang="en" className="contents">
           <DisplayTesting />
         </div>
       )}

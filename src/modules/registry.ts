@@ -1,7 +1,7 @@
 /**
   File: registry.ts | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - List visible module ids and merge in definitions owned by each module.
@@ -11,34 +11,27 @@
 
   Notes:
   - Keep user-facing module content and configuration in each module folder.
+  - The testing module is only registered in development builds.
  */
-import { foxesOfAlbertaModule } from './testing-foxes-of-alberta/module'
-import { residentialSchoolsModule } from './testing-residential-schools/module'
-import { geologyModule } from './testing-geology/module'
-import { frankSlideModule } from './testing-frank-slide/module'
+
+// Application code
+import { testingModule } from './expeditions/testing-module-1/module'
+import { orderedTestingModule } from './expeditions/testing-module-2-ordered/module'
 import type { LearningModule } from './types'
 
+const isDevelopment = import.meta.env.VITE_ENVIRONMENT === 'development'
+
 export const modules: readonly LearningModule[] = [
-  {
-    visible: true,
-    id: 'frank-slide-test',
-    ...frankSlideModule,
-  },
-  {
-    visible: true,
-    id: 'foxes-of-alberta-test',
-    ...foxesOfAlbertaModule,
-  },
-  {
-    visible: true,
-    id: 'residential-schools-test',
-    ...residentialSchoolsModule,
-  },
-  {
-    visible: true,
-    id: 'geology-test',
-    ...geologyModule,
-  },
+  ...(isDevelopment
+    ? [
+        { visible: true, id: 'testing-module-1', ...testingModule },
+        {
+          visible: true,
+          id: 'testing-module-2-ordered',
+          ...orderedTestingModule,
+        },
+      ]
+    : []),
 ]
 
 export const visibleModules = modules.filter((module) => module.visible)

@@ -12,6 +12,8 @@
   Notes:
   - Uses a neutral etched-stone motif rather than a Nation-specific symbol.
  */
+
+// Application code
 import type { PoiIconProps } from './types'
 
 export function IndigenousHeritagePoiIcon({ className }: PoiIconProps) {

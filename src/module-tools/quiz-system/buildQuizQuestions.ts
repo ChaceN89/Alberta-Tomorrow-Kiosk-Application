@@ -12,7 +12,11 @@
   Notes:
   - Question and correct-option ids resolve localized content; throws for missing ids.
  */
+
+// React
 import type { ReactNode } from 'react'
+
+// Application code
 import type {
   LocalizedQuizQuestion,
   QuizQuestion,

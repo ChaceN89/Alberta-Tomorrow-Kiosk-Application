@@ -12,6 +12,8 @@
   Notes:
   - The media player does not depend on a fixed list of learning modules.
  */
+
+// Application code
 import type { MediaTrack } from '../provider/types'
 
 type TranslationResourceLookup = {

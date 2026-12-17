@@ -13,7 +13,11 @@
   - The dialog's data-motion attribute selects the animations in MediaViewer.css, and
     --viewer-dx, --viewer-dy, and --viewer-scale place both animations' small end.
  */
+
+// React
 import { useEffect, useRef } from 'react'
+
+// Application code
 import type { MediaViewerContent, ViewerOrigin } from '../provider/types'
 import { getCurrentOrigin, setOriginVars } from '../utils/viewerOrigin'
 

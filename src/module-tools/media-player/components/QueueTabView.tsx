@@ -12,7 +12,11 @@
   Notes:
   - The inactive view slides away and is inert.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { useAudioPlayer } from '../hooks/useAudioPlayer'
 import type { MediaTrack } from '../provider/types'
 import { AudioPlayerQueueList } from './AudioPlayerQueueList'

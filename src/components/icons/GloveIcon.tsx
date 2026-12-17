@@ -12,6 +12,8 @@
   Notes:
   - Uses the shared Icon wrapper.
  */
+
+// Application code
 import { Icon } from './Icon'
 
 export function GloveIcon({ className = 'size-6' }: { className?: string }) {

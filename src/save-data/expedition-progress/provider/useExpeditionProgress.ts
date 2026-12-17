@@ -12,9 +12,14 @@
   Notes:
   - Exposes learner-facing progress operations; developer mutations use a separate hook.
  */
+
+// React
 import { createContext, useContext } from 'react'
+
+// Application code
 import type { LearningModule } from '@/modules/types'
 import type {
+  CheckpointReached,
   ExpeditionProgress,
   ExpeditionProgressChange,
   ExpeditionProgressData,
@@ -28,16 +33,16 @@ export type ExpeditionProgressContextValue = {
   subscribeToChanges: (
     listener: (change: ExpeditionProgressChange) => void,
   ) => () => void
+  subscribeToCheckpointReached: (
+    listener: (event: CheckpointReached) => void,
+  ) => () => void
   startExpedition: (moduleId: string) => void // Mark the start of an expedition for the given module.
-  unlockCheckpoint: (moduleId: string, checkpointId: string) => void
-  completeCheckpoint: (moduleId: string, checkpointId: string) => void // Mark the specified checkpoint as complete for the given module.
-  isCheckpointUnlocked: (moduleId: string, checkpointId: string) => boolean
-  isCheckpointComplete: (moduleId: string, checkpointId: string) => boolean // Check if the specified checkpoint is complete for the given module.
-  getCompletedCheckpoints: (moduleId: string) => readonly string[] // Get a list of completed checkpoints for the given module.
-  recordJournalDiscovery: (moduleId: string, discoveryId: string) => void
-  isJournalDiscoveryComplete: (moduleId: string, discoveryId: string) => boolean
-  recordJournalEntryStep: (moduleId: string, stepId: string) => void
-  isJournalEntryStepComplete: (moduleId: string, stepId: string) => boolean
+  reachCheckpoint: (moduleId: string, checkpointId: string) => void // Save the checkpoint the first time and publish a reached event every time.
+  unlockEntry: (moduleId: string, entryId: string) => void // Reveal a journal entry before any of its checkpoints are reached.
+  isCheckpointReached: (moduleId: string, checkpointId: string) => boolean
+  isEntryComplete: (moduleId: string, entryId: string) => boolean // True once every required checkpoint of the entry is reached.
+  isEntryUnlocked: (moduleId: string, entryId: string) => boolean // True once the entry is explicitly unlocked or a required checkpoint is reached.
+  getReachedCheckpoints: (moduleId: string) => readonly string[] // Every checkpoint saved for the module, including optional discoveries.
   getExpeditionProgress: (module: LearningModule) => ExpeditionProgress // Get the overall expedition progress for the given module.
 }
 

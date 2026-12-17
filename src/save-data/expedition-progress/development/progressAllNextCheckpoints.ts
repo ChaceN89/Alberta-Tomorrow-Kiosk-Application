@@ -1,22 +1,26 @@
 /**
   File: progressAllNextCheckpoints.ts | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
-  - Record one next checkpoint for every visible expedition.
+  - Complete one next unfinished journal entry for each visible expedition.
 
   Usage:
   - Exposed through the expedition progress context for developer tools.
 
   Notes:
-  - None.
+  - Do not use this development action in learner-facing flows.
  */
+
+// Application code
 import { visibleModules } from '@/modules/registry'
 import type { ExpeditionProgressData } from '../types'
 import type { CommitProgress } from '../actions/types'
+import { createExpeditionRecord } from '../createExpeditionRecord'
+import { getNextIncompleteEntry, withCheckpoints } from './entryCheckpoints'
 
-// Record one next checkpoint for each visible expedition.
+// Reach the required checkpoints of one next entry for each visible expedition.
 export function progressAllNextCheckpoints(
   current: ExpeditionProgressData,
   commitProgress: CommitProgress,
@@ -27,25 +31,18 @@ export function progressAllNextCheckpoints(
 
   for (const module of visibleModules) {
     const record = current[module.id]
-    const checkpointId = module.checkpoints.find(
-      (id) => record?.checkpoints[id] === undefined,
-    )
+    const entry = getNextIncompleteEntry(module, record)
 
-    if (!checkpointId) continue
+    if (!entry) continue
 
-    const journalEntrySteps = { ...record?.journalEntrySteps }
-    for (const stepId of module.journalEntries[checkpointId]?.requiredSteps ??
-      []) {
-      journalEntrySteps[stepId] = timestamp
-    }
-
-    next[module.id] = {
-      startedAt: record?.startedAt ?? timestamp,
-      unlockedCheckpoints: record?.unlockedCheckpoints ?? {},
-      checkpoints: { ...record?.checkpoints, [checkpointId]: timestamp },
-      journalDiscoveries: record?.journalDiscoveries ?? {},
-      journalEntrySteps,
-    }
+    next[module.id] = createExpeditionRecord(record?.startedAt ?? timestamp, {
+      ...record,
+      checkpoints: withCheckpoints(
+        record?.checkpoints ?? {},
+        entry.requiredCheckpoints,
+        timestamp,
+      ),
+    })
     progressed += 1
   }
 

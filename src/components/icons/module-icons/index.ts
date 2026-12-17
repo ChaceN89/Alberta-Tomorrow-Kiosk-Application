@@ -13,6 +13,4 @@
   - Keep each subject-specific icon in its own file.
  */
 export { FoxesModuleIcon } from './FoxesModuleIcon'
-export { FrankSlideModuleIcon } from './FrankSlideModuleIcon'
-export { GeologyModuleIcon } from './GeologyModuleIcon'
-export { ResidentialSchoolsModuleIcon } from './ResidentialSchoolsModuleIcon'
+export { StepsModuleIcon } from './StepsModuleIcon'

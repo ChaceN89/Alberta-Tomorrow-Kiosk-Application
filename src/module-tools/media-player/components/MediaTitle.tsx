@@ -12,6 +12,8 @@
   Notes:
   - Appears only when playback starts while the player is collapsed.
  */
+
+// Application code
 import { MusicNoteIcon } from '@/components/icons/MusicNoteIcon'
 import { VideoIcon } from '@/components/icons/VideoIcon'
 import type { MediaTrack } from '../provider/types'

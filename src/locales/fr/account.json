@@ -170,6 +170,8 @@
     "editComingSoon": "Modifier le profil — bientôt offert",
     "logIn": "Se connecter à votre compte",
     "preferences": "Préférences",
+    "language": "Langue",
+    "languageDescription": "Choisissez la langue utilisée sur tout le site. Elle est mémorisée sur cet appareil.",
     "darkMode": "Mode sombre",
     "darkModeDescription": "Utiliser le thème sombre sur cet appareil.",
     "autoStartTutorials": "Démarrer automatiquement le tutoriel du camp de base",
@@ -188,7 +190,18 @@
     "resetting": "Réinitialisation…",
     "resetConfirmation": "Réinitialiser toute la progression locale des expéditions, les découvertes de la carte et les tutoriels? Cette action est irréversible.",
     "resetSuccess": "Les données locales ont été réinitialisées. Retour au camp de base pour recommencer.",
-    "resetError": "Certaines données locales n’ont pas pu être réinitialisées. Veuillez réessayer."
+    "resetError": "Certaines données locales n’ont pas pu être réinitialisées. Veuillez réessayer.",
+    "mapSettings": {
+      "title": "Paramètres de la carte",
+      "description": "Vos choix de carte sont enregistrés au fil de votre exploration, pour que chaque carte s’ouvre comme vous l’avez laissée. Vous pouvez les modifier ici ou sur la carte.",
+      "saveSwitch": "Enregistrer mes paramètres de carte",
+      "saveSwitchHelp": "Désactivez cette option pour arrêter d’enregistrer et de charger vos choix de carte. Vos choix précédents sont conservés pour quand vous la réactiverez.",
+      "globalTitle": "Paramètres généraux de la carte",
+      "baseTitle": "Paramètres de la carte de base",
+      "expeditionTitle": "Paramètres des expéditions",
+      "noExpeditions": "Commencez ou déverrouillez une expédition pour voir ses paramètres de carte ici.",
+      "resetArea": "Réinitialiser cette zone de la carte"
+    }
   },
   "accountProfile": {
     "types": {

@@ -12,6 +12,8 @@
   Notes:
   - Decorative SVG; the containing POI control provides its accessible name.
  */
+
+// Application code
 import type { PoiIconProps } from './types'
 
 export function HistoricSitePoiIcon({ className }: PoiIconProps) {

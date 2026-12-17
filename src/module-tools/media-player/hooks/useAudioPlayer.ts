@@ -13,7 +13,11 @@
   Notes:
   - Track and queue types live in provider/types.ts.
  */
+
+// React
 import { useContext } from 'react'
+
+// Application code
 import { AudioPlayerContext } from '../provider/AudioPlayerContext'
 
 export function useAudioPlayer() {

@@ -12,6 +12,8 @@
   Notes:
   - None.
  */
+
+// Application code
 import type { LearningModule } from '@/modules/types'
 
 export type ModuleActivityProps = {

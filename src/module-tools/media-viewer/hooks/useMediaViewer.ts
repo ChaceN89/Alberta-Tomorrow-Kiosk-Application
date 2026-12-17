@@ -12,7 +12,11 @@
   Notes:
   - Throws explicitly when used outside its required provider.
  */
+
+// React
 import { useContext } from 'react'
+
+// Application code
 import { MediaViewerContext } from '../provider/MediaViewerContext'
 
 export function useMediaViewer() {

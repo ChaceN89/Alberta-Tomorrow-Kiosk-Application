@@ -12,6 +12,8 @@
   Notes:
   - Restores the previous overflow values when the lock ends.
  */
+
+// React
 import { useEffect } from 'react'
 
 export function useFullscreenScrollLock(isLocked: boolean) {

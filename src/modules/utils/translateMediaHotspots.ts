@@ -12,6 +12,8 @@
   Notes:
   - Geometry and checkpoint metadata are preserved unchanged.
  */
+
+// Application code
 import type {
   MediaHotspotCopy,
   MessageViewerContent,

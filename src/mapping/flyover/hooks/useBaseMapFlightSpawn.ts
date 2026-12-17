@@ -1,7 +1,7 @@
 /**
   File: useBaseMapFlightSpawn.ts | Author: Chace Nielson
   Date Created: Nov 9, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Offer the southern plane spawn until the base-map camera is moved.
@@ -12,9 +12,15 @@
   Notes:
   - Terrain-toggle pitch changes are exempt; other camera movement is not.
  */
+
+// React
 import { useCallback, useEffect, useRef } from 'react'
+
+// Map library
 import type { Map as MapLibreMap } from 'maplibre-gl'
-import { FLYOVER_BASE_MAP_INITIAL_SPAWN } from '../../map-settings/flyoverSettings'
+
+// Application code
+import { flightTransitionSettings } from '@/mapping/map-settings/globalMapSettings'
 
 function readCamera(map: MapLibreMap) {
   const center = map.getCenter()
@@ -63,7 +69,9 @@ export function useBaseMapFlightSpawn(
 
   const takeInitialSpawn = useCallback(() => {
     const spawn =
-      enabled && eligible.current ? FLYOVER_BASE_MAP_INITIAL_SPAWN : null
+      enabled && eligible.current
+        ? flightTransitionSettings.baseMapInitialSpawn
+        : null
     eligible.current = false
     return spawn
   }, [enabled])

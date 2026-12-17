@@ -1,7 +1,7 @@
 /**
   File: FlightPlaneOverlay.tsx | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Draw the aircraft over the map and pose it from the flight visual state.
@@ -13,8 +13,12 @@
   - The chase camera keeps the plane in the same place on screen, so the plane
     is drawn on its own transparent canvas instead of inside the map.
  */
+
+// React
 import { useEffect, useEffectEvent, useRef } from 'react'
 import type { RefObject } from 'react'
+
+// 3D libraries
 import {
   DirectionalLight,
   Euler,
@@ -27,10 +31,12 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three'
+
+// Application code
 import {
-  FLYOVER_PLANE_VIEW,
-  FLYOVER_FOV_DEFAULT,
-} from '../../map-settings/flyoverSettings'
+  flightCameraSettings,
+  planeAppearanceSettings,
+} from '@/mapping/map-settings/globalMapSettings'
 import type { FlightVisualState } from '../types'
 import { degreesToRadians } from '../utils/flightMath'
 import { getFlightOrbitCamera } from '../utils/flightCamera'
@@ -69,9 +75,14 @@ export function FlightPlaneOverlay({
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5))
 
     const scene = new Scene()
-    const camera = new PerspectiveCamera(FLYOVER_PLANE_VIEW.fov, 1, 0.1, 100)
-    camera.position.set(...FLYOVER_PLANE_VIEW.cameraPosition)
-    camera.lookAt(...FLYOVER_PLANE_VIEW.lookAt)
+    const camera = new PerspectiveCamera(
+      planeAppearanceSettings.view.fov,
+      1,
+      0.1,
+      100,
+    )
+    camera.position.set(...planeAppearanceSettings.view.cameraPosition)
+    camera.lookAt(...planeAppearanceSettings.view.lookAt)
     camera.updateMatrixWorld()
     const forwardRotation = camera.quaternion.clone()
     camera.lookAt(0, 0, 0)
@@ -91,7 +102,7 @@ export function FlightPlaneOverlay({
     const cameraUp = new Vector3(0, 1, 0).applyQuaternion(camera.quaternion)
     const halfHeightAtPlane =
       camera.position.length() *
-      Math.tan(degreesToRadians(FLYOVER_PLANE_VIEW.fov) / 2)
+      Math.tan(degreesToRadians(planeAppearanceSettings.view.fov) / 2)
 
     const resize = () => {
       const width = canvas.clientWidth
@@ -145,7 +156,8 @@ export function FlightPlaneOverlay({
         ),
       )
       camera.fov =
-        (FLYOVER_PLANE_VIEW.fov * visual.fieldOfView) / FLYOVER_FOV_DEFAULT
+        (planeAppearanceSettings.view.fov * visual.fieldOfView) /
+        flightCameraSettings.fovDefaultDegrees
       camera.updateProjectionMatrix()
       pivot.visible = visual.isVisible
       pivot.position

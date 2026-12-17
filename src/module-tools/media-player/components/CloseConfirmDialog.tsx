@@ -12,7 +12,11 @@
   Notes:
   - Focus starts on Cancel and Escape cancels.
  */
+
+// React
 import { useEffect, useId, useRef } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
 
 type CloseConfirmDialogProps = {

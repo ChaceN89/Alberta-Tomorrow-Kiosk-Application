@@ -1,7 +1,7 @@
 /**
   File: JournalEntryGroups.tsx | Author: Chace Nielson
   Date Created: Nov 5, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Group translated journal entries by section and render their ordered lists.
@@ -12,7 +12,11 @@
   Notes:
   - Entry ids match main module checkpoints; only consecutive equal sections are grouped.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import type { LearningModule } from '@/modules/types'
 import { LockedJournalEntry } from './LockedJournalEntry'
 import { RecordedJournalEntry } from './RecordedJournalEntry'
@@ -21,20 +25,18 @@ import type { JournalEntry } from './types'
 type JournalEntryGroupsProps = {
   module: LearningModule
   entries: readonly JournalEntry[]
-  isCheckpointComplete: (moduleId: string, checkpointId: string) => boolean
-  isCheckpointUnlocked: (moduleId: string, checkpointId: string) => boolean
-  isJournalDiscoveryComplete: (moduleId: string, discoveryId: string) => boolean
-  isJournalEntryStepComplete: (moduleId: string, stepId: string) => boolean
+  isEntryComplete: (moduleId: string, entryId: string) => boolean
+  isEntryUnlocked: (moduleId: string, entryId: string) => boolean
+  isCheckpointReached: (moduleId: string, checkpointId: string) => boolean
 }
 
 // Render each entry as recorded or locked, grouped by its optional section.
 export function JournalEntryGroups({
   module,
   entries,
-  isCheckpointComplete,
-  isCheckpointUnlocked,
-  isJournalDiscoveryComplete,
-  isJournalEntryStepComplete,
+  isEntryComplete,
+  isEntryUnlocked,
+  isCheckpointReached,
 }: JournalEntryGroupsProps) {
   // The notebook heading and locked/recorded labels are shared journal copy.
   const { t } = useTranslation('journal')
@@ -62,8 +64,8 @@ export function JournalEntryGroups({
           const items = (
             <ol className="space-y-3">
               {group.entries.map((entry) => {
-                const isComplete = isCheckpointComplete(module.id, entry.id)
-                const isUnlocked = isCheckpointUnlocked(module.id, entry.id)
+                const isComplete = isEntryComplete(module.id, entry.id)
+                const isUnlocked = isEntryUnlocked(module.id, entry.id)
 
                 return isComplete || isUnlocked ? (
                   <RecordedJournalEntry
@@ -72,8 +74,7 @@ export function JournalEntryGroups({
                     module={module}
                     isInSection={group.section !== null}
                     isComplete={isComplete}
-                    isJournalDiscoveryComplete={isJournalDiscoveryComplete}
-                    isJournalEntryStepComplete={isJournalEntryStepComplete}
+                    isCheckpointReached={isCheckpointReached}
                   />
                 ) : (
                   <LockedJournalEntry

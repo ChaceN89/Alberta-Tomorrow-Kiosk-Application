@@ -1,0 +1,114 @@
+/*
+  File: hotspots.css | Author: Chace Nielson
+  Date Created: Dec 17, 2026
+  Date Updated: Dec 17, 2026
+
+  Description:
+  - Style the round map hotspot buttons, their tooltip, and the layer hover popup.
+
+  Usage:
+  - Imported by src/app/main.tsx.
+
+  Notes:
+  - Hotspots share only their orange "+" look with media viewer hotspots; the components are separate.
+ */
+.mapping-hotspot-button {
+  display: flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--color-surface);
+  border-radius: 9999px;
+  background: var(--color-flag);
+  color: var(--color-surface);
+  box-shadow: 0 0.25rem 0.75rem rgb(23 46 41 / 35%);
+  cursor: pointer;
+  transition: transform 150ms ease-out;
+}
+
+.mapping-hotspot-button[data-found='true'] {
+  background: var(--color-pine);
+}
+
+.mapping-hotspot-button:hover {
+  transform: scale(1.1);
+}
+
+.mapping-hotspot-button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.mapping-hotspot-tooltip .maplibregl-popup-content,
+.mapping-layer-popup .maplibregl-popup-content {
+  position: relative;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+  padding: 0.75rem 1rem;
+  box-shadow: 0 0.5rem 1.5rem rgb(23 46 41 / 25%);
+}
+
+.mapping-layer-popup__close {
+  position: absolute;
+  top: 0.125rem;
+  right: 0.125rem;
+  z-index: 1;
+  display: flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  color: var(--color-ink);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mapping-layer-popup__close:hover {
+  background: var(--color-canvas);
+}
+
+.mapping-layer-popup__close:focus-visible {
+  outline: 3px solid var(--color-focus);
+}
+
+.mapping-hotspot-tooltip .maplibregl-popup-tip,
+.mapping-layer-popup .maplibregl-popup-tip {
+  border-top-color: var(--color-surface);
+}
+
+.mapping-hotspot-tooltip__close {
+  display: flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.625rem -0.75rem 0 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  color: var(--color-ink);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mapping-hotspot-tooltip__close:hover {
+  background: var(--color-canvas);
+}
+
+.mapping-hotspot-tooltip__close:focus-visible {
+  outline: 3px solid var(--color-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mapping-hotspot-button {
+    transition: none;
+  }
+}
+
+/* A hover popup must not catch the pointer, or it flickers under the cursor. */
+.mapping-layer-popup:not(.mapping-layer-popup--pinned) {
+  pointer-events: none;
+}

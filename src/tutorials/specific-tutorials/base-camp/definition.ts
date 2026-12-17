@@ -12,6 +12,8 @@
   Notes:
   - The completion key matches the former intro tutorial to preserve saved progress.
  */
+
+// Application code
 import type {
   TutorialDefinition,
   TutorialStepDefinition,

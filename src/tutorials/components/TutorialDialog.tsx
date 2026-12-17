@@ -12,12 +12,16 @@
   Notes:
   - Escape skips the current tutorial step flow without entering the browser top layer.
  */
+
+// React
 import {
   useRef,
   type CSSProperties,
   type ReactNode,
   type RefObject,
 } from 'react'
+
+// Application code
 import { useModalFocusTrap } from '@/components/overlays/useModalFocusTrap'
 import type { TutorialTransitionType } from '../types'
 

@@ -1,7 +1,7 @@
 /**
   File: ExpeditionEntry.tsx | Author: Chace Nielson
   Date Created: Nov 5, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Render a module's journal summary, recorded entries, and navigation actions.
@@ -11,17 +11,23 @@
 
   Notes:
   - Entry copy comes from module locales; attachments come from the module journal manifest.
+  - Entry completion is derived from the checkpoints the learner has reached.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Routing
 import { Link } from 'react-router-dom'
+
+// Application code
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
 import type { LearningModule } from '@/modules/types'
 import { getModuleOverviewPath } from '@/modules/routes'
-import { getJournalDiscoveries } from '@/modules/utils/getJournalDiscoveries'
 import { ExpeditionEntryActions } from './ExpeditionEntryActions'
 import { ExpeditionEntryHeader } from './ExpeditionEntryHeader'
 import { JournalEntryGroups } from './entries/JournalEntryGroups'
-import type { JournalEntry } from './entries/types'
+import { buildJournalEntries } from './entries/buildJournalEntries'
 
 type ExpeditionEntryProps = {
   module: LearningModule
@@ -36,100 +42,16 @@ export function ExpeditionEntry({ module, onNavigate }: ExpeditionEntryProps) {
   // Read the progress state used by both the header and entry rows.
   const {
     getExpeditionProgress,
-    isCheckpointComplete,
-    isCheckpointUnlocked,
-    isJournalDiscoveryComplete,
-    isJournalEntryStepComplete,
+    isEntryComplete,
+    isEntryUnlocked,
+    isCheckpointReached,
   } = useExpeditionProgress()
 
   const progress = getExpeditionProgress(module)
-  const localizedEntries = tModule('journal.entries', { returnObjects: true })
-  const localizedEntryIds = new Set<string>()
-  const entries: JournalEntry[] = localizedEntries.map((entry) => {
-    const definition = module.journalEntries[entry.id]
-
-    if (!definition) {
-      throw new Error(
-        `Journal entry "${entry.id}" has no media configuration in module "${module.id}".`,
-      )
-    }
-
-    if (!module.checkpoints.includes(entry.id)) {
-      throw new Error(
-        `Journal entry "${entry.id}" is not a checkpoint in module "${module.id}".`,
-      )
-    }
-
-    if (localizedEntryIds.has(entry.id)) {
-      throw new Error(
-        `Module "${module.id}" has duplicate journal entries for checkpoint "${entry.id}".`,
-      )
-    }
-
-    localizedEntryIds.add(entry.id)
-    const discoveries = getJournalDiscoveries(definition.media)
-    const requiredSteps = definition.requiredSteps ?? []
-    const localizedSteps = 'steps' in entry && entry.steps ? entry.steps : []
-    const missingRequiredDiscoveries = (
-      definition.requiredDiscoveries ?? []
-    ).filter(
-      (discoveryId) =>
-        !discoveries.some((discovery) => discovery.id === discoveryId),
-    )
-
-    if (missingRequiredDiscoveries.length > 0) {
-      throw new Error(
-        `Journal entry "${entry.id}" in module "${module.id}" requires discoveries that are not configured in its media: ${missingRequiredDiscoveries.join(', ')}.`,
-      )
-    }
-
-    const localizedStepIds = localizedSteps.map((step) => step.id)
-    const mediaStepIds = definition.media.flatMap((media) =>
-      media.type === 'track'
-        ? [media.journalSteps?.onStart, media.journalSteps?.onEnd].filter(
-            (id): id is string => id !== undefined,
-          )
-        : media.journalSteps?.onOpen
-          ? [media.journalSteps.onOpen]
-          : [],
-    )
-    const hasMatchingSteps =
-      definition.stepProgressType === 'quiz'
-        ? requiredSteps.length > 0 &&
-          localizedSteps.length === 0 &&
-          mediaStepIds.length === 0
-        : localizedStepIds.length === requiredSteps.length &&
-          new Set(localizedStepIds).size === localizedStepIds.length &&
-          requiredSteps.every((stepId) => localizedStepIds.includes(stepId)) &&
-          mediaStepIds.every((stepId) => requiredSteps.includes(stepId))
-
-    if (!hasMatchingSteps) {
-      throw new Error(
-        `Journal entry "${entry.id}" in module "${module.id}" has mismatched required step configuration.`,
-      )
-    }
-
-    return {
-      ...entry,
-      media: definition.media,
-      discoveries,
-      requiredDiscoveries: definition.requiredDiscoveries ?? [],
-      requiredSteps,
-      stepProgressType: definition.stepProgressType,
-      steps: localizedSteps,
-      tool: definition.tool,
-    }
-  })
-
-  const missingCheckpointEntries = module.checkpoints.filter(
-    (checkpointId) => !entries.some((entry) => entry.id === checkpointId),
+  const entries = buildJournalEntries(
+    module,
+    tModule('journal.entries', { returnObjects: true }),
   )
-
-  if (missingCheckpointEntries.length > 0) {
-    throw new Error(
-      `Module "${module.id}" is missing journal entries for checkpoints: ${missingCheckpointEntries.join(', ')}.`,
-    )
-  }
 
   return (
     <article className="space-y-5">
@@ -147,10 +69,9 @@ export function ExpeditionEntry({ module, onNavigate }: ExpeditionEntryProps) {
       <JournalEntryGroups
         module={module}
         entries={entries}
-        isCheckpointComplete={isCheckpointComplete}
-        isCheckpointUnlocked={isCheckpointUnlocked}
-        isJournalDiscoveryComplete={isJournalDiscoveryComplete}
-        isJournalEntryStepComplete={isJournalEntryStepComplete}
+        isEntryComplete={isEntryComplete}
+        isEntryUnlocked={isEntryUnlocked}
+        isCheckpointReached={isCheckpointReached}
       />
       <ExpeditionEntryActions
         moduleId={module.id}

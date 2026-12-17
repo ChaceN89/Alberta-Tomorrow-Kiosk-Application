@@ -12,14 +12,29 @@
   Notes:
   - Preferences remain local until account-backed settings are implemented.
  */
+
+// React
 import { useEffect, useId, useRef, useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { getSavedDarkMode, setDarkMode } from '@/app/theme/appearance'
+import {
+  isSupportedLanguage,
+  saveLanguage,
+  supportedLanguages,
+} from '@/app/language/languagePreference'
 import { resetTutorialProgress } from '@/save-data/tutorial-progress/resetTutorialProgress'
 import { useTutorial } from '@/tutorials/useTutorial'
 
 export function ProfilePreferencesSection() {
-  const { t } = useTranslation('account')
+  const { t, i18n } = useTranslation('account')
+  const { t: tGlobal } = useTranslation('global')
+  const currentLanguage = isSupportedLanguage(i18n.resolvedLanguage)
+    ? i18n.resolvedLanguage
+    : 'en'
   const [isDarkMode, setIsDarkMode] = useState(getSavedDarkMode)
   const [preferenceError, setPreferenceError] = useState('')
   const [resetMessage, setResetMessage] = useState('')
@@ -41,6 +56,15 @@ export function ProfilePreferencesSection() {
       dialog.close()
     }
   }, [isResetDialogOpen])
+
+  const handleLanguageChange = (value: string) => {
+    if (!isSupportedLanguage(value)) return
+    setResetMessage('')
+    void i18n.changeLanguage(value)
+    setPreferenceError(
+      saveLanguage(value) ? '' : t('profile.preferenceSaveError'),
+    )
+  }
 
   const handleDarkModeChange = (nextIsDarkMode: boolean) => {
     setIsDarkMode(nextIsDarkMode)
@@ -77,6 +101,25 @@ export function ProfilePreferencesSection() {
       className="panel space-y-4"
     >
       <h2 id="profile-preferences-heading">{t('profile.preferences')}</h2>
+      <label className="flex min-h-12 items-center justify-between gap-4">
+        <span>
+          <span className="block font-semibold">{t('profile.language')}</span>
+          <span className="block text-sm text-muted">
+            {t('profile.languageDescription')}
+          </span>
+        </span>
+        <select
+          value={currentLanguage}
+          onChange={(event) => handleLanguageChange(event.target.value)}
+          className="form-control w-auto"
+        >
+          {supportedLanguages.map((language) => (
+            <option key={language} value={language}>
+              {tGlobal(`language.${language}`)}
+            </option>
+          ))}
+        </select>
+      </label>
       <label className="flex min-h-12 items-center justify-between gap-4">
         <span>
           <span className="block font-semibold">{t('profile.darkMode')}</span>

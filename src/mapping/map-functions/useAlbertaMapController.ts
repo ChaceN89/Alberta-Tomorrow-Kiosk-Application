@@ -1,7 +1,7 @@
 /**
   File: useAlbertaMapController.ts | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Connect map state, layer, terrain, camera, and flyover controls.
@@ -12,35 +12,43 @@
   Notes:
   - Individual controls are managed by focused hooks in map-functions.
  */
-import { useCallback, useRef, useState } from 'react'
+
+// React
+import { useCallback, useEffect, useRef, useState } from 'react'
+
+// Map library
 import type { MapRef } from 'react-map-gl/maplibre'
 import type { Map as MapLibreMap } from 'maplibre-gl'
+
+// Application code
 import type { MapControllerControlsProps } from '../components/MapControlsContext'
-import { getBasemapStyle } from '../map-settings/baseMapSettings'
 import {
-  INITIAL_VIEW,
-  START_IN_3D_DEFAULT,
-  ZOOM_MAX,
-  ZOOM_MIN,
-} from '../map-settings/mapSettings'
-import { DEFAULT_TERRAIN_PITCH } from '../map-settings/terrainSettings'
+  mapCameraSettings,
+  terrainSettings,
+  getBasemapStyle,
+  getStartupBasemapStyleId,
+} from '@/mapping/map-settings/globalMapSettings'
+import type { StudyAreaBounds } from '../study-areas/types'
 import { useFlyoverControls } from '../flyover/hooks/useFlyoverControls'
 import { useBaseMapFlightSpawn } from '../flyover/hooks/useBaseMapFlightSpawn'
 import { useMapCameraControls } from './useMapCameraControls'
 import { useMapLayerControls } from './useMapLayerControls'
 import { useTerrainControls } from './useTerrainControls'
+import { MAP_ERROR_PREVIEW_EVENT } from '../mapErrorPreview'
 
 // Function: Coordinate map state and control hooks for the Alberta map.
 export function useAlbertaMapController(
-  startSatellite = false,
+  startSatellite?: boolean,
   isBaseMap = false,
   isStartupBlocked = false,
+  flightBounds?: StudyAreaBounds,
 ) {
   const mapRef = useRef<MapRef>(null)
   const [mapInstance, setMapInstance] = useState<MapLibreMap | null>(null)
   const [isMapReady, setIsMapReady] = useState(false)
   const [isStyleLoading, setIsStyleLoading] = useState(false)
   const [hasMapError, setHasMapError] = useState(false)
+  const [isMapErrorPreview, setIsMapErrorPreview] = useState(false)
   const initialSpawn = useBaseMapFlightSpawn(mapInstance, isMapReady, isBaseMap)
 
   // Function: Log map failures and expose them to the map settings UI.
@@ -52,6 +60,18 @@ export function useAlbertaMapController(
   // Function: Clear the map error state after an operation succeeds.
   const clearError = () => setHasMapError(false)
 
+  useEffect(() => {
+    if (!import.meta.env.DEV) return
+    const previewError = (event: Event) =>
+      setIsMapErrorPreview(
+        !(event as CustomEvent<string>).detail ||
+          (event as CustomEvent<string>).detail !== 'close',
+      )
+    window.addEventListener(MAP_ERROR_PREVIEW_EVENT, previewError)
+    return () =>
+      window.removeEventListener(MAP_ERROR_PREVIEW_EVENT, previewError)
+  }, [])
+
   const terrainControls = useTerrainControls({
     mapRef,
     isMapReady,
@@ -62,6 +82,7 @@ export function useAlbertaMapController(
 
   const flyoverControls = useFlyoverControls({
     isStartupBlocked,
+    bounds: flightBounds,
     mapRef,
     isMapReady,
     isStyleLoading,
@@ -83,8 +104,10 @@ export function useAlbertaMapController(
   })
 
   const initialMapView = {
-    ...INITIAL_VIEW,
-    pitch: START_IN_3D_DEFAULT ? DEFAULT_TERRAIN_PITCH : INITIAL_VIEW.pitch,
+    ...mapCameraSettings.initialView,
+    pitch: terrainSettings.enabledByDefault
+      ? mapCameraSettings.defaultTerrainPitchDegrees
+      : mapCameraSettings.initialView.pitch,
   }
 
   const cameraControls = useMapCameraControls({
@@ -128,7 +151,8 @@ export function useAlbertaMapController(
   }
 
   const controls: MapControllerControlsProps = {
-    hasMapError,
+    hasMapError: hasMapError || isMapErrorPreview,
+    isMapErrorPreview,
     isMapReady,
     isStyleLoading,
     isTerrainEnabled: terrainControls.isTerrainEnabled,
@@ -177,12 +201,18 @@ export function useAlbertaMapController(
     mapInstance,
     initialMapView,
     mapStyle: getBasemapStyle(layerControls.basemapStyleId).style,
-    minZoom: ZOOM_MIN,
-    maxZoom: ZOOM_MAX,
+    minZoom: mapCameraSettings.zoomMin,
+    maxZoom: mapCameraSettings.zoomMax,
     onMapLoad: initializeMap,
     onMapAvailable,
     onMapError: handleMapError,
     resetMapSettings,
+    prepareExperience: () =>
+      startSatellite === undefined
+        ? Promise.resolve(true)
+        : layerControls.changeBasemapStyle(
+            getStartupBasemapStyleId(startSatellite),
+          ),
     resetInitialSpawn: initialSpawn.resetInitialSpawn,
   }
 }

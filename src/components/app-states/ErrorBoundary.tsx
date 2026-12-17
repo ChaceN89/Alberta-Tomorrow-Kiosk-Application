@@ -12,7 +12,11 @@
   Notes:
   - None.
  */
+
+// React
 import { Component, type ErrorInfo, type ReactNode } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
 
 type ErrorFallbackProps = {
@@ -29,7 +33,7 @@ function ErrorFallback({ error, componentStack }: ErrorFallbackProps) {
       <section role="alert" className="panel space-y-5">
         <h1>{t('error.title')}</h1>
         <p>{t('error.description')}</p>
-        <a href="/" className="button">
+        <a href="/base-camp" className="button">
           {t('navigation.returnHome')}
         </a>
         {isDevelopment && error && (

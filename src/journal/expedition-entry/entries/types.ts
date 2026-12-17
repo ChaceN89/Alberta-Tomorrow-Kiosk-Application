@@ -12,6 +12,8 @@
   Notes:
   - Entries map to checkpoints; required discoveries can gate their completion.
  */
+
+// Application code
 import type {
   JournalDiscoveryDefinition,
   JournalEntryDefinition,
@@ -19,9 +21,19 @@ import type {
 } from '@/modules/types'
 
 export type JournalEntryStep = {
-  id: string
+  id: string // Required checkpoint this step describes.
   title: string
   summary: string
+}
+
+// Copy for one entry as written in a module's journal.entries locale list.
+export type LocalizedJournalEntry = {
+  id: string // Entry id; matches a key in the module's journalEntries.
+  title: string
+  summary: string
+  section?: string
+  imageAlt?: string
+  steps?: readonly JournalEntryStep[]
 }
 
 export type JournalEntry = {
@@ -31,9 +43,9 @@ export type JournalEntry = {
   section?: string
   imageAlt?: string
   media: readonly MediaAssetDefinition[]
-  discoveries: readonly JournalDiscoveryDefinition[]
-  requiredDiscoveries: readonly string[]
-  requiredSteps: readonly string[]
+  discoveries: readonly JournalDiscoveryDefinition[] // Every hotspot checkpoint in the entry's media.
+  requiredDiscoveries: readonly string[] // Required checkpoints that come from hotspots.
+  requiredSteps: readonly string[] // Required checkpoints that are not hotspots.
   stepProgressType?: JournalEntryDefinition['stepProgressType']
   steps: readonly JournalEntryStep[]
   tool?: JournalEntryDefinition['tool']

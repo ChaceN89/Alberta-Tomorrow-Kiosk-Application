@@ -1,7 +1,7 @@
 /**
   File: MapControlsContext.ts | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Share map view state and actions with the explore-page controls.
@@ -12,12 +12,17 @@
   Notes:
   - The map remains the owner of all map behavior.
  */
+
+// React
 import { createContext, useContext } from 'react'
-import type { BasemapStyleId } from '../map-settings/baseMapSettings'
+
+// Application code
+import { type BasemapStyleId } from '@/mapping/map-settings/globalMapSettings'
 import type { BasePoiId } from '@/mapping/POIs/BasePOIList'
 
 export type MapControlsProps = {
   hasMapError: boolean
+  isMapErrorPreview: boolean
   isMapReady: boolean
   isStyleLoading: boolean
   isResettingMap: boolean
@@ -27,12 +32,14 @@ export type MapControlsProps = {
   isFlyoverPaused: boolean
   isFlyoverTransitioning: boolean
   isPreparingFlyover: boolean
+  isPlaneAvailable: boolean // False when the active study area has no plane.
   terrainExaggeration: number
   basemapStyleId: BasemapStyleId
   isHillshadeEnabled: boolean
   isAlbertaBoundaryEnabled: boolean
   isAlbertaBoundaryWallEnabled: boolean
   onResetMapView: () => void
+  onResetGlobalSettings: () => void // Forgets saved global choices and restores defaults.
   defaultPoisVisible?: boolean
   modulePoisVisible?: boolean
   moduleEntriesVisible?: boolean
@@ -46,7 +53,6 @@ export type MapControlsProps = {
   onDefaultPoisChange?: (enabled: boolean) => void
   onModulePoisChange?: (enabled: boolean) => void
   onModuleEntriesChange?: (enabled: boolean) => void
-  onSelectModuleEntry: (moduleId: string) => void
   onPoiClusterRadiusChange: (radius: number) => void
   onToggleTerrain: () => void
   onToggleFlyover: () => void
@@ -65,10 +71,11 @@ export type MapControllerControlsProps = Omit<
   | 'poiClusterRadius'
   | 'onPoiClusterRadiusChange'
   | 'onResetMapView'
+  | 'onResetGlobalSettings'
   | 'isResettingMap'
   | 'isFlyoverPaused'
-  | 'onSelectModuleEntry'
   | 'isPreparingFlyover'
+  | 'isPlaneAvailable'
 >
 
 export const MapControlsContext = createContext<MapControlsProps | null>(null)

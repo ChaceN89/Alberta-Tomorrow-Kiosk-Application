@@ -12,7 +12,11 @@
   Notes:
   - Directory lookups are read-only; profile-image upload is not connected.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import {
   REGISTRATION_VALIDATION_ERROR_ID,
   type RegistrationDraft,

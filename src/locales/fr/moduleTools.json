@@ -60,8 +60,8 @@
     "modelUnavailable": "La visualisation 3D n’est pas disponible dans ce navigateur.",
     "modelError": "Le modèle 3D n’a pas pu être chargé. Vérifiez votre connexion et réessayez.",
     "modelInstructions": "Faites glisser pour faire pivoter et faites défiler pour zoomer.",
-    "hotspotOpen": "Ouvrir les informations du point : {{description}}",
-    "hotspotClose": "Fermer les informations du point d’intérêt"
+    "hotspotOpen": "Ouvrir les informations du repère : {{description}}",
+    "hotspotClose": "Fermer les informations du repère"
   },
   "flashlightImageFinder": {
     "open": "Ouvrir la recherche à la lampe torche",

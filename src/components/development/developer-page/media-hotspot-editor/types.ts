@@ -1,7 +1,7 @@
 /**
   File: types.ts | Author: Chace Nielson
   Date Created: Dec 14, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Define temporary hotspot editor media and draft types.
@@ -12,6 +12,8 @@
   Notes:
   - Drafts remain local to the developer page until copied into an asset.
  */
+
+// Application code
 import type {
   ImageViewerHotspot,
   MessageViewerHotspot,

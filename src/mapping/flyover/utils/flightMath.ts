@@ -1,7 +1,7 @@
 /**
   File: flightMath.ts | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Oct 30, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Provide the math that moves the plane: angles, easing, position, and steering.
@@ -12,26 +12,18 @@
   Notes:
   - Positions use a flat-earth approximation that is accurate over flight distances.
  */
+
+// Application code
 import {
-  FLYOVER_ALTITUDE_CHANGE_RATE,
-  FLYOVER_ALTITUDE_CHANGE_SCALE,
-  FLYOVER_ALTITUDE_SPEED_MULTIPLIER,
-  FLYOVER_BRAKE_RESPONSE,
-  FLYOVER_CAMERA_BEARING_RESPONSE,
-  FLYOVER_MAX_ALTITUDE_METERS,
-  FLYOVER_MAX_SPEED,
-  FLYOVER_MIN_ALTITUDE_METERS,
-  FLYOVER_MIN_SPEED,
-  FLYOVER_SPEED_RESPONSE,
-  FLYOVER_THROTTLE_CHANGE_RATE,
-  FLYOVER_TURN_RATE,
-  FLYOVER_TURN_RESPONSE,
-} from '../../map-settings/flyoverSettings'
+  flightCameraSettings,
+  flightMotionSettings,
+} from '@/mapping/map-settings/globalMapSettings'
 import type { FlightInput, FlightRuntime } from '../types'
+import { getSettlingProgress } from '../../map-functions/mapAnimationFunctions'
 
 const EARTH_RADIUS_METERS = 6371008.8
 const MAX_LATITUDE = 85
-const CLIMB_RATE_RESPONSE = 4
+const CLIMB_SETTLE_SECONDS = Math.log(20) / 4
 
 export const IDLE_FLIGHT_INPUT: FlightInput = {
   turn: 0,
@@ -59,13 +51,13 @@ export const normalizeDegrees = (degrees: number) =>
 export const shortestAngleDelta = (from: number, to: number) =>
   normalizeDegrees(to - from + 180) - 180
 
-// Function: Ease a value toward its target at a rate that ignores frame length.
+// Function: Ease toward a target using its 95% settling time.
 export const approach = (
   current: number,
   target: number,
-  response: number,
+  settleSeconds: number,
   seconds: number,
-) => current + (target - current) * (1 - Math.exp(-response * seconds))
+) => current + (target - current) * getSettlingProgress(settleSeconds, seconds)
 
 // Function: Move a position along a heading by a distance in meters.
 export function moveAlongHeading(
@@ -116,29 +108,40 @@ export function getDistanceMeters(
 // Function: Fastest climb or descent at an altitude, in meters per second.
 export const getMaxClimbRate = (altitudeMeters: number) =>
   Math.max(
-    FLYOVER_ALTITUDE_CHANGE_RATE,
-    altitudeMeters * FLYOVER_ALTITUDE_CHANGE_SCALE,
+    flightMotionSettings.altitudeChangeRateMetersPerSecond,
+    altitudeMeters * flightMotionSettings.altitudeChangeScale,
   )
 
 // Function: Base speed at a throttle from 0 (slowest) to 1 (fastest), spaced evenly in ratio.
 export const getBaseSpeed = (throttle: number) =>
-  FLYOVER_MIN_SPEED * (FLYOVER_MAX_SPEED / FLYOVER_MIN_SPEED) ** throttle
+  flightMotionSettings.minSpeedMetersPerSecond *
+  (flightMotionSettings.maxSpeedMetersPerSecond /
+    flightMotionSettings.minSpeedMetersPerSecond) **
+    throttle
 
 // Function: Throttle that gives a base speed.
 export const getThrottleForSpeed = (speedMetersPerSecond: number) =>
   clamp(
-    Math.log(speedMetersPerSecond / FLYOVER_MIN_SPEED) /
-      Math.log(FLYOVER_MAX_SPEED / FLYOVER_MIN_SPEED),
+    Math.log(
+      speedMetersPerSecond / flightMotionSettings.minSpeedMetersPerSecond,
+    ) /
+      Math.log(
+        flightMotionSettings.maxSpeedMetersPerSecond /
+          flightMotionSettings.minSpeedMetersPerSecond,
+      ),
     0,
     1,
   )
 
 // Function: Speed multiplier for an altitude: 1 at the minimum, rising to the setting at the maximum.
 export const getAltitudeSpeedMultiplier = (altitudeMeters: number) =>
-  FLYOVER_ALTITUDE_SPEED_MULTIPLIER **
+  flightMotionSettings.altitudeSpeedMultiplier **
   clamp(
-    Math.log(altitudeMeters / FLYOVER_MIN_ALTITUDE_METERS) /
-      Math.log(FLYOVER_MAX_ALTITUDE_METERS / FLYOVER_MIN_ALTITUDE_METERS),
+    Math.log(altitudeMeters / flightMotionSettings.minAltitudeMeters) /
+      Math.log(
+        flightMotionSettings.maxAltitudeMeters /
+          flightMotionSettings.minAltitudeMeters,
+      ),
     0,
     1,
   )
@@ -153,8 +156,8 @@ export function advanceFlight(
 
   runtime.turnRate = approach(
     runtime.turnRate,
-    input.turn * FLYOVER_TURN_RATE,
-    FLYOVER_TURN_RESPONSE,
+    input.turn * flightMotionSettings.turnRateDegreesPerSecond,
+    flightMotionSettings.turnSettleSeconds,
     seconds,
   )
   flight.headingDegrees = normalizeDegrees(
@@ -163,11 +166,17 @@ export function advanceFlight(
   runtime.cameraBearing = normalizeDegrees(
     runtime.cameraBearing +
       shortestAngleDelta(runtime.cameraBearing, flight.headingDegrees) *
-        (1 - Math.exp(-FLYOVER_CAMERA_BEARING_RESPONSE * seconds)),
+        getSettlingProgress(flightCameraSettings.bearingSettleSeconds, seconds),
   )
 
+  const sweepSeconds = flightMotionSettings.throttleSweepSeconds
+  if (!Number.isFinite(sweepSeconds) || sweepSeconds <= 0) {
+    throw new RangeError(
+      'Throttle sweep time must be a finite number of seconds greater than zero.',
+    )
+  }
   runtime.throttle = clamp(
-    runtime.throttle + input.throttle * FLYOVER_THROTTLE_CHANGE_RATE * seconds,
+    runtime.throttle + (input.throttle * seconds) / sweepSeconds,
     0,
     1,
   )
@@ -178,22 +187,22 @@ export function advanceFlight(
     flight.speedMetersPerSecond,
     targetSpeed,
     targetSpeed < flight.speedMetersPerSecond
-      ? FLYOVER_BRAKE_RESPONSE
-      : FLYOVER_SPEED_RESPONSE,
+      ? flightMotionSettings.brakeSettleSeconds
+      : flightMotionSettings.speedSettleSeconds,
     seconds,
   )
 
   runtime.climbRate = approach(
     runtime.climbRate,
     input.climb * getMaxClimbRate(flight.altitudeMeters),
-    CLIMB_RATE_RESPONSE,
+    CLIMB_SETTLE_SECONDS,
     seconds,
   )
   const nextAltitude = flight.altitudeMeters + runtime.climbRate * seconds
   flight.altitudeMeters = clamp(
     nextAltitude,
-    FLYOVER_MIN_ALTITUDE_METERS,
-    FLYOVER_MAX_ALTITUDE_METERS,
+    flightMotionSettings.minAltitudeMeters,
+    flightMotionSettings.maxAltitudeMeters,
   )
   if (flight.altitudeMeters !== nextAltitude) runtime.climbRate = 0
 

@@ -12,13 +12,21 @@
   Notes:
   - These overlays share the current map and flyover state.
  */
+
+// React
 import type { ReactNode, RefObject } from 'react'
+
+// Application code
 import { MapPoiSelector } from '../components/MapPoiSelector'
+import { ObjectiveGuidanceCard } from '@/objectives/components/ObjectiveGuidanceCard'
+import type { ObjectiveGuide } from '@/objectives'
 import { PlaneHud } from '../flyover/components/PlaneHud'
 import type { FlightState, FlightVisualState } from '../flyover/types'
 import type { MapPoi } from '../components/MapPoiMarker'
+import type { Map as MapLibreMap } from 'maplibre-gl'
 
 export type MapOverlayLayerProps = {
+  objectiveGuide?: ObjectiveGuide | null
   isInteractive: boolean
   selectorPois: readonly MapPoi[]
   activePoiId: string | null
@@ -26,6 +34,7 @@ export type MapOverlayLayerProps = {
   onPoiSelect: (poi: MapPoi) => void
   onPoiLocate: (poi: MapPoi) => void
   isFlyoverActive: boolean
+  isFlightControlReady: boolean
   isFreeLooking: boolean
   altitudeMeters: number
   speedMetersPerSecond: number
@@ -33,10 +42,12 @@ export type MapOverlayLayerProps = {
   longitude: number
   visualRef: RefObject<FlightVisualState>
   flightPositionRef: RefObject<FlightState | null>
+  mapInstance?: MapLibreMap | null
   children?: ReactNode
 }
 
 export function MapOverlayLayer({
+  objectiveGuide,
   isInteractive,
   selectorPois,
   activePoiId,
@@ -44,12 +55,14 @@ export function MapOverlayLayer({
   onPoiSelect,
   onPoiLocate,
   isFlyoverActive,
+  isFlightControlReady,
   isFreeLooking,
   altitudeMeters,
   speedMetersPerSecond,
   latitude,
   longitude,
   flightPositionRef,
+  mapInstance = null,
   children,
 }: MapOverlayLayerProps) {
   return (
@@ -61,9 +74,18 @@ export function MapOverlayLayer({
         onSelect={onPoiSelect}
         onLocate={onPoiLocate}
       />
+      {objectiveGuide && (
+        <ObjectiveGuidanceCard
+          guide={objectiveGuide}
+          isVisible={isInteractive && infoPoiId === null}
+          isFlying={isFlyoverActive}
+          flightPositionRef={flightPositionRef}
+        />
+      )}
       <PlaneHud
-        activePoi={selectorPois.find((poi) => poi.id === activePoiId)}
-        isCompassVisible={infoPoiId === null}
+        isControlReady={isFlightControlReady}
+        map={mapInstance}
+        pois={selectorPois}
         flightPositionRef={flightPositionRef}
         isActive={isFlyoverActive}
         isFreeLooking={isFreeLooking}

@@ -12,6 +12,8 @@
   Notes:
   - Decorative SVG semantics are provided by Icon.
  */
+
+// Application code
 import { Icon } from './Icon'
 
 export function PlaneIcon({ className = 'size-6' }: { className?: string }) {

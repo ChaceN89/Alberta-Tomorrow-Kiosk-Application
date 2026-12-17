@@ -12,6 +12,8 @@
   Notes:
   - Vertical and side placements share viewport margins but retain distinct layouts.
  */
+
+// React
 import type { CSSProperties } from 'react'
 
 type TargetRect = Pick<

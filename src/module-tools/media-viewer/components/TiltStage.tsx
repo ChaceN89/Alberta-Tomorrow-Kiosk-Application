@@ -14,7 +14,11 @@
     and glare come from the shared media-viewer-tilt styles in MediaViewer.css.
   - Tilt is a pointer-only extra; the content inside stays fully readable.
  */
+
+// React
 import type { CSSProperties, MouseEvent, ReactNode } from 'react'
+
+// Application code
 import { useTilt } from '../hooks/useTilt'
 
 type TiltStageProps = {

@@ -12,8 +12,14 @@
   Notes:
   - Password visibility and authentication errors are managed by this form.
  */
+
+// React
 import { useState, type FormEvent } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { useAuth } from '@/auth/useAuth'
 import { PasswordField } from '@/components/account/PasswordField'
 

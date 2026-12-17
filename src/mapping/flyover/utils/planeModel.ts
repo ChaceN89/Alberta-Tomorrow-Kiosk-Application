@@ -1,7 +1,7 @@
 /**
   File: planeModel.ts | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Load the aircraft FBX once and hand out sized, correctly facing copies.
@@ -13,6 +13,8 @@
   - Uses the same aircraft files as the journal's model viewer. Copies share
     geometry and materials, so they must not be disposed.
  */
+
+// 3D libraries
 import {
   Box3,
   Group,
@@ -23,12 +25,13 @@ import {
   Vector3,
 } from 'three'
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js'
+
+// Assets
 import planeModelUrl from '@/assets/plane/GArt-Plane.fbx?url'
 import planeTextureUrl from '@/assets/plane/GArt-Plane-texture.png'
-import {
-  FLYOVER_PLANE_MODEL_ROTATION_DEGREES,
-  FLYOVER_PLANE_SIZE,
-} from '../../map-settings/flyoverSettings'
+
+// Application code
+import { planeAppearanceSettings } from '@/mapping/map-settings/globalMapSettings'
 import { degreesToRadians } from './flightMath'
 
 let planeTemplate: Promise<Group> | null = null
@@ -44,7 +47,7 @@ function prepareModel(model: Group) {
     throw new Error('The aircraft model has invalid dimensions.')
   }
 
-  const scale = FLYOVER_PLANE_SIZE / largestSide
+  const scale = planeAppearanceSettings.size / largestSide
   model.scale.setScalar(scale)
   model.position.set(-center.x * scale, -center.y * scale, -center.z * scale)
   model.traverse((child) => {
@@ -63,9 +66,9 @@ function prepareModel(model: Group) {
   const holder = new Group()
   holder.add(model)
   holder.rotation.set(
-    degreesToRadians(FLYOVER_PLANE_MODEL_ROTATION_DEGREES.x),
-    degreesToRadians(FLYOVER_PLANE_MODEL_ROTATION_DEGREES.y),
-    degreesToRadians(FLYOVER_PLANE_MODEL_ROTATION_DEGREES.z),
+    degreesToRadians(planeAppearanceSettings.modelRotationDegrees.x),
+    degreesToRadians(planeAppearanceSettings.modelRotationDegrees.y),
+    degreesToRadians(planeAppearanceSettings.modelRotationDegrees.z),
   )
   return holder
 }

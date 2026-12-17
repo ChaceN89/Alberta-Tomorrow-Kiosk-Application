@@ -12,6 +12,8 @@
   Notes:
   - The marker is near Elkwater, the Alberta-side visitor hub.
  */
+
+// Application code
 import { BasePoiInfoContent } from '../poi-components/BasePoiInfoContent'
 import type { MapPoiDefinition } from '@/modules/types'
 

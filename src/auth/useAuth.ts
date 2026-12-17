@@ -12,7 +12,11 @@
   Notes:
   - Keep account profile and expedition save data behind separate services.
  */
+
+// React
 import { createContext, useContext } from 'react'
+
+// Amplify
 import type { getCurrentUser, signIn } from 'aws-amplify/auth'
 
 export type AuthenticatedUser = Awaited<ReturnType<typeof getCurrentUser>>

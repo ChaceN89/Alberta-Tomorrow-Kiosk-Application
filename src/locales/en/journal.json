@@ -9,6 +9,16 @@
   "viewJournalFor": "View journal for {{title}}",
   "titlePage": "Title page",
   "aboutNav": "About this journal",
+  "achievements": {
+    "title": "Achievements",
+    "about": "Badges and milestones"
+  },
+  "tabs": {
+    "label": "Journal sections",
+    "journal": "Journal",
+    "map": "Map",
+    "achievements": "Achievements"
+  },
   "alberta": {
     "title": "Alberta Map",
     "description": "Discover Alberta’s places on any map. Open a place’s information to record your first visit and unlock its field notes here.",

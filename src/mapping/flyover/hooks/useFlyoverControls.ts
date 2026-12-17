@@ -1,7 +1,7 @@
 /**
   File: useFlyoverControls.ts | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Run flyover mode: spawn the plane, fly it, and drive the map camera behind it.
@@ -19,28 +19,22 @@
   - Flight data changes every frame, so it is kept in refs. React state only
     holds the values the interface shows.
  */
+
+// React
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
+
+// Map library
 import type { MapRef } from 'react-map-gl/maplibre'
 import type { Map as MapLibreMap } from 'maplibre-gl'
+
+// Application code
 import {
-  FLYOVER_CAMERA_PITCH,
-  FLYOVER_DEFAULT_SPEED,
-  FLYOVER_EXIT_PITCH,
-  FLYOVER_EXIT_ZOOM,
-  FLYOVER_MAX_ALTITUDE_METERS,
-  FLYOVER_MIN_ALTITUDE_METERS,
-  FLYOVER_MAX_SPEED,
-  FLYOVER_MIN_SPEED,
-  FLYOVER_POI_ARRIVAL_VIEW_SCALE,
-  FLYOVER_POI_ARRIVAL_SPEED,
-  FLYOVER_POI_PEAK_ALTITUDE_RATIO,
-  FLYOVER_START_ALTITUDE_METERS,
-  FLYOVER_LINK_START_ALTITUDE_METERS,
-  FLYOVER_START_BACKUP_SCALE,
-  FLYOVER_FOV_DEFAULT,
-} from '../../map-settings/flyoverSettings'
-import { MAX_CAMERA_PITCH } from '../../map-settings/terrainSettings'
+  flightCameraSettings,
+  flightMotionSettings,
+  flightTransitionSettings,
+  mapCameraSettings,
+} from '@/mapping/map-settings/globalMapSettings'
 import type {
   FlightCamera,
   FlightRuntime,
@@ -69,10 +63,12 @@ import { preloadFlightPlane } from '../utils/preloadFlightPlane'
 import { sampleGroundElevation } from '../utils/terrainSampler'
 import { useFlightDrag } from './useFlightDrag'
 import { useFlightInput } from './useFlightInput'
+import type { StudyAreaBounds } from '@/mapping/study-areas/types'
 import { useFlyoverAnimation } from './useFlyoverAnimation'
 
 type UseFlyoverControlsOptions = {
   isStartupBlocked?: boolean
+  bounds?: StudyAreaBounds // Study area the plane must stay inside.
   mapRef: RefObject<MapRef | null>
   isMapReady: boolean
   isStyleLoading: boolean
@@ -100,6 +96,7 @@ function readMapCamera(map: MapLibreMap): FlightCamera {
 // Function: Run flyover mode and expose its state to the map controls.
 export function useFlyoverControls({
   isStartupBlocked = false,
+  bounds,
   mapRef,
   isMapReady,
   isStyleLoading,
@@ -111,10 +108,10 @@ export function useFlyoverControls({
   const [phase, setPhase] = useState<FlyoverPhase>('off')
   const [isPaused, setIsPaused] = useState(false)
   const [altitudeMeters, setAltitudeMeters] = useState(
-    FLYOVER_START_ALTITUDE_METERS,
+    flightTransitionSettings.startAltitudeMeters,
   )
   const [speedMetersPerSecond, setSpeedMetersPerSecond] = useState(
-    FLYOVER_DEFAULT_SPEED,
+    flightMotionSettings.defaultSpeedMetersPerSecond,
   )
   const phaseRef = useRef<FlyoverPhase>('off')
   const isPausedRef = useRef(false)
@@ -122,6 +119,10 @@ export function useFlyoverControls({
   useEffect(() => {
     startupBlockedRef.current = isStartupBlocked
   }, [isStartupBlocked])
+  const boundsRef = useRef(bounds)
+  useEffect(() => {
+    boundsRef.current = bounds
+  }, [bounds])
   const runtimeRef = useRef<FlightRuntime | null>(null)
   const cameraAnchorRef = useRef<FlightCameraAnchor | null>(null)
   const flightPositionRef = useRef<FlightState | null>(null)
@@ -133,7 +134,7 @@ export function useFlyoverControls({
   const viewRef = useRef({
     yaw: 0,
     pitch: 0,
-    fov: FLYOVER_FOV_DEFAULT,
+    fov: flightCameraSettings.fovDefaultDegrees,
     freeLookProgress: 0,
   })
 
@@ -189,7 +190,8 @@ export function useFlyoverControls({
     )
     runtime.flight.speedMetersPerSecond = Math.min(
       runtime.flight.speedMetersPerSecond,
-      FLYOVER_POI_ARRIVAL_SPEED * altitudeMultiplier,
+      flightTransitionSettings.poiArrivalSpeedMetersPerSecond *
+        altitudeMultiplier,
     )
     runtime.throttle = Math.min(
       runtime.throttle,
@@ -226,7 +228,7 @@ export function useFlyoverControls({
   // Function: Spawn the plane at the center of the map and begin the entry transition.
   const startFlyover = (
     pauseAfterEntry = false,
-    requestedStartSpeed = FLYOVER_DEFAULT_SPEED,
+    requestedStartSpeed = flightMotionSettings.defaultSpeedMetersPerSecond,
     requestedStartAltitude?: number,
   ) => {
     if (
@@ -242,7 +244,7 @@ export function useFlyoverControls({
 
     try {
       map.stop()
-      map.setMaxPitch(MAX_CAMERA_PITCH)
+      map.setMaxPitch(mapCameraSettings.maxPitchDegrees)
       const startCamera = readMapCamera(map)
       const spawn = takeInitialSpawn?.()
       const bearing = normalizeDegrees(
@@ -251,10 +253,10 @@ export function useFlyoverControls({
       const startAltitude = clamp(
         requestedStartAltitude ??
           (spawn
-            ? FLYOVER_LINK_START_ALTITUDE_METERS
-            : FLYOVER_START_ALTITUDE_METERS),
-        FLYOVER_MIN_ALTITUDE_METERS,
-        FLYOVER_MAX_ALTITUDE_METERS,
+            ? flightTransitionSettings.linkStartAltitudeMeters
+            : flightTransitionSettings.startAltitudeMeters),
+        flightMotionSettings.minAltitudeMeters,
+        flightMotionSettings.maxAltitudeMeters,
       )
       // The camera backs up first: the plane spawns behind the view center, by
       // the distance the chase camera looks ahead, so the view lands where it was.
@@ -265,8 +267,8 @@ export function useFlyoverControls({
           startCamera.center[1],
           bearing + 180,
           startAltitude *
-            Math.tan(degreesToRadians(FLYOVER_CAMERA_PITCH)) *
-            FLYOVER_START_BACKUP_SCALE,
+            Math.tan(degreesToRadians(flightCameraSettings.pitchDegrees)) *
+            flightTransitionSettings.startBackupScale,
         )
       const ground =
         sampleGroundElevation(map, longitude, latitude) ?? startCamera.elevation
@@ -277,8 +279,8 @@ export function useFlyoverControls({
 
       const baseStartSpeed = clamp(
         requestedStartSpeed,
-        FLYOVER_MIN_SPEED,
-        FLYOVER_MAX_SPEED,
+        flightMotionSettings.minSpeedMetersPerSecond,
+        flightMotionSettings.maxSpeedMetersPerSecond,
       )
       const startSpeed =
         baseStartSpeed * getAltitudeSpeedMultiplier(startAltitude)
@@ -351,8 +353,8 @@ export function useFlyoverControls({
     runtime.exitCameraFrom = from
     runtime.exitCameraTo = {
       ...from,
-      zoom: Math.min(from.zoom, FLYOVER_EXIT_ZOOM),
-      pitch: FLYOVER_EXIT_PITCH,
+      zoom: Math.min(from.zoom, flightTransitionSettings.exitZoom),
+      pitch: flightTransitionSettings.exitPitchDegrees,
       elevation: map.queryTerrainElevation(from.center) ?? from.elevation,
     }
     runtime.travel = null
@@ -376,8 +378,8 @@ export function useFlyoverControls({
     const distance = getDistanceMeters(from, coordinates)
     const arrivalDistance =
       startAltitude *
-      Math.tan(degreesToRadians(FLYOVER_CAMERA_PITCH)) *
-      FLYOVER_POI_ARRIVAL_VIEW_SCALE
+      Math.tan(degreesToRadians(flightCameraSettings.pitchDegrees)) *
+      flightTransitionSettings.poiArrivalViewScale
     const shortOfTarget =
       distance > 0 ? Math.max(0, distance - arrivalDistance) / distance : 0
 
@@ -395,16 +397,16 @@ export function useFlyoverControls({
       ),
       startAltitude,
       peakAltitude: clamp(
-        distance * FLYOVER_POI_PEAK_ALTITUDE_RATIO,
+        distance * flightTransitionSettings.poiPeakAltitudeRatio,
         startAltitude,
-        FLYOVER_MAX_ALTITUDE_METERS,
+        flightMotionSettings.maxAltitudeMeters,
       ),
     }
   }
 
   const toggleFlyover = (
     startPaused = false,
-    requestedStartSpeed = FLYOVER_DEFAULT_SPEED,
+    requestedStartSpeed = flightMotionSettings.defaultSpeedMetersPerSecond,
     requestedStartAltitude?: number,
   ) => {
     if (phaseRef.current === 'off') {
@@ -480,10 +482,10 @@ export function useFlyoverControls({
     viewRef.current = {
       yaw: 0,
       pitch: 0,
-      fov: FLYOVER_FOV_DEFAULT,
+      fov: flightCameraSettings.fovDefaultDegrees,
       freeLookProgress: 0,
     }
-    map.setVerticalFieldOfView(FLYOVER_FOV_DEFAULT)
+    map.setVerticalFieldOfView(flightCameraSettings.fovDefaultDegrees)
 
     return () => {
       try {
@@ -506,6 +508,7 @@ export function useFlyoverControls({
     cameraAnchorRef,
     viewRef,
     startupBlockedRef,
+    boundsRef,
     isPausedRef,
     pausedAtRef,
     pauseAfterEntryRef,

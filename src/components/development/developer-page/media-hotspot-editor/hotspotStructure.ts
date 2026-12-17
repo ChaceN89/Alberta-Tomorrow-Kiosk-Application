@@ -1,7 +1,7 @@
 /**
   File: hotspotStructure.ts | Author: Chace Nielson
   Date Created: Dec 14, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Format temporary hotspots as ready-to-copy asset code.
@@ -12,6 +12,8 @@
   Notes:
   - Message and model hotspots are nested in their media definition's content.
  */
+
+// Application code
 import type {
   ImageViewerHotspot,
   MessageViewerHotspot,
@@ -27,21 +29,21 @@ function formatHotspotList<
   T extends {
     id: string
     description: string
-    journalDiscoveryId?: string
+    checkpointId?: string
   },
 >(hotspots: readonly T[], formatPosition: (hotspot: T) => string) {
   if (hotspots.length === 0) return '  hotspots: [],'
 
   const entries = hotspots
     .map((hotspot) => {
-      const journalDiscoveryId = hotspot.journalDiscoveryId?.trim()
-      const journalDiscoveryLine = journalDiscoveryId
-        ? `      journalDiscoveryId: ${formatCodeString(journalDiscoveryId)},\n`
+      const checkpointId = hotspot.checkpointId?.trim()
+      const checkpointLine = checkpointId
+        ? `      checkpointId: ${formatCodeString(checkpointId)},\n`
         : ''
 
       return `    {
       id: ${formatCodeString(hotspot.id.trim())},
-${journalDiscoveryLine}      description: '',
+${checkpointLine}      description: '',
       ${formatPosition(hotspot)}
     },`
     })

@@ -12,9 +12,17 @@
   Notes:
   - Position values are supplied in stage-relative CSS coordinates.
  */
+
+// React
 import { useId, useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// React
 import type { CSSProperties } from 'react'
+
+// Application code
 import type { MediaHotspotCopy } from '../provider/types'
 
 export type MediaHotspotPosition = {

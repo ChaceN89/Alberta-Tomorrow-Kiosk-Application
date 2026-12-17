@@ -15,6 +15,7 @@
 export { ExpeditionProgressProvider } from './provider/ExpeditionProgressProvider'
 export { useExpeditionProgress } from './provider/useExpeditionProgress'
 export type {
+  CheckpointReached,
   ExpeditionProgress,
   ExpeditionProgressChange,
   ExpeditionProgressData,

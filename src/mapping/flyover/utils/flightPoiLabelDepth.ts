@@ -1,7 +1,7 @@
 /**
   File: flightPoiLabelDepth.ts | Author: Chace Nielson
   Date Created: Nov 9, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Composite foreground cylinder surfaces, outlines, and tethers over labels.
@@ -12,10 +12,16 @@
   Notes:
   - Rays stop at label depth, so cylinders behind the label never tint it.
  */
+
+// Map library
 import { MercatorCoordinate } from 'maplibre-gl'
+
+// 3D libraries
 import { Color, Matrix4, Vector4 } from 'three'
+
+// Application code
 import type { MapPoi } from '../../components/MapPoiMarker'
-import { FLYOVER_POI_CYLINDER_OPACITY } from '../../map-settings/flyoverPoiSettings'
+import { flyoverPoiSettings } from '@/mapping/map-settings/globalMapSettings'
 import {
   getPoiColor,
   getPoiHeights,
@@ -69,7 +75,8 @@ export function createPoiLabelDepthPainter(
     }
   })
   const cylinders = pois.flatMap((poi) => {
-    const opacity = (opacities.get(poi.id) ?? 0) * FLYOVER_POI_CYLINDER_OPACITY
+    const opacity =
+      (opacities.get(poi.id) ?? 0) * flyoverPoiSettings.cylinderOpacity
     if (opacity <= 0 || growth <= 0) return []
     const center = MercatorCoordinate.fromLngLat(poi.coordinates)
     const units = center.meterInMercatorCoordinateUnits()

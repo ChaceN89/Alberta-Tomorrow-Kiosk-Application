@@ -12,6 +12,8 @@
   Notes:
   - The const generic preserves literal translation keys for useTranslation.
  */
+
+// Application code
 import type { ImageMediaAssetDefinition } from './types'
 import type { ImageViewerHotspot } from '@/module-tools/media-viewer/provider/types'
 

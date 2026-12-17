@@ -1,7 +1,7 @@
 /**
   File: useFlightDrag.ts | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Share orbit and zoom input between held right-click and active POI visits.
@@ -13,18 +13,19 @@
   - POI visits retain orbit input on release; closing restores the previous lens.
   - Only empty map accepts gestures. Capture loss and blur release held inputs.
  */
+
+// React
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
+
+// Map library
 import type { MapRef } from 'react-map-gl/maplibre'
+
+// Application code
 import {
-  FLYOVER_DRAG_DEAD_ZONE,
-  FLYOVER_DRAG_STEER_DISTANCE,
-  FLYOVER_FOV_DEFAULT,
-  FLYOVER_FOV_ZOOM_IN,
-  FLYOVER_FOV_ZOOM_OUT,
-  FLYOVER_LOOK_SENSITIVITY,
-  FLYOVER_WHEEL_SENSITIVITY,
-} from '../../map-settings/flyoverSettings'
+  flightCameraSettings,
+  flightMotionSettings,
+} from '@/mapping/map-settings/globalMapSettings'
 import { clamp, shortestAngleDelta } from '../utils/flightMath'
 import { FLIGHT_ORBIT_CAMERA_PITCH } from '../utils/flightCamera'
 
@@ -47,7 +48,7 @@ export function useFlightDrag({
     isPoiLooking: false,
     yaw: 0,
     pitch: 0,
-    fov: FLYOVER_FOV_DEFAULT,
+    fov: flightCameraSettings.fovDefaultDegrees,
   })
   const [isFreeLooking, setIsFreeLooking] = useState(false)
   const [isPoiFreeLooking, setIsPoiFreeLooking] = useState(false)
@@ -87,7 +88,7 @@ export function useFlightDrag({
       isPoiLooking: false,
       yaw: 0,
       pitch: 0,
-      fov: FLYOVER_FOV_DEFAULT,
+      fov: flightCameraSettings.fovDefaultDegrees,
     })
     if (!isActive) return
     const container = mapRef.current?.getMap().getCanvasContainer()
@@ -117,8 +118,9 @@ export function useFlightDrag({
     const steering = (distance: number) =>
       Math.sign(distance) *
       clamp(
-        (Math.abs(distance) - FLYOVER_DRAG_DEAD_ZONE) /
-          (FLYOVER_DRAG_STEER_DISTANCE - FLYOVER_DRAG_DEAD_ZONE),
+        (Math.abs(distance) - flightMotionSettings.dragDeadZonePixels) /
+          (flightMotionSettings.dragSteerDistancePixels -
+            flightMotionSettings.dragDeadZonePixels),
         0,
         1,
       )
@@ -149,10 +151,14 @@ export function useFlightDrag({
       if (input.isLooking || poiViewRef.current) {
         input.yaw = shortestAngleDelta(
           0,
-          input.yaw + (event.clientX - lastX) * FLYOVER_LOOK_SENSITIVITY,
+          input.yaw +
+            (event.clientX - lastX) *
+              flightCameraSettings.lookSensitivityDegreesPerPixel,
         )
         input.pitch = clamp(
-          input.pitch - (event.clientY - lastY) * FLYOVER_LOOK_SENSITIVITY,
+          input.pitch -
+            (event.clientY - lastY) *
+              flightCameraSettings.lookSensitivityDegreesPerPixel,
           5 - FLIGHT_ORBIT_CAMERA_PITCH,
           89 - FLIGHT_ORBIT_CAMERA_PITCH,
         )
@@ -181,9 +187,10 @@ export function useFlightDrag({
             ? container.clientHeight
             : 1)
       input.fov = clamp(
-        input.fov + pixels * FLYOVER_WHEEL_SENSITIVITY,
-        FLYOVER_FOV_ZOOM_IN,
-        FLYOVER_FOV_ZOOM_OUT,
+        input.fov +
+          pixels * flightCameraSettings.wheelSensitivityDegreesPerPixel,
+        flightCameraSettings.fovZoomInDegrees,
+        flightCameraSettings.fovZoomOutDegrees,
       )
     }
     const contextMenu = (event: MouseEvent) => {

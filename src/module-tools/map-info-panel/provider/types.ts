@@ -12,6 +12,8 @@
   Notes:
   - A title is required for every panel.
  */
+
+// React
 import type { ReactNode } from 'react'
 
 export type MapInfoPanelOpenOptions = {

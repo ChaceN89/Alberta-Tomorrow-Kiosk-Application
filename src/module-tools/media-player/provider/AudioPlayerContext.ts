@@ -12,7 +12,11 @@
   Notes:
   - Consumers should use the useAudioPlayer hook instead of this context.
  */
+
+// React
 import { createContext } from 'react'
+
+// Application code
 import type {
   AudioPlayCallbacks,
   MediaTrack,

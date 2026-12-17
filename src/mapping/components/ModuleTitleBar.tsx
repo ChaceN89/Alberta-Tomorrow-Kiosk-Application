@@ -1,19 +1,25 @@
 /**
   File: ModuleTitleBar.tsx | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
     - Show a compact module title that expands to reveal its description.
 
   Usage:
-  - Rendered by ModuleExploreMap.
+  - Rendered by ExploreMapExperience.
 
   Notes:
     - The title and description are supplied by the module's localized map content.
  */
+
+// React
 import { useId, useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { ExpeditionStatusText } from '@/components/modules/ExpeditionPeak'
 import type { ExpeditionProgress } from '@/save-data/expedition-progress'
 

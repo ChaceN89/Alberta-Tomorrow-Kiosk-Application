@@ -12,8 +12,12 @@
   Notes:
   - Coordinates use longitude, latitude order.
  */
+
+// Assets
 import calgaryVideoSrc from '@/mapping/assets/calgary-downtown.mp4?url'
 import calgaryVideoPoster from '@/mapping/assets/calgary-peace-bridge-poster.jpg'
+
+// Application code
 import { BasePoiInfoContent } from '../poi-components/BasePoiInfoContent'
 import type {
   MapPoiDefinition,

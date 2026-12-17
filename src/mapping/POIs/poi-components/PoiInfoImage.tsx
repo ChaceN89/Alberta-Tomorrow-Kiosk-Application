@@ -12,7 +12,11 @@
   Notes:
   - The thumbnail provides the viewer animation origin.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { useMediaViewer } from '@/module-tools/media-viewer/hooks/useMediaViewer'
 import type { ImageViewerContent } from '@/module-tools/media-viewer/provider/types'
 

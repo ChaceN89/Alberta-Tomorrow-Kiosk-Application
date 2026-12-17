@@ -12,6 +12,8 @@
   Notes:
   - None.
  */
+
+// React
 import {
   useCallback,
   useEffect,
@@ -20,9 +22,17 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Notifications
 import { toast } from 'react-hot-toast'
+
+// Routing
 import { useLocation } from 'react-router-dom'
+
+// Application code
 import {
   ACTIVITY_PRELOAD_TOAST_ID,
   STATUS_TOASTER_ID,

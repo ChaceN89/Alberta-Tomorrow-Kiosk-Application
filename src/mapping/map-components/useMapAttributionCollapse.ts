@@ -12,7 +12,11 @@
   Notes:
   - The delay preserves a brief opportunity to read the attribution.
  */
+
+// React
 import { useEffect } from 'react'
+
+// Map library
 import type { Map as MapLibreMap } from 'maplibre-gl'
 
 export function useMapAttributionCollapse(mapInstance: MapLibreMap | null) {

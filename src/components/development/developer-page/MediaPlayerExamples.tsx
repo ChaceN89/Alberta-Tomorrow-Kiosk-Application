@@ -1,7 +1,7 @@
 /**
   File: MediaPlayerExamples.tsx | Author: Chace Nielson
   Date Created: Nov 6, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Exercise queued audio, YouTube, and direct-video tracks from the developer page.
@@ -10,43 +10,44 @@
   - Rendered by DeveloperPage inside the app's AudioPlayerProvider.
 
   Notes:
-  - Reuses sample media already included by the residential schools and geology modules.
+  - Reuses the sample media defined by the testing module.
  */
-import { useTranslation } from 'react-i18next'
+
+// Application code
 import { TrackPlayButton } from '@/module-tools/media-player/components/TrackPlayButton'
-import { geologyVideos } from '@/modules/testing-geology/data/videos'
-import { bloodSchoolAudioAsset } from '@/modules/testing-residential-schools/data/audio'
+import { testingVideo } from '@/modules/expeditions/testing-module-1/data/videos'
+import { songAsset } from '@/modules/expeditions/testing-module-1/data/audio'
 import { banffDirectVideoAsset } from '@/mapping/POIs/poi-points/banff'
 import { calgaryDirectVideoAsset } from '@/mapping/POIs/poi-points/calgary'
 
 export function MediaPlayerExamples() {
-  const { t } = useTranslation('development')
   return (
     <section
       aria-labelledby="developer-media-player-title"
       className="space-y-4"
     >
       <div className="space-y-2">
-        <h2 id="developer-media-player-title">{t('mediaPlayerExamples')}</h2>
-        <p className="text-muted">{t('mediaPlayerExamplesDescription')}</p>
+        <h2 id="developer-media-player-title">Media player</h2>
+        <p className="text-muted">
+          Play audio, YouTube, and direct-video samples, or add any sample to
+          the queue.
+        </p>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
         <article className="panel space-y-3 p-5 md:p-6">
-          <h3 className="font-semibold">{t('playAudioSample')}</h3>
-          <TrackPlayButton track={bloodSchoolAudioAsset.track} />
+          <h3 className="font-semibold">Play audio sample</h3>
+          <TrackPlayButton track={songAsset.track} />
         </article>
-        {geologyVideos.map((video) => (
-          <article key={video.track.id} className="panel space-y-3 p-5 md:p-6">
-            <h3 className="font-semibold">{t('playYoutubeSample')}</h3>
-            <TrackPlayButton track={video.track} />
-          </article>
-        ))}
         <article className="panel space-y-3 p-5 md:p-6">
-          <h3 className="font-semibold">{t('verticalVideoSample')}</h3>
+          <h3 className="font-semibold">Play YouTube sample</h3>
+          <TrackPlayButton track={testingVideo.track} />
+        </article>
+        <article className="panel space-y-3 p-5 md:p-6">
+          <h3 className="font-semibold">Portrait direct video — Banff</h3>
           <TrackPlayButton track={banffDirectVideoAsset.track} />
         </article>
         <article className="panel space-y-3 p-5 md:p-6">
-          <h3 className="font-semibold">{t('horizontalVideoSample')}</h3>
+          <h3 className="font-semibold">Landscape direct video — Calgary</h3>
           <TrackPlayButton track={calgaryDirectVideoAsset.track} />
         </article>
       </div>

@@ -12,7 +12,11 @@
   Notes:
   - None.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Routing
 import { Link } from 'react-router-dom'
 
 export function ModuleNotFound() {
@@ -22,7 +26,7 @@ export function ModuleNotFound() {
     <section className="panel max-w-2xl space-y-5">
       <h1>{t('moduleNotFound.title')}</h1>
       <p>{t('moduleNotFound.description')}</p>
-      <Link to="/" className="button">
+      <Link to="/base-camp" className="button">
         {t('navigation.returnHome')}
       </Link>
     </section>

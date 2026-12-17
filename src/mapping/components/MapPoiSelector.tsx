@@ -13,8 +13,14 @@
   - The parent supplies the POI list for the current map and layer settings.
   - Selection never navigates; only the locate button invokes navigation.
  */
+
+// React
 import { useEffect, useId, useRef, useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { POI_CATEGORY_ICONS } from '@/components/icons/poi-icons'
 import { Tooltip } from '@/components/shared/Tooltip'
 import type { MapPoi } from './MapPoiMarker'
@@ -71,7 +77,7 @@ export function MapPoiSelector({
     },
     {
       id: 'module',
-      title: t('view.expeditionPoisLabel'),
+      title: t('layers.expeditionPois'),
       pois: availablePois.filter(
         (poi) => poi.isModulePoi && !poi.isModuleEntry,
       ),

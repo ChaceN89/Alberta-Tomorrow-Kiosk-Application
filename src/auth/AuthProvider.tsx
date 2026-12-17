@@ -12,12 +12,16 @@
   Notes:
   - Account data synchronization is intentionally separate and not implemented here.
  */
+
+// Amplify
 import {
   fetchAuthSession,
   getCurrentUser,
   signIn as cognitoSignIn,
   signOut as cognitoSignOut,
 } from 'aws-amplify/auth'
+
+// React
 import {
   useCallback,
   useEffect,
@@ -25,7 +29,11 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+
+// Application code
 import { AuthContext, type AuthenticatedUser } from './useAuth'
+
+// Initialization
 import './configureAmplify'
 
 async function loadAuthenticatedUser(): Promise<AuthenticatedUser | null> {

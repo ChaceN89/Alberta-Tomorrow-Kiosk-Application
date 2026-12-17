@@ -15,7 +15,11 @@
   - A note taller than the viewer scrolls inside; on touch screens it then pans vertically
     instead of tilting so it stays readable.
  */
+
+// React
 import { useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
+
+// Application code
 import type { MediaHotspotCopy, MessageViewerContent } from '../provider/types'
 import {
   MediaHotspotLayer,

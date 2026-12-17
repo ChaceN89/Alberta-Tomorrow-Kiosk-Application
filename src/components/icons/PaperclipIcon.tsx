@@ -12,6 +12,8 @@
   Notes:
   - A small gap in the inner wire lets an attached image appear to overlap it.
  */
+
+// Application code
 import { Icon } from './Icon'
 
 type PaperclipIconProps = {

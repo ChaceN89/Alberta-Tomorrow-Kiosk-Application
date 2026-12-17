@@ -1,7 +1,7 @@
 /**
   File: useMapLayerControls.ts | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Manage basemap selection and visibility of optional map layers.
@@ -12,26 +12,25 @@
   Notes:
   - Custom layer creation and visibility helpers live in mapLayerFunctions.
  */
+
+// React
 import { useEffect, useRef, useState } from 'react'
 import type { Dispatch, RefObject, SetStateAction } from 'react'
+
+// Map library
 import type { MapRef } from 'react-map-gl/maplibre'
 import type { ErrorEvent, Map as MapLibreMap } from 'maplibre-gl'
+
+// Application code
 import {
-  DEFAULT_BASEMAP_STYLE_ID,
+  albertaBoundarySettings,
+  basemapStyleSettings,
+  mapCameraSettings,
+  terrainSettings,
   getBasemapStyle,
-  SATELLITE_BASEMAP_STYLE_ID,
+  getStartupBasemapStyleId,
   type BasemapStyleId,
-} from '../map-settings/baseMapSettings'
-import {
-  ALBERTA_BOUNDARY_DEFAULT,
-  ALBERTA_BOUNDARY_WALL_DEFAULT,
-  HILLSHADING_DEFAULT,
-} from '../map-settings/mapSettings'
-import {
-  HILLSHADE_LAYER_ID,
-  MAX_CAMERA_PITCH,
-  TERRAIN_SOURCE_ID,
-} from '../map-settings/terrainSettings'
+} from '@/mapping/map-settings/globalMapSettings'
 import {
   ensureHillshadeLayer,
   ensureTerrainSource,
@@ -43,7 +42,7 @@ import {
 type UseMapLayerControlsOptions = {
   mapRef: RefObject<MapRef | null>
   isMapReady: boolean
-  startSatellite: boolean
+  startSatellite?: boolean
   isTerrainEnabled: boolean
   terrainExaggeration: number
   setIsStyleLoading: Dispatch<SetStateAction<boolean>>
@@ -63,30 +62,34 @@ export function useMapLayerControls({
   clearError,
 }: UseMapLayerControlsOptions) {
   const [basemapStyleId, setBasemapStyleId] = useState<BasemapStyleId>(
-    startSatellite ? SATELLITE_BASEMAP_STYLE_ID : DEFAULT_BASEMAP_STYLE_ID,
+    getStartupBasemapStyleId(startSatellite),
   )
-  const [isHillshadeEnabled, setIsHillshadeEnabled] =
-    useState(HILLSHADING_DEFAULT)
+  const [isHillshadeEnabled, setIsHillshadeEnabled] = useState(
+    terrainSettings.hillshadingDefault,
+  )
   const [isAlbertaBoundaryEnabled, setIsAlbertaBoundaryEnabled] = useState(
-    ALBERTA_BOUNDARY_DEFAULT,
+    albertaBoundarySettings.enabledByDefault,
   )
   const cancelStyleChange = useRef<(() => void) | null>(null)
   const [isAlbertaBoundaryWallEnabled, setIsAlbertaBoundaryWallEnabled] =
-    useState(ALBERTA_BOUNDARY_WALL_DEFAULT)
+    useState(albertaBoundarySettings.wallEnabledByDefault)
 
   useEffect(() => () => cancelStyleChange.current?.(), [])
 
   // Function: Add startup layers and apply their configured default visibility.
   const initializeMapLayers = (map: MapLibreMap, styleId: BasemapStyleId) => {
     ensureTerrainSource(map)
-    if (HILLSHADING_DEFAULT) ensureHillshadeLayer(map)
-    else if (map.getLayer(HILLSHADE_LAYER_ID))
-      map.removeLayer(HILLSHADE_LAYER_ID)
-    if (styleId !== SATELLITE_BASEMAP_STYLE_ID) {
+    if (terrainSettings.hillshadingDefault) ensureHillshadeLayer(map)
+    else if (map.getLayer(terrainSettings.hillshadeLayerId))
+      map.removeLayer(terrainSettings.hillshadeLayerId)
+    if (styleId !== basemapStyleSettings.satelliteStyleId) {
       setBasemapPlacesVisibility(map, false)
     }
-    setAlbertaBoundaryVisibility(map, ALBERTA_BOUNDARY_DEFAULT)
-    setAlbertaBoundaryWallVisibility(map, ALBERTA_BOUNDARY_WALL_DEFAULT)
+    setAlbertaBoundaryVisibility(map, albertaBoundarySettings.enabledByDefault)
+    setAlbertaBoundaryWallVisibility(
+      map,
+      albertaBoundarySettings.wallEnabledByDefault,
+    )
   }
 
   // Function: Reapply custom layers and terrain after a basemap style is loaded.
@@ -100,7 +103,7 @@ export function useMapLayerControls({
     } else {
       ensureTerrainSource(map)
       if (isHillshadeEnabled) ensureHillshadeLayer(map)
-      if (styleId !== SATELLITE_BASEMAP_STYLE_ID) {
+      if (styleId !== basemapStyleSettings.satelliteStyleId) {
         setBasemapPlacesVisibility(map, false)
       }
       if (isAlbertaBoundaryEnabled) {
@@ -111,12 +114,12 @@ export function useMapLayerControls({
     map.setTerrain(
       isTerrainEnabled
         ? {
-            source: TERRAIN_SOURCE_ID,
+            source: terrainSettings.sourceId,
             exaggeration: terrainExaggeration,
           }
         : null,
     )
-    map.setMaxPitch(isTerrainEnabled ? MAX_CAMERA_PITCH : 0)
+    map.setMaxPitch(isTerrainEnabled ? mapCameraSettings.maxPitchDegrees : 0)
   }
 
   // Function: Change basemap and restore the active layers when its style loads.
@@ -132,9 +135,11 @@ export function useMapLayerControls({
       cancelStyleChange.current?.()
       clearError()
       if (resetDefaults) {
-        setIsHillshadeEnabled(HILLSHADING_DEFAULT)
-        setIsAlbertaBoundaryEnabled(ALBERTA_BOUNDARY_DEFAULT)
-        setIsAlbertaBoundaryWallEnabled(ALBERTA_BOUNDARY_WALL_DEFAULT)
+        setIsHillshadeEnabled(terrainSettings.hillshadingDefault)
+        setIsAlbertaBoundaryEnabled(albertaBoundarySettings.enabledByDefault)
+        setIsAlbertaBoundaryWallEnabled(
+          albertaBoundarySettings.wallEnabledByDefault,
+        )
       }
       if (style.id === basemapStyleId) {
         restoreMapLayers(map, style.id, resetDefaults)
@@ -184,10 +189,7 @@ export function useMapLayerControls({
   }
 
   const resetMapLayers = () =>
-    changeBasemapStyle(
-      startSatellite ? SATELLITE_BASEMAP_STYLE_ID : DEFAULT_BASEMAP_STYLE_ID,
-      true,
-    )
+    changeBasemapStyle(getStartupBasemapStyleId(startSatellite), true)
 
   // Function: Add or remove hillshading and update its checkbox state.
   const changeHillshade = (enabled: boolean) => {
@@ -198,8 +200,8 @@ export function useMapLayerControls({
       ensureTerrainSource(map)
       if (enabled) {
         ensureHillshadeLayer(map)
-      } else if (map.getLayer(HILLSHADE_LAYER_ID)) {
-        map.removeLayer(HILLSHADE_LAYER_ID)
+      } else if (map.getLayer(terrainSettings.hillshadeLayerId)) {
+        map.removeLayer(terrainSettings.hillshadeLayerId)
       }
       setIsHillshadeEnabled(enabled)
       clearError()

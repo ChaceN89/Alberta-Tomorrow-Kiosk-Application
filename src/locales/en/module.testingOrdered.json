@@ -1,0 +1,192 @@
+{
+  "title": "Ordered Testing Module 2",
+  "description": "A development-only expedition where each part unlocks the next.",
+  "overviewDescription": "Start with the map. Complete both study areas to unlock the activity, then continue through the gate quiz, fieldwork, and final quiz.",
+  "category": "Testing",
+  "backToOverview": "Back to expedition details",
+  "journal": {
+    "entries": [
+      {
+        "id": "field-note",
+        "section": "Step 1",
+        "imageAlt": "A sheet of lined note paper with a short list.",
+        "title": "A note from the field",
+        "summary": "You read a short sample field note."
+      },
+      {
+        "id": "fox-family",
+        "section": "Step 1",
+        "title": "A fox family",
+        "summary": "You looked closely at a sample image. Its markers are optional discoveries."
+      },
+      {
+        "id": "gate-quiz",
+        "section": "Step 2",
+        "title": "Gate quiz passed",
+        "summary": "You passed the gate quiz, which needed the activity's notes first."
+      },
+      {
+        "id": "fieldwork",
+        "section": "Step 3",
+        "title": "Fieldwork visited",
+        "summary": "You visited the fieldwork session, which needed the gate quiz first."
+      },
+      {
+        "id": "final-quiz",
+        "section": "Step 4",
+        "title": "Final quiz passed",
+        "summary": "You passed the final quiz, which needed the fieldwork visit first."
+      }
+    ]
+  },
+  "explore": {
+    "title": "Ordered testing map",
+    "description": "Complete the Southern Prairie and Northern Alberta study areas by finding their map points and inspecting their layers."
+  },
+  "poi": {
+    "one": {
+      "title": "First ordered point",
+      "description": "The first sample point of interest on the ordered expedition map."
+    },
+    "two": {
+      "title": "Second ordered point",
+      "description": "The second sample point of interest on the ordered expedition map."
+    },
+    "north": {
+      "title": "Northern point",
+      "description": "The third sample point of interest, near High Level in northern Alberta."
+    }
+  },
+  "activity": {
+    "title": "Ordered activity",
+    "description": "Open each sample to reach the checkpoints that unlock the gate quiz."
+  },
+  "fieldwork": {
+    "stub": {
+      "title": "Ordered fieldwork",
+      "description": "A hands-on sample session that stands in for real fieldwork. Visiting it unlocks the final quiz."
+    }
+  },
+  "objectives": {
+    "explorePrairie": {
+      "title": "Complete the Southern Prairie",
+      "description": "Visit both points of interest and inspect the Swift Fox range."
+    },
+    "visitPrairieOne": {
+      "title": "Visit the first Southern Prairie point"
+    },
+    "visitPrairieTwo": {
+      "title": "Visit the second Southern Prairie point"
+    },
+    "inspectSwiftFoxRange": {
+      "title": "Inspect the Swift Fox range"
+    },
+    "exploreNorth": {
+      "title": "Complete Northern Alberta",
+      "description": "Switch study areas, visit the northern point, and inspect the pipelines layer."
+    },
+    "visitNorthPoi": {
+      "title": "Visit the Northern Alberta point"
+    },
+    "showPipelines": {
+      "title": "Show the pipelines layer"
+    },
+    "inspectPipelines": {
+      "title": "Inspect the pipelines layer"
+    },
+    "completeActivity": {
+      "title": "Complete the activity work",
+      "description": "Open all of the material on the activity page."
+    },
+    "passGate": {
+      "title": "Pass the gate quiz"
+    },
+    "visitFieldwork": {
+      "title": "Visit the fieldwork session",
+      "description": "Unlocked by passing the gate quiz."
+    },
+    "passFinal": {
+      "title": "Pass the final quiz"
+    }
+  },
+  "quizzes": {
+    "gate": {
+      "title": "Gate quiz",
+      "description": "Take the quiz to test what you found in the activity.",
+      "questions": {
+        "swift-fox-habitat": {
+          "prompt": "Which habitat is most closely associated with swift foxes in southeastern Alberta?",
+          "options": {
+            "boreal-forest": "Boreal forest",
+            "shortgrass-prairie": "Open shortgrass prairie",
+            "boreal-wetlands": "Boreal wetlands"
+          },
+          "correct": "That's right! Swift foxes are adapted to the open shortgrass prairie.",
+          "tryAgain": "Not quite. Look for an open, dry grassland habitat in southern Alberta."
+        },
+        "red-fox-diet": {
+          "prompt": "What do red foxes eat?",
+          "options": {
+            "large-animals-only": "Only large animals",
+            "small-animals-and-plants": "Small animals and plants, including fruit",
+            "grass-only": "Only grass"
+          },
+          "correct": "That's right! Red foxes eat a varied diet of small animals and plants.",
+          "tryAgain": "Not quite. Red foxes eat both animal and plant foods."
+        }
+      }
+    },
+    "final": {
+      "title": "Final quiz",
+      "description": "Take the quiz to test your knowledge of fox dens and kits.",
+      "questions": {
+        "den-parts": {
+          "prompt": "Which of these are parts of a fox den? Select all that apply.",
+          "options": {
+            "entrance": "An entrance",
+            "food-chamber": "A food chamber",
+            "swimming-pool": "A swimming pool"
+          },
+          "correct": "That's right! A den has entrances and a food chamber.",
+          "tryAgain": "Not quite. Think about what a den needs for shelter and storing food."
+        },
+        "kit-name": {
+          "prompt": "What is a baby fox called?",
+          "acceptedAnswers": ["kit", "kits", "pup", "pups", "cub", "cubs"],
+          "correct": "That's right! A baby fox is called a kit.",
+          "tryAgain": "Not quite. Try a different word for a young fox."
+        }
+      }
+    }
+  },
+  "media": {
+    "foxFamily": {
+      "title": "A fox family",
+      "description": "Four young foxes pause together in the warm prairie light. Staying close gives the kits a safe place to rest while they explore their surroundings.",
+      "alt": "Four young foxes sitting together in dry grass.",
+      "hotspots": {
+        "first": "The cub's alert ears help it notice nearby sounds while the family rests.",
+        "second": "The fox kits stay close in the grass, sharing a quiet moment together."
+      }
+    },
+    "foxMessage": {
+      "title": "A note from the field",
+      "subtitle": "A quiet moment on the prairie",
+      "body": "The kits tumble through the grass while their mother watches nearby. They are learning the smells and sounds of home, one small adventure at a time."
+    }
+  },
+  "studyAreas": {
+    "prairie": {
+      "title": "Southern prairie",
+      "description": "The Swift Fox range in the southeast, where the first two points sit."
+    },
+    "north": {
+      "title": "Northern Alberta",
+      "description": "The far north around High Level, with all of Alberta to roam."
+    }
+  },
+  "layers": {
+    "swiftFoxRange": "Swift fox range",
+    "pipelines": "Pipelines (sample)"
+  }
+}

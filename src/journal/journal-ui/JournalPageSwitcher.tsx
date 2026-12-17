@@ -12,14 +12,22 @@
   Notes:
   - Permanent title and Alberta pages precede started expeditions.
  */
+
+// React
 import { useEffect, useRef, useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Assets
 import logo from '@/assets/expedition.svg'
+
+// Application code
 import { ExpeditionStatusText } from '@/components/modules/ExpeditionPeak'
 import { ModuleTitle } from '@/components/modules/ModuleTitle'
 import { useJournal } from '@/journal/context/useJournal'
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
-import type { JournalPage } from './journalPages'
+import { getExpeditionNumber, type JournalPage } from './journalPages'
 import { BASE_POI_LIST } from '@/mapping/POIs/BasePOIList'
 import { useAlbertaDiscoveries } from '@/save-data/alberta-discoveries/useAlbertaDiscoveries'
 
@@ -79,7 +87,7 @@ export function JournalPageSwitcher({
   return (
     <div
       ref={switcherRef}
-      className="relative z-10 shrink-0 border-b border-line p-4 md:px-6"
+      className="journal-page-inset relative z-10 shrink-0 border-b border-line p-4 md:pr-6"
       onKeyDown={(event) => {
         if (event.key === 'Escape' && isListOpen) {
           event.preventDefault()
@@ -99,37 +107,107 @@ export function JournalPageSwitcher({
         >
           <span aria-hidden="true">←</span>
         </button>
-        <button
-          ref={switcherButtonRef}
-          type="button"
-          className="flex min-h-12 min-w-0 flex-1 items-center justify-between gap-3 rounded-xl border-2 border-line px-4 py-2 text-left hover:bg-canvas"
-          aria-expanded={isListOpen}
-          aria-controls="journal-page-list"
-          onClick={() => setIsListOpen((open) => !open)}
-        >
-          <span className="min-w-0">
-            <span className="block text-xs font-semibold text-muted">
-              {activePage.kind === 'expedition'
-                ? t('expeditionNumber', {
-                    number: activeIndex - 1,
-                    total: entryCount,
-                  })
-                : activePage.kind === 'alberta'
-                  ? discoveryProgress
-                  : t('titlePage')}
+        <div className="relative min-w-0 flex-1">
+          <button
+            ref={switcherButtonRef}
+            type="button"
+            className="flex min-h-12 w-full min-w-0 items-center justify-between gap-3 rounded-xl border-2 border-line px-4 py-2 text-left hover:bg-canvas"
+            aria-expanded={isListOpen}
+            aria-controls="journal-page-list"
+            onClick={() => setIsListOpen((open) => !open)}
+          >
+            <span className="min-w-0">
+              <span className="block text-xs font-semibold text-muted">
+                {activePage.kind === 'expedition'
+                  ? t('expeditionNumber', {
+                      number: getExpeditionNumber(pages, activePage),
+                      total: entryCount,
+                    })
+                  : activePage.kind === 'alberta'
+                    ? discoveryProgress
+                    : activePage.kind === 'achievements'
+                      ? t('achievements.about')
+                      : t('titlePage')}
+              </span>
+              <span className="block truncate font-semibold">
+                {activePage.kind === 'expedition' ? (
+                  <ModuleTitle module={activePage.module} />
+                ) : activePage.kind === 'alberta' ? (
+                  t('alberta.title')
+                ) : activePage.kind === 'achievements' ? (
+                  t('achievements.title')
+                ) : (
+                  t('aboutNav')
+                )}
+              </span>
             </span>
-            <span className="block truncate font-semibold">
-              {activePage.kind === 'expedition' ? (
-                <ModuleTitle module={activePage.module} />
-              ) : activePage.kind === 'alberta' ? (
-                t('alberta.title')
-              ) : (
-                t('aboutNav')
-              )}
-            </span>
-          </span>
-          <span aria-hidden="true">{isListOpen ? '▴' : '▾'}</span>
-        </button>
+            <span aria-hidden="true">{isListOpen ? '▴' : '▾'}</span>
+          </button>
+
+          {isListOpen && (
+            <ul
+              id="journal-page-list"
+              aria-label={t('expeditionList')}
+              className="journal-page-list absolute inset-x-0 top-full z-20 mt-2 max-h-[min(40rem,80dvh)] overflow-y-auto rounded-xl p-2 scrollbar-thin"
+            >
+              {pages.map((page, index) => {
+                const progress =
+                  page.kind === 'expedition'
+                    ? getExpeditionProgress(page.module)
+                    : null
+                const ModuleIcon =
+                  page.kind === 'expedition' ? page.module.icon : undefined
+
+                return (
+                  <li
+                    key={page.id ?? 'title-page'}
+                    className="journal-page-list__item relative"
+                  >
+                    <button
+                      type="button"
+                      aria-current={index === activeIndex ? 'true' : undefined}
+                      className="flex min-h-12 w-full items-center gap-3 rounded-lg px-3 py-2 text-left hover:bg-surface/70 aria-current:bg-surface aria-current:font-semibold"
+                      onClick={() => goToPage(page)}
+                    >
+                      {ModuleIcon ? (
+                        <ModuleIcon className="size-8 shrink-0 text-pine" />
+                      ) : (
+                        <img src={logo} alt="" className="size-8 shrink-0" />
+                      )}
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate">
+                          {page.kind === 'expedition' ? (
+                            <>
+                              {getExpeditionNumber(pages, page)}.{' '}
+                              <ModuleTitle module={page.module} />
+                            </>
+                          ) : page.kind === 'alberta' ? (
+                            t('alberta.title')
+                          ) : page.kind === 'achievements' ? (
+                            t('achievements.title')
+                          ) : (
+                            t('titlePage')
+                          )}
+                        </span>
+                        <span className="block text-xs text-muted">
+                          {progress ? (
+                            <ExpeditionStatusText progress={progress} />
+                          ) : page.kind === 'alberta' ? (
+                            discoveryProgress
+                          ) : page.kind === 'achievements' ? (
+                            t('achievements.about')
+                          ) : (
+                            t('aboutNav')
+                          )}
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          )}
+        </div>
         <button
           type="button"
           className="button-secondary w-12 shrink-0 px-0"
@@ -140,61 +218,6 @@ export function JournalPageSwitcher({
           <span aria-hidden="true">→</span>
         </button>
       </div>
-      {isListOpen && (
-        <ul
-          id="journal-page-list"
-          aria-label={t('expeditionList')}
-          className="absolute inset-x-4 top-full z-20 mt-1 max-h-[min(20rem,50dvh)] space-y-1 overflow-y-auto rounded-xl border border-line bg-surface p-2 shadow-xl md:inset-x-6"
-        >
-          {pages.map((page, index) => {
-            const progress =
-              page.kind === 'expedition'
-                ? getExpeditionProgress(page.module)
-                : null
-            const ModuleIcon =
-              page.kind === 'expedition' ? page.module.icon : undefined
-
-            return (
-              <li key={page.id ?? 'title-page'}>
-                <button
-                  type="button"
-                  aria-current={index === activeIndex ? 'true' : undefined}
-                  className="flex min-h-12 w-full items-center gap-3 rounded-lg px-3 py-2 text-left hover:bg-canvas aria-current:bg-canvas aria-current:font-semibold"
-                  onClick={() => goToPage(page)}
-                >
-                  {ModuleIcon ? (
-                    <ModuleIcon className="size-8 shrink-0 text-pine" />
-                  ) : (
-                    <img src={logo} alt="" className="size-8 shrink-0" />
-                  )}
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate">
-                      {page.kind === 'expedition' ? (
-                        <>
-                          {index - 1}. <ModuleTitle module={page.module} />
-                        </>
-                      ) : page.kind === 'alberta' ? (
-                        t('alberta.title')
-                      ) : (
-                        t('titlePage')
-                      )}
-                    </span>
-                    <span className="block text-xs text-muted">
-                      {progress ? (
-                        <ExpeditionStatusText progress={progress} />
-                      ) : page.kind === 'alberta' ? (
-                        discoveryProgress
-                      ) : (
-                        t('aboutNav')
-                      )}
-                    </span>
-                  </span>
-                </button>
-              </li>
-            )
-          })}
-        </ul>
-      )}
     </div>
   )
 }

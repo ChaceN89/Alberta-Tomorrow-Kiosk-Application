@@ -12,9 +12,18 @@
   Notes:
   - The tool does not write journal or expedition progress itself.
  */
-import { useRef, useState } from 'react'
+
+// React
+import { useEffect, useRef, useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// React
 import { createPortal } from 'react-dom'
+
+// Application code
+import { subscribeToCloseTransientOverlays } from '@/components/overlays/closeTransientOverlays'
 import type { FlashlightImageFinderProps } from '../types'
 import { FlashlightImageFinderDialog } from './FlashlightImageFinderDialog'
 
@@ -28,16 +37,30 @@ export function FlashlightImageFinder({
   initialFoundTargetIds = [],
   allowReset = true,
   renderTrigger,
+  defaultOpen = false,
   onOpen,
+  onClose,
   onTargetFound,
 }: FlashlightImageFinderProps) {
   const { t } = useTranslation('moduleTools')
-  const [isOpen, setOpen] = useState(false)
+  const [isOpen, setOpen] = useState(defaultOpen)
   const [foundTargetIds, setFoundTargetIds] = useState<ReadonlySet<string>>(
     () => new Set(initialFoundTargetIds),
   )
   const foundTargetIdsRef = useRef<ReadonlySet<string>>(
     new Set(initialFoundTargetIds),
+  )
+
+  // Close when something that must appear on top, such as the journal, asks for room.
+  useEffect(
+    () =>
+      isOpen
+        ? subscribeToCloseTransientOverlays(() => {
+            setOpen(false)
+            onClose?.()
+          })
+        : undefined,
+    [isOpen, onClose],
   )
 
   const openFinder = () => {
@@ -82,7 +105,10 @@ export function FlashlightImageFinder({
             allowReset={allowReset}
             onTargetFound={handleTargetFound}
             onReset={resetFinder}
-            onClose={() => setOpen(false)}
+            onClose={() => {
+              setOpen(false)
+              onClose?.()
+            }}
           />,
           document.body,
         )}

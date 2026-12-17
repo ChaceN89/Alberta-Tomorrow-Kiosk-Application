@@ -1,7 +1,7 @@
 /**
   File: DeveloperIdentity.tsx | Author: Chace Nielson
   Date Created: Dec 9, 2026
-  Date Updated: Dec 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Identify the current account or local explorer in the developer menu.
@@ -12,22 +12,22 @@
   Notes:
   - Uses the same profile-name and avatar fallbacks as the profile page.
  */
-import { useTranslation } from 'react-i18next'
+
+// Application code
 import { useAccountProfile } from '@/auth/useAccountProfile'
 import { useAuth } from '@/auth/useAuth'
 
 export function DeveloperIdentity() {
-  const { t } = useTranslation('development')
   const { user, isLoading: isAuthLoading } = useAuth()
   const { profile, avatarUrl, handleAvatarImageError } = useAccountProfile()
 
   const displayName = isAuthLoading
-    ? t('developerIdentity.loading')
+    ? 'Loading account…'
     : [profile?.firstName, profile?.lastName]
         .filter((name): name is string => Boolean(name))
         .join(' ') ||
       user?.username ||
-      t('developerIdentity.localExplorer')
+      'Local explorer'
 
   return (
     <div className="flex min-w-0 items-center gap-2 border-b border-line px-2 pb-3">

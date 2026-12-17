@@ -12,7 +12,10 @@
   Notes:
   - Saved progress is validated against the current storage shape.
  */
+
+// Application code
 import type { ExpeditionProgressData } from '../types'
+import { createExpeditionRecord } from '../createExpeditionRecord'
 import type {
   ExpeditionProgressLoadResult,
   ExpeditionProgressRepository,
@@ -20,7 +23,7 @@ import type {
 
 //
 const STORAGE_KEY = 'alberta-tomorrow:expedition-progress'
-const STORAGE_VERSION = 1
+const STORAGE_VERSION = 2
 
 // Check whether parsed storage data is a non-array object.
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -66,13 +69,10 @@ function parseProgress(raw: string): ExpeditionProgressData {
   for (const [moduleId, saved] of Object.entries(parsed.expeditions)) {
     if (!isRecord(saved) || typeof saved.startedAt !== 'string') continue
 
-    progress[moduleId] = {
-      startedAt: saved.startedAt,
-      unlockedCheckpoints: parseCheckpoints(saved.unlockedCheckpoints),
+    progress[moduleId] = createExpeditionRecord(saved.startedAt, {
       checkpoints: parseCheckpoints(saved.checkpoints),
-      journalDiscoveries: parseCheckpoints(saved.journalDiscoveries),
-      journalEntrySteps: parseCheckpoints(saved.journalEntrySteps),
-    }
+      unlockedEntries: parseCheckpoints(saved.unlockedEntries),
+    })
   }
 
   return progress

@@ -12,7 +12,11 @@
   Notes:
   - The title element's id labels the dialog.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { CloseButton } from '@/components/shared/CloseButton'
 
 type ViewerHeaderProps = {

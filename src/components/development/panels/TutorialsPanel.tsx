@@ -1,7 +1,7 @@
 /**
   File: TutorialsPanel.tsx | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Dec 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Developer controls to reset or restart the first-visit tutorial.
@@ -12,8 +12,11 @@
   Notes:
   - None.
  */
+
+// Notifications
 import { toast } from 'react-hot-toast'
-import { useTranslation } from 'react-i18next'
+
+// Application code
 import { NOTIFICATION_TOASTER_ID } from '@/components/toasts/toasterIds'
 import { useTutorial } from '@/tutorials/useTutorial'
 import { DevPanel } from './DevPanel'
@@ -29,12 +32,14 @@ export function TutorialsPanel({
   onTutorialStarted,
   onCompleteBaseCampTutorial,
 }: TutorialsPanelProps) {
-  const { t } = useTranslation('development')
   const { resetFlag, restartTutorial } = useTutorial()
 
   return (
-    <DevPanel title={t('tutorials')} onBack={onClose}>
-      <p className="mb-3 text-sm text-muted">{t('tutorialsDescription')}</p>
+    <DevPanel title="Tutorials" onBack={onClose}>
+      <p className="mb-3 text-sm text-muted">
+        Start, complete, or reset the Base Camp tutorial. Its completion stays
+        in this browser and does not change your account profile.
+      </p>
       <div className="space-y-4">
         <section
           aria-labelledby="dev-base-camp-tutorial-heading"
@@ -44,7 +49,7 @@ export function TutorialsPanel({
             id="dev-base-camp-tutorial-heading"
             className="font-semibold text-muted"
           >
-            {t('baseCampTutorialGroup')}
+            Base Camp tutorial
           </h3>
           <div className="grid gap-2">
             <button
@@ -55,26 +60,29 @@ export function TutorialsPanel({
                 onTutorialStarted()
               }}
             >
-              {t('startTutorial')}
+              Start this tutorial
             </button>
             <button
               type="button"
               className="button-danger w-full"
               onClick={() => {
                 resetFlag()
-                toast(t('baseCampTutorialFlagReset'), {
-                  toasterId: NOTIFICATION_TOASTER_ID,
-                })
+                toast(
+                  'Base Camp tutorial flag reset. Reload the page or use Start this tutorial to run it.',
+                  {
+                    toasterId: NOTIFICATION_TOASTER_ID,
+                  },
+                )
               }}
             >
-              {t('resetTutorialFlag')}
+              Reset Base Camp tutorial flag
             </button>
             <button
               type="button"
               className="button w-full"
               onClick={onCompleteBaseCampTutorial}
             >
-              {t('completeBaseCampTutorial')}
+              Mark Base Camp tutorial complete
             </button>
           </div>
         </section>

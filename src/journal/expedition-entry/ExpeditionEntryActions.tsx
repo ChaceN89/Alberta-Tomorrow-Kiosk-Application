@@ -12,9 +12,15 @@
   Notes:
   - Navigation closes the journal after the selected route is followed.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Routing
 import { Link } from 'react-router-dom'
-import { getModuleActivityPath } from '@/modules/routes'
+
+// Application code
+import { getModuleOverviewPath } from '@/modules/routes'
 import type { ExpeditionProgress } from '@/save-data/expedition-progress'
 
 type ExpeditionEntryActionsProps = {
@@ -23,7 +29,7 @@ type ExpeditionEntryActionsProps = {
   onNavigate: () => void
 }
 
-// Provide the module's activity link from the journal.
+// Provide the module's launcher link from the journal.
 export function ExpeditionEntryActions({
   moduleId,
   progress,
@@ -35,7 +41,7 @@ export function ExpeditionEntryActions({
   return (
     <Link
       className="button"
-      to={getModuleActivityPath(moduleId)}
+      to={getModuleOverviewPath(moduleId)}
       onClick={onNavigate}
     >
       {t(progress.status === 'complete' ? 'revisit' : 'continue')}

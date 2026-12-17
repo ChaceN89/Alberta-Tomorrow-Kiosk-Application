@@ -12,7 +12,11 @@
   Notes:
   - The frame adds no border; children control their own presentation.
  */
+
+// React
 import type { ReactNode } from 'react'
+
+// Application code
 import { PaperclipIcon } from '@/components/icons/PaperclipIcon'
 
 type PaperclipFrameProps = {

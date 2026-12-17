@@ -1,22 +1,25 @@
 /**
   File: randomizeModuleCheckpoints.ts | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
-  - Randomize checkpoint completion for a module and notify subscribers.
+  - Randomly complete or clear journal entries while ensuring the result changes.
 
   Usage:
   - Exposed through the expedition progress context for developer tools.
 
   Notes:
-  - None.
+  - Optional discoveries and explicitly unlocked entries are preserved.
  */
+
+// Application code
 import { visibleModules } from '@/modules/registry'
 import type { ExpeditionProgressData } from '../types'
 import type { CommitProgress, NotifyProgressChange } from '../actions/types'
+import { isEntryDefinitionComplete } from '../actions/entryRequirements'
+import { createExpeditionRecord } from '../createExpeditionRecord'
 
-// Randomize checkpoint completion while ensuring the result changes.
 export function randomizeModuleCheckpoints(
   moduleId: string,
   current: ExpeditionProgressData,
@@ -30,53 +33,40 @@ export function randomizeModuleCheckpoints(
     return false
   }
 
-  if (module.checkpoints.length === 0) return false
+  const entries = Object.values(module.journalEntries)
+  if (entries.length === 0) return false
 
   const record = current[moduleId]
   const timestamp = new Date().toISOString()
-  const checkpoints: Record<string, string> = {}
-
-  for (const checkpointId of module.checkpoints) {
-    if (Math.random() < 0.5) checkpoints[checkpointId] = timestamp
-  }
-
-  const isUnchanged = module.checkpoints.every(
-    (checkpointId) =>
-      Boolean(checkpoints[checkpointId]) ===
-      Boolean(record?.checkpoints[checkpointId]),
+  const shouldComplete = entries.map(() => Math.random() < 0.5)
+  const isUnchanged = entries.every(
+    (entry, index) =>
+      shouldComplete[index] === isEntryDefinitionComplete(entry, record),
   )
 
+  // Flip one entry so repeated randomizing never leaves progress unchanged.
   if (isUnchanged) {
-    const index = Math.floor(Math.random() * module.checkpoints.length)
-    const checkpointId = module.checkpoints[index]
-
-    if (checkpoints[checkpointId] !== undefined) {
-      delete checkpoints[checkpointId]
-    } else {
-      checkpoints[checkpointId] = timestamp
-    }
+    const index = Math.floor(Math.random() * entries.length)
+    shouldComplete[index] = !shouldComplete[index]
   }
 
-  const journalEntrySteps = { ...record?.journalEntrySteps }
-  for (const [checkpointId, entry] of Object.entries(module.journalEntries)) {
-    for (const stepId of entry.requiredSteps ?? []) {
-      if (checkpoints[checkpointId]) {
-        journalEntrySteps[stepId] = timestamp
+  const checkpoints = { ...record?.checkpoints }
+  entries.forEach((entry, index) => {
+    for (const id of entry.requiredCheckpoints) {
+      if (shouldComplete[index]) {
+        checkpoints[id] ??= timestamp
       } else {
-        delete journalEntrySteps[stepId]
+        delete checkpoints[id]
       }
     }
-  }
+  })
 
   const next = {
     ...current,
-    [moduleId]: {
-      startedAt: record?.startedAt ?? timestamp,
-      unlockedCheckpoints: record?.unlockedCheckpoints ?? {},
+    [moduleId]: createExpeditionRecord(record?.startedAt ?? timestamp, {
+      ...record,
       checkpoints,
-      journalDiscoveries: record?.journalDiscoveries ?? {},
-      journalEntrySteps,
-    },
+    }),
   }
   commitProgress(next)
   notifyChange(module, 'updated', next)

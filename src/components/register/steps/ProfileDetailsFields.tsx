@@ -12,8 +12,14 @@
   Notes:
   - School and teacher suggestion state is owned by useRegistrationSchoolLookup.
  */
+
+// React
 import { useState } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import {
   RegistrationAutocompleteField,
   type RegistrationAutocompleteOption,

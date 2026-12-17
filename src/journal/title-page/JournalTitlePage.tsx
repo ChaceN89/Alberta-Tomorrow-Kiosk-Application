@@ -12,13 +12,23 @@
   Notes:
   - Player-facing assets are listed separately from the journal instructions.
  */
+
+// React
 import { useId } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Routing
 import { Link } from 'react-router-dom'
+
+// Assets
 import logo from '@/assets/expedition.svg'
 import aircraftPreviewUrl from '@/assets/plane/aircraft-preview.jpg'
 import planeModelUrl from '@/assets/plane/GArt-Plane.fbx?url'
 import planeTextureUrl from '@/assets/plane/GArt-Plane-texture.png'
+
+// Application code
 import type { ModelViewerContent } from '@/module-tools/media-viewer/provider/types'
 import { useMediaViewer } from '@/module-tools/media-viewer/hooks/useMediaViewer'
 import { PlayerJournalAssetList } from './player-journal-assets/PlayerJournalAssetList'
@@ -97,7 +107,7 @@ export function JournalTitlePage({
       {!hasEntries && (
         <div className="space-y-3 rounded-xl border border-dashed border-line p-4">
           <p className="font-semibold">{t('about.empty')}</p>
-          <Link className="button" to="/" onClick={onNavigate}>
+          <Link className="button" to="/base-camp" onClick={onNavigate}>
             {t('about.browse')}
           </Link>
         </div>

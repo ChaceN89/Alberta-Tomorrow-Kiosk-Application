@@ -34,8 +34,7 @@ export type MessageViewerBlock = {
 export type MediaHotspotCopy = {
   id: string
   description: string
-  checkpointId?: string // Main module checkpoint completed when selected.
-  journalDiscoveryId?: string // Optional saved journal detail; excluded from main progress.
+  checkpointId?: string // Checkpoint reached when selected; optional for the entry unless it is in its required checkpoints.
 }
 
 export type ImageViewerHotspot = MediaHotspotCopy & {

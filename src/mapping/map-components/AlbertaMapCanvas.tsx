@@ -1,7 +1,7 @@
 /**
   File: AlbertaMapCanvas.tsx | Author: Chace Nielson
   Date Created: Nov 8, 2026
-  Date Updated: Dec 9, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Render the MapLibre canvas, POI layer, and map overlays.
@@ -12,20 +12,33 @@
   Notes:
   - Map state and interactions are supplied by the AlbertaMap coordinator.
  */
+
+// React
 import type { ReactNode, RefObject } from 'react'
+
+// Map library
 import { Map } from 'react-map-gl/maplibre'
 import type { MapRef } from 'react-map-gl/maplibre'
 import type { StyleSpecification } from 'maplibre-gl'
 import * as maplibregl from 'maplibre-gl'
 import type { Map as MapLibreMap } from 'maplibre-gl'
+// Bundled worker URL for Vite.
 import mapWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
-import type { MapPoi } from '../components/MapPoiMarker'
+
+// Application code
+import type { MapPoi } from '../components/MapPoiMarker' // Map POI data.
+// Individual markers or clusters.
 import type { PoiRenderGroup } from '../map-functions/clusterMapPois'
 import { MapOverlayLayer, type MapOverlayLayerProps } from './MapOverlayLayer'
+import { StudyAreaEdge } from '../study-areas/StudyAreaEdge'
 import { MapPoiLayer } from './MapPoiLayer'
 import { FlyoverPoiLayer } from '../flyover/components/FlyoverPoiLayer'
 import { FlightPlaneLayer } from '../flyover/components/FlightPlaneLayer'
+import { mapLoadingSettings } from '@/mapping/map-settings/globalMapSettings'
 import type { FlightState } from '../flyover/types'
+import type { StudyAreaBounds } from '../study-areas/types'
+
+// Styles
 import 'maplibre-gl/dist/maplibre-gl.css'
 
 maplibregl.setWorkerUrl(mapWorkerUrl)
@@ -39,6 +52,7 @@ type InitialMapView = {
 }
 
 type AlbertaMapCanvasProps = MapOverlayLayerProps & {
+  mapInstance: MapLibreMap | null
   pois: readonly MapPoi[]
   ariaLabel: string
   isInteractive: boolean
@@ -50,6 +64,10 @@ type AlbertaMapCanvasProps = MapOverlayLayerProps & {
   mapStyle: string | StyleSpecification
   minZoom: number
   maxZoom: number
+  maxBounds?: StudyAreaBounds
+  areaEdgeBounds?: StudyAreaBounds // Drawn as a line on the map.
+  mapContent?: ReactNode // Rendered inside the map, including while the plane flies.
+  mapInteractiveContent?: ReactNode // Rendered inside the map only while the plane is not flying.
   mapRefCallback: (map: MapRef | null) => void
   onMapLoad: (map: MapLibreMap) => void
   onMapError: (error: unknown) => void
@@ -77,6 +95,10 @@ export function AlbertaMapCanvas({
   mapStyle,
   minZoom,
   maxZoom,
+  maxBounds,
+  areaEdgeBounds,
+  mapContent,
+  mapInteractiveContent,
   mapRefCallback,
   onMapLoad,
   onMapError,
@@ -88,6 +110,7 @@ export function AlbertaMapCanvas({
   pois,
   onPoiActivate,
   onClusterActivate,
+  mapInstance,
   ...overlayProps
 }: AlbertaMapCanvasProps) {
   return (
@@ -95,6 +118,10 @@ export function AlbertaMapCanvas({
       role="region"
       aria-label={ariaLabel}
       data-module-id={moduleId}
+      data-performance-map
+      data-performance-map-mode={
+        overlayProps.isFlyoverActive ? 'Flight' : 'Map'
+      }
       className="absolute inset-0"
     >
       <Map
@@ -104,6 +131,17 @@ export function AlbertaMapCanvas({
         mapStyle={mapStyle}
         minZoom={minZoom}
         maxZoom={maxZoom}
+        maxBounds={
+          maxBounds && [
+            maxBounds[0][0],
+            maxBounds[0][1],
+            maxBounds[1][0],
+            maxBounds[1][1],
+          ]
+        }
+        maxTileCacheSize={mapLoadingSettings.tileCacheMaxSize}
+        maxTileCacheZoomLevels={mapLoadingSettings.tileCacheZoomLevels}
+        cancelPendingTileRequestsWhileZooming={false}
         scrollZoom={isInteractive && !overlayProps.isFlyoverActive}
         boxZoom={isInteractive && !overlayProps.isFlyoverActive}
         dragRotate={isInteractive && !overlayProps.isFlyoverActive}
@@ -114,7 +152,14 @@ export function AlbertaMapCanvas({
         touchPitch={isInteractive && !overlayProps.isFlyoverActive}
         attributionControl={false}
         style={{ width: '100%', height: '100%' }}
-        onLoad={(event) => onMapLoad(event.target)}
+        onLoad={(event) => {
+          onMapLoad(event.target)
+          event.target.on('render', () => {
+            if (document.querySelector('[data-performance-counter]')) {
+              window.dispatchEvent(new Event('alberta:map-render'))
+            }
+          })
+        }}
         onError={(event) => onMapError(event.error)}
       >
         {/* <AttributionControl
@@ -122,6 +167,12 @@ export function AlbertaMapCanvas({
           compact
           // customAttribution='<a href="https://maplibre.org/" target="_blank" rel="noopener">MapLibre</a>'
         /> */}
+        <StudyAreaEdge
+          bounds={areaEdgeBounds}
+          showWall={overlayProps.isFlyoverActive}
+        />
+        {mapContent}
+        {!overlayProps.isFlyoverActive && mapInteractiveContent}
         {overlayProps.isFlyoverActive ? (
           <FlyoverPoiLayer
             isExiting={isFlyoverExiting}
@@ -152,6 +203,7 @@ export function AlbertaMapCanvas({
       )}
       <MapOverlayLayer
         isInteractive={isInteractive}
+        mapInstance={mapInstance}
         {...overlayProps}
         infoPoiId={infoPoiId}
         flightPositionRef={flightPositionRef}

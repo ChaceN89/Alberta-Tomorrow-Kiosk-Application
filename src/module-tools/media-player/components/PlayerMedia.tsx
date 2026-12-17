@@ -12,10 +12,14 @@
   Notes:
   - YouTube playback reports state through the shared player context.
  */
+
+// Application code
 import { useAudioPlayer } from '../hooks/useAudioPlayer'
 import type { MediaTrack } from '../provider/types'
 import { YouTubePlayer } from './YouTubePlayer'
 import { DirectVideoPlayer } from './DirectVideoPlayer'
+
+// Assets
 import defaultAudioCover from '@/assets/default-audio-cover.svg'
 
 type PlayerMediaProps = {

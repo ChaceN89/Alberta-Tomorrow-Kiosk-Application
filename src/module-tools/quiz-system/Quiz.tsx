@@ -15,8 +15,14 @@
   - Correct-answer progress is tracked for the current attempt.
   - Wrong answers can be retried; a correct answer locks the options and offers Next or Finish.
  */
+
+// React
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import type { QuizQuestion } from './types'
 
 function shuffleOptionIds(

@@ -12,6 +12,8 @@
   Notes:
   - Keep category names aligned with POI data and localized labels.
  */
+
+// Application code
 import { CommunityPoiIcon } from './CommunityPoiIcon'
 import { HistoricSitePoiIcon } from './HistoricSitePoiIcon'
 import { IndigenousHeritagePoiIcon } from './IndigenousHeritagePoiIcon'

@@ -1,7 +1,7 @@
 /**
   File: editorMedia.ts | Author: Chace Nielson
   Date Created: Dec 14, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
   - Select the image, message, and 3D model samples used by the hotspot editor.
@@ -12,21 +12,23 @@
   Notes:
   - Update a translation namespace too when selecting an asset from another module.
  */
-import { foxDenImage as EditorImage } from '@/modules/testing-foxes-of-alberta/data/images'
-import { foxFieldMessage as EditorMessage } from '@/modules/testing-foxes-of-alberta/data/messages'
-import { oilBarrelModelAsset as EditorModel } from '@/modules/testing-geology/data/models'
+
+// Application code
+import { foxDenImage as EditorImage } from '@/modules/expeditions/testing-module-1/data/images'
+import { foxFieldMessage as EditorMessage } from '@/modules/expeditions/testing-module-1/data/messages'
+import { oilBarrelModelAsset as EditorModel } from '@/modules/expeditions/testing-module-1/data/models'
 
 export const editorMedia = {
   image: {
     asset: EditorImage,
-    translationNamespace: 'wildlifeFinder',
+    translationNamespace: 'testing',
   },
   message: {
     asset: EditorMessage,
-    translationNamespace: 'wildlifeFinder',
+    translationNamespace: 'testing',
   },
   model: {
     asset: EditorModel,
-    translationNamespace: 'geology',
+    translationNamespace: 'testing',
   },
 } as const

@@ -12,7 +12,11 @@
   Notes:
   - Only fields available in the shared Alberta Tomorrow profile are displayed.
  */
+
+// Localization
 import { useTranslation } from 'react-i18next'
+
+// Application code
 import { useAccountProfile } from '@/auth/useAccountProfile'
 import { useAuth } from '@/auth/useAuth'
 

@@ -13,7 +13,11 @@
   - Local development uses abc-ui's development pool; production uses its Alberta pool.
   - Guest identity access supports the read-only teacher directory lookup.
  */
+
+// Amplify
 import { Amplify } from 'aws-amplify'
+
+// Application code
 import { albertaTomorrowBackend } from './backendConfig'
 
 const cognitoConfig = import.meta.env.PROD

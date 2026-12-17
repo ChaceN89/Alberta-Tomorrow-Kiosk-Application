@@ -12,6 +12,8 @@
   Notes:
   - Target positions follow scrolling, resizing, and layout changes.
  */
+
+// React
 import { useEffect, useId, useState } from 'react'
 
 type SpotlightCutout = {

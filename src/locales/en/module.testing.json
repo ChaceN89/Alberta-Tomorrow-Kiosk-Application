@@ -1,0 +1,372 @@
+{
+  "title": "Testing Module 1",
+  "description": "A development-only expedition that uses every feature with sample content.",
+  "overviewDescription": "Try the media tools, an activity page, a fieldwork stub, and two quizzes. Everything here is sample data for testing.",
+  "category": "Testing",
+  "backToOverview": "Back to expedition details",
+  "journal": {
+    "entries": [
+      {
+        "id": "map-poi",
+        "section": "Map",
+        "title": "A point on the map",
+        "summary": "You visited the point of interest on the expedition map."
+      },
+      {
+        "id": "listening",
+        "section": "Media",
+        "title": "Listening practice",
+        "summary": "Play a song, a narration, and an animal sound. Record all four listening steps to complete this note.",
+        "steps": [
+          {
+            "id": "song-started",
+            "title": "Listening begins",
+            "summary": "You started listening to the sample song."
+          },
+          {
+            "id": "song-finished",
+            "title": "The whole song",
+            "summary": "You listened to the sample song all the way to the end."
+          },
+          {
+            "id": "narration-finished",
+            "title": "A voice from the field",
+            "summary": "You finished listening to the sample narration."
+          },
+          {
+            "id": "red-fox-sound-started",
+            "title": "An animal sound",
+            "summary": "You started listening to an animal sound recording."
+          }
+        ]
+      },
+      {
+        "id": "video",
+        "section": "Media",
+        "title": "Sample video",
+        "summary": "You watched the sample video to the end."
+      },
+      {
+        "id": "field-note",
+        "section": "Viewer",
+        "imageAlt": "A sheet of lined note paper with a short list.",
+        "title": "A note from the field",
+        "summary": "You read a short sample field note."
+      },
+      {
+        "id": "fox-family",
+        "section": "Viewer",
+        "title": "A fox family",
+        "summary": "You looked closely at a sample image. Its markers are optional discoveries."
+      },
+      {
+        "id": "oil-barrel",
+        "section": "Viewer",
+        "title": "An oil barrel model",
+        "summary": "You rotated a sample 3D model."
+      },
+      {
+        "id": "den-search",
+        "section": "Flashlight search",
+        "title": "A light inside the den",
+        "summary": "You opened a flashlight search. Each area you find is added to this note, and all four are required."
+      },
+      {
+        "id": "activity",
+        "section": "Experiences",
+        "title": "Testing activity",
+        "summary": "You finished the testing activity page."
+      },
+      {
+        "id": "fieldwork",
+        "section": "Experiences",
+        "title": "Fieldwork stub",
+        "summary": "You visited the sample fieldwork session."
+      },
+      {
+        "id": "basics-quiz",
+        "section": "Quizzes",
+        "title": "Basics quiz passed",
+        "summary": "You passed the basics quiz: multiple choice and select-all questions."
+      },
+      {
+        "id": "advanced-quiz",
+        "section": "Quizzes",
+        "title": "Advanced quiz passed",
+        "summary": "You passed the advanced quiz: short typed answers."
+      }
+    ]
+  },
+  "den": {
+    "instructions": "Move the flashlight around the den diagram to find its chambers and entrances.",
+    "targets": {
+      "den": "Den",
+      "foodChamber": "Food chamber",
+      "entrance1": "Entrance 1",
+      "entrance2": "Entrance 2"
+    }
+  },
+  "activity": {
+    "title": "Testing activity",
+    "description": "Open each sample below to reach its checkpoints, then finish the activity.",
+    "finish": {
+      "heading": "Finish the activity",
+      "button": "Mark the activity complete",
+      "done": "Activity complete"
+    }
+  },
+  "fieldwork": {
+    "stub": {
+      "title": "Fieldwork stub",
+      "description": "A hands-on sample session that stands in for real fieldwork, with its own full-screen layout."
+    },
+    "stub-two": {
+      "title": "Second fieldwork stub",
+      "description": "A second hands-on sample session, so the fieldwork list has more than one item to choose from."
+    }
+  },
+  "explore": {
+    "title": "Testing map",
+    "description": "Complete the Lundbreck Falls study area, then fly to both Alberta sample points."
+  },
+  "poi": {
+    "testing": {
+      "title": "Testing point",
+      "description": "A sample point of interest on the expedition map with layers and map markers nearby."
+    },
+    "flightNorth": {
+      "title": "Northern sample point",
+      "description": "A sample point in northern Alberta. Fly in to see it, then open the image."
+    },
+    "flightSouth": {
+      "title": "Southern sample point",
+      "description": "A sample point in southern Alberta. Fly in to see it, then open the image."
+    }
+  },
+  "objectives": {
+    "exploreLundbreck": {
+      "title": "Complete Lundbreck Falls",
+      "description": "Visit the point, use the sample layer, and find every map marker."
+    },
+    "visitPoi": {
+      "title": "Visit the point on the map",
+      "description": "Start on the map and select the point of interest."
+    },
+    "useMapLayers": {
+      "title": "Use the sample map layer",
+      "description": "Open the Layers panel, turn on the sample trails, then point at a trail to inspect it."
+    },
+    "showSampleLayer": {
+      "title": "Turn on the sample trails layer"
+    },
+    "inspectSampleLayer": {
+      "title": "Inspect a sample trail"
+    },
+    "discoverHotspots": {
+      "title": "Find all five map markers"
+    },
+    "flyAlberta": {
+      "title": "Explore Alberta by plane",
+      "description": "Fly to the two sample objectives in the Alberta study area."
+    },
+    "visitFlightNorth": {
+      "title": "Visit the northern sample point"
+    },
+    "visitFlightSouth": {
+      "title": "Visit the southern sample point"
+    },
+    "completeActivity": {
+      "title": "Complete the testing activity",
+      "description": "Explore every sample on the activity page, then mark the activity complete."
+    },
+    "listen": {
+      "title": "Listen to the audio clips"
+    },
+    "readNote": {
+      "title": "Read the field note in the activity"
+    },
+    "viewFamily": {
+      "title": "Look at the fox family"
+    },
+    "searchDen": {
+      "title": "Search the den with the flashlight"
+    },
+    "inspectBarrel": {
+      "title": "Rotate the oil barrel"
+    },
+    "watchVideo": {
+      "title": "Watch the video (optional)"
+    },
+    "finishActivity": {
+      "title": "Finish the testing activity",
+      "description": "Mark the activity complete once you have tried the samples."
+    },
+    "visitFieldwork": {
+      "title": "Try both fieldwork sessions",
+      "description": "Open each fieldwork sample after completing the activity."
+    },
+    "visitFirstFieldwork": {
+      "title": "Visit the first fieldwork session"
+    },
+    "visitSecondFieldwork": {
+      "title": "Visit the second fieldwork session"
+    },
+    "quizzes": {
+      "title": "Take the quizzes"
+    },
+    "passBasics": {
+      "title": "Pass the basics quiz"
+    },
+    "passAdvanced": {
+      "title": "Pass the advanced quiz (optional)"
+    }
+  },
+  "quizzes": {
+    "basics": {
+      "title": "Basics quiz",
+      "description": "Take the quiz to test your knowledge of fox habitat, diet and signs.",
+      "questions": {
+        "swift-fox-habitat": {
+          "prompt": "Which habitat is most closely associated with swift foxes in southeastern Alberta?",
+          "options": {
+            "boreal-forest": "Boreal forest",
+            "shortgrass-prairie": "Open shortgrass prairie",
+            "boreal-wetlands": "Boreal wetlands"
+          },
+          "correct": "That's right! Swift foxes are adapted to the open shortgrass prairie.",
+          "tryAgain": "Not quite. Look for an open, dry grassland habitat in southern Alberta."
+        },
+        "red-fox-diet": {
+          "prompt": "What do red foxes eat?",
+          "options": {
+            "large-animals-only": "Only large animals",
+            "small-animals-and-plants": "Small animals and plants, including fruit",
+            "grass-only": "Only grass"
+          },
+          "correct": "That's right! Red foxes eat a varied diet of small animals and plants.",
+          "tryAgain": "Not quite. Red foxes eat both animal and plant foods."
+        },
+        "fox-signs": {
+          "prompt": "Which of these are signs that a fox is nearby? Select all that apply.",
+          "options": {
+            "tracks": "Small oval tracks",
+            "dens": "Burrows in dry ground",
+            "barks": "Short barks and yips",
+            "palm-trees": "Palm trees"
+          },
+          "correct": "That's right! Tracks, dens, and barks are all signs of a fox.",
+          "tryAgain": "Not quite. Choose every option that is a sign of a fox, and none that are not."
+        },
+        "den-parts": {
+          "prompt": "Which of these are parts of a fox den? Select all that apply.",
+          "options": {
+            "entrance": "An entrance",
+            "food-chamber": "A food chamber",
+            "swimming-pool": "A swimming pool"
+          },
+          "correct": "That's right! A den has entrances and a food chamber.",
+          "tryAgain": "Not quite. Think about what a den needs for shelter and storing food."
+        }
+      }
+    },
+    "advanced": {
+      "title": "Advanced quiz",
+      "description": "Take the quiz to test your knowledge of foxes with short typed answers.",
+      "questions": {
+        "kit-name": {
+          "prompt": "What is a baby fox called?",
+          "acceptedAnswers": ["kit", "kits", "pup", "pups", "cub", "cubs"],
+          "correct": "That's right! A baby fox is called a kit.",
+          "tryAgain": "Not quite. Try a different word for a young fox."
+        },
+        "tail-tip": {
+          "prompt": "What color is the tip of a red fox's tail?",
+          "acceptedAnswers": ["white", "a white tip"],
+          "correct": "That's right! A red fox has a white tail tip.",
+          "tryAgain": "Not quite. Think about the opposite of black."
+        }
+      }
+    }
+  },
+  "media": {
+    "foxFamily": {
+      "title": "A fox family",
+      "description": "Four young foxes pause together in the warm prairie light. Staying close gives the kits a safe place to rest while they explore their surroundings.",
+      "alt": "Four young foxes sitting together in dry grass.",
+      "hotspots": {
+        "first": "The cub's alert ears help it notice nearby sounds while the family rests.",
+        "second": "The fox kits stay close in the grass, sharing a quiet moment together."
+      }
+    },
+    "foxMessage": {
+      "title": "A note from the field",
+      "subtitle": "A quiet moment on the prairie",
+      "body": "The kits tumble through the grass while their mother watches nearby. They are learning the smells and sounds of home, one small adventure at a time."
+    },
+    "foxList": {
+      "title": "A field checklist",
+      "subtitle": "Four signs a fox is nearby",
+      "body": "1. Tracks: small, oval prints with four toes and tiny claw marks.\n2. Dens: burrows dug into dry, well-drained ground.\n3. Sounds: short barks and yips, often around dusk.\n4. Tails: a bushy tail that helps a fox balance and stay warm.",
+      "tracksImageAlt": "Two black fox paw prints.",
+      "denImageAlt": "A diagram of a fox den: two entrances, a food chamber, and the den itself, 3 to 6 meters across and 1 to 2.5 meters deep."
+    },
+    "foxDenFlashlight": {
+      "title": "A fox-den diagram",
+      "description": "Explore the den's sheltered chamber, food chamber, and entrances.",
+      "alt": "A diagram of a fox den prepared for a flashlight search.",
+      "hotspots": {
+        "den": "The den is a sheltered chamber where foxes rest and raise their young.",
+        "foodChamber": "The food chamber is used to store food inside the den.",
+        "entrance1": "Entrance 1 gives foxes one route into or out of the den.",
+        "entrance2": "Entrance 2 gives foxes another route into or out of the den."
+      }
+    },
+    "oilBarrel": {
+      "title": "Oil barrel model",
+      "description": "Open and rotate a textured 3D oil barrel while learning about Alberta's oil sands.",
+      "hotspots": {
+        "upper": "Placeholder: This point marks the upper section of the barrel. Replace this with the detail players should discover.",
+        "lower": "Placeholder: This point marks the lower section of the barrel. Replace this with the detail players should discover."
+      }
+    },
+    "audio": {
+      "song": "Test song",
+      "narration": "Test narration",
+      "redFoxSound": "Red fox sound"
+    },
+    "video": {
+      "title": "Natural Landscapes. Alberta Tomorrow."
+    }
+  },
+  "studyAreas": {
+    "lundbreck": {
+      "title": "Lundbreck Falls",
+      "description": "A bounded view of the Crowsnest Pass foothills, with the falls to find."
+    },
+    "alberta": {
+      "title": "All of Alberta",
+      "description": "Fly across the whole province to find the two sample points."
+    }
+  },
+  "hotspots": {
+    "byronCreek": {
+      "title": "Byron Creek Falls",
+      "description": "A small waterfall fed by mountain snowmelt. Its flow rises and falls with the seasons."
+    },
+    "starCreek": {
+      "title": "Star Creek Falls"
+    },
+    "hiddenFalls": {
+      "title": "Unnamed falls"
+    },
+    "fieldNote": {
+      "title": "A note on the trail"
+    },
+    "oilBarrel": {
+      "title": "Giant oil barrel"
+    }
+  },
+  "layers": {
+    "sampleTrails": "Sample trails (invented)"
+  }
+}

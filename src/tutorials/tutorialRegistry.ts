@@ -12,7 +12,11 @@
   Notes:
   - Add future tutorial flows here when they are ready to be implemented.
  */
+
+// React
 import type { ComponentType } from 'react'
+
+// Application code
 import { BaseCampTutorial } from './specific-tutorials/base-camp/BaseCampTutorial'
 import { baseCampTutorial } from './specific-tutorials/base-camp/definition'
 

@@ -12,7 +12,11 @@
   Notes:
   - The provider owns panel state and rendering.
  */
+
+// React
 import { useContext } from 'react'
+
+// Application code
 import { MapInfoPanelContext } from '../provider/MapInfoPanelContext'
 
 export function useMapInfoPanel() {

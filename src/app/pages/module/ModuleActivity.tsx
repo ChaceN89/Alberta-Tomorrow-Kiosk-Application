@@ -13,12 +13,17 @@
   Notes:
   - None.
  */
+
+// React
 import { useEffect } from 'react'
+
+// Localization
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
+
+// Application code
 import { Loading } from '@/components/app-states/Loading'
 import { ModuleNotFound } from '@/components/modules/ModuleNotFound'
-import { getModuleExplorePath } from '@/modules/routes'
+import { ModuleSectionLinks } from '@/components/modules/ModuleSectionLinks'
 import { useModulePreload } from '@/modules/useModulePreload'
 import { ExpeditionActivity } from './ExpeditionActivity'
 import type { ModuleActivityProps } from './types'
@@ -58,15 +63,7 @@ export function ModuleActivity({ module }: ModuleActivityProps) {
 
   return (
     <div className="space-y-6">
-      {module.map &&
-        module.map.settings.activityMapLinkPlacement !== 'insideActivity' && (
-          <Link
-            className="button-secondary"
-            to={getModuleExplorePath(module.id)}
-          >
-            {t('explore.openActivity')}
-          </Link>
-        )}
+      <ModuleSectionLinks module={module} current="activity" />
       <ExpeditionActivity module={module} Activity={Activity} />
     </div>
   )

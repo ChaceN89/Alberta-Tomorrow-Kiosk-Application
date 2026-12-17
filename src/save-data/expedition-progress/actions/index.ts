@@ -1,26 +1,23 @@
 /**
   File: index.ts | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 16, 2026
 
   Description:
-  - Re-export expedition progress actions from their individual modules.
+  - Re-export the expedition progress actions.
 
   Usage:
-  - The provider imports production progress operations through this directory.
+  - The progress provider imports this namespace.
 
   Notes:
   - Each action remains implemented in its own file.
  */
-export { completeCheckpoint } from './completeCheckpoint'
-export { getCompletedCheckpoints } from './getCompletedCheckpoints'
 export { getExpeditionProgress } from './getExpeditionProgress'
 export { getModuleProgress } from './getModuleProgress'
-export { isCheckpointComplete } from './isCheckpointComplete'
-export { isCheckpointUnlocked } from './isCheckpointUnlocked'
-export { isJournalDiscoveryComplete } from './isJournalDiscoveryComplete'
-export { recordJournalDiscovery } from './recordJournalDiscovery'
-export { isJournalEntryStepComplete } from './isJournalEntryStepComplete'
-export { recordJournalEntryStep } from './recordJournalEntryStep'
+export { getReachedCheckpoints } from './getReachedCheckpoints'
+export { isCheckpointReached } from './isCheckpointReached'
+export { isEntryComplete } from './isEntryComplete'
+export { isEntryUnlocked } from './isEntryUnlocked'
+export { reachCheckpoint } from './reachCheckpoint'
 export { startExpedition } from './startExpedition'
-export { unlockCheckpoint } from './unlockCheckpoint'
+export { unlockEntry } from './unlockEntry'

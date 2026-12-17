@@ -12,9 +12,13 @@
   Notes:
   - Coordinates use longitude, latitude order.
  */
+
+// Application code
 import { BasePoiInfoContent } from '../poi-components/BasePoiInfoContent'
 import type { MapPoiDefinition } from '@/modules/types'
 import { defineImageMediaAsset } from '@/modules/defineImageMediaAsset'
+
+// Assets
 import athabascaFallsImageSrc from '@/mapping/assets/athabasca-falls.png'
 
 export const athabascaFallsPoi = {

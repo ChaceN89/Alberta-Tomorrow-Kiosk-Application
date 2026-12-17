@@ -15,6 +15,8 @@
   - --viewer-dx, --viewer-dy, and --viewer-scale are read by MediaViewer.css; the
     scale makes the dialog the same size as the origin element when opening and closing.
  */
+
+// Application code
 import type { ViewerOrigin } from '../provider/types'
 
 const MIN_ORIGIN_SCALE = 0.02

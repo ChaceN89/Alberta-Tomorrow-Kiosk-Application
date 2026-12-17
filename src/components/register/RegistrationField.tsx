@@ -12,6 +12,8 @@
   Notes:
   - Validation attributes are checked by the preview wizard before advancing.
  */
+
+// React
 import type { HTMLInputTypeAttribute } from 'react'
 
 type RegistrationFieldProps = {

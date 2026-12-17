@@ -12,9 +12,13 @@
   Notes:
   - Coordinates use longitude, latitude order.
  */
+
+// Assets
 import banffLandscapeSrc from '@/mapping/assets/banff-landscape.jpg'
 import banffVideoSrc from '@/mapping/assets/banff-bow-falls.mp4?url'
 import banffVideoPoster from '@/mapping/assets/banff-bow-falls-poster.jpg'
+
+// Application code
 import { BasePoiInfoContent } from '../poi-components/BasePoiInfoContent'
 import type {
   MapPoiDefinition,

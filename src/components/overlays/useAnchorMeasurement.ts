@@ -12,7 +12,11 @@
   Notes:
   - A layout key can follow transitions for a bounded time after a layout change.
  */
+
+// React
 import { useEffect, useRef, useState, type RefObject } from 'react'
+
+// Application code
 import { scrollElementIntoView } from './scrollElementIntoView'
 
 export type AnchorMeasurement = {

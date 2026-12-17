@@ -12,7 +12,11 @@
   Notes:
   - Kept separate so learner-facing progress operations remain easy to identify.
  */
+
+// React
 import { useCallback, useMemo } from 'react'
+
+// Application code
 import type { ExpeditionProgressData } from '../types'
 import type { CommitProgress, NotifyProgressChange } from '../actions/types'
 import * as developmentActions from './index'
@@ -25,7 +29,7 @@ type ExpeditionProgressRef = {
 type UseExpeditionProgressDevToolsActionsOptions = {
   progressRef: ExpeditionProgressRef
   commitProgress: CommitProgress
-  completeCheckpoint: (moduleId: string, checkpointId: string) => void
+  reachCheckpoint: (moduleId: string, checkpointId: string) => void
   notifyChange: NotifyProgressChange
   clearProgress: () => Promise<boolean>
   resetProgress: (isAvailable: boolean) => void
@@ -34,7 +38,7 @@ type UseExpeditionProgressDevToolsActionsOptions = {
 export function useExpeditionProgressDevToolsActions({
   progressRef,
   commitProgress,
-  completeCheckpoint,
+  reachCheckpoint,
   notifyChange,
   clearProgress,
   resetProgress,
@@ -56,9 +60,9 @@ export function useExpeditionProgressDevToolsActions({
       developmentActions.progressNextCheckpoint(
         moduleId,
         progressRef.current,
-        completeCheckpoint,
+        reachCheckpoint,
       ),
-    [completeCheckpoint, progressRef],
+    [reachCheckpoint, progressRef],
   )
 
   const progressAllNextCheckpoints = useCallback(
