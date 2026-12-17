@@ -1,3 +1,6 @@
+@import '@fontsource/patrick-hand/latin-400.css';
+@import '@fontsource/patrick-hand/latin-ext-400.css';
+
 /*
   File: journal-notebook.css | Author: Chace Nielson
   Date Created: Dec 16, 2026
@@ -5,50 +8,91 @@
 
   Description:
   - Style the journal as a field notebook: ruled paper, a margin line, silver binding rings,
-    a title tab, and a short page-turn animation.
+    coloured notebook tabs, a handwritten font, and a page-turn animation where whole sheets flip.
 
   Usage:
   - Imported by src/app/main.tsx; JournalModal applies the journal-* classes.
 
   Notes:
   - Paper colours are plain custom properties with a dark-mode override.
+  - Text inside .journal-page uses a 1.75rem line height, the same as the ruling, so it sits on the lines.
+  - Panels and images are not snapped to the ruling, so text below them can sit between lines.
   - Panels inside the journal keep their solid surface colour, so text never sits on ruled lines.
   - Reduced motion replaces the turn with a short fade.
  */
 :root {
+  --font-journal: 'Patrick Hand', 'Segoe UI', system-ui, sans-serif;
+  --journal-line-height: 1.75rem; /* ruling spacing and text line height must match */
   --journal-paper: #fbf7ea;
   --journal-rule: rgb(104 140 190 / 28%);
   --journal-margin: rgb(214 92 92 / 40%);
-}
-
-html.dark {
-  --journal-paper: #22352c;
-  --journal-rule: rgb(150 190 220 / 14%);
-  --journal-margin: rgb(240 130 130 / 30%);
-}
-
-/* Paper colour plus the red margin line, which runs the full height of the notebook. */
-.journal-paper {
-  background-color: var(--journal-paper);
-  background-image: linear-gradient(
+  --journal-tab-journal: #e8c98d;
+  --journal-tab-achievements: #f1b3a6;
+  --journal-tab-expeditions: #a9d3b5;
+  --journal-margin-gradient: linear-gradient(
     to right,
     transparent 3.5rem,
     var(--journal-margin) 3.5rem,
     var(--journal-margin) calc(3.5rem + 2px),
     transparent calc(3.5rem + 2px)
   );
-}
-
-/* Horizontal ruling that scrolls with the content. */
-.journal-ruled {
-  background-image: repeating-linear-gradient(
+  --journal-rule-gradient: repeating-linear-gradient(
     to bottom,
     transparent 0,
-    transparent calc(1.75rem - 1px),
-    var(--journal-rule) calc(1.75rem - 1px),
-    var(--journal-rule) 1.75rem
+    transparent calc(var(--journal-line-height) - 1px),
+    var(--journal-rule) calc(var(--journal-line-height) - 1px),
+    var(--journal-rule) var(--journal-line-height)
   );
+}
+
+html.dark {
+  --journal-paper: #22352c;
+  --journal-rule: rgb(150 190 220 / 14%);
+  --journal-margin: rgb(240 130 130 / 30%);
+  --journal-tab-journal: #7c6a40;
+  --journal-tab-achievements: #86584f;
+  --journal-tab-expeditions: #46705a;
+}
+
+/* Handwritten font for everything inside the journal. */
+.journal-modal {
+  font-family: var(--font-journal);
+  font-size: 1.125rem;
+}
+
+/* Paper colour plus the red margin line, which runs the full height of the notebook. */
+.journal-paper {
+  background-color: var(--journal-paper);
+  background-image: var(--journal-margin-gradient);
+}
+
+/* Horizontal ruling that scrolls with the content. The first line box starts one line down. */
+.journal-ruled {
+  padding-top: var(--journal-line-height);
+  background-image: var(--journal-rule-gradient);
   background-attachment: local;
+}
+
+/* Every line of text takes exactly one ruled line; unlayered, so it beats text-size utilities. */
+.journal-page :where(p, li, h1, h2, h3, h4, h5, h6, dt, dd, label, summary) {
+  line-height: var(--journal-line-height);
+}
+
+/*
+  Vertical spacing between blocks is rounded to whole ruled lines so text stays on the ruling.
+  Tight stacks of plain text lines (like list items) sit on consecutive lines; looser stacks
+  leave exactly one empty line. Panels keep their own spacing and are not snapped.
+*/
+.journal-page
+  :where(.space-y-1, .space-y-2)
+  > :not(:last-child):not(:has(*)):not(.panel) {
+  margin-block: 0;
+}
+
+.journal-page
+  :where(.space-y-3, .space-y-4, .space-y-5, .space-y-6)
+  > :not(:last-child):not(.panel) {
+  margin-block: 0 var(--journal-line-height);
 }
 
 /* Keeps text to the right of the margin line. */
@@ -56,8 +100,10 @@ html.dark {
   padding-left: 4.25rem;
 }
 
-/* The soft shadow where the page curls into the binding. */
+/* The soft shadow where the page curls into the binding. Isolation keeps the page's own
+   z-indexes (switcher bar, open page list) below a turning sheet instead of showing through it. */
 .journal-leaf {
+  isolation: isolate;
   box-shadow: inset 1rem 0 1rem -0.75rem rgb(0 0 0 / 16%);
 }
 
@@ -76,63 +122,153 @@ html.dark {
   filter: drop-shadow(0 1px 1px rgb(0 0 0 / 25%));
 }
 
-/* The title tab sticks out of the top edge and covers the page border so they read as one sheet. */
-.journal-tab {
+/* Coloured divider tabs along the top edge; they stay put while pages turn and sit behind the sheets. */
+.journal-tabs {
   position: absolute;
   top: calc(-3rem - 1px);
-  right: 2.5rem;
-  z-index: 3;
+  right: 0;
+  left: 4.25rem;
+  z-index: 0; /* below the turn layer so turning sheets pass over the tabs */
   display: flex;
-  max-width: calc(100% - 5rem);
   height: calc(3rem + 1px);
-  align-items: center;
-  gap: 0.75rem;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.journal-tabs__list {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.25rem;
+  pointer-events: auto;
+}
+
+.journal-tabs__close {
+  margin-right: 1.5rem;
+  margin-bottom: 0.25rem;
+  pointer-events: auto;
+  border-radius: 0.75rem;
+  background: var(--journal-paper);
+}
+
+.journal-tab {
+  min-height: 2.5rem;
   border: 1px solid var(--color-line);
   border-bottom: 0;
-  border-radius: 0.9rem 0.9rem 0 0;
-  background: var(--journal-paper);
-  padding: 0 0.5rem 0 1.25rem;
+  border-radius: 0.75rem 0.75rem 0 0;
+  padding: 0 1.25rem;
+  background: var(--journal-tab-color);
+  color: var(--color-ink);
+  font-size: 1.125rem;
+  cursor: pointer;
+  transition: min-height 120ms ease-out;
 }
 
+.journal-tab:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.journal-tab:hover:not(:disabled) {
+  min-height: 2.75rem;
+}
+
+/* The open tab is taller and covers the page border so it reads as part of the sheet. */
+.journal-tab[aria-current='page'] {
+  min-height: calc(3rem + 1px);
+  font-weight: 700;
+}
+
+.journal-tab--journal {
+  --journal-tab-color: var(--journal-tab-journal);
+}
+
+.journal-tab--achievements {
+  --journal-tab-color: var(--journal-tab-achievements);
+}
+
+.journal-tab--expeditions {
+  --journal-tab-color: var(--journal-tab-expeditions);
+}
+
+/* Holds the page being read and, during a turn, the flipping sheet above it. */
 .journal-page-viewport {
-  perspective: 1600px;
+  position: relative;
+  min-height: 0;
+  flex: 1 1 0%;
 }
 
-.journal-page {
+/* Sits above the page body and below the rings; it never clips, so sheets can swing past the edges. */
+.journal-turn-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  perspective: 2000px;
+}
+
+/* One whole sheet (switcher bar and ruled body) hinged on the binding edge. */
+.journal-flip {
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  box-shadow: 0 0 2rem rgb(0 0 0 / 28%);
   transform-origin: left center;
+  backface-visibility: hidden;
+  will-change: transform;
 }
 
-.journal-page--forward {
-  animation: journal-turn-forward 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+/* Shading that deepens as the sheet turns away from the light. */
+.journal-flip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to right, rgb(0 0 0 / 5%), rgb(0 0 0 / 38%));
+  opacity: 0;
 }
 
-.journal-page--back {
-  animation: journal-turn-back 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+.journal-flip--away {
+  animation: journal-flip-away 520ms cubic-bezier(0.45, 0.05, 0.3, 1) both;
+  animation-delay: var(--journal-flip-delay, 0ms);
 }
 
-@keyframes journal-turn-forward {
-  from {
-    opacity: 0;
-    transform: translateX(1.5rem) rotateY(-24deg);
+.journal-flip--away::after {
+  animation: journal-flip-shade-away 520ms ease-in both;
+  animation-delay: var(--journal-flip-delay, 0ms);
+}
+
+.journal-flip--in {
+  animation: journal-flip-in 520ms cubic-bezier(0.45, 0.05, 0.3, 1) both;
+  animation-delay: var(--journal-flip-delay, 0ms);
+}
+
+.journal-flip--in::after {
+  animation: journal-flip-shade-in 520ms ease-out both;
+  animation-delay: var(--journal-flip-delay, 0ms);
+}
+
+@keyframes journal-flip-away {
+  to {
+    transform: rotateY(-100deg);
   }
 }
 
-@keyframes journal-turn-back {
+@keyframes journal-flip-in {
   from {
-    opacity: 0;
-    transform: translateX(-1.5rem) rotateY(24deg);
+    transform: rotateY(-100deg);
   }
 }
 
-@keyframes journal-page-fade {
-  from {
-    opacity: 0;
+@keyframes journal-flip-shade-away {
+  to {
+    opacity: 1;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .journal-page--forward,
-  .journal-page--back {
-    animation: journal-page-fade 120ms linear both;
+@keyframes journal-flip-shade-in {
+  from {
+    opacity: 1;
   }
 }

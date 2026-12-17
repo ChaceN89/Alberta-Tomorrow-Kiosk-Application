@@ -26,20 +26,23 @@ import { useMediaViewer } from '@/module-tools/media-viewer/hooks/useMediaViewer
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
 import { visibleModules } from '@/modules/registry'
 import { useModalFocusTrap } from '@/components/overlays/useModalFocusTrap'
-import { CloseButton } from '@/components/shared/CloseButton'
-import { ExpeditionEntry } from '../expedition-entry/ExpeditionEntry'
 import { JournalPageSwitcher } from './JournalPageSwitcher'
+import { JournalPageSheets } from './JournalPageSheets'
+import { JournalPageViewport } from './JournalPageViewport'
+import { JournalTabs } from './JournalTabs'
 import { useJournalPageTurn } from './useJournalPageTurn'
-import { JournalTitlePage } from '@/journal/title-page/JournalTitlePage'
-import { AlbertaMapEntry } from '../alberta-entry/AlbertaMapEntry'
-import { ALBERTA_JOURNAL_PAGE_ID, type JournalPage } from './journalPages'
+import {
+  ACHIEVEMENTS_JOURNAL_PAGE_ID,
+  ALBERTA_JOURNAL_PAGE_ID,
+  type JournalPage,
+} from './journalPages'
 
 export function JournalModal() {
   // translation hook
   const { t } = useTranslation('journal')
 
   // the opening and closing state of the journal modal
-  const { isOpen, closeJournal, activePageId } = useJournal()
+  const { isOpen, closeJournal, activePageId, selectPage } = useJournal()
   const { isOpen: isMediaViewerOpen } = useMediaViewer()
   const { isFullscreen: isPlayerFullscreen } = useAudioPlayer()
   const isUnderlay = isMediaViewerOpen || isPlayerFullscreen
@@ -49,11 +52,11 @@ export function JournalModal() {
 
   //dialog references
   const dialogRef = useRef<HTMLDialogElement>(null)
-  const contentRef = useRef<HTMLDivElement>(null)
+  const contentRef = useRef<HTMLDivElement | null>(null)
   const titleId = useId()
   const [isClosing, setIsClosing] = useState(false)
 
-  // Permanent title and Alberta pages precede started expeditions.
+  // Permanent title, Alberta, and achievements pages precede started expeditions.
   const startedModules = visibleModules.filter(
     (entry) => getExpeditionProgress(entry).status !== 'notStarted',
   )
@@ -61,6 +64,7 @@ export function JournalModal() {
   const pages: JournalPage[] = [
     { kind: 'title', id: null },
     { kind: 'alberta', id: ALBERTA_JOURNAL_PAGE_ID },
+    { kind: 'achievements', id: ACHIEVEMENTS_JOURNAL_PAGE_ID },
     ...startedModules.map((module): JournalPage => ({
       kind: 'expedition',
       id: module.id,
@@ -72,11 +76,14 @@ export function JournalModal() {
     pages.findIndex((page) => page.id === activePageId),
   )
   const activePage = pages[activeIndex]
-  const entryCount = startedModules.length
-  const { direction: turnDirection, clearDirection } = useJournalPageTurn(
-    activeIndex,
-    pages.length,
+  const { turn, endTurn } = useJournalPageTurn(pages, activePage, isOpen)
+  // Going back, the old page stays underneath until the new sheet lands on it.
+  const basePage = turn?.direction === 'back' ? turn.from : activePage
+  const baseIndex = Math.max(
+    0,
+    pages.findIndex((page) => page.id === basePage.id),
   )
+  const entryCount = startedModules.length
 
   useModalFocusTrap(dialogRef, isOpen && !isUnderlay)
 
@@ -150,60 +157,43 @@ export function JournalModal() {
           }
         }}
       >
-        <div className="journal-tab">
-          <h2 id={titleId} className="min-w-0 truncate text-xl">
-            {t('titleWithCount', { count: entryCount + 1 })}
-          </h2>
-          <CloseButton label={t('close')} onClick={handleClose} />
-        </div>
+        <h2 id={titleId} className="sr-only">
+          {t('titleWithCount', { count: entryCount + 1 })}
+        </h2>
+        <JournalTabs
+          pages={pages}
+          activePage={activePage}
+          onSelectPage={selectPage}
+          onClose={handleClose}
+        />
         <div className="journal-binding" aria-hidden="true" />
         <div className="journal-leaf flex h-full flex-col overflow-hidden rounded-2xl">
           {isOpen && (
             <JournalPageSwitcher
               pages={pages}
-              activePage={activePage}
-              activeIndex={activeIndex}
+              activePage={basePage}
+              activeIndex={baseIndex}
               entryCount={entryCount}
             />
           )}
-          <div
-            ref={contentRef}
-            className="journal-page-viewport journal-ruled journal-page-inset min-h-0 flex-1 overflow-y-auto p-4 scrollbar-thin md:p-6"
-          >
-            <div
-              key={activePage.id}
-              className={`journal-page ${
-                turnDirection ? `journal-page--${turnDirection}` : ''
-              }`}
-              onAnimationEnd={(event) => {
-                if (event.target === event.currentTarget) clearDirection()
-              }}
-            >
-              {!isStorageAvailable && (
-                <p
-                  role="status"
-                  className="mb-4 rounded-xl border border-flag p-3 text-sm"
-                >
-                  {t('storageUnavailable')}
-                </p>
-              )}
-              {activePage.kind === 'expedition' ? (
-                <ExpeditionEntry
-                  key={activePage.id}
-                  module={activePage.module}
-                  onNavigate={handleClose}
-                />
-              ) : activePage.kind === 'alberta' ? (
-                <AlbertaMapEntry onNavigate={handleClose} />
-              ) : (
-                <JournalTitlePage
-                  hasEntries={entryCount > 0}
-                  onNavigate={handleClose}
-                />
-              )}
-            </div>
-          </div>
+          <JournalPageViewport
+            page={basePage}
+            entryCount={entryCount}
+            isStorageAvailable={isStorageAvailable}
+            contentRef={contentRef}
+            onNavigate={handleClose}
+          />
         </div>
+        {turn && (
+          <JournalPageSheets
+            pages={pages}
+            activePage={activePage}
+            turn={turn}
+            entryCount={entryCount}
+            onTurnEnd={endTurn}
+            onNavigate={handleClose}
+          />
+        )}
       </dialog>
     </div>
   )

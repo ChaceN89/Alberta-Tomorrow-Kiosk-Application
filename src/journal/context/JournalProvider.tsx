@@ -40,7 +40,10 @@ import {
 import { visibleModules } from '@/modules/registry'
 import type { LearningModule } from '@/modules/types'
 import { JournalContext } from './useJournal'
-import { ALBERTA_JOURNAL_PAGE_ID } from '../journal-ui/journalPages'
+import {
+  ACHIEVEMENTS_JOURNAL_PAGE_ID,
+  ALBERTA_JOURNAL_PAGE_ID,
+} from '../journal-ui/journalPages'
 
 type JournalProviderProps = {
   children: ReactNode
@@ -67,8 +70,9 @@ export function JournalProvider({ children }: JournalProviderProps) {
     (moduleId?: string) => {
       if (moduleId !== undefined) {
         setActivePageId(
-          moduleId === ALBERTA_JOURNAL_PAGE_ID
-            ? ALBERTA_JOURNAL_PAGE_ID
+          moduleId === ALBERTA_JOURNAL_PAGE_ID ||
+            moduleId === ACHIEVEMENTS_JOURNAL_PAGE_ID
+            ? moduleId
             : visibleModules.some((entry) => entry.id === moduleId) &&
                 progress[moduleId]
               ? moduleId
@@ -147,6 +151,7 @@ export function JournalProvider({ children }: JournalProviderProps) {
   const selectPage = useCallback((pageId: string | null) => {
     setActivePageId(
       pageId === ALBERTA_JOURNAL_PAGE_ID ||
+        pageId === ACHIEVEMENTS_JOURNAL_PAGE_ID ||
         (pageId !== null && visibleModules.some((entry) => entry.id === pageId))
         ? pageId
         : null,

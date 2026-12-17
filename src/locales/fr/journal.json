@@ -9,6 +9,16 @@
   "viewJournalFor": "Voir le journal de {{title}}",
   "titlePage": "Page de titre",
   "aboutNav": "À propos de ce journal",
+  "achievements": {
+    "title": "Réalisations",
+    "about": "Insignes et étapes importantes"
+  },
+  "tabs": {
+    "label": "Sections du journal",
+    "journal": "Journal",
+    "achievements": "Réalisations",
+    "expeditions": "Expéditions"
+  },
   "alberta": {
     "title": "Carte de l’Alberta",
     "description": "Découvrez les lieux de l’Alberta sur toutes les cartes. Ouvrez les renseignements d’un lieu pour consigner votre première visite et débloquer ses notes de terrain ici.",

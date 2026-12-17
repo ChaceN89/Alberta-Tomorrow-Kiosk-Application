@@ -4,33 +4,59 @@
   Date Updated: Dec 16, 2026
 
   Description:
-  - Work out which way the journal page turned so the notebook can animate it.
+  - Track a journal page turn: the page it came from, which way it turns, and how many pages it jumps.
 
   Usage:
-  - JournalModal passes the active page index and page count, and applies the direction class.
+  - JournalModal passes the pages and the active page; JournalPageSheets animates the turn.
 
   Notes:
-  - The direction clears when the animation ends, so reopening the journal does not replay it.
-  - Moving from the last page to the first (or back) counts as a single forward (or back) turn.
+  - Direction follows page order only: moving to a later page turns forward, an earlier page back.
+  - The distance lets the animation show a short stack of sheets when several pages are skipped.
+  - No turn is created while the journal is closed or when the player prefers reduced motion.
  */
 
 // React
 import { useState } from 'react'
 
+// Application code
+import type { JournalPage } from './journalPages'
+
 export type PageTurnDirection = 'forward' | 'back'
 
-export function useJournalPageTurn(activeIndex: number, pageCount: number) {
-  const [previousIndex, setPreviousIndex] = useState(activeIndex)
-  const [direction, setDirection] = useState<PageTurnDirection | null>(null)
+export type PageTurn = {
+  from: JournalPage // The page that was showing before the change.
+  direction: PageTurnDirection
+  distance: number // How many pages the turn jumps; at least 1.
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+export function useJournalPageTurn(
+  pages: readonly JournalPage[],
+  activePage: JournalPage,
+  isOpen: boolean,
+) {
+  const [previousPage, setPreviousPage] = useState(activePage)
+  const [turn, setTurn] = useState<PageTurn | null>(null)
 
   // Adjusting state while rendering is the supported way to react to a changed value.
-  if (activeIndex !== previousIndex) {
-    const change = activeIndex - previousIndex
-    const wrapped = Math.abs(change) === pageCount - 1 && pageCount > 2
+  if (activePage.id !== previousPage.id) {
+    const fromIndex = pages.findIndex((page) => page.id === previousPage.id)
+    const toIndex = pages.findIndex((page) => page.id === activePage.id)
 
-    setPreviousIndex(activeIndex)
-    setDirection((wrapped ? -change : change) > 0 ? 'forward' : 'back')
+    setPreviousPage(activePage)
+    setTurn(
+      isOpen && fromIndex >= 0 && !prefersReducedMotion()
+        ? {
+            from: previousPage,
+            direction: toIndex > fromIndex ? 'forward' : 'back',
+            distance: Math.max(1, Math.abs(toIndex - fromIndex)),
+          }
+        : null,
+    )
   }
 
-  return { direction, clearDirection: () => setDirection(null) }
+  return { turn, endTurn: () => setTurn(null) }
 }
