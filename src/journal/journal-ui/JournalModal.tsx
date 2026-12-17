@@ -29,6 +29,7 @@ import { useModalFocusTrap } from '@/components/overlays/useModalFocusTrap'
 import { CloseButton } from '@/components/shared/CloseButton'
 import { ExpeditionEntry } from '../expedition-entry/ExpeditionEntry'
 import { JournalPageSwitcher } from './JournalPageSwitcher'
+import { useJournalPageTurn } from './useJournalPageTurn'
 import { JournalTitlePage } from '@/journal/title-page/JournalTitlePage'
 import { AlbertaMapEntry } from '../alberta-entry/AlbertaMapEntry'
 import { ALBERTA_JOURNAL_PAGE_ID, type JournalPage } from './journalPages'
@@ -72,6 +73,10 @@ export function JournalModal() {
   )
   const activePage = pages[activeIndex]
   const entryCount = startedModules.length
+  const { direction: turnDirection, clearDirection } = useJournalPageTurn(
+    activeIndex,
+    pages.length,
+  )
 
   useModalFocusTrap(dialogRef, isOpen && !isUnderlay)
 
@@ -118,7 +123,7 @@ export function JournalModal() {
         tabIndex={-1}
         aria-modal={isOpen && !isUnderlay ? true : undefined}
         aria-labelledby={titleId}
-        className={`journal-modal h-[90dvh] w-[min(64rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line bg-surface p-0 text-ink shadow-2xl ${
+        className={`journal-modal journal-paper h-[calc(90dvh-3rem)] w-[min(72rem,calc(100vw-3rem))] rounded-2xl border border-line p-0 text-ink shadow-2xl ${
           isClosing ? 'journal-modal--closing' : ''
         }`}
         onAnimationEnd={(event) => {
@@ -145,13 +150,14 @@ export function JournalModal() {
           }
         }}
       >
-        <div className="flex h-full flex-col">
-          <header className="flex shrink-0 items-center justify-between gap-4 border-b border-line p-4 md:px-6">
-            <h2 id={titleId} className="text-xl">
-              {t('titleWithCount', { count: entryCount + 1 })}
-            </h2>
-            <CloseButton label={t('close')} onClick={handleClose} />
-          </header>
+        <div className="journal-tab">
+          <h2 id={titleId} className="min-w-0 truncate text-xl">
+            {t('titleWithCount', { count: entryCount + 1 })}
+          </h2>
+          <CloseButton label={t('close')} onClick={handleClose} />
+        </div>
+        <div className="journal-binding" aria-hidden="true" />
+        <div className="journal-leaf flex h-full flex-col overflow-hidden rounded-2xl">
           {isOpen && (
             <JournalPageSwitcher
               pages={pages}
@@ -162,30 +168,40 @@ export function JournalModal() {
           )}
           <div
             ref={contentRef}
-            className="min-h-0 flex-1 overflow-y-auto p-4 scrollbar-thin md:p-6"
+            className="journal-page-viewport journal-ruled journal-page-inset min-h-0 flex-1 overflow-y-auto p-4 scrollbar-thin md:p-6"
           >
-            {!isStorageAvailable && (
-              <p
-                role="status"
-                className="mb-4 rounded-xl border border-flag p-3 text-sm"
-              >
-                {t('storageUnavailable')}
-              </p>
-            )}
-            {activePage.kind === 'expedition' ? (
-              <ExpeditionEntry
-                key={activePage.id}
-                module={activePage.module}
-                onNavigate={handleClose}
-              />
-            ) : activePage.kind === 'alberta' ? (
-              <AlbertaMapEntry onNavigate={handleClose} />
-            ) : (
-              <JournalTitlePage
-                hasEntries={entryCount > 0}
-                onNavigate={handleClose}
-              />
-            )}
+            <div
+              key={activePage.id}
+              className={`journal-page ${
+                turnDirection ? `journal-page--${turnDirection}` : ''
+              }`}
+              onAnimationEnd={(event) => {
+                if (event.target === event.currentTarget) clearDirection()
+              }}
+            >
+              {!isStorageAvailable && (
+                <p
+                  role="status"
+                  className="mb-4 rounded-xl border border-flag p-3 text-sm"
+                >
+                  {t('storageUnavailable')}
+                </p>
+              )}
+              {activePage.kind === 'expedition' ? (
+                <ExpeditionEntry
+                  key={activePage.id}
+                  module={activePage.module}
+                  onNavigate={handleClose}
+                />
+              ) : activePage.kind === 'alberta' ? (
+                <AlbertaMapEntry onNavigate={handleClose} />
+              ) : (
+                <JournalTitlePage
+                  hasEntries={entryCount > 0}
+                  onNavigate={handleClose}
+                />
+              )}
+            </div>
           </div>
         </div>
       </dialog>

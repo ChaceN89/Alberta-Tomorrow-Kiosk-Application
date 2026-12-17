@@ -87,7 +87,7 @@ export function JournalPageSwitcher({
   return (
     <div
       ref={switcherRef}
-      className="relative z-10 shrink-0 border-b border-line p-4 md:px-6"
+      className="journal-page-inset relative z-10 shrink-0 border-b border-line p-4 md:pr-6"
       onKeyDown={(event) => {
         if (event.key === 'Escape' && isListOpen) {
           event.preventDefault()
