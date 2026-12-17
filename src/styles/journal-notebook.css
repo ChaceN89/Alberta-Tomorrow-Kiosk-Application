@@ -27,8 +27,10 @@
   --journal-rule: rgb(104 140 190 / 28%);
   --journal-margin: rgb(214 92 92 / 40%);
   --journal-tab-journal: #e8c98d;
+  --journal-tab-map: #c9bde6;
   --journal-tab-achievements: #f1b3a6;
-  --journal-tab-expeditions: #a9d3b5;
+  --journal-tab-expeditions: #a9cbe8;
+  --journal-tab-expeditions-ink: #1d4468;
   --journal-margin-gradient: linear-gradient(
     to right,
     transparent 3.5rem,
@@ -50,8 +52,10 @@ html.dark {
   --journal-rule: rgb(150 190 220 / 14%);
   --journal-margin: rgb(240 130 130 / 30%);
   --journal-tab-journal: #7c6a40;
+  --journal-tab-map: #5d4f7d;
   --journal-tab-achievements: #86584f;
-  --journal-tab-expeditions: #46705a;
+  --journal-tab-expeditions: #3f6285;
+  --journal-tab-expeditions-ink: #d4e6f7;
 }
 
 /* Handwritten font for everything inside the journal. */
@@ -125,35 +129,49 @@ html.dark {
 /* Coloured divider tabs along the top edge; they stay put while pages turn and sit behind the sheets. */
 .journal-tabs {
   position: absolute;
-  top: calc(-3rem - 1px);
   right: 0;
+  bottom: 100%;
   left: 4.25rem;
   z-index: 0; /* below the turn layer so turning sheets pass over the tabs */
-  display: flex;
-  height: calc(3rem + 1px);
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 0.5rem;
+  height: 0;
   pointer-events: none;
 }
 
-.journal-tabs__list {
+/* Each row sits on the page edge; rows behind rise higher and shift right so they peek out. */
+.journal-tabs__row {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--journal-tab-row, 0) * 2.5rem);
+  z-index: calc(10 - var(--journal-tab-row, 0));
   display: flex;
   align-items: flex-end;
   gap: 0.25rem;
   pointer-events: auto;
 }
 
+/* Rows behind are taller, so they reach down to the page edge and show above the row in front. */
+.journal-tabs__row:not(:first-child) .journal-tab {
+  align-items: flex-start;
+  min-height: calc(2.5rem + var(--journal-tab-row, 1) * 3.5rem);
+  padding-top: 0.5rem;
+  filter: brightness(0.92);
+}
+
 .journal-tabs__close {
-  margin-right: 1.5rem;
-  margin-bottom: 0.25rem;
+  position: absolute;
+  right: 1.5rem;
+  bottom: 0.25rem;
+  z-index: 11;
   pointer-events: auto;
   border-radius: 0.75rem;
   background: var(--journal-paper);
 }
 
 .journal-tab {
+  display: flex;
   min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
   border: 1px solid var(--color-line);
   border-bottom: 0;
   border-radius: 0.75rem 0.75rem 0 0;
@@ -170,18 +188,40 @@ html.dark {
   opacity: 0.55;
 }
 
-.journal-tab:hover:not(:disabled) {
+.journal-tabs__row:first-child
+  .journal-tab:hover:not(:disabled, [aria-current='page']) {
   min-height: 2.75rem;
+}
+
+/* Icon tabs are at least twice the icon's width, so they stay easy to press. */
+.journal-tab--expedition {
+  --journal-tab-color: var(--journal-tab-expeditions);
+  color: var(--journal-tab-expeditions-ink);
+  min-width: 3.5rem;
+  padding: 0 0.5rem;
+}
+
+.journal-tab__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0 auto;
 }
 
 /* The open tab is taller and covers the page border so it reads as part of the sheet. */
 .journal-tab[aria-current='page'] {
   min-height: calc(3rem + 1px);
   font-weight: 700;
+  border: 2px solid var(--color-pine-dark);
+  border-bottom: 0;
+  cursor: default;
 }
 
 .journal-tab--journal {
   --journal-tab-color: var(--journal-tab-journal);
+}
+
+.journal-tab--map {
+  --journal-tab-color: var(--journal-tab-map);
 }
 
 .journal-tab--achievements {

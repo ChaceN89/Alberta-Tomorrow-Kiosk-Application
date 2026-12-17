@@ -16,8 +16,8 @@
   "tabs": {
     "label": "Journal sections",
     "journal": "Journal",
-    "achievements": "Achievements",
-    "expeditions": "Expeditions"
+    "map": "Map",
+    "achievements": "Achievements"
   },
   "alberta": {
     "title": "Alberta Map",

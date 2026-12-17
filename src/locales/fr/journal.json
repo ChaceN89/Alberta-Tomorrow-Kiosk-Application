@@ -16,8 +16,8 @@
   "tabs": {
     "label": "Sections du journal",
     "journal": "Journal",
-    "achievements": "Réalisations",
-    "expeditions": "Expéditions"
+    "map": "Carte",
+    "achievements": "Réalisations"
   },
   "alberta": {
     "title": "Carte de l’Alberta",

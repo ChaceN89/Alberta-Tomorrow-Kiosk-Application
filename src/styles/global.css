@@ -213,7 +213,7 @@ html::-webkit-scrollbar {
   position: relative;
   inset: auto;
   z-index: var(--z-journal-dialog);
-  margin: 3rem 0 0; /* room above the dialog for the title tab */
+  margin: var(--journal-tab-space, 3rem) 0 0; /* room above the dialog for the tabs */
   max-width: none;
   animation: journal-slide-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }

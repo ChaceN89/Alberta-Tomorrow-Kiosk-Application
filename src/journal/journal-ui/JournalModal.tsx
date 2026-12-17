@@ -15,6 +15,7 @@
 
 // React
 import { useEffect, useId, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
 
 // Localization
 import { useTranslation } from 'react-i18next'
@@ -30,6 +31,8 @@ import { JournalPageSwitcher } from './JournalPageSwitcher'
 import { JournalPageSheets } from './JournalPageSheets'
 import { JournalPageViewport } from './JournalPageViewport'
 import { JournalTabs } from './JournalTabs'
+import { getExpeditionRowSizes, getTabSpaceRem } from './journalTabLayout'
+import { useJournalWidth } from './useJournalWidth'
 import { useJournalPageTurn } from './useJournalPageTurn'
 import {
   ACHIEVEMENTS_JOURNAL_PAGE_ID,
@@ -84,6 +87,8 @@ export function JournalModal() {
     pages.findIndex((page) => page.id === basePage.id),
   )
   const entryCount = startedModules.length
+  const journalWidth = useJournalWidth(dialogRef)
+  const expeditionRowSizes = getExpeditionRowSizes(entryCount, journalWidth)
 
   useModalFocusTrap(dialogRef, isOpen && !isUnderlay)
 
@@ -130,7 +135,12 @@ export function JournalModal() {
         tabIndex={-1}
         aria-modal={isOpen && !isUnderlay ? true : undefined}
         aria-labelledby={titleId}
-        className={`journal-modal journal-paper h-[calc(90dvh-3rem)] w-[min(72rem,calc(100vw-3rem))] rounded-2xl border border-line p-0 text-ink shadow-2xl ${
+        style={
+          {
+            '--journal-tab-space': `${getTabSpaceRem(expeditionRowSizes.length)}rem`,
+          } as CSSProperties
+        }
+        className={`journal-modal journal-paper h-[calc(90dvh-var(--journal-tab-space))] w-[min(72rem,calc(100vw-3rem))] rounded-2xl border border-line p-0 text-ink shadow-2xl ${
           isClosing ? 'journal-modal--closing' : ''
         }`}
         onAnimationEnd={(event) => {
@@ -163,6 +173,7 @@ export function JournalModal() {
         <JournalTabs
           pages={pages}
           activePage={activePage}
+          expeditionRowSizes={expeditionRowSizes}
           onSelectPage={selectPage}
           onClose={handleClose}
         />
