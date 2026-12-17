@@ -17,6 +17,8 @@
 import { FlyoverControlPanel } from './FlyoverControlPanel'
 import { FlyoverTelemetry } from './FlyoverTelemetry'
 import { FlightMiniMap } from './FlightMiniMap'
+import { FlightLayerProbe } from '@/mapping/layers/FlightLayerProbe'
+import type { Map as MapLibreMap } from 'maplibre-gl'
 
 // React
 import type { RefObject } from 'react'
@@ -27,6 +29,7 @@ import type { MapPoi } from '../../components/MapPoiMarker'
 
 type PlaneHudProps = {
   isActive: boolean
+  isControlReady: boolean
   isFreeLooking: boolean
   altitudeMeters: number
   speedMetersPerSecond: number
@@ -34,10 +37,12 @@ type PlaneHudProps = {
   longitude: number
   pois: readonly MapPoi[]
   flightPositionRef: RefObject<FlightState | null>
+  map: MapLibreMap | null
 }
 
 export function PlaneHud({
   isActive,
+  isControlReady,
   isFreeLooking,
   altitudeMeters,
   speedMetersPerSecond,
@@ -45,15 +50,19 @@ export function PlaneHud({
   longitude,
   pois,
   flightPositionRef,
+  map,
 }: PlaneHudProps) {
   return (
     <>
       {isActive && (
-        <FlightMiniMap
-          pois={pois}
-          isVisible={isActive}
-          flightPositionRef={flightPositionRef}
-        />
+        <>
+          <FlightMiniMap
+            pois={pois}
+            isVisible={isActive}
+            flightPositionRef={flightPositionRef}
+          />
+          {isControlReady && <FlightLayerProbe map={map} />}
+        </>
       )}
       <FlyoverTelemetry
         isFlightActive={isActive}

@@ -52,6 +52,7 @@ type InitialMapView = {
 }
 
 type AlbertaMapCanvasProps = MapOverlayLayerProps & {
+  mapInstance: MapLibreMap | null
   pois: readonly MapPoi[]
   ariaLabel: string
   isInteractive: boolean
@@ -109,6 +110,7 @@ export function AlbertaMapCanvas({
   pois,
   onPoiActivate,
   onClusterActivate,
+  mapInstance,
   ...overlayProps
 }: AlbertaMapCanvasProps) {
   return (
@@ -201,6 +203,7 @@ export function AlbertaMapCanvas({
       )}
       <MapOverlayLayer
         isInteractive={isInteractive}
+        mapInstance={mapInstance}
         {...overlayProps}
         infoPoiId={infoPoiId}
         flightPositionRef={flightPositionRef}

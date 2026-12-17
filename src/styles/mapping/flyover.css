@@ -115,7 +115,7 @@
   transform: translateX(-50%);
   border-radius: 9999px;
   padding: 0.25rem 0.75rem;
-  background: var(--color-ink);
+  background: color-mix(in srgb, var(--color-ink) 72%, transparent);
   color: var(--color-surface);
   font-size: 0.75rem;
   pointer-events: none;
@@ -327,6 +327,51 @@
   stroke-width: 0.75;
 }
 
+.flight-layer-probe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--color-surface);
+  border-radius: 9999px;
+  background: var(--color-ink);
+  box-shadow:
+    0 0 0 2px rgb(23 46 41 / 45%),
+    0 2px 6px rgb(23 46 41 / 45%);
+  opacity: calc(var(--probe-visible, 0) * 0.1);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.flight-layer-probe-card {
+  position: absolute;
+  bottom: 1rem;
+  inset-inline-start: 13.25rem;
+  z-index: 20;
+  isolation: isolate;
+  width: min(18rem, calc(100vw - 15rem));
+  max-height: min(22rem, calc(100dvh - 8rem));
+  overflow-y: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 0.875rem;
+  background: var(--color-surface);
+  padding: 0.75rem 1rem;
+  box-shadow: 0 0.5rem 1.25rem rgb(23 46 41 / 18%);
+  pointer-events: none;
+  transform: translateZ(0);
+}
+
+.flight-layer-probe-card::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-surface);
+  content: '';
+}
+
 .plane-hud__telemetry p {
   margin: 0;
   white-space: nowrap;
@@ -513,6 +558,11 @@
   .flight-mini-map__svg {
     width: 7rem;
     height: 11.25rem;
+  }
+
+  .flight-layer-probe-card {
+    inset-inline-start: 10rem;
+    width: min(15rem, calc(100vw - 11rem));
   }
 
   .mapping-flyover-panel {

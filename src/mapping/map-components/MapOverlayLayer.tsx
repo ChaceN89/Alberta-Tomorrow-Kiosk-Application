@@ -23,6 +23,7 @@ import type { ObjectiveGuide } from '@/objectives'
 import { PlaneHud } from '../flyover/components/PlaneHud'
 import type { FlightState, FlightVisualState } from '../flyover/types'
 import type { MapPoi } from '../components/MapPoiMarker'
+import type { Map as MapLibreMap } from 'maplibre-gl'
 
 export type MapOverlayLayerProps = {
   objectiveGuide?: ObjectiveGuide | null
@@ -33,6 +34,7 @@ export type MapOverlayLayerProps = {
   onPoiSelect: (poi: MapPoi) => void
   onPoiLocate: (poi: MapPoi) => void
   isFlyoverActive: boolean
+  isFlightControlReady: boolean
   isFreeLooking: boolean
   altitudeMeters: number
   speedMetersPerSecond: number
@@ -40,6 +42,7 @@ export type MapOverlayLayerProps = {
   longitude: number
   visualRef: RefObject<FlightVisualState>
   flightPositionRef: RefObject<FlightState | null>
+  mapInstance?: MapLibreMap | null
   children?: ReactNode
 }
 
@@ -52,12 +55,14 @@ export function MapOverlayLayer({
   onPoiSelect,
   onPoiLocate,
   isFlyoverActive,
+  isFlightControlReady,
   isFreeLooking,
   altitudeMeters,
   speedMetersPerSecond,
   latitude,
   longitude,
   flightPositionRef,
+  mapInstance = null,
   children,
 }: MapOverlayLayerProps) {
   return (
@@ -78,6 +83,8 @@ export function MapOverlayLayer({
         />
       )}
       <PlaneHud
+        isControlReady={isFlightControlReady}
+        map={mapInstance}
         pois={selectorPois}
         flightPositionRef={flightPositionRef}
         isActive={isFlyoverActive}

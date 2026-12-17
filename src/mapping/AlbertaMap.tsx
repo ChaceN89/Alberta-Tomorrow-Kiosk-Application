@@ -553,6 +553,7 @@ function AlbertaMapScene({
           objectiveGuide={objectiveGuide}
           initialMapView={initialMapView}
           mapStyle={mapStyle}
+          mapInstance={mapInstance}
           minZoom={minZoom}
           maxZoom={maxZoom}
           maxBounds={controls.isFlyoverEnabled ? undefined : cameraBounds}
@@ -581,6 +582,7 @@ function AlbertaMapScene({
           }}
           onPoiLocate={navigateToPoi}
           isFlyoverActive={flyover.phase !== 'off'}
+          isFlightControlReady={flyover.phase === 'flying'}
           isFlyoverExiting={flyover.phase === 'exiting'}
           isPreparingFlyover={isPreparingFlyover}
           isFreeLooking={flyover.isFreeLooking}
