@@ -51,6 +51,10 @@
     "two": {
       "title": "Deuxième point ordonné",
       "description": "Le deuxième point d’intérêt d’exemple sur la carte de l’expédition ordonnée."
+    },
+    "north": {
+      "title": "Point du nord",
+      "description": "Le troisième point d’intérêt d’exemple, près de High Level dans le nord de l’Alberta."
     }
   },
   "activity": {
@@ -68,14 +72,22 @@
       "title": "Explorer l’activité",
       "description": "Commencez ici. Ouvrez les deux exemples, dans l’ordre de votre choix, pour ouvrir le questionnaire d’accès."
     },
-    "readNote": { "title": "Lire la note de terrain" },
-    "viewFamily": { "title": "Observer la famille de renards" },
-    "passGate": { "title": "Réussir le questionnaire d’accès" },
+    "readNote": {
+      "title": "Lire la note de terrain"
+    },
+    "viewFamily": {
+      "title": "Observer la famille de renards"
+    },
+    "passGate": {
+      "title": "Réussir le questionnaire d’accès"
+    },
     "visitFieldwork": {
       "title": "Visiter la session de travail sur le terrain",
       "description": "Ouverte après la réussite du questionnaire d’accès."
     },
-    "passFinal": { "title": "Réussir le questionnaire final" }
+    "passFinal": {
+      "title": "Réussir le questionnaire final"
+    }
   },
   "quizzes": {
     "gate": {
@@ -148,6 +160,28 @@
       "title": "Une note de terrain",
       "subtitle": "Un moment tranquille dans la prairie",
       "body": "Les renardeaux roulent dans l’herbe pendant que leur mère les surveille tout près. Ils apprennent les odeurs et les sons de leur milieu, une petite aventure à la fois."
+    }
+  },
+  "studyAreas": {
+    "prairie": {
+      "title": "Prairie du sud",
+      "description": "L’aire de répartition du renard véloce au sud-est, où se trouvent les deux premiers points."
+    },
+    "north": {
+      "title": "Nord de l’Alberta",
+      "description": "L’extrême nord autour de High Level, avec toute l’Alberta à parcourir."
+    }
+  },
+  "layers": {
+    "swiftFoxRange": "Aire de répartition du renard véloce",
+    "pipelines": "Pipelines (échantillon)",
+    "regions": {
+      "boreal": "Boréale",
+      "shield": "Bouclier canadien",
+      "foothills": "Contreforts",
+      "grassland": "Prairie",
+      "parkland": "Forêt-parc",
+      "mountain": "Montagnes Rocheuses"
     }
   }
 }

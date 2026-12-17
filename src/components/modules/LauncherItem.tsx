@@ -32,6 +32,8 @@ import { getMissingCheckpoints } from '@/modules/destinationRequirements'
 import type { ModuleSectionId } from '@/modules/moduleSections'
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
 import { LockIcon } from '@/components/icons/LockIcon'
+import type { ModuleSectionProgress } from '@/modules/moduleSectionStatus'
+import { SectionStatusMark } from './SectionStatusMark'
 import { MissingCheckpointList } from './MissingCheckpointList'
 import { ModuleSectionIcon } from './ModuleSectionIcon'
 
@@ -43,6 +45,7 @@ type LauncherItemProps = {
   title: string
   description?: string
   destination: ModuleDestination
+  progress?: ModuleSectionProgress // X/Y count, or a check when finished; omit for nothing.
   isReady: boolean // False while the module is still preparing and this item needs it.
 }
 
@@ -64,6 +67,7 @@ export function LauncherItem({
   title,
   description,
   destination,
+  progress,
   isReady,
 }: LauncherItemProps) {
   const { t } = useTranslation('global')
@@ -84,9 +88,10 @@ export function LauncherItem({
             className="size-12 shrink-0 text-pine"
           />
           <div className="min-w-0 space-y-1">
-            <p className="text-sm font-semibold text-pine">
-              {t(`launcher.types.${type}`)}
-            </p>
+            <div className="flex items-center gap-2 text-sm font-semibold text-pine">
+              <p>{t(`launcher.types.${type}`)}</p>
+              <SectionStatusMark status={{ isLocked: false, progress }} />
+            </div>
             <h2 className="text-xl">{title}</h2>
             {description && <p className="text-muted">{description}</p>}
           </div>

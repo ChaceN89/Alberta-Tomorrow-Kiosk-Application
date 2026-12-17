@@ -33,6 +33,13 @@ export const videoFinishedCheckpoint = 'video-finished'
 export const foxFamilyCubOneCheckpoint = 'fox-family-cub-one'
 export const foxFamilyCubTwoCheckpoint = 'fox-family-cub-two'
 
+// Reached by finding the map hotspots in the Lundbreck study area.
+export const hotspotByronCreekCheckpoint = 'hotspot-byron-creek'
+export const hotspotStarCreekCheckpoint = 'hotspot-star-creek'
+export const hotspotHiddenFallsCheckpoint = 'hotspot-hidden-falls'
+export const hotspotFieldNoteCheckpoint = 'hotspot-field-note'
+export const hotspotOilBarrelCheckpoint = 'hotspot-oil-barrel'
+
 // Required discoveries in the flashlight search of the fox den.
 export const denDenCheckpoint = 'fox-den-flashlight-den'
 export const denFoodChamberCheckpoint = 'fox-den-flashlight-food-chamber'
@@ -73,6 +80,11 @@ export const testingActivityCheckpoints = [
 
 export const testingCheckpoints = [
   mapPoiVisitedCheckpoint,
+  hotspotByronCreekCheckpoint,
+  hotspotStarCreekCheckpoint,
+  hotspotHiddenFallsCheckpoint,
+  hotspotFieldNoteCheckpoint,
+  hotspotOilBarrelCheckpoint,
   ...listeningCheckpoints,
   fieldNoteOpenedCheckpoint,
   foxFamilyViewedCheckpoint,

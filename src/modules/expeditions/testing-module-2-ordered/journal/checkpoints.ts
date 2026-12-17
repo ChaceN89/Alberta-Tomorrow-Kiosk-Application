@@ -14,9 +14,10 @@
   - The chain: the open activity unlocks the gate quiz, which unlocks fieldwork, which unlocks the final quiz.
  */
 
-// Reached by selecting either point on the module map; no journal entry requires them.
+// Reached by selecting a point on the module map; no journal entry requires them.
 export const mapPoiOneVisitedCheckpoint = 'ordered-map-poi-one-visited'
 export const mapPoiTwoVisitedCheckpoint = 'ordered-map-poi-two-visited'
+export const mapPoiNorthVisitedCheckpoint = 'ordered-map-poi-north-visited'
 
 export const fieldNoteOpenedCheckpoint = 'ordered-field-note-opened'
 export const foxFamilyViewedCheckpoint = 'ordered-fox-family-viewed'
@@ -29,6 +30,7 @@ export const finalQuizPassedCheckpoint = 'ordered-final-quiz-passed'
 export const orderedCheckpoints = [
   mapPoiOneVisitedCheckpoint,
   mapPoiTwoVisitedCheckpoint,
+  mapPoiNorthVisitedCheckpoint,
   fieldNoteOpenedCheckpoint,
   foxFamilyViewedCheckpoint,
   foxFamilyCubOneCheckpoint,

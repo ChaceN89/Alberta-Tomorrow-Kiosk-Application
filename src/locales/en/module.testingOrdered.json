@@ -51,6 +51,10 @@
     "two": {
       "title": "Second ordered point",
       "description": "The second sample point of interest on the ordered expedition map."
+    },
+    "north": {
+      "title": "Northern point",
+      "description": "The third sample point of interest, near High Level in northern Alberta."
     }
   },
   "activity": {
@@ -68,14 +72,22 @@
       "title": "Explore the activity",
       "description": "Start here. Open both samples, in any order, to unlock the gate quiz."
     },
-    "readNote": { "title": "Read the field note" },
-    "viewFamily": { "title": "Look at the fox family" },
-    "passGate": { "title": "Pass the gate quiz" },
+    "readNote": {
+      "title": "Read the field note"
+    },
+    "viewFamily": {
+      "title": "Look at the fox family"
+    },
+    "passGate": {
+      "title": "Pass the gate quiz"
+    },
     "visitFieldwork": {
       "title": "Visit the fieldwork session",
       "description": "Unlocked by passing the gate quiz."
     },
-    "passFinal": { "title": "Pass the final quiz" }
+    "passFinal": {
+      "title": "Pass the final quiz"
+    }
   },
   "quizzes": {
     "gate": {
@@ -141,6 +153,28 @@
       "title": "A note from the field",
       "subtitle": "A quiet moment on the prairie",
       "body": "The kits tumble through the grass while their mother watches nearby. They are learning the smells and sounds of home, one small adventure at a time."
+    }
+  },
+  "studyAreas": {
+    "prairie": {
+      "title": "Southern prairie",
+      "description": "The Swift Fox range in the southeast, where the first two points sit."
+    },
+    "north": {
+      "title": "Northern Alberta",
+      "description": "The far north around High Level, with all of Alberta to roam."
+    }
+  },
+  "layers": {
+    "swiftFoxRange": "Swift fox range",
+    "pipelines": "Pipelines (sample)",
+    "regions": {
+      "boreal": "Boreal",
+      "shield": "Canadian Shield",
+      "foothills": "Foothills",
+      "grassland": "Grassland",
+      "parkland": "Parkland",
+      "mountain": "Rocky Mountain"
     }
   }
 }

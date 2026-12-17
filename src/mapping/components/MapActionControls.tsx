@@ -30,6 +30,7 @@ export function MapActionControls() {
     isFlyoverEnabled,
     isFlyoverPaused,
     isFlyoverTransitioning,
+    isPlaneAvailable,
     onToggleTerrain,
     onToggleFlyover,
   } = useMapControls()
@@ -79,32 +80,34 @@ export function MapActionControls() {
           <span>{t(isTerrainEnabled ? 'view.mode2d' : 'view.mode3d')}</span>
         </button>
       )}
-      <button
-        type="button"
-        className="mapping-actions__button mapping-actions__mode mapping-actions__flyover"
-        disabled={isFlyoverDisabled}
-        aria-label={flyoverLabel}
-        aria-pressed={isFlyoverEnabled}
-        onClick={onToggleFlyover}
-      >
-        {isFlyoverEnabled ? (
-          <MapIcon className="mapping-actions__icon" />
-        ) : (
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinejoin="round"
-            className="mapping-actions__icon"
-          >
-            <path d="M2.5 14.5 21 6l-7.5 16-2.2-6.3-8.8-1.2Z" />
-            <path d="m11.3 15.7 5.2-5.2" />
-          </svg>
-        )}
-        <span>{t(isFlyoverEnabled ? 'view.map' : 'view.flyover')}</span>
-      </button>
+      {isPlaneAvailable && (
+        <button
+          type="button"
+          className="mapping-actions__button mapping-actions__mode mapping-actions__flyover"
+          disabled={isFlyoverDisabled}
+          aria-label={flyoverLabel}
+          aria-pressed={isFlyoverEnabled}
+          onClick={onToggleFlyover}
+        >
+          {isFlyoverEnabled ? (
+            <MapIcon className="mapping-actions__icon" />
+          ) : (
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+              className="mapping-actions__icon"
+            >
+              <path d="M2.5 14.5 21 6l-7.5 16-2.2-6.3-8.8-1.2Z" />
+              <path d="m11.3 15.7 5.2-5.2" />
+            </svg>
+          )}
+          <span>{t(isFlyoverEnabled ? 'view.map' : 'view.flyover')}</span>
+        </button>
+      )}
     </section>
   )
 }

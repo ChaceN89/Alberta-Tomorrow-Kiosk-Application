@@ -144,12 +144,24 @@
       "title": "Explore the media samples",
       "description": "Open each sample on the activity page, in any order."
     },
-    "listen": { "title": "Listen to the audio clips" },
-    "readNote": { "title": "Read the field note" },
-    "viewFamily": { "title": "Look at the fox family" },
-    "searchDen": { "title": "Search the den with the flashlight" },
-    "inspectBarrel": { "title": "Rotate the oil barrel" },
-    "watchVideo": { "title": "Watch the video (optional)" },
+    "listen": {
+      "title": "Listen to the audio clips"
+    },
+    "readNote": {
+      "title": "Read the field note"
+    },
+    "viewFamily": {
+      "title": "Look at the fox family"
+    },
+    "searchDen": {
+      "title": "Search the den with the flashlight"
+    },
+    "inspectBarrel": {
+      "title": "Rotate the oil barrel"
+    },
+    "watchVideo": {
+      "title": "Watch the video (optional)"
+    },
     "finishActivity": {
       "title": "Finish the testing activity",
       "description": "Mark the activity complete once you have tried the samples."
@@ -158,9 +170,15 @@
       "title": "Visit the fieldwork session",
       "description": "Open the fieldwork stub from the expedition page."
     },
-    "quizzes": { "title": "Take the quizzes" },
-    "passBasics": { "title": "Pass the basics quiz" },
-    "passAdvanced": { "title": "Pass the advanced quiz (optional)" }
+    "quizzes": {
+      "title": "Take the quizzes"
+    },
+    "passBasics": {
+      "title": "Pass the basics quiz"
+    },
+    "passAdvanced": {
+      "title": "Pass the advanced quiz (optional)"
+    }
   },
   "quizzes": {
     "basics": {
@@ -278,5 +296,32 @@
     "video": {
       "title": "Natural Landscapes. Alberta Tomorrow."
     }
+  },
+  "studyAreas": {
+    "lundbreck": {
+      "title": "Lundbreck Falls",
+      "description": "A bounded view of the Crowsnest Pass foothills, with the falls to find."
+    }
+  },
+  "hotspots": {
+    "byronCreek": {
+      "title": "Byron Creek Falls",
+      "description": "A small waterfall fed by mountain snowmelt. Its flow rises and falls with the seasons."
+    },
+    "starCreek": {
+      "title": "Star Creek Falls"
+    },
+    "hiddenFalls": {
+      "title": "Unnamed falls"
+    },
+    "fieldNote": {
+      "title": "A note on the trail"
+    },
+    "oilBarrel": {
+      "title": "Giant oil barrel"
+    }
+  },
+  "layers": {
+    "sampleTrails": "Sample trails (invented)"
   }
 }

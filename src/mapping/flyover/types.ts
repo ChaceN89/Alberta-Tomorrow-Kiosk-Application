@@ -14,6 +14,13 @@
  */
 export type FlyoverPhase = 'off' | 'entering' | 'flying' | 'exiting'
 
+// A scripted turn that sends the plane back inside its bounds.
+export type BoundaryTurn = {
+  fromHeading: number
+  headingChange: number // Signed degrees, taking the shortest way around.
+  elapsedSeconds: number
+}
+
 export type FlightState = {
   longitude: number
   latitude: number
@@ -79,6 +86,7 @@ export type FlightRuntime = {
   flight: FlightState
   cameraBearing: number
   turnRate: number
+  boundaryTurn?: BoundaryTurn | null
   throttle: number
   climbRate: number
   groundElevation: number

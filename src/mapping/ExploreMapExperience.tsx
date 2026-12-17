@@ -31,6 +31,15 @@ import { AlbertaMap } from './AlbertaMap'
 import { MapActionControls } from './components/MapActionControls'
 import { ExploreMapNavBar } from './components/ExploreMapNavBar'
 import { ModuleTitleBar } from './components/ModuleTitleBar'
+import { MapHotspotLayer } from './hotspots/MapHotspotLayer'
+import { MapObjectLayer } from './objects/MapObjectLayer'
+import { LayerInspector } from './layers/LayerInspector'
+import { MapLayerRenderer } from './layers/MapLayerRenderer'
+import { MapLayersContext } from './layers/MapLayersContext'
+import { useMapLayersState } from './layers/useMapLayersState'
+import { StudyAreaContext } from './study-areas/StudyAreaContext'
+import { getStudyAreaStartup } from './study-areas/studyAreaStartup'
+import { useStudyAreas } from './study-areas/useStudyAreas'
 
 type ExploreMapExperienceProps = {
   module?: LearningModule
@@ -50,6 +59,13 @@ export function ExploreMapExperience({ module }: ExploreMapExperienceProps) {
   } = useExpeditionProgress()
   const moduleName = module ? tModule(module.titleKey) : ''
   const moduleMap = module?.map
+  const studyAreas = useStudyAreas(module)
+  const area = studyAreas.activeArea
+  const layersState = useMapLayersState(
+    area.layers ?? [],
+    Boolean(area.hotspots),
+    Boolean(area.objects),
+  )
   const reachedCheckpoints = useMemo(
     () => (module ? getReachedCheckpoints(module.id) : []),
     [getReachedCheckpoints, module],
@@ -65,73 +81,104 @@ export function ExploreMapExperience({ module }: ExploreMapExperienceProps) {
   const modulePois = useMemo<MapPoi[]>(() => {
     if (!module) return []
     return (
-      moduleMap?.pois.flatMap((poi) => {
-        const PoiContent = poi.infoContent
-        const selectedCheckpointId = poi.poiSelectedCheckpointId
+      moduleMap?.pois
+        .filter((poi) => !area.poiIds || area.poiIds.includes(poi.id))
+        .flatMap((poi) => {
+          const PoiContent = poi.infoContent
+          const selectedCheckpointId = poi.poiSelectedCheckpointId
 
-        return [
-          {
-            id: poi.id,
-            coordinates: poi.coordinates,
-            iconCategory: poi.iconCategory,
-            flyoverRadiusMultiplier: poi.flyoverRadiusMultiplier,
-            flyoverCylinderHeightMultiplier:
-              poi.flyoverCylinderHeightMultiplier,
-            flyoverPoiFov: poi.flyoverPoiFov,
-            title: i18n.t(poi.titleKey, {
-              ns: poi.titleNamespace ?? module.translationNamespace,
-              lng: language,
-            }),
-            isComplete:
-              selectedCheckpointId !== undefined &&
-              reachedCheckpoints.includes(selectedCheckpointId) &&
-              (poi.additionalCompletionCheckpoints ?? []).every(
-                (checkpointId) => reachedCheckpoints.includes(checkpointId),
+          return [
+            {
+              id: poi.id,
+              coordinates: poi.coordinates,
+              iconCategory: poi.iconCategory,
+              flyoverRadiusMultiplier: poi.flyoverRadiusMultiplier,
+              flyoverCylinderHeightMultiplier:
+                poi.flyoverCylinderHeightMultiplier,
+              flyoverPoiFov: poi.flyoverPoiFov,
+              title: i18n.t(poi.titleKey, {
+                ns: poi.titleNamespace ?? module.translationNamespace,
+                lng: language,
+              }),
+              isComplete:
+                selectedCheckpointId !== undefined &&
+                reachedCheckpoints.includes(selectedCheckpointId) &&
+                (poi.additionalCompletionCheckpoints ?? []).every(
+                  (checkpointId) => reachedCheckpoints.includes(checkpointId),
+                ),
+              onActivate: selectedCheckpointId
+                ? () => reachCheckpoint(module.id, selectedCheckpointId)
+                : undefined,
+              info: (
+                <PoiContent
+                  onInteraction={(interactionId) => {
+                    const checkpointId = poi.infoCheckpoints?.[interactionId]
+                    if (!checkpointId) {
+                      throw new Error(
+                        `No checkpoint is configured for POI interaction "${interactionId}" on "${poi.id}".`,
+                      )
+                    }
+                    reachCheckpoint(module.id, checkpointId)
+                  }}
+                />
               ),
-            onActivate: selectedCheckpointId
-              ? () => reachCheckpoint(module.id, selectedCheckpointId)
-              : undefined,
-            info: (
-              <PoiContent
-                onInteraction={(interactionId) => {
-                  const checkpointId = poi.infoCheckpoints?.[interactionId]
-                  if (!checkpointId) {
-                    throw new Error(
-                      `No checkpoint is configured for POI interaction "${interactionId}" on "${poi.id}".`,
-                    )
-                  }
-                  reachCheckpoint(module.id, checkpointId)
-                }}
-              />
-            ),
-          },
-        ]
-      }) ?? []
+            },
+          ]
+        }) ?? []
     )
-  }, [moduleMap, module, reachedCheckpoints, reachCheckpoint, i18n, language])
+  }, [
+    moduleMap,
+    module,
+    area,
+    reachedCheckpoints,
+    reachCheckpoint,
+    i18n,
+    language,
+  ])
 
   return (
     <main className="relative h-dvh w-full overflow-hidden">
-      <AlbertaMap
-        ariaLabel={module ? t('moduleMapLabel', { moduleName }) : t('mapLabel')}
-        moduleId={module?.id}
-        modulePois={modulePois}
-        defaultPoisVisible={moduleMap?.settings.defaultPoisVisible}
-        modulePoisVisible={moduleMap?.settings.modulePoisVisible}
-        moduleStartup={moduleMap?.settings.startup}
-        startFlyover={!module && searchParams.get('flyover') === 'true'}
-      >
-        {module && (
-          <ModuleTitleBar
-            key={module.id}
-            title={moduleName}
-            description={tModule('description')}
-            progress={getExpeditionProgress(module)}
-          />
-        )}
-        <MapActionControls />
-        <ExploreMapNavBar moduleId={module?.id} />
-      </AlbertaMap>
+      <StudyAreaContext.Provider value={studyAreas}>
+        <MapLayersContext.Provider value={layersState}>
+          <AlbertaMap
+            ariaLabel={
+              module ? t('moduleMapLabel', { moduleName }) : t('mapLabel')
+            }
+            moduleId={module?.id}
+            modulePois={modulePois}
+            studyAreaId={area.id}
+            studyAreaBounds={area.bounds}
+            isPlaneAvailable={area.plane.enabled}
+            defaultPoisVisible={area.defaultPoisVisible}
+            modulePoisVisible={area.modulePoisVisible}
+            moduleStartup={getStudyAreaStartup(area)}
+            startFlyover={!module && searchParams.get('flyover') === 'true'}
+            mapContent={
+              <>
+                <MapLayerRenderer />
+                <LayerInspector />
+                {area.objects && layersState.areObjectsVisible && (
+                  <MapObjectLayer objects={area.objects} />
+                )}
+                {module && area.hotspots && layersState.areHotspotsVisible && (
+                  <MapHotspotLayer module={module} hotspots={area.hotspots} />
+                )}
+              </>
+            }
+          >
+            {module && (
+              <ModuleTitleBar
+                key={module.id}
+                title={moduleName}
+                description={tModule('description')}
+                progress={getExpeditionProgress(module)}
+              />
+            )}
+            <MapActionControls />
+            <ExploreMapNavBar moduleId={module?.id} />
+          </AlbertaMap>
+        </MapLayersContext.Provider>
+      </StudyAreaContext.Provider>
     </main>
   )
 }

@@ -31,6 +31,7 @@ export type MapControlsProps = {
   isFlyoverPaused: boolean
   isFlyoverTransitioning: boolean
   isPreparingFlyover: boolean
+  isPlaneAvailable: boolean // False when the active study area has no plane.
   terrainExaggeration: number
   basemapStyleId: BasemapStyleId
   isHillshadeEnabled: boolean
@@ -73,6 +74,7 @@ export type MapControllerControlsProps = Omit<
   | 'isFlyoverPaused'
   | 'onSelectModuleEntry'
   | 'isPreparingFlyover'
+  | 'isPlaneAvailable'
 >
 
 export const MapControlsContext = createContext<MapControlsProps | null>(null)

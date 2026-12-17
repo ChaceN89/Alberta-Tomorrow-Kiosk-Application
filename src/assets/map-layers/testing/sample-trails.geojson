@@ -1,0 +1,46 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "Sample trail A" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-114.209, 49.582],
+          [-114.25, 49.59],
+          [-114.3, 49.6],
+          [-114.36, 49.62],
+          [-114.45, 49.63],
+          [-114.538, 49.626]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Sample trail B" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-114.209, 49.582],
+          [-114.22, 49.55],
+          [-114.28, 49.52],
+          [-114.322, 49.444]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Sample trail C" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-114.353, 49.545],
+          [-114.4, 49.56],
+          [-114.46, 49.59],
+          [-114.538, 49.621]
+        ]
+      }
+    }
+  ]
+}

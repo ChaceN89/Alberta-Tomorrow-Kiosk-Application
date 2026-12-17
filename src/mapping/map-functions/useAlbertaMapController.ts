@@ -28,6 +28,7 @@ import {
   getBasemapStyle,
   getStartupBasemapStyleId,
 } from '@/mapping/map-settings/globalMapSettings'
+import type { StudyAreaBounds } from '../study-areas/types'
 import { useFlyoverControls } from '../flyover/hooks/useFlyoverControls'
 import { useBaseMapFlightSpawn } from '../flyover/hooks/useBaseMapFlightSpawn'
 import { useMapCameraControls } from './useMapCameraControls'
@@ -39,6 +40,7 @@ export function useAlbertaMapController(
   startSatellite?: boolean,
   isBaseMap = false,
   isStartupBlocked = false,
+  flightBounds?: StudyAreaBounds,
 ) {
   const mapRef = useRef<MapRef>(null)
   const [mapInstance, setMapInstance] = useState<MapLibreMap | null>(null)
@@ -66,6 +68,7 @@ export function useAlbertaMapController(
 
   const flyoverControls = useFlyoverControls({
     isStartupBlocked,
+    bounds: flightBounds,
     mapRef,
     isMapReady,
     isStyleLoading,

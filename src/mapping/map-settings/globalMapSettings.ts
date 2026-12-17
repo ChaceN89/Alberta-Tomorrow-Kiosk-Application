@@ -24,6 +24,7 @@ export {
 export { mapLoadingSettings } from './map/mapLoadingSettings'
 export { terrainSettings } from './map/terrainSettings'
 export { albertaBoundarySettings } from './map/albertaBoundarySettings'
+export { studyAreaSettings } from './map/studyAreaSettings'
 
 export { poiClusterSettings } from './pois/poiClusterSettings'
 export { flyoverPoiSettings } from './pois/flyoverPoiSettings'

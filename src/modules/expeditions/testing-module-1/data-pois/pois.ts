@@ -4,7 +4,7 @@
   Date Updated: Dec 16, 2026
 
   Description:
-  - Define the testing module's map: one point of interest on open prairie.
+  - Define the testing module's map: one point of interest at Lundbreck Falls.
 
   Usage:
   - Registered by the testing module definition.
@@ -18,7 +18,7 @@ import type { ModuleMapPoi } from '@/modules/types'
 import { mapPoiVisitedCheckpoint } from '../journal/checkpoints'
 import { TestingPoiInfo } from './TestingPoiInfo'
 
-export const testingPoiCoordinates: [number, number] = [-112.0, 50.4]
+export const testingPoiCoordinates: [number, number] = [-114.209, 49.582]
 
 export const testingMapPois = [
   {
@@ -29,7 +29,7 @@ export const testingMapPois = [
     coordinates: testingPoiCoordinates,
     view: {
       center: testingPoiCoordinates,
-      zoom: 10,
+      zoom: 12,
       pitch: 55,
       bearing: 0,
     },

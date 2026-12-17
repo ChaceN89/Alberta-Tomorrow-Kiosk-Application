@@ -30,11 +30,13 @@ import type { MapPoi } from '../components/MapPoiMarker' // Map POI data.
 // Individual markers or clusters.
 import type { PoiRenderGroup } from '../map-functions/clusterMapPois'
 import { MapOverlayLayer, type MapOverlayLayerProps } from './MapOverlayLayer'
+import { StudyAreaEdge } from '../study-areas/StudyAreaEdge'
 import { MapPoiLayer } from './MapPoiLayer'
 import { FlyoverPoiLayer } from '../flyover/components/FlyoverPoiLayer'
 import { FlightPlaneLayer } from '../flyover/components/FlightPlaneLayer'
 import { mapLoadingSettings } from '@/mapping/map-settings/globalMapSettings'
 import type { FlightState } from '../flyover/types'
+import type { StudyAreaBounds } from '../study-areas/types'
 
 // Styles
 import 'maplibre-gl/dist/maplibre-gl.css'
@@ -61,6 +63,9 @@ type AlbertaMapCanvasProps = MapOverlayLayerProps & {
   mapStyle: string | StyleSpecification
   minZoom: number
   maxZoom: number
+  maxBounds?: StudyAreaBounds
+  areaEdgeBounds?: StudyAreaBounds // Drawn as a line on the map.
+  mapContent?: ReactNode // Rendered inside the map while the plane is not flying.
   mapRefCallback: (map: MapRef | null) => void
   onMapLoad: (map: MapLibreMap) => void
   onMapError: (error: unknown) => void
@@ -88,6 +93,9 @@ export function AlbertaMapCanvas({
   mapStyle,
   minZoom,
   maxZoom,
+  maxBounds,
+  areaEdgeBounds,
+  mapContent,
   mapRefCallback,
   onMapLoad,
   onMapError,
@@ -115,6 +123,14 @@ export function AlbertaMapCanvas({
         mapStyle={mapStyle}
         minZoom={minZoom}
         maxZoom={maxZoom}
+        maxBounds={
+          maxBounds && [
+            maxBounds[0][0],
+            maxBounds[0][1],
+            maxBounds[1][0],
+            maxBounds[1][1],
+          ]
+        }
         maxTileCacheSize={mapLoadingSettings.tileCacheMaxSize}
         maxTileCacheZoomLevels={mapLoadingSettings.tileCacheZoomLevels}
         cancelPendingTileRequestsWhileZooming={false}
@@ -136,6 +152,8 @@ export function AlbertaMapCanvas({
           compact
           // customAttribution='<a href="https://maplibre.org/" target="_blank" rel="noopener">MapLibre</a>'
         /> */}
+        <StudyAreaEdge bounds={areaEdgeBounds} />
+        {!overlayProps.isFlyoverActive && mapContent}
         {overlayProps.isFlyoverActive ? (
           <FlyoverPoiLayer
             isExiting={isFlyoverExiting}

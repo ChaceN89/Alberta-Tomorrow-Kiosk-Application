@@ -38,7 +38,9 @@ export type FlashlightImageFinderProps = {
   initialFoundTargetIds?: readonly string[]
   allowReset?: boolean
   renderTrigger?: (openFinder: () => void) => ReactNode
+  defaultOpen?: boolean // Open on first render, for callers that mount the finder when needed.
   onOpen?: () => void
+  onClose?: () => void
   // Called once per target so a module can connect finds to its own checkpoint.
   onTargetFound?: (targetId: string) => void
 }

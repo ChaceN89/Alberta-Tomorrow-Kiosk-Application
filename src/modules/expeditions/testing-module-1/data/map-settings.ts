@@ -4,13 +4,13 @@
   Date Updated: Dec 16, 2026
 
   Description:
-  - Configure how the testing module's map opens: centered on its one POI with base POIs hidden.
+  - Configure where the testing module appears on the base map.
 
   Usage:
   - Registered by the testing module definition.
 
   Notes:
-  - Layers, hotspots, and study areas will extend this when the map tools are built.
+  - How the map opens, its bounds, and its plane live in study-areas.ts.
  */
 
 // Application code
@@ -19,16 +19,4 @@ import { testingPoiCoordinates } from '../data-pois/pois'
 
 export const testingMapSettings: ModuleMapSettings = {
   baseMapEntry: { coordinates: testingPoiCoordinates },
-  defaultPoisVisible: false,
-  modulePoisVisible: true,
-  startup: {
-    view: {
-      center: testingPoiCoordinates,
-      zoom: 9,
-      pitch: 45,
-      bearing: 0,
-    },
-    startFlyover: false,
-    startSatellite: true,
-  },
 }

@@ -31,6 +31,7 @@ import type { ModuleIconComponent } from '@/components/icons/module-icons/types'
 import type { PoiIconCategory } from '@/components/icons/poi-icons/types'
 import type { QuizDefinition } from '@/module-tools/quiz-system/quizDefinition'
 import type { ModuleObjectives } from '@/objectives/types'
+import type { StudyArea } from '@/mapping/study-areas/types'
 
 export type ModuleTranslationNamespace = 'testing' | 'testingOrdered'
 
@@ -199,9 +200,6 @@ export type ModuleMapSettings = {
     | 'flyoverCylinderHeightMultiplier'
     | 'flyoverPoiFov'
   >
-  defaultPoisVisible?: boolean
-  modulePoisVisible?: boolean
-  startup?: ModuleMapStartup
 }
 
 // The name and short blurb a launcher card shows for a part of the expedition.
@@ -217,6 +215,7 @@ export type ModuleActivityInfo = ModuleSectionInfo & {
 
 export type ModuleMap = {
   settings: ModuleMapSettings
+  studyAreas: readonly [StudyArea, ...StudyArea[]] // The first is where the map opens.
   pois: readonly ModuleMapPoi[]
   info?: ModuleSectionInfo // Names the map on the launcher; omit to use the generic label.
 }

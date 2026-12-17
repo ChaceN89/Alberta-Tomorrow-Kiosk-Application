@@ -30,6 +30,7 @@ import {
   orderedCheckpoints,
 } from './journal/checkpoints'
 import { orderedMapSettings } from './data/map-settings'
+import { orderedStudyAreas } from './data/study-areas'
 import { orderedMapPois } from './data-pois/pois'
 import { orderedJournalEntries } from './journal/entries'
 
@@ -40,6 +41,7 @@ export const orderedTestingModule: ModuleDefinition = {
   checkpoints: orderedCheckpoints,
   map: {
     settings: orderedMapSettings,
+    studyAreas: orderedStudyAreas,
     pois: orderedMapPois,
     info: { titleKey: 'explore.title', descriptionKey: 'explore.description' },
   },

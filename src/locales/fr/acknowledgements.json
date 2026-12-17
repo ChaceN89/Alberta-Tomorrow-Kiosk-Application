@@ -15,6 +15,14 @@
       "title": "Élévation du terrain",
       "description": "Les tuiles de terrain sont fournies par Mapterhorn. Sa page d’attribution répertorie les sources de données sous-jacentes et leurs licences."
     },
+    "municipalBoundaries": {
+      "title": "Limites municipales",
+      "description": "Les couches de limites municipales (villes, villes de moindre taille, villages et villages d’été, comtés et districts municipaux, ainsi que réserves et établissements autochtones) proviennent d’Altalis, gouvernement de l’Alberta, et sont simplifiées pour l’affichage."
+    },
+    "developmentData": {
+      "title": "Données cartographiques de développement",
+      "description": "Les couches des régions naturelles, de l’aire de répartition du renard véloce et des pipelines des expéditions de développement proviennent de données du gouvernement de l’Alberta et sont simplifiées pour l’affichage."
+    },
     "mappingLibrary": {
       "title": "Logiciel cartographique",
       "description": "La carte interactive est rendue avec MapLibre GL JS."

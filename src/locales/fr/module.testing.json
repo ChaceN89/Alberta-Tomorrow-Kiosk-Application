@@ -144,12 +144,24 @@
       "title": "Explorer les exemples multimédias",
       "description": "Ouvrez chaque exemple sur la page d’activité, dans l’ordre de votre choix."
     },
-    "listen": { "title": "Écouter les extraits audio" },
-    "readNote": { "title": "Lire la note de terrain" },
-    "viewFamily": { "title": "Observer la famille de renards" },
-    "searchDen": { "title": "Fouiller la tanière à la lampe torche" },
-    "inspectBarrel": { "title": "Faire pivoter le baril de pétrole" },
-    "watchVideo": { "title": "Regarder la vidéo (facultatif)" },
+    "listen": {
+      "title": "Écouter les extraits audio"
+    },
+    "readNote": {
+      "title": "Lire la note de terrain"
+    },
+    "viewFamily": {
+      "title": "Observer la famille de renards"
+    },
+    "searchDen": {
+      "title": "Fouiller la tanière à la lampe torche"
+    },
+    "inspectBarrel": {
+      "title": "Faire pivoter le baril de pétrole"
+    },
+    "watchVideo": {
+      "title": "Regarder la vidéo (facultatif)"
+    },
     "finishActivity": {
       "title": "Terminer l’activité d’essai",
       "description": "Marquez l’activité comme terminée après avoir essayé les exemples."
@@ -158,9 +170,15 @@
       "title": "Visiter la session de travail sur le terrain",
       "description": "Ouvrez le travail sur le terrain fictif depuis la page de l’expédition."
     },
-    "quizzes": { "title": "Répondre aux questionnaires" },
-    "passBasics": { "title": "Réussir le questionnaire de base" },
-    "passAdvanced": { "title": "Réussir le questionnaire avancé (facultatif)" }
+    "quizzes": {
+      "title": "Répondre aux questionnaires"
+    },
+    "passBasics": {
+      "title": "Réussir le questionnaire de base"
+    },
+    "passAdvanced": {
+      "title": "Réussir le questionnaire avancé (facultatif)"
+    }
   },
   "quizzes": {
     "basics": {
@@ -285,5 +303,32 @@
     "video": {
       "title": "Paysages naturels | Alberta Tomorrow"
     }
+  },
+  "studyAreas": {
+    "lundbreck": {
+      "title": "Chutes Lundbreck",
+      "description": "Une vue délimitée des contreforts du col Crowsnest, avec des chutes à trouver."
+    }
+  },
+  "hotspots": {
+    "byronCreek": {
+      "title": "Chutes Byron Creek",
+      "description": "Une petite chute alimentée par la fonte des neiges de montagne. Son débit varie selon les saisons."
+    },
+    "starCreek": {
+      "title": "Chutes Star Creek"
+    },
+    "hiddenFalls": {
+      "title": "Chutes sans nom"
+    },
+    "fieldNote": {
+      "title": "Une note sur le sentier"
+    },
+    "oilBarrel": {
+      "title": "Baril de pétrole géant"
+    }
+  },
+  "layers": {
+    "sampleTrails": "Sentiers d’exemple (inventés)"
   }
 }

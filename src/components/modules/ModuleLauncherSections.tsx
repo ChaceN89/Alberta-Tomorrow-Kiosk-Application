@@ -20,6 +20,8 @@ import { useTranslation } from 'react-i18next'
 
 // Application code
 import type { LearningModule } from '@/modules/types'
+import { getModuleSectionStatus } from '@/modules/moduleSectionStatus'
+import { useExpeditionProgress } from '@/save-data/expedition-progress'
 import { LauncherItem, LauncherList } from './LauncherItem'
 
 type ModuleLauncherSectionsProps = {
@@ -32,6 +34,13 @@ export function ModuleLauncherSections({
   isReady,
 }: ModuleLauncherSectionsProps) {
   const { t, i18n } = useTranslation('global')
+  const { isCheckpointReached } = useExpeditionProgress()
+  const isReached = (id: string) => isCheckpointReached(module.id, id)
+  const getSectionProgress = (section: 'explore' | 'activity') =>
+    getModuleSectionStatus(module, section, isReached).progress
+  // A single checkpoint shows a check once reached, and nothing before.
+  const getDoneProgress = (checkpointId?: string) =>
+    checkpointId && isReached(checkpointId) ? { done: 1, total: 1 } : undefined
   const translate = (key: string) =>
     i18n.t(key, { ns: module.translationNamespace, defaultValue: key })
   const translateOptional = (key?: string) => (key ? translate(key) : undefined)
@@ -56,6 +65,7 @@ export function ModuleLauncherSections({
           }
           description={translateOptional(module.map.info?.descriptionKey)}
           destination={{ type: 'explore' }}
+          progress={getSectionProgress('explore')}
           isReady={isReady}
         />
       )}
@@ -69,6 +79,7 @@ export function ModuleLauncherSections({
           }
           description={translateOptional(module.activityInfo?.descriptionKey)}
           destination={{ type: 'activity' }}
+          progress={getSectionProgress('activity')}
           isReady={isReady}
         />
       )}
@@ -80,6 +91,7 @@ export function ModuleLauncherSections({
           title={translate(item.titleKey)}
           description={translateOptional(item.descriptionKey)}
           destination={{ type: 'fieldwork', fieldworkId: item.id }}
+          progress={getDoneProgress(item.completionCheckpointId)}
           isReady
         />
       ))}
@@ -91,6 +103,7 @@ export function ModuleLauncherSections({
           title={translate(quiz.titleKey)}
           description={translateOptional(quiz.descriptionKey)}
           destination={{ type: 'quiz', quizId: quiz.id }}
+          progress={getDoneProgress(quiz.passCheckpointId)}
           isReady
         />
       ))}

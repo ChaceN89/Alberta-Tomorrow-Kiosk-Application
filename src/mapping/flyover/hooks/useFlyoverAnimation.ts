@@ -61,8 +61,10 @@ import {
   applyExitVisual,
   updateFlightVisual,
 } from '../utils/flightVisual'
+import { keepInsideBounds, steerAtBoundary } from '../utils/flightBounds'
 import { sampleGroundElevation } from '../utils/terrainSampler'
 import type { FlightCameraAnchor } from '../utils/flightCamera'
+import type { StudyAreaBounds } from '@/mapping/study-areas/types'
 
 const READOUT_PUBLISH_INTERVAL = 100
 
@@ -87,6 +89,7 @@ type UseFlyoverAnimationOptions = {
   cameraAnchorRef: RefLike<FlightCameraAnchor | null>
   viewRef: RefLike<FlightView>
   startupBlockedRef: RefLike<boolean>
+  boundsRef: RefLike<StudyAreaBounds | undefined>
   isPausedRef: RefLike<boolean>
   pausedAtRef: RefLike<number | null>
   pauseAfterEntryRef: RefLike<boolean>
@@ -118,6 +121,7 @@ export function useFlyoverAnimation({
   cameraAnchorRef,
   viewRef,
   startupBlockedRef,
+  boundsRef,
   isPausedRef,
   pausedAtRef,
   pauseAfterEntryRef,
@@ -281,15 +285,18 @@ export function useFlyoverAnimation({
           const keys = inputRef.current
           const previousAltitude = runtime.flight.altitudeMeters
           const previousBearing = runtime.cameraBearing
-          flightInput.turn = runtime.travel
-            ? 0
-            : clamp(keys.turn + pointerInputRef.current.turn, -1, 1)
+          const isTurningAround = steerAtBoundary(runtime, seconds)
+          flightInput.turn =
+            runtime.travel || isTurningAround
+              ? 0
+              : clamp(keys.turn + pointerInputRef.current.turn, -1, 1)
           flightInput.climb = runtime.travel
             ? 0
             : clamp(keys.climb + pointerInputRef.current.climb, -1, 1)
           flightInput.throttle = runtime.travel ? 0 : keys.throttle
           if (!isPausedRef.current) {
             advanceFlight(runtime, flightInput, seconds)
+            keepInsideBounds(runtime, boundsRef.current)
             advanceTravel(now, seconds, previousAltitude)
             updateGround(now, seconds)
           }
@@ -413,6 +420,7 @@ export function useFlyoverAnimation({
     runtimeRef,
     visualRef,
     startupBlockedRef,
+    boundsRef,
     isPausedRef,
     pausedAtRef,
     pauseAfterEntryRef,

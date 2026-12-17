@@ -60,7 +60,14 @@ export function getModuleSectionStatus(
       return {
         isLocked: isLockedFor({ type: 'explore' }),
         progress: countProgress(
-          (module.map?.pois ?? []).map((poi) => poi.poiSelectedCheckpointId),
+          [
+            ...(module.map?.pois ?? []).map(
+              (poi) => poi.poiSelectedCheckpointId,
+            ),
+            ...(module.map?.studyAreas ?? []).flatMap((area) =>
+              (area.hotspots ?? []).map((hotspot) => hotspot.checkpointId),
+            ),
+          ],
           isReached,
         ),
       }

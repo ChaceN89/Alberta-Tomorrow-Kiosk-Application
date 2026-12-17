@@ -38,6 +38,8 @@ import { modules, visibleModules } from '@/modules/registry'
 import { getMissingCheckpoints } from '@/modules/destinationRequirements'
 import { getModuleSections } from '@/modules/moduleSections'
 import { getModuleExplorePath } from '@/modules/routes'
+import { MapLayersPanel } from '../layers/MapLayersPanel'
+import { StudyAreaPicker } from '../study-areas/StudyAreaPicker'
 import { MapControls } from './MapControls'
 import { useMapControls } from './MapControlsContext'
 
@@ -181,6 +183,8 @@ export function ExploreMapNavBar({ moduleId }: ExploreMapNavigationProps) {
             <MapResetIcon className="size-6" />
           </button>
         </Tooltip>
+        <MapLayersPanel />
+        <StudyAreaPicker />
       </div>
 
       <div

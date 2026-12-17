@@ -18,8 +18,8 @@
     "back": "Retour au camp de base"
   },
   "view": {
-    "title": "Vue de la carte",
-    "controls": "Paramètres de la vue de la carte",
+    "title": "Paramètres de la carte",
+    "controls": "Paramètres de la carte",
     "actions": "Actions de la carte",
     "mode2d": "2D",
     "mode3d": "3D",
@@ -33,12 +33,6 @@
     "albertaBoundaryHelp": "Afficher ou masquer le contour provincial de l’Alberta au sol.",
     "albertaBoundaryWallLabel": "Mur de la limite de l’Alberta",
     "albertaBoundaryWallHelp": "Afficher ou masquer la bordure surélevée translucide indépendamment du contour au sol.",
-    "defaultPoisLabel": "Lieux d’intérêt de la carte de base",
-    "defaultPoisHelp": "Afficher ou masquer les lieux partagés de l’Alberta sur toutes les cartes.",
-    "moduleEntriesLabel": "Points de départ des modules sur la carte de base",
-    "moduleEntriesHelp": "Afficher les points de départ des expéditions uniquement en vol, progressivement à l’approche. Les noms sont révélés lorsque vous commencez l’expédition.",
-    "expeditionPoisLabel": "Lieux d’intérêt de l’expédition",
-    "expeditionPoisHelp": "Afficher ou masquer les lieux d’intérêt de cette expédition.",
     "poiClusterRadiusLabel": "Rayon de regroupement des lieux",
     "poiClusterRadiusValue": "{{value}} px",
     "poiClusterRadiusOff": "Désactivé",
@@ -199,5 +193,44 @@
     "expeditions": "Expéditions",
     "selectUndiscovered": "Choisir une expédition non découverte comme destination",
     "expeditionMap": "Carte : {{moduleName}}"
+  },
+  "studyAreas": {
+    "alberta": {
+      "title": "Alberta",
+      "description": "Toute la province, sans limites pour regarder ou voler."
+    },
+    "title": "Zones d’étude",
+    "select": "Choisir une zone d’étude",
+    "selectDescription": "Chaque zone d’étude est une autre façon de voir la carte. En choisir une déplace la carte et la prépare pour cette zone.",
+    "current": "Zone d’étude actuelle"
+  },
+  "hotspots": {
+    "open": "Ouvrir le point d'intérêt",
+    "found": "{{name}}, trouvé",
+    "close": "Fermer les détails du point",
+    "cluster": "{{count}} points à découvrir à proximité. Zoomez pour les séparer."
+  },
+  "layers": {
+    "title": "Couches de la carte",
+    "basePois": "Lieux d'intérêt",
+    "basePoisHelp": "Afficher ou masquer les lieux partagés de l'Alberta.",
+    "moduleEntries": "Points de départ des expéditions",
+    "moduleEntriesHelp": "Afficher où commence chaque expédition. Ils apparaissent en vol, et les noms sont révélés une fois l'expédition commencée.",
+    "expeditionPois": "Lieux d’intérêt de l’expédition",
+    "expeditionPoisHelp": "Afficher ou masquer les points d'intérêt de cette expédition.",
+    "hotspots": "Points à découvrir",
+    "hotspotsHelp": "Afficher ou masquer les petites découvertes cachées dans cette zone.",
+    "colorFor": "Changer la couleur de {{name}}",
+    "objects": "Objets 3D",
+    "objectsHelp": "Afficher ou masquer les modèles 3D placés sur la carte.",
+    "closeInfo": "Fermer les détails de la couche",
+    "moreNames": "{{count}} de plus"
+  },
+  "baseLayers": {
+    "cities": "Villes",
+    "towns": "Villes de moindre taille",
+    "villages": "Villages et villages d’été",
+    "counties": "Comtés et districts municipaux",
+    "reserves": "Réserves et établissements autochtones"
   }
 }

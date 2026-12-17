@@ -35,7 +35,7 @@ type InitialMapView = {
 }
 
 type UseMapViewActionsOptions = {
-  moduleId?: string
+  experienceKey: string // Changes when the module or study area changes, which moves the camera to the new start.
   moduleStartup?: ModuleMapStartup
   mapRef: RefObject<MapRef | null>
   initialMapView: InitialMapView
@@ -58,7 +58,7 @@ type MapViewRequest = {
 }
 
 export function useMapViewActions({
-  moduleId,
+  experienceKey,
   moduleStartup,
   mapRef,
   initialMapView,
@@ -78,7 +78,7 @@ export function useMapViewActions({
     moduleStartup ? { sequence: 0, kind: 'startup' } : null,
   )
   const sequence = useRef(0)
-  const previousModuleId = useRef(moduleId)
+  const previousExperienceKey = useRef(experienceKey)
   const runningSequence = useRef<number | null>(null)
   const exitRequestedSequence = useRef<number | null>(null)
   const isMounted = useRef(false)
@@ -92,10 +92,10 @@ export function useMapViewActions({
   })
 
   useEffect(() => {
-    if (previousModuleId.current === moduleId) return
-    previousModuleId.current = moduleId
+    if (previousExperienceKey.current === experienceKey) return
+    previousExperienceKey.current = experienceKey
     changeExperience()
-  }, [moduleId])
+  }, [experienceKey])
 
   useEffect(() => {
     isMounted.current = true

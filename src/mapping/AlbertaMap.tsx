@@ -15,7 +15,14 @@
  */
 
 // React
-import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useEffectEvent,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import type { ReactNode } from 'react'
 
 // Application code
@@ -36,8 +43,11 @@ import {
   poiClusterSettings,
 } from '@/mapping/map-settings/globalMapSettings'
 import { useMapInfoPanel } from '@/module-tools/map-info-panel/hooks/useMapInfoPanel'
+import { getMovementBounds } from './study-areas/studyAreaBounds'
+import { useAreaMaxBounds } from './study-areas/useAreaMaxBounds'
 import { useAlbertaMapController } from './map-functions/useAlbertaMapController'
 import type { ModuleMapStartup } from '@/modules/types'
+import type { StudyAreaBounds } from './study-areas/types'
 import type { MapPoi } from './components/MapPoiMarker'
 import { AlbertaMapCanvas } from './map-components/AlbertaMapCanvas'
 import { getMapInfoPanelCameraOffset } from './map-components/mapInfoPanelCameraOffset'
@@ -60,8 +70,12 @@ type AlbertaMapProps = {
   modulePois?: readonly MapPoi[] // POIs specific to the module
   defaultPoisVisible?: boolean // Whether default POIs are visible
   modulePoisVisible?: boolean // Whether module-specific POIs are visible
-  moduleStartup?: ModuleMapStartup // Startup configuration for the module map
+  moduleStartup?: ModuleMapStartup // Startup configuration for the active study area
+  studyAreaId?: string // Switching areas re-runs the map's experience change and startup.
+  studyAreaBounds?: StudyAreaBounds // Drawn as the area's edge; the camera and plane roam a little past it.
+  isPlaneAvailable?: boolean // False disables the plane in the active study area.
   startFlyover?: boolean // One-time base-map launch requested by navigation.
+  mapContent?: ReactNode // Rendered inside the map, such as hotspots.
   children?: ReactNode
 }
 
@@ -86,7 +100,11 @@ function AlbertaMapScene({
   defaultPoisVisible = true,
   modulePoisVisible = true,
   moduleStartup,
+  studyAreaId = '',
+  studyAreaBounds,
+  isPlaneAvailable = true,
   startFlyover = false,
+  mapContent,
   children,
   onRetry,
 }: AlbertaMapProps & { onRetry: () => void }) {
@@ -106,6 +124,11 @@ function AlbertaMapScene({
   } = useMapInfoPanel()
 
   // Alberta map controller for managing map state, flyover, and map instance references
+  const movementBounds = useMemo(
+    () => getMovementBounds(studyAreaBounds),
+    [studyAreaBounds],
+  )
+
   const {
     controls,
     flyover,
@@ -125,6 +148,13 @@ function AlbertaMapScene({
     moduleStartup?.startSatellite,
     !moduleId,
     !isInteractive,
+    movementBounds,
+  )
+
+  const cameraBounds = useAreaMaxBounds(
+    mapInstance,
+    `${moduleId ?? 'base'}:${studyAreaId}`,
+    studyAreaBounds,
   )
 
   // state for if the map viewport is currently being controlled by the flyover
@@ -169,7 +199,7 @@ function AlbertaMapScene({
   // Map view actions for handling map resets and flyover controls
   const { onResetMapView, isResettingMap, isPreparingFlyover } =
     useMapViewActions({
-      moduleId,
+      experienceKey: `${moduleId ?? 'base'}:${studyAreaId}`,
       moduleStartup,
       mapRef,
       initialMapView,
@@ -325,6 +355,7 @@ function AlbertaMapScene({
   ])
   usePlaneLaunchShortcut({
     isEnabled:
+      isPlaneAvailable &&
       isInteractive &&
       controls.isMapReady &&
       !controls.isStyleLoading &&
@@ -431,6 +462,7 @@ function AlbertaMapScene({
   const mapControls = {
     ...controls,
     isPreparingFlyover,
+    isPlaneAvailable,
     isMapReady:
       controls.isMapReady &&
       isInteractive &&
@@ -491,6 +523,9 @@ function AlbertaMapScene({
           mapStyle={mapStyle}
           minZoom={minZoom}
           maxZoom={maxZoom}
+          maxBounds={controls.isFlyoverEnabled ? undefined : cameraBounds}
+          areaEdgeBounds={studyAreaBounds}
+          mapContent={mapContent}
           mapRefCallback={mapRefCallback}
           onMapLoad={handleMapLoad}
           onMapError={onMapError}
@@ -504,8 +539,12 @@ function AlbertaMapScene({
           selectorPois={poiData.selectablePois}
           activePoiId={visibleActivePoiId}
           onPoiSelect={(poi) => {
-            isExplicitPoiNavigation.current = true
-            setActivePoiId(poi.id)
+            if (poi.isModuleEntry && !controls.isFlyoverEnabled) {
+              isExplicitPoiNavigation.current = true
+              setActivePoiId(poi.id)
+              return
+            }
+            navigateToPoi(poi)
           }}
           onPoiLocate={navigateToPoi}
           isFlyoverActive={flyover.phase !== 'off'}

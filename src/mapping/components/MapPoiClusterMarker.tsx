@@ -23,6 +23,7 @@ type MapPoiClusterMarkerProps = {
   coordinates: [number, number]
   count: number
   isActive: boolean
+  label?: string // Accessible name; defaults to the points of interest wording.
   onClick: () => void
 }
 
@@ -30,10 +31,11 @@ export function MapPoiClusterMarker({
   coordinates,
   count,
   isActive,
+  label: customLabel,
   onClick,
 }: MapPoiClusterMarkerProps) {
   const { t } = useTranslation('mapping')
-  const label = t('poiCluster.select', { count })
+  const label = customLabel ?? t('poiCluster.select', { count })
 
   return (
     <Marker

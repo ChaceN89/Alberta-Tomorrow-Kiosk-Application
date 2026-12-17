@@ -63,10 +63,12 @@ import { preloadFlightPlane } from '../utils/preloadFlightPlane'
 import { sampleGroundElevation } from '../utils/terrainSampler'
 import { useFlightDrag } from './useFlightDrag'
 import { useFlightInput } from './useFlightInput'
+import type { StudyAreaBounds } from '@/mapping/study-areas/types'
 import { useFlyoverAnimation } from './useFlyoverAnimation'
 
 type UseFlyoverControlsOptions = {
   isStartupBlocked?: boolean
+  bounds?: StudyAreaBounds // Study area the plane must stay inside.
   mapRef: RefObject<MapRef | null>
   isMapReady: boolean
   isStyleLoading: boolean
@@ -94,6 +96,7 @@ function readMapCamera(map: MapLibreMap): FlightCamera {
 // Function: Run flyover mode and expose its state to the map controls.
 export function useFlyoverControls({
   isStartupBlocked = false,
+  bounds,
   mapRef,
   isMapReady,
   isStyleLoading,
@@ -116,6 +119,10 @@ export function useFlyoverControls({
   useEffect(() => {
     startupBlockedRef.current = isStartupBlocked
   }, [isStartupBlocked])
+  const boundsRef = useRef(bounds)
+  useEffect(() => {
+    boundsRef.current = bounds
+  }, [bounds])
   const runtimeRef = useRef<FlightRuntime | null>(null)
   const cameraAnchorRef = useRef<FlightCameraAnchor | null>(null)
   const flightPositionRef = useRef<FlightState | null>(null)
@@ -501,6 +508,7 @@ export function useFlyoverControls({
     cameraAnchorRef,
     viewRef,
     startupBlockedRef,
+    boundsRef,
     isPausedRef,
     pausedAtRef,
     pauseAfterEntryRef,

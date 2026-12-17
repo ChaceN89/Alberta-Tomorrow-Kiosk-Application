@@ -77,7 +77,7 @@ export function MapPoiSelector({
     },
     {
       id: 'module',
-      title: t('view.expeditionPoisLabel'),
+      title: t('layers.expeditionPois'),
       pois: availablePois.filter(
         (poi) => poi.isModulePoi && !poi.isModuleEntry,
       ),

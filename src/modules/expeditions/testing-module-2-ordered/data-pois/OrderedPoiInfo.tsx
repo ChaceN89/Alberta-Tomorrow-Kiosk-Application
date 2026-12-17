@@ -4,7 +4,7 @@
   Date Updated: Dec 16, 2026
 
   Description:
-  - Show the info panel text for the ordered testing module's two map points.
+  - Show the info panel text for the ordered testing module's three map points.
 
   Usage:
   - Registered as the infoContent of each point in pois.ts.
@@ -26,4 +26,10 @@ export function OrderedPoiTwoInfo() {
   const { t } = useTranslation('testingOrdered')
 
   return <p>{t('poi.two.description')}</p>
+}
+
+export function OrderedPoiNorthInfo() {
+  const { t } = useTranslation('testingOrdered')
+
+  return <p>{t('poi.north.description')}</p>
 }

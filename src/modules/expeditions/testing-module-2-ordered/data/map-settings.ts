@@ -4,40 +4,20 @@
   Date Updated: Dec 16, 2026
 
   Description:
-  - Configure how the ordered testing module's map opens: between its two points with base POIs hidden.
+  - Configure where the ordered testing module appears on the base map: the prairie study area.
 
   Usage:
   - Registered by the ordered testing module definition.
 
   Notes:
   - The map has no requirements, so it is open from the start.
-  - Layers, hotspots, and study areas will extend this when the map tools are built.
+  - How the map opens, its bounds, and its plane live in study-areas.ts.
  */
 
 // Application code
 import type { ModuleMapSettings } from '@/modules/types'
-import {
-  orderedPoiOneCoordinates,
-  orderedPoiTwoCoordinates,
-} from '../data-pois/pois'
-
-const orderedMapCenter: [number, number] = [
-  (orderedPoiOneCoordinates[0] + orderedPoiTwoCoordinates[0]) / 2,
-  (orderedPoiOneCoordinates[1] + orderedPoiTwoCoordinates[1]) / 2,
-]
+import { orderedPrairieCenter } from './study-areas'
 
 export const orderedMapSettings: ModuleMapSettings = {
-  baseMapEntry: { coordinates: orderedMapCenter },
-  defaultPoisVisible: false,
-  modulePoisVisible: true,
-  startup: {
-    view: {
-      center: orderedMapCenter,
-      zoom: 9,
-      pitch: 45,
-      bearing: 0,
-    },
-    startFlyover: false,
-    startSatellite: true,
-  },
+  baseMapEntry: { coordinates: orderedPrairieCenter },
 }

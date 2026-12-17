@@ -12,11 +12,11 @@
   Notes:
   - Map behavior and settings remain owned by AlbertaMap.
   - The panel is conditionally rendered from a button instead of a native details element.
-  - Escape or a press outside the panel closes it.
+  - Escape or a press outside the panel closes it (useDismissiblePanel).
  */
 
 // React
-import { useEffect, useId, useRef, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 
 // Localization
 import { useTranslation } from 'react-i18next'
@@ -30,6 +30,7 @@ import {
   terrainSettings,
 } from '@/mapping/map-settings/globalMapSettings'
 import { useMapControls } from './MapControlsContext'
+import { useDismissiblePanel } from './useDismissiblePanel'
 
 export function MapControls() {
   const controls = useMapControls()
@@ -43,19 +44,12 @@ export function MapControls() {
     isHillshadeEnabled,
     isAlbertaBoundaryEnabled,
     isAlbertaBoundaryWallEnabled,
-    defaultPoisVisible,
-    modulePoisVisible,
-    moduleEntriesVisible,
-    hasModulePois,
     poiClusterRadius,
     onTerrainExaggerationChange,
     onBasemapStyleChange,
     onHillshadeChange,
     onAlbertaBoundaryChange,
     onAlbertaBoundaryWallChange,
-    onDefaultPoisChange,
-    onModulePoisChange,
-    onModuleEntriesChange,
     onPoiClusterRadiusChange,
   } = controls
   const { t } = useTranslation('mapping')
@@ -66,9 +60,6 @@ export function MapControls() {
   const hillshadeId = useId()
   const albertaBoundaryId = useId()
   const albertaBoundaryWallId = useId()
-  const defaultPoisId = useId()
-  const modulePoisId = useId()
-  const moduleEntriesId = useId()
   const poiClusterRadiusId = useId()
   const isDisabled = !isMapReady || isStyleLoading || isResettingMap
   const [isOpen, setIsOpen] = useState(false)
@@ -76,26 +67,7 @@ export function MapControls() {
   const triggerRef = useRef<HTMLButtonElement>(null)
   const panelId = useId()
 
-  useEffect(() => {
-    if (!isOpen) return
-
-    const closeOnOutsidePress = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setIsOpen(false)
-    }
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return
-      setIsOpen(false)
-      triggerRef.current?.focus()
-    }
-
-    document.addEventListener('pointerdown', closeOnOutsidePress)
-    document.addEventListener('keydown', closeOnEscape)
-
-    return () => {
-      document.removeEventListener('pointerdown', closeOnOutsidePress)
-      document.removeEventListener('keydown', closeOnEscape)
-    }
-  }, [isOpen])
+  useDismissiblePanel(isOpen, setIsOpen, rootRef, triggerRef)
 
   return (
     <div ref={rootRef} className="relative">
@@ -203,71 +175,6 @@ export function MapControls() {
                 </span>
               </span>
             </label>
-
-            <label className="mapping-controls__check" htmlFor={defaultPoisId}>
-              <input
-                id={defaultPoisId}
-                type="checkbox"
-                checked={defaultPoisVisible ?? true}
-                disabled={isDisabled}
-                onChange={(event) =>
-                  onDefaultPoisChange?.(event.currentTarget.checked)
-                }
-              />
-              <span className="mapping-controls__check-copy">
-                <span className="mapping-controls__label">
-                  {t('view.defaultPoisLabel')}
-                </span>
-                <span className="mapping-controls__help">
-                  {t('view.defaultPoisHelp')}
-                </span>
-              </span>
-            </label>
-
-            <label
-              className="mapping-controls__check"
-              htmlFor={moduleEntriesId}
-            >
-              <input
-                id={moduleEntriesId}
-                type="checkbox"
-                checked={moduleEntriesVisible ?? false}
-                disabled={isDisabled}
-                onChange={(event) =>
-                  onModuleEntriesChange?.(event.currentTarget.checked)
-                }
-              />
-              <span className="mapping-controls__check-copy">
-                <span className="mapping-controls__label">
-                  {t('view.moduleEntriesLabel')}
-                </span>
-                <span className="mapping-controls__help">
-                  {t('view.moduleEntriesHelp')}
-                </span>
-              </span>
-            </label>
-
-            {hasModulePois && (
-              <label className="mapping-controls__check" htmlFor={modulePoisId}>
-                <input
-                  id={modulePoisId}
-                  type="checkbox"
-                  checked={modulePoisVisible ?? true}
-                  disabled={isDisabled}
-                  onChange={(event) =>
-                    onModulePoisChange?.(event.currentTarget.checked)
-                  }
-                />
-                <span className="mapping-controls__check-copy">
-                  <span className="mapping-controls__label">
-                    {t('view.expeditionPoisLabel')}
-                  </span>
-                  <span className="mapping-controls__help">
-                    {t('view.expeditionPoisHelp')}
-                  </span>
-                </span>
-              </label>
-            )}
 
             <div className="mapping-controls__field">
               <div className="mapping-controls__range-heading">

@@ -141,6 +141,17 @@ export const flightMotionSettings = {
   turnSettleSeconds: 0.75,
 
   /*
+    Seconds the plane takes to turn around when it reaches the edge of its study area.
+    Steering is ignored during the turn; the plane then flies back inside the bounds.
+    Also applies at the northern and southern limits of the map in unbounded areas.
+
+    Larger (e.g. 2 s): a slower, wider turn that carries the plane along the edge longer.
+    Smaller (e.g. 0.5 s): a sharper turn that returns the plane inside sooner.
+    Set to 0 for an immediate turn.
+  */
+  boundaryTurnSeconds: 1,
+
+  /*
     Sideways mouse-drag distance used to reach full steering input, in pixels.
 
     Larger (e.g. 280 px): requires a longer drag to make the strongest turn.

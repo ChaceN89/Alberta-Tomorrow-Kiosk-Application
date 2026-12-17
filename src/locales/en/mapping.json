@@ -18,8 +18,8 @@
     "back": "Back to Base Camp"
   },
   "view": {
-    "title": "Map view",
-    "controls": "Map view settings",
+    "title": "Map settings",
+    "controls": "Map settings",
     "actions": "Map actions",
     "mode2d": "2D",
     "mode3d": "3D",
@@ -33,12 +33,6 @@
     "albertaBoundaryHelp": "Show or hide Alberta’s ground-level provincial outline.",
     "albertaBoundaryWallLabel": "Alberta boundary wall",
     "albertaBoundaryWallHelp": "Show or hide the raised translucent border independently of the ground outline.",
-    "defaultPoisLabel": "Base map points of interest",
-    "defaultPoisHelp": "Show or hide shared Alberta places on every map.",
-    "moduleEntriesLabel": "Base map module entry points",
-    "moduleEntriesHelp": "Show expedition starting points only in flight, fading in as you approach. Names are revealed once you start their expedition.",
-    "expeditionPoisLabel": "Expedition points of interest",
-    "expeditionPoisHelp": "Show or hide points of interest for this expedition.",
     "poiClusterRadiusLabel": "POI cluster radius",
     "poiClusterRadiusValue": "{{value}} px",
     "poiClusterRadiusOff": "Off",
@@ -199,5 +193,44 @@
     "expeditions": "Expeditions",
     "selectUndiscovered": "Select an undiscovered expedition as your destination",
     "expeditionMap": "{{moduleName}} map"
+  },
+  "studyAreas": {
+    "alberta": {
+      "title": "Alberta",
+      "description": "The whole province, with no limits on where you can look or fly."
+    },
+    "title": "Study areas",
+    "select": "Select a study area",
+    "selectDescription": "Each study area is a different way of viewing the map. Choosing one moves the map there and sets it up for that area.",
+    "current": "Current study area"
+  },
+  "hotspots": {
+    "open": "Open hotspot",
+    "found": "{{name}}, found",
+    "close": "Close hotspot details",
+    "cluster": "{{count}} nearby hotspots. Zoom in to separate them."
+  },
+  "layers": {
+    "title": "Map layers",
+    "basePois": "Places of interest",
+    "basePoisHelp": "Show or hide shared Alberta places.",
+    "moduleEntries": "Expedition starting points",
+    "moduleEntriesHelp": "Show where each expedition begins. They appear in flight, and names are revealed once you start the expedition.",
+    "expeditionPois": "Expedition points of interest",
+    "expeditionPoisHelp": "Show or hide the points of interest for this expedition.",
+    "hotspots": "Hotspots",
+    "hotspotsHelp": "Show or hide the small discoveries hidden in this area.",
+    "colorFor": "Change the colour of {{name}}",
+    "objects": "3D objects",
+    "objectsHelp": "Show or hide the 3D models placed on the map.",
+    "closeInfo": "Close layer details",
+    "moreNames": "{{count}} more"
+  },
+  "baseLayers": {
+    "cities": "Cities",
+    "towns": "Towns",
+    "villages": "Villages and summer villages",
+    "counties": "Counties and municipal districts",
+    "reserves": "Indigenous reserves and settlements"
   }
 }

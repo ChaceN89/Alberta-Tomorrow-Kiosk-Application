@@ -37,11 +37,13 @@ export function FlashlightImageFinder({
   initialFoundTargetIds = [],
   allowReset = true,
   renderTrigger,
+  defaultOpen = false,
   onOpen,
+  onClose,
   onTargetFound,
 }: FlashlightImageFinderProps) {
   const { t } = useTranslation('moduleTools')
-  const [isOpen, setOpen] = useState(false)
+  const [isOpen, setOpen] = useState(defaultOpen)
   const [foundTargetIds, setFoundTargetIds] = useState<ReadonlySet<string>>(
     () => new Set(initialFoundTargetIds),
   )
@@ -53,9 +55,12 @@ export function FlashlightImageFinder({
   useEffect(
     () =>
       isOpen
-        ? subscribeToCloseTransientOverlays(() => setOpen(false))
+        ? subscribeToCloseTransientOverlays(() => {
+            setOpen(false)
+            onClose?.()
+          })
         : undefined,
-    [isOpen],
+    [isOpen, onClose],
   )
 
   const openFinder = () => {
@@ -100,7 +105,10 @@ export function FlashlightImageFinder({
             allowReset={allowReset}
             onTargetFound={handleTargetFound}
             onReset={resetFinder}
-            onClose={() => setOpen(false)}
+            onClose={() => {
+              setOpen(false)
+              onClose?.()
+            }}
           />,
           document.body,
         )}

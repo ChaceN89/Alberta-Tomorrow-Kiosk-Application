@@ -1,10 +1,10 @@
 /**
   File: AcknowledgementsPage.tsx | Author: Chace Nielson
   Date Created: Nov 8, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 17, 2026
 
   Description:
-  - Credit the map, imagery, terrain, and mapping-library sources currently used.
+  - Credit the map, imagery, terrain, boundary data, and mapping-library sources currently used.
 
   Usage:
   - Rendered at /credits.
@@ -100,6 +100,30 @@ export function AcknowledgementsPage() {
           >
             {t('links.mapterhornAttribution')}
           </a>
+        </section>
+
+        <section
+          aria-labelledby="municipal-credits-title"
+          className="space-y-3 rounded-xl border border-line bg-surface p-6"
+        >
+          <h2 id="municipal-credits-title">
+            {t('sources.municipalBoundaries.title')}
+          </h2>
+          <p className="text-muted">
+            {t('sources.municipalBoundaries.description')}
+          </p>
+        </section>
+
+        <section
+          aria-labelledby="development-data-credits-title"
+          className="space-y-3 rounded-xl border border-line bg-surface p-6"
+        >
+          <h2 id="development-data-credits-title">
+            {t('sources.developmentData.title')}
+          </h2>
+          <p className="text-muted">
+            {t('sources.developmentData.description')}
+          </p>
         </section>
 
         <section

@@ -15,6 +15,14 @@
       "title": "Terrain elevation",
       "description": "Terrain tiles are provided by Mapterhorn. Its attribution page lists the underlying data sources and their licenses."
     },
+    "municipalBoundaries": {
+      "title": "Municipal boundaries",
+      "description": "Municipal boundary layers (cities, towns, villages and summer villages, counties and municipal districts, and Indigenous reserves and settlements) come from Altalis, Government of Alberta, and are simplified for display."
+    },
+    "developmentData": {
+      "title": "Development map data",
+      "description": "The natural regions, Swift Fox range, and pipeline layers in the development expeditions come from Government of Alberta data and are simplified for display."
+    },
     "mappingLibrary": {
       "title": "Mapping software",
       "description": "The interactive map is rendered with MapLibre GL JS."

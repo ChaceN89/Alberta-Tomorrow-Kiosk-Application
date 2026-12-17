@@ -20,6 +20,7 @@ import { lazy } from 'react'
 // Application code
 import type { ModuleDefinition } from '@/modules/types'
 import { testingMapSettings } from './data/map-settings'
+import { testingStudyAreas } from './data/study-areas'
 import { testingModuleSettings } from './data/moduleSettings'
 import { testingObjectives } from './data/objectives'
 import { testingQuizzes } from './data/quizzes'
@@ -39,6 +40,7 @@ export const testingModule: ModuleDefinition = {
   checkpoints: testingCheckpoints,
   map: {
     settings: testingMapSettings,
+    studyAreas: testingStudyAreas,
     pois: testingMapPois,
     info: { titleKey: 'explore.title', descriptionKey: 'explore.description' },
   },
