@@ -38,7 +38,6 @@ import { useDismissiblePanel } from './useDismissiblePanel'
 export function MapGlobalSettings() {
   const controls = useMapControls()
   const {
-    hasMapError,
     isMapReady,
     isStyleLoading,
     isResettingMap,
@@ -88,15 +87,6 @@ export function MapGlobalSettings() {
           <SettingsIcon />
         </button>
       </Tooltip>
-      {hasMapError && (
-        <p
-          className="mapping-controls__error mt-2 w-64 max-w-[calc(100vw-6rem)]"
-          role="alert"
-        >
-          {t('terrain.loadError')}
-        </p>
-      )}
-
       {isOpen && (
         <RailPanel
           id={panelId}

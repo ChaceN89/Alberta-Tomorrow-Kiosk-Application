@@ -57,7 +57,7 @@
         "id": "fox-family",
         "section": "Viewer",
         "title": "A fox family",
-        "summary": "You looked closely at a sample image. Its hotspots are optional discoveries."
+        "summary": "You looked closely at a sample image. Its markers are optional discoveries."
       },
       {
         "id": "oil-barrel",
@@ -132,7 +132,7 @@
   "poi": {
     "testing": {
       "title": "Testing point",
-      "description": "A sample point of interest on the expedition map. Map layers and hotspots will be added here later."
+      "description": "A sample point of interest on the expedition map with layers and map markers nearby."
     },
     "flightNorth": {
       "title": "Northern sample point",
@@ -146,7 +146,7 @@
   "objectives": {
     "exploreLundbreck": {
       "title": "Complete Lundbreck Falls",
-      "description": "Visit the point, use the sample layer, and find every map hotspot."
+      "description": "Visit the point, use the sample layer, and find every map marker."
     },
     "visitPoi": {
       "title": "Visit the point on the map",
@@ -163,7 +163,7 @@
       "title": "Inspect a sample trail"
     },
     "discoverHotspots": {
-      "title": "Find all five map hotspots"
+      "title": "Find all five map markers"
     },
     "flyAlberta": {
       "title": "Explore Alberta by plane",

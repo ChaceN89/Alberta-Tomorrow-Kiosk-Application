@@ -10,9 +10,8 @@
   - Rendered inside the map by ExploreMapExperience next to the layer renderer.
 
   Notes:
-  - Hovering shows the popup after 200 ms without pointer movement.
+  - Hovering shows the popup after 100 ms without pointer movement.
   - Clicking pins it immediately until the player clicks empty map or closes it.
-  - Hovering remains available during flight, but flight clicks are reserved for steering.
   - Touch screens have no hover, so a tap pins the popup.
   - Clicks on markers are ignored so POIs and hotspots keep their own behaviour.
  */
@@ -30,7 +29,7 @@ import { useTranslation } from 'react-i18next'
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
 import { useMapControls } from '../components/MapControlsContext'
 import { useStudyAreaContext } from '../study-areas/StudyAreaContext'
-import { getLayerTitle } from './getLayerTitle'
+import { getLayerInspectLabel } from './getLayerTitle'
 import { getLayerHits } from './layerHits'
 import type { LayerHit } from './layerHits'
 import { LayerInspectorPopup } from './LayerInspectorPopup'
@@ -41,7 +40,7 @@ type Inspection = {
   hits: LayerHit[]
 }
 
-const HOVER_DELAY_MS = 200
+const HOVER_DELAY_MS = 100
 
 export function LayerInspector() {
   const { current: mapRef } = useMap()
@@ -86,6 +85,7 @@ export function LayerInspector() {
       hoverTimer = null
     }
     const handleMove = (event: Parameters<typeof inspect>[0]) => {
+      if (isFlyoverEnabled) return
       const inspection = inspect(event)
       map.getCanvas().style.cursor = inspection ? 'pointer' : ''
       setHovered(null)
@@ -107,8 +107,8 @@ export function LayerInspector() {
         originalEvent: MouseEvent
       },
     ) => {
-      if (isFlyoverEnabled) return
       if (event.originalEvent.target !== map.getCanvas()) return
+      if (isFlyoverEnabled) return
       clearHoverTimer()
       const inspection = inspect(event)
       setHovered(inspection)
@@ -118,7 +118,6 @@ export function LayerInspector() {
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setPinned(null)
     }
-
     map.on('mousemove', handleMove)
     map.getCanvas().addEventListener('mouseleave', handleLeave)
     map.on('click', handleClick)
@@ -141,14 +140,15 @@ export function LayerInspector() {
     isFlyoverEnabled,
   ])
 
-  const shown = isFlyoverEnabled ? hovered : (pinned ?? hovered)
+  if (isFlyoverEnabled) return null
+  const shown = pinned ?? hovered
   const sections = (shown?.hits ?? []).flatMap((hit) => {
     const layer = layers.find((entry) => entry.id === hit.layerId)
     if (!layer || !isLayerVisible(layer)) return []
     return [
       {
         id: layer.id,
-        title: getLayerTitle(i18n, layer, namespace),
+        title: getLayerInspectLabel(i18n, layer, namespace),
         names: hit.names,
       },
     ]

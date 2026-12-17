@@ -43,6 +43,7 @@ import { MapModeButtons } from './MapModeButtons'
 import { RailPanel } from './RailPanel'
 import { useDismissiblePanel } from './useDismissiblePanel'
 import { MapGlobalSettings } from './MapGlobalSettings'
+import { MapErrorPanel } from './MapErrorPanel'
 import { useMapControls } from './MapControlsContext'
 
 type ExploreMapNavigationProps = {
@@ -298,6 +299,7 @@ export function ExploreMapNavBar({ moduleId }: ExploreMapNavigationProps) {
           {moduleId && <ExpeditionNavMenu variant="rail" />}
         </div>
         <MapGlobalSettings />
+        <MapErrorPanel />
         <Tooltip text={t('navigation.resetView')} placement="right">
           <button
             type="button"

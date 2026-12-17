@@ -14,7 +14,9 @@
  */
 
 // Application code
+import { useLocation } from 'react-router-dom'
 import { useJournal } from '@/journal/context/useJournal'
+import { previewMapError } from '@/mapping/mapErrorPreview'
 import { DevPanel } from './DevPanel'
 import type { ApplicationPreviewKind } from './ApplicationPreview'
 import { ToastPreviewGroups } from './ToastPreviewGroups'
@@ -29,6 +31,8 @@ export function ApplicationPreviewsPanel({
   onPreview,
 }: ApplicationPreviewsPanelProps) {
   const { openJournal } = useJournal()
+  const { pathname } = useLocation()
+  const isMapRoute = pathname === '/explore' || pathname.includes('/explore')
 
   return (
     <DevPanel title="Application previews" onBack={onClose}>
@@ -80,6 +84,27 @@ export function ApplicationPreviewsPanel({
             Preview expedition error
           </button>
         </div>
+      </section>
+      <section aria-labelledby="dev-map-previews" className="mt-4 space-y-2">
+        <h3 id="dev-map-previews" className="font-semibold text-muted">
+          Map
+        </h3>
+        <button
+          type="button"
+          className="button-secondary w-full"
+          disabled={!isMapRoute}
+          onClick={() => {
+            previewMapError()
+            onClose()
+          }}
+        >
+          Preview map data warning
+        </button>
+        {!isMapRoute && (
+          <p className="text-sm text-muted">
+            Open a base-map or expedition map to preview this state.
+          </p>
+        )}
       </section>
       <ToastPreviewGroups openJournal={openJournal} />
     </DevPanel>

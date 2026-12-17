@@ -60,8 +60,8 @@
     "modelUnavailable": "3D viewing is not available in this browser.",
     "modelError": "The 3D model could not be loaded. Check your connection and try again.",
     "modelInstructions": "Drag to rotate and scroll to zoom.",
-    "hotspotOpen": "Open hotspot information: {{description}}",
-    "hotspotClose": "Close hotspot information"
+    "hotspotOpen": "Open marker information: {{description}}",
+    "hotspotClose": "Close marker information"
   },
   "flashlightImageFinder": {
     "open": "Open flashlight image finder",

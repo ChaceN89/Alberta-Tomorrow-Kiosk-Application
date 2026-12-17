@@ -115,6 +115,13 @@
     "switchTo2d": "Switch to 2D map",
     "loadError": "Some map data could not load. Check your connection and reload. Technical details are available in the browser console."
   },
+  "mapErrors": {
+    "title": "Map data warning",
+    "description": "Some map data could not load.",
+    "help": "The map can keep running. Check your connection, then retry the view if the missing data is needed.",
+    "retry": "Retry map view",
+    "closePreview": "Close preview"
+  },
   "flyover": {
     "title": "Flyover",
     "panelLabel": "Flyover controls",
@@ -212,10 +219,10 @@
     "current": "Current study area"
   },
   "hotspots": {
-    "open": "Open hotspot",
+    "open": "Open map marker",
     "found": "{{name}}, found",
-    "close": "Close hotspot details",
-    "cluster": "{{count}} nearby hotspots. Zoom in to separate them."
+    "close": "Close map marker details",
+    "cluster": "{{count}} nearby map markers. Zoom in to separate them."
   },
   "layers": {
     "title": "Map Layers",
@@ -225,8 +232,8 @@
     "moduleEntriesHelp": "Use the plane to find expedition starting points on the map.",
     "expeditionPois": "Expedition points of interest",
     "expeditionPoisHelp": "Show or hide the points of interest for this expedition.",
-    "hotspots": "Hotspots",
-    "hotspotsHelp": "Show or hide the small discoveries hidden in this area.",
+    "hotspots": "Map markers",
+    "hotspotsHelp": "Show or hide the small discovery markers hidden in this area.",
     "colorFor": "Change the colour of {{name}}",
     "objects": "3D objects",
     "objectsHelp": "Show or hide the 3D models placed on the map.",
@@ -253,6 +260,14 @@
     "grassland": "Grassland",
     "parkland": "Parkland",
     "mountain": "Rocky Mountain"
+  },
+  "layerInspect": {
+    "naturalRegion": "Natural region",
+    "city": "City",
+    "town": "Town",
+    "village": "Village",
+    "municipalDistrict": "Municipal district",
+    "indigenousLand": "Indigenous reserve or settlement"
   },
   "layerGroups": {
     "municipalities": "Municipalities",

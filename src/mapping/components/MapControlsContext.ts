@@ -22,6 +22,7 @@ import type { BasePoiId } from '@/mapping/POIs/BasePOIList'
 
 export type MapControlsProps = {
   hasMapError: boolean
+  isMapErrorPreview: boolean
   isMapReady: boolean
   isStyleLoading: boolean
   isResettingMap: boolean

@@ -116,6 +116,10 @@ export function AlbertaMapCanvas({
       role="region"
       aria-label={ariaLabel}
       data-module-id={moduleId}
+      data-performance-map
+      data-performance-map-mode={
+        overlayProps.isFlyoverActive ? 'Flight' : 'Map'
+      }
       className="absolute inset-0"
     >
       <Map
@@ -146,7 +150,14 @@ export function AlbertaMapCanvas({
         touchPitch={isInteractive && !overlayProps.isFlyoverActive}
         attributionControl={false}
         style={{ width: '100%', height: '100%' }}
-        onLoad={(event) => onMapLoad(event.target)}
+        onLoad={(event) => {
+          onMapLoad(event.target)
+          event.target.on('render', () => {
+            if (document.querySelector('[data-performance-counter]')) {
+              window.dispatchEvent(new Event('alberta:map-render'))
+            }
+          })
+        }}
         onError={(event) => onMapError(event.error)}
       >
         {/* <AttributionControl

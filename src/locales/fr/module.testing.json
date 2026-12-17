@@ -146,7 +146,7 @@
   "objectives": {
     "exploreLundbreck": {
       "title": "Terminer les chutes Lundbreck",
-      "description": "Visitez le point, utilisez la couche d’exemple et trouvez tous les points à découvrir."
+      "description": "Visitez le point, utilisez la couche d’exemple et trouvez tous les repères cartographiques."
     },
     "visitPoi": {
       "title": "Visiter le point sur la carte",
@@ -163,7 +163,7 @@
       "title": "Examiner un sentier d’exemple"
     },
     "discoverHotspots": {
-      "title": "Trouver les cinq points à découvrir"
+      "title": "Trouver les cinq repères cartographiques"
     },
     "flyAlberta": {
       "title": "Explorer l’Alberta en avion",

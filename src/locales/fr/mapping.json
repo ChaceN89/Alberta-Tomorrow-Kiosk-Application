@@ -115,6 +115,13 @@
     "switchTo2d": "Passer à la carte 2D",
     "loadError": "Certaines données cartographiques n’ont pas pu être chargées. Vérifiez votre connexion et rechargez la page. Les détails techniques sont disponibles dans la console du navigateur."
   },
+  "mapErrors": {
+    "title": "Avertissement de données cartographiques",
+    "description": "Certaines données cartographiques n’ont pas pu être chargées.",
+    "help": "La carte peut continuer à fonctionner. Vérifiez votre connexion, puis réessayez la vue si les données manquantes sont nécessaires.",
+    "retry": "Réessayer la vue de la carte",
+    "closePreview": "Fermer l’aperçu"
+  },
   "flyover": {
     "title": "Survol",
     "panelLabel": "Commandes de survol",
@@ -212,10 +219,10 @@
     "current": "Zone d’étude actuelle"
   },
   "hotspots": {
-    "open": "Ouvrir le point d'intérêt",
+    "open": "Ouvrir le repère cartographique",
     "found": "{{name}}, trouvé",
-    "close": "Fermer les détails du point",
-    "cluster": "{{count}} points à découvrir à proximité. Zoomez pour les séparer."
+    "close": "Fermer les détails du repère cartographique",
+    "cluster": "{{count}} repères cartographiques à proximité. Zoomez pour les séparer."
   },
   "layers": {
     "title": "Couches de la carte",
@@ -225,8 +232,8 @@
     "moduleEntriesHelp": "Utilisez l’avion pour trouver les points de départ des expéditions sur la carte.",
     "expeditionPois": "Lieux d’intérêt de l’expédition",
     "expeditionPoisHelp": "Afficher ou masquer les points d'intérêt de cette expédition.",
-    "hotspots": "Points à découvrir",
-    "hotspotsHelp": "Afficher ou masquer les petites découvertes cachées dans cette zone.",
+    "hotspots": "Repères cartographiques",
+    "hotspotsHelp": "Afficher ou masquer les petits repères de découverte cachés dans cette zone.",
     "colorFor": "Changer la couleur de {{name}}",
     "objects": "Objets 3D",
     "objectsHelp": "Afficher ou masquer les modèles 3D placés sur la carte.",
@@ -253,6 +260,14 @@
     "grassland": "Prairie",
     "parkland": "Forêt-parc",
     "mountain": "Montagnes Rocheuses"
+  },
+  "layerInspect": {
+    "naturalRegion": "Région naturelle",
+    "city": "Ville",
+    "town": "Bourg",
+    "village": "Village",
+    "municipalDistrict": "District municipal",
+    "indigenousLand": "Réserve ou établissement autochtone"
   },
   "layerGroups": {
     "municipalities": "Municipalités",

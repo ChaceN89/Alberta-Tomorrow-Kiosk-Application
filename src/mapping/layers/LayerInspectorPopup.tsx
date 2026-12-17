@@ -51,14 +51,14 @@ export function LayerInspectorPopup({
       {isPinned && (
         <button
           type="button"
-          className="mapping-hotspot-tooltip__close float-right"
+          className="mapping-layer-popup__close"
           aria-label={t('layers.closeInfo')}
           onClick={onClose}
         >
           ×
         </button>
       )}
-      <div className="space-y-2">
+      <div className={`space-y-2 ${isPinned ? 'pe-8' : ''}`}>
         {sections.map((section) => (
           <section key={section.id}>
             <h3 className="text-xs font-semibold tracking-wide text-muted uppercase underline">

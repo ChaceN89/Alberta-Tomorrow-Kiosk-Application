@@ -61,6 +61,7 @@ export function PerformanceCounter({
     <section
       aria-label="Performance"
       aria-live="off"
+      data-performance-counter
       data-position={position}
       className={`dev-tools-surface dev-performance-counter pointer-events-none fixed z-(--z-dev-metrics) w-72 rounded-xl border border-line p-2 shadow-lg ${POSITIONS[position]} ${
         position === 'topRight'
@@ -117,6 +118,34 @@ export function PerformanceCounter({
           <dd className="text-right font-mono tabular-nums">
             {formats.integer.format(metrics.slowFrames)}
           </dd>
+          <dt>Long tasks</dt>
+          <dd className="text-right font-mono tabular-nums">
+            {metrics.longTasks} ·{' '}
+            {formats.decimal.format(metrics.worstLongTaskMs)} ms max
+          </dd>
+          <dt>Map mode</dt>
+          <dd className="text-right font-mono tabular-nums">
+            {metrics.mapMode}
+          </dd>
+          <dt>Map render rate</dt>
+          <dd className="text-right font-mono tabular-nums">
+            {metrics.mapRenderRate === null
+              ? 'N/A'
+              : `${formats.decimal.format(metrics.mapRenderRate)} FPS`}
+          </dd>
+          <dt>Map canvas</dt>
+          <dd className="text-right font-mono tabular-nums">
+            {metrics.mapCanvas}
+          </dd>
+          {metrics.heapUsedMb !== null && metrics.heapTotalMb !== null && (
+            <>
+              <dt>JS heap</dt>
+              <dd className="text-right font-mono tabular-nums">
+                {formats.integer.format(metrics.heapUsedMb)} /{' '}
+                {formats.integer.format(metrics.heapTotalMb)} MB
+              </dd>
+            </>
+          )}
         </dl>
       ) : (
         <p className="text-xs text-muted">Measuring…</p>

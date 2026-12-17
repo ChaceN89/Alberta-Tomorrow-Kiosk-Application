@@ -14,7 +14,7 @@
  */
 
 // React
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 // Map library
 import type { MapRef } from 'react-map-gl/maplibre'
@@ -34,6 +34,7 @@ import { useBaseMapFlightSpawn } from '../flyover/hooks/useBaseMapFlightSpawn'
 import { useMapCameraControls } from './useMapCameraControls'
 import { useMapLayerControls } from './useMapLayerControls'
 import { useTerrainControls } from './useTerrainControls'
+import { MAP_ERROR_PREVIEW_EVENT } from '../mapErrorPreview'
 
 // Function: Coordinate map state and control hooks for the Alberta map.
 export function useAlbertaMapController(
@@ -47,6 +48,7 @@ export function useAlbertaMapController(
   const [isMapReady, setIsMapReady] = useState(false)
   const [isStyleLoading, setIsStyleLoading] = useState(false)
   const [hasMapError, setHasMapError] = useState(false)
+  const [isMapErrorPreview, setIsMapErrorPreview] = useState(false)
   const initialSpawn = useBaseMapFlightSpawn(mapInstance, isMapReady, isBaseMap)
 
   // Function: Log map failures and expose them to the map settings UI.
@@ -57,6 +59,18 @@ export function useAlbertaMapController(
 
   // Function: Clear the map error state after an operation succeeds.
   const clearError = () => setHasMapError(false)
+
+  useEffect(() => {
+    if (!import.meta.env.DEV) return
+    const previewError = (event: Event) =>
+      setIsMapErrorPreview(
+        !(event as CustomEvent<string>).detail ||
+          (event as CustomEvent<string>).detail !== 'close',
+      )
+    window.addEventListener(MAP_ERROR_PREVIEW_EVENT, previewError)
+    return () =>
+      window.removeEventListener(MAP_ERROR_PREVIEW_EVENT, previewError)
+  }, [])
 
   const terrainControls = useTerrainControls({
     mapRef,
@@ -137,7 +151,8 @@ export function useAlbertaMapController(
   }
 
   const controls: MapControllerControlsProps = {
-    hasMapError,
+    hasMapError: hasMapError || isMapErrorPreview,
+    isMapErrorPreview,
     isMapReady,
     isStyleLoading,
     isTerrainEnabled: terrainControls.isTerrainEnabled,

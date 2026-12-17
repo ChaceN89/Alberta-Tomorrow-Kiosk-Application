@@ -41,3 +41,16 @@ export function getLayerGroupTitle(
     defaultValue: group.titleKey,
   })
 }
+
+export function getLayerInspectLabel(
+  i18n: I18n,
+  layer: MapLayerDefinition,
+  fallbackNamespace: MapPoiTranslationNamespace,
+) {
+  if (!layer.inspectLabelKey)
+    return getLayerTitle(i18n, layer, fallbackNamespace)
+  return i18n.t(layer.inspectLabelKey, {
+    ns: layer.titleNamespace ?? fallbackNamespace,
+    defaultValue: layer.inspectLabelKey,
+  })
+}

@@ -43,6 +43,7 @@ import { TutorialsPanel } from '../panels/TutorialsPanel'
 import { ModuleStatusPanel } from '../panels/ModuleStatusPanel'
 import { ResetConfirmPanel } from '../panels/ResetConfirmPanel'
 import { SiteFlagsPanel } from '../panels/SiteFlagsPanel'
+import { SiteDefinitionsPanel } from '../panels/SiteDefinitionsPanel'
 import { DeveloperIdentity } from './DeveloperIdentity'
 import { DarkModeTestingToggle } from './DarkModeTestingToggle'
 import { TailwindBreakPoints } from './TailwindBreakPoints'
@@ -58,7 +59,13 @@ import { useAlbertaDiscoveriesDevTools } from '@/save-data/alberta-discoveries/d
 import '../development-tools.css'
 
 type ActivePanel =
-  'modules' | 'previews' | 'tutorials' | 'site' | 'profileData' | null
+  | 'modules'
+  | 'previews'
+  | 'tutorials'
+  | 'site'
+  | 'definitions'
+  | 'profileData'
+  | null
 type PendingReset = 'journal' | 'baseMap' | 'site' | null
 type BreakpointMode = 'off' | 'guides' | 'guidesAndIndicator' | 'indicator'
 type PerformanceMode = 'off' | PerformancePosition
@@ -568,6 +575,14 @@ export function DisplayTesting() {
               <button
                 type="button"
                 className="dev-tool-menu-button"
+                onClick={() => openPanel('definitions')}
+              >
+                <span aria-hidden="true">≡</span>
+                Site definitions
+              </button>
+              <button
+                type="button"
+                className="dev-tool-menu-button"
                 aria-label={`Switch language to ${currentLanguage === 'en' ? 'French' : 'English'}`}
                 onClick={() =>
                   void i18n.changeLanguage(
@@ -604,7 +619,13 @@ export function DisplayTesting() {
         breakpoints={breakpoints}
       />
       {(activePanel || pendingReset) && (
-        <div className="pointer-events-auto fixed top-20 right-4 z-(--z-dev-tools) w-[min(28rem,calc(100vw-2rem))] animate-[development-menu-enter_180ms_ease-out_both] motion-reduce:animate-none">
+        <div
+          className={`pointer-events-auto fixed top-20 right-4 z-(--z-dev-tools) animate-[development-menu-enter_180ms_ease-out_both] motion-reduce:animate-none ${
+            activePanel === 'definitions'
+              ? 'w-[min(42rem,calc(100vw-2rem))]'
+              : 'w-[min(28rem,calc(100vw-2rem))]'
+          }`}
+        >
           {activePanel === 'profileData' && (
             <ProfileDataPanel onClose={closePanel} />
           )}
@@ -638,6 +659,9 @@ export function DisplayTesting() {
               onCompleteAllModules={handleCompleteAllModules}
               onMarkAllBasePoisDiscovered={handleMarkAllBasePoisDiscovered}
             />
+          )}
+          {activePanel === 'definitions' && (
+            <SiteDefinitionsPanel onClose={closePanel} />
           )}
           {pendingReset && (
             <ResetConfirmPanel
