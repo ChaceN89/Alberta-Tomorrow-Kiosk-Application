@@ -1,7 +1,7 @@
 /**
   File: GlobalOverlayLayer.tsx | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Dec 16, 2026
+  Date Updated: Dec 18, 2026
 
   Description:
   - Keep the media player, developer tools, and toasts in one persistent global layer.
@@ -81,12 +81,11 @@ export function GlobalOverlayLayer({ mediaPlayer }: GlobalOverlayLayerProps) {
     }
   }, [host])
 
-  return createPortal(
+  const globalOverlays = createPortal(
     <>
       <div id="global-media-player-root" className="contents">
         {mediaPlayer}
       </div>
-      <GlobalObjectiveGuide />
       {isDevelopment && (
         <div id="global-dev-tools-root" lang="en" className="contents">
           <DisplayTesting />
@@ -96,5 +95,12 @@ export function GlobalOverlayLayer({ mediaPlayer }: GlobalOverlayLayerProps) {
       <ToastLayer layer="notification" />
     </>,
     host,
+  )
+
+  return (
+    <>
+      <GlobalObjectiveGuide />
+      {globalOverlays}
+    </>
   )
 }

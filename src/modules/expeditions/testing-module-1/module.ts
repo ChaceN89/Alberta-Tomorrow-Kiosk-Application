@@ -1,7 +1,7 @@
 /**
   File: module.ts | Author: Chace Nielson
   Date Created: Dec 16, 2026
-  Date Updated: Dec 16, 2026
+  Date Updated: Dec 18, 2026
 
   Description:
   - Assemble the testing module's metadata, journal, objectives, quizzes, activity, and fieldwork.
@@ -29,6 +29,7 @@ import {
   fieldworkTwoVisitedCheckpoint,
   fieldworkVisitedCheckpoint,
   testingActivityCheckpoints,
+  testingCheckpointActions,
   testingCheckpoints,
   activityCompletedCheckpoint,
   testingMapRequiredCheckpoints,
@@ -40,6 +41,7 @@ const loadActivityPage = () => import('./activity-page/ActivityPage')
 export const testingModule: ModuleDefinition = {
   ...testingModuleSettings,
   checkpoints: testingCheckpoints,
+  checkpointActions: testingCheckpointActions,
   map: {
     settings: testingMapSettings,
     studyAreas: testingStudyAreas,

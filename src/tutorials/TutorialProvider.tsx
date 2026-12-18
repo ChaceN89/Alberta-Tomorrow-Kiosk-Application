@@ -10,7 +10,7 @@
   - Wrap the app routes once, inside BrowserRouter.
 
   Notes:
-  - Base Camp is the only registered tutorial; other definitions remain parked.
+  - Auto-start tutorials are evaluated for each matching app route.
  */
 
 // React
@@ -51,17 +51,6 @@ type TutorialProviderProps = {
   children: ReactNode
 }
 
-function hasIncompleteAutoStartTutorial() {
-  return enabledTutorials.some(
-    (tutorial) =>
-      tutorial.route &&
-      tutorial.autoStartDelayMs !== undefined &&
-      !createTutorialProgressStorage(
-        tutorial.completionStorageKey,
-      ).hasCompleted(),
-  )
-}
-
 export function TutorialProvider({ children }: TutorialProviderProps) {
   const { pathname } = useLocation()
   const navigate = useNavigate()
@@ -73,16 +62,13 @@ export function TutorialProvider({ children }: TutorialProviderProps) {
   const [stepIndex, setStepIndex] = useState<number | null>(null)
   const [transitionType, setTransitionType] =
     useState<TutorialTransitionType>('initial')
-  const [isAutoStartPending, setIsAutoStartPending] = useState(
-    () => getTutorialAutoStartEnabled() && hasIncompleteAutoStartTutorial(),
-  )
   const pendingStepScrollRef = useRef<ScrollOperation | null>(null)
   const activeTutorial = activeTutorialId
     ? getEnabledTutorial(activeTutorialId)
     : null
 
   useEffect(() => {
-    if (!isAutoStartPending || !isAutoStartEnabled) return
+    if (!isAutoStartEnabled || activeTutorialId) return
 
     const tutorial = enabledTutorials.find(
       (candidate) =>
@@ -95,18 +81,16 @@ export function TutorialProvider({ children }: TutorialProviderProps) {
     if (!tutorial || tutorial.autoStartDelayMs === undefined) return
 
     return scheduleTutorialStart(() => {
-      setIsAutoStartPending(false)
       setActiveTutorialId(tutorial.id)
       setStepIndex(0)
       setTransitionType('initial')
     }, tutorial.autoStartDelayMs)
-  }, [isAutoStartEnabled, isAutoStartPending, pathname])
+  }, [activeTutorialId, isAutoStartEnabled, pathname])
 
   const setAutoStartEnabled = useCallback((isEnabled: boolean) => {
     if (!setTutorialAutoStartEnabled(isEnabled)) return false
 
     setIsAutoStartEnabled(isEnabled)
-    setIsAutoStartPending(isEnabled && hasIncompleteAutoStartTutorial())
     return true
   }, [])
 
@@ -114,7 +98,6 @@ export function TutorialProvider({ children }: TutorialProviderProps) {
     if (!resetTutorialAutoStartPreference()) return false
 
     setIsAutoStartEnabled(true)
-    setIsAutoStartPending(hasIncompleteAutoStartTutorial())
     return true
   }, [])
 
@@ -179,7 +162,6 @@ export function TutorialProvider({ children }: TutorialProviderProps) {
         activeTutorial.completionStorageKey,
       ).markCompleted()
     }
-    setIsAutoStartPending(false)
     setActiveTutorialId(null)
     setStepIndex(null)
     setTransitionType('initial')
@@ -189,7 +171,6 @@ export function TutorialProvider({ children }: TutorialProviderProps) {
     (tutorialId: EnabledTutorialId) => {
       const tutorial = getEnabledTutorial(tutorialId)
       cancelPendingStepScroll()
-      setIsAutoStartPending(false)
       setActiveTutorialId(tutorial.id)
       if (tutorial.route && pathname !== tutorial.route) {
         navigate(tutorial.route)

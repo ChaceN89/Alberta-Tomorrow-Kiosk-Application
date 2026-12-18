@@ -15,15 +15,15 @@
 
 // Application code
 import { DevPanel } from './DevPanel'
+import { visibleModules } from '@/modules/registry'
+import { useExpeditionProgress } from '@/save-data/expedition-progress'
+import { useExpeditionProgressDevTools } from '@/save-data/expedition-progress/development/useExpeditionProgressDevTools'
 
 type SiteFlagsPanelProps = {
   onClose: () => void
   onResetSite: () => void
   onResetJournal: () => void
   onResetBaseMap: () => void
-  onStartAllExpeditions: () => void
-  onProgressAllNextCheckpoints: () => void
-  onCompleteAllModules: () => void
   onMarkAllBasePoisDiscovered: () => void
 }
 
@@ -32,11 +32,29 @@ export function SiteFlagsPanel({
   onResetSite,
   onResetJournal,
   onResetBaseMap,
-  onStartAllExpeditions,
-  onProgressAllNextCheckpoints,
-  onCompleteAllModules,
   onMarkAllBasePoisDiscovered,
 }: SiteFlagsPanelProps) {
+  const { getExpeditionProgress } = useExpeditionProgress()
+  const { completeModule, restartModule, setModuleDiscovered } =
+    useExpeditionProgressDevTools()
+  const progress = visibleModules.map((module) => getExpeditionProgress(module))
+  const areAllDiscovered = progress.every(
+    (item) => item.status !== 'notStarted',
+  )
+  const areAllComplete = progress.every((item) => item.completed >= item.total)
+
+  const toggleAllDiscovered = () => {
+    visibleModules.forEach((module) =>
+      setModuleDiscovered(module.id, !areAllDiscovered),
+    )
+  }
+
+  const toggleAllComplete = () => {
+    visibleModules.forEach((module) =>
+      areAllComplete ? restartModule(module.id) : completeModule(module.id),
+    )
+  }
+
   return (
     <DevPanel title="Site flags" onBack={onClose}>
       <p className="mb-3 text-sm text-muted">
@@ -76,31 +94,26 @@ export function SiteFlagsPanel({
           <h3 id="dev-set-flags-heading" className="font-semibold text-muted">
             Set local test state
           </h3>
-          <div className="grid gap-2">
+          <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
-              className="button-secondary w-full"
-              onClick={onStartAllExpeditions}
+              className={
+                areAllDiscovered ? 'button-danger' : 'button-secondary'
+              }
+              onClick={toggleAllDiscovered}
             >
-              Start all expeditions
+              {areAllDiscovered ? 'Set all undiscovered' : 'Set all discovered'}
             </button>
             <button
               type="button"
-              className="button-secondary w-full"
-              onClick={onProgressAllNextCheckpoints}
+              className={areAllComplete ? 'button-danger' : 'button'}
+              onClick={toggleAllComplete}
             >
-              Advance each expedition by one checkpoint
+              {areAllComplete ? 'Reset all modules' : 'Complete all modules'}
             </button>
             <button
               type="button"
-              className="button w-full"
-              onClick={onCompleteAllModules}
-            >
-              Set all modules complete
-            </button>
-            <button
-              type="button"
-              className="button-secondary w-full"
+              className="button-secondary col-span-2 w-full"
               onClick={onMarkAllBasePoisDiscovered}
             >
               Mark all base POIs as discovered

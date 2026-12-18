@@ -131,7 +131,7 @@ export function ExpeditionSessionProvider({
     }
   }, [repository])
 
-  const abandonExpedition = useCallback(
+  const stopTrackingExpedition = useCallback(
     (moduleId: string) => {
       const current = sessionRef.current
       const remaining = { ...current.destinations }
@@ -147,8 +147,13 @@ export function ExpeditionSessionProvider({
   )
 
   const contextValue = useMemo<ExpeditionSessionContextValue>(
-    () => ({ session, reportDestination, abandonExpedition, clearSession }),
-    [session, reportDestination, abandonExpedition, clearSession],
+    () => ({
+      session,
+      reportDestination,
+      stopTrackingExpedition,
+      clearSession,
+    }),
+    [session, reportDestination, stopTrackingExpedition, clearSession],
   )
 
   return isReady ? (

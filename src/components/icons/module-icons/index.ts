@@ -14,3 +14,4 @@
  */
 export { FoxesModuleIcon } from './FoxesModuleIcon'
 export { StepsModuleIcon } from './StepsModuleIcon'
+export { CompassModuleIcon } from './CompassModuleIcon'

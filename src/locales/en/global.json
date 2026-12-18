@@ -15,6 +15,8 @@
     "flyoverMap": "Fly over Alberta",
     "returnHome": "Return to Base Camp",
     "startTutorial": "Start the Base Camp tutorial",
+    "openMenu": "Open main navigation",
+    "closeMenu": "Close main navigation",
     "skip": "Skip to main content",
     "label": "Main navigation"
   },
@@ -22,13 +24,22 @@
     "locked": "Locked",
     "complete": "Complete",
     "progress": "{{done}} of {{total}} done",
-    "label": "Expedition sections",
-    "menu": "Expedition",
+    "label": "Current expedition sections",
+    "menu": "Current Expedition",
     "overview": "Expedition overview",
     "explore": "Explore map",
     "activity": "Activity",
     "fieldwork": "Fieldwork",
     "quizzes": "Quizzes"
+  },
+  "activeModuleNav": {
+    "openMenu": "Open module navigation",
+    "closeMenu": "Close module navigation",
+    "overview": "Expedition overview",
+    "explore": "Explore Expedition Map",
+    "activity": "Expedition Activity",
+    "fieldwork": "Expedition Fieldwork",
+    "quizzes": "Expedition Quizzes"
   },
   "objectives": {
     "title": "Expedition objectives",
@@ -47,7 +58,8 @@
     "close": "Hide objective guidance",
     "open": "Show objective: {{title}}",
     "exploreHere": "Explore {{section}} to work on this objective.",
-    "nextDestination": "Use the Expedition menu to find the section for this objective."
+    "nextDestination": "Use the Expedition menu to find the section for this objective.",
+    "sectionTarget": "{{section}} - current objective destination"
   },
   "launcher": {
     "empty": "Nothing in this expedition is ready to open yet.",
@@ -66,8 +78,14 @@
     },
     "requires": "Reach these first:",
     "lockedItem": "{{label}} (locked)",
-    "lockedTitle": "This part isn't open yet",
-    "lockedDescription": "Reach these checkpoints in the expedition to open it:",
+    "lockedTitle": "This part of the expedition is locked",
+    "lockedDescription": "Complete the following to unlock this section:",
+    "requirementSections": {
+      "map": "Map",
+      "activity": "Activity",
+      "fieldwork": "Fieldwork",
+      "quiz": "Quiz"
+    },
     "moreRequirements": "{{count}} more",
     "fewerRequirements": "Show less",
     "quizListTitle": "Quizzes",

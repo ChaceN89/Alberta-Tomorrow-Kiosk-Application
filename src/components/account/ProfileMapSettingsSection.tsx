@@ -39,8 +39,9 @@ export function ProfileMapSettingsSection() {
 
   return (
     <section
+      id="profile-map-settings"
       aria-labelledby="profile-map-settings-heading"
-      className="panel space-y-4"
+      className="panel scroll-mt-24 space-y-4"
     >
       <h2 id="profile-map-settings-heading">
         {t('profile.mapSettings.title')}

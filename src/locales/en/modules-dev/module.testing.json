@@ -4,6 +4,21 @@
   "overviewDescription": "Try the media tools, an activity page, a fieldwork stub, and two quizzes. Everything here is sample data for testing.",
   "category": "Testing",
   "backToOverview": "Back to expedition details",
+  "checkpointActions": {
+    "visitTestingPoint": "Visit the testing point",
+    "inspectByronCreek": "Find Byron Creek Falls",
+    "inspectStarCreek": "Find Star Creek Falls",
+    "findHiddenFalls": "Find Hidden Falls",
+    "openFieldNoteHotspot": "Open the field note on the map",
+    "inspectOilBarrelHotspot": "Inspect the oil barrel on the map",
+    "showSampleLayer": "Show the sample trails layer",
+    "inspectSampleLayer": "Inspect the sample trails layer",
+    "visitNorthernFlightPoint": "Visit the northern flight point",
+    "visitSouthernFlightPoint": "Visit the southern flight point",
+    "completeActivity": "Complete the testing activity",
+    "completeFirstFieldwork": "Complete the first fieldwork session",
+    "completeSecondFieldwork": "Complete the second fieldwork session"
+  },
   "journal": {
     "entries": [
       {
@@ -222,6 +237,10 @@
     }
   },
   "quizzes": {
+    "hints": {
+      "readFieldNote": "Read the field note to unlock this hint.",
+      "viewFamily": "View the fox family image to unlock this hint."
+    },
     "basics": {
       "title": "Basics quiz",
       "description": "Take the quiz to test your knowledge of fox habitat, diet and signs.",
@@ -266,6 +285,11 @@
           },
           "correct": "That's right! A den has entrances and a food chamber.",
           "tryAgain": "Not quite. Think about what a den needs for shelter and storing food."
+        },
+        "fox-active-time": {
+          "prompt": "True or false: foxes are often active around dusk.",
+          "correct": "Correct. Dusk is a common time to see fox activity.",
+          "tryAgain": "That answer was not correct."
         }
       }
     },
@@ -284,6 +308,37 @@
           "acceptedAnswers": ["white", "a white tip"],
           "correct": "That's right! A red fox has a white tail tip.",
           "tryAgain": "Not quite. Think about the opposite of black."
+        },
+        "observation-order": {
+          "prompt": "Put these field-observation steps in a useful order.",
+          "items": {
+            "look": "Look carefully",
+            "record": "Record what you found",
+            "share": "Share your conclusion"
+          },
+          "correct": "Correct. Observe, record, then share.",
+          "tryAgain": "That sequence does not match the expected fieldwork order."
+        },
+        "fox-match": {
+          "prompt": "Match each fox feature with its main purpose.",
+          "leftItems": {
+            "tail": "Tail",
+            "ears": "Ears",
+            "den": "Den"
+          },
+          "rightItems": {
+            "balance": "Balance and warmth",
+            "hearing": "Hearing nearby sounds",
+            "shelter": "Shelter and resting"
+          },
+          "correct": "Correct. Each feature is matched to its purpose.",
+          "tryAgain": "One or more pairs were not correct."
+        },
+        "swift-fox-location": {
+          "prompt": "Place the marker in the Swift Fox range area of southeastern Alberta.",
+          "mapLabel": "Place one marker on the map.",
+          "correct": "Correct. Your marker is within the accepted Swift Fox area.",
+          "tryAgain": "Your marker was outside the accepted Swift Fox area."
         }
       }
     }

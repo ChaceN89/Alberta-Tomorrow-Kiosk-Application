@@ -1,7 +1,7 @@
 /**
   File: ExpeditionPeak.tsx | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Oct 29, 2026
+  Date Updated: Dec 18, 2026
 
   Description:
   - Render a mountain that fills according to expedition checkpoint progress.
@@ -11,7 +11,7 @@
   - Reused by module cards, overviews, journal views, and toast UI; callers control its size.
 
   Notes:
-  - None.
+  - Layered peaks and facets remain readable as the icon scales from cards to journal headers.
  */
 
 // React
@@ -34,9 +34,9 @@ type ExpeditionStatusTextProps = {
   showProgress?: boolean
 }
 
-const PEAK_PATH = 'M4 40 19 14l7 11 5-7 13 22Z'
+const PEAK_PATH = 'M2 42 19 14l8 14 6-8 13 22Z'
 const PEAK_TOP = 14
-const PEAK_BASE = 40
+const PEAK_BASE = 42
 
 export function ExpeditionPeak({
   progress,
@@ -78,6 +78,13 @@ export function ExpeditionPeak({
         strokeWidth="2"
         strokeLinejoin="round"
       />
+      <path
+        d="M5 42h39"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
       {progress.status === 'complete' && (
         <>
           <path
@@ -87,7 +94,13 @@ export function ExpeditionPeak({
             strokeWidth="2"
             strokeLinecap="round"
           />
-          <path d="m19 4 10 3.5L19 11Z" className="fill-flag" />
+          <path
+            d="M19 4h11l-2.8 4L30 12H19Z"
+            className="fill-flag"
+            stroke="currentColor"
+            strokeWidth="1.25"
+            strokeLinejoin="round"
+          />
         </>
       )}
     </svg>

@@ -22,8 +22,6 @@ import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 
 // Application code
-import { ModuleSectionLinks } from '@/components/modules/ModuleSectionLinks'
-import { visibleModules } from '@/modules/registry'
 import type {
   ModuleFieldworkProps,
   ModuleTranslationNamespace,
@@ -35,7 +33,6 @@ type FieldworkStubPageProps = ModuleFieldworkProps & {
 }
 
 export function FieldworkStubPage({
-  moduleId,
   fieldworkId,
   namespace,
   visitedCheckpointId,
@@ -48,8 +45,6 @@ export function FieldworkStubPage({
       ns: namespace,
       defaultValue: key,
     })
-  const module = visibleModules.find((entry) => entry.id === moduleId)
-
   useEffect(() => {
     reachCheckpoint(visitedCheckpointId)
   }, [reachCheckpoint, visitedCheckpointId])
@@ -65,7 +60,6 @@ export function FieldworkStubPage({
         </p>
         <h1 id="fieldwork-title">{t('title')}</h1>
         <p className="text-muted">{t('description')}</p>
-        {module && <ModuleSectionLinks module={module} current="fieldwork" />}
       </section>
     </main>
   )

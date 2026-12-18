@@ -10,7 +10,7 @@
   - Base Camp's Continue card and the navbar expedition menu read this.
 
   Notes:
-  - Returns null when nothing was started, the expedition was abandoned, or it is complete.
+  - Returns null when nothing was started, tracking was stopped, or it is complete.
   - A saved quiz or fieldwork session that no longer exists falls back to the expedition page.
  */
 

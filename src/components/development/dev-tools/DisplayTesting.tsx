@@ -1,10 +1,10 @@
 /**
   File: DisplayTesting.tsx | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Dec 16, 2026
+  Date Updated: Dec 18, 2026
 
   Description:
-  - Provide the development menu and set the document title and language.
+  - Provide a draggable development menu and set the document title and language.
 
   Usage:
   - Shared and app-state UI is imported by app or feature flows.
@@ -14,7 +14,13 @@
  */
 
 // React
-import { useEffect, useState, type ReactNode } from 'react'
+import {
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from 'react'
 
 // Notifications
 import { toast } from 'react-hot-toast'
@@ -30,6 +36,7 @@ import { useAuth } from '@/auth/useAuth'
 import { NOTIFICATION_TOASTER_ID } from '@/components/toasts/toasterIds'
 import { useExpeditionProgressDevTools } from '@/save-data/expedition-progress/development/useExpeditionProgressDevTools'
 import { useExpeditionSession } from '@/save-data/expedition-session'
+import { useQuizResultsDevTools } from '@/save-data/quiz-results'
 import { useModulePreload } from '@/modules/useModulePreload'
 import { useTutorial } from '@/tutorials/useTutorial'
 import { markBaseCampTutorialCompleted } from '@/save-data/tutorial-progress/baseCampTutorialStorage'
@@ -78,6 +85,8 @@ const DEV_MENU_GROUP_IDS = [
 type DevMenuGroupId = (typeof DEV_MENU_GROUP_IDS)[number]
 
 const DEV_MENU_GROUP_STORAGE_PREFIX = 'alberta-expeditions:dev-menu-group:'
+const DEV_TOOLS_SIZE = 48
+const DEV_TOOLS_MARGIN = 16
 
 function readOpenMenuGroups(): Record<DevMenuGroupId, boolean> {
   const groups: Record<DevMenuGroupId, boolean> = {
@@ -188,13 +197,9 @@ export function DisplayTesting() {
   const { user, isLoading: isAuthLoading } = useAuth()
   const { state: preloadState } = useModulePreload()
   const { finish: finishBaseCampTutorial } = useTutorial()
-  const {
-    completeAllModules,
-    progressAllNextCheckpoints,
-    resetExpeditionProgress,
-    startAllExpeditions,
-  } = useExpeditionProgressDevTools()
+  const { resetExpeditionProgress } = useExpeditionProgressDevTools()
   const { clearSession } = useExpeditionSession()
+  const { clearQuizResults } = useQuizResultsDevTools()
   const [menuOpen, setMenuOpen] = useState(false)
   const [openGroups, setOpenGroups] = useState<Record<DevMenuGroupId, boolean>>(
     () =>
@@ -206,6 +211,18 @@ export function DisplayTesting() {
   const [pendingReset, setPendingReset] = useState<PendingReset>(null)
   const [breakpointMode, setBreakpointMode] = useState<BreakpointMode>('off')
   const [performanceMode, setPerformanceMode] = useState<PerformanceMode>('off')
+  const [toolPosition, setToolPosition] = useState(() => ({
+    x: window.innerWidth - DEV_TOOLS_SIZE - DEV_TOOLS_MARGIN,
+    y: DEV_TOOLS_MARGIN,
+  }))
+  const dragRef = useRef<{
+    pointerId: number
+    startX: number
+    startY: number
+    originX: number
+    originY: number
+  } | null>(null)
+  const draggedRef = useRef(false)
   const [previewKind, setPreviewKind] = useState<ApplicationPreviewKind | null>(
     null,
   )
@@ -227,6 +244,30 @@ export function DisplayTesting() {
 
     window.addEventListener('resize', updateViewportWidth)
     return () => window.removeEventListener('resize', updateViewportWidth)
+  }, [])
+
+  useEffect(() => {
+    const keepToolsInViewport = () => {
+      setToolPosition((position) => ({
+        x: Math.max(
+          DEV_TOOLS_MARGIN,
+          Math.min(
+            position.x,
+            window.innerWidth - DEV_TOOLS_SIZE - DEV_TOOLS_MARGIN,
+          ),
+        ),
+        y: Math.max(
+          DEV_TOOLS_MARGIN,
+          Math.min(
+            position.y,
+            window.innerHeight - DEV_TOOLS_SIZE - DEV_TOOLS_MARGIN,
+          ),
+        ),
+      }))
+    }
+
+    window.addEventListener('resize', keepToolsInViewport)
+    return () => window.removeEventListener('resize', keepToolsInViewport)
   }, [])
 
   // Escape closes the innermost open layer: confirmation or panel, then the menu.
@@ -317,6 +358,7 @@ export function DisplayTesting() {
   const confirmReset = async () => {
     if (pendingReset === 'journal') {
       await resetExpeditionProgress()
+      await clearQuizResults()
       await clearSession()
       toast('Journal progress reset.', {
         toasterId: NOTIFICATION_TOASTER_ID,
@@ -339,6 +381,7 @@ export function DisplayTesting() {
         !(await resetSite(
           resetExpeditionProgress,
           resetDiscoveries,
+          clearQuizResults,
           clearSession,
         ))
       ) {
@@ -352,13 +395,6 @@ export function DisplayTesting() {
     }
 
     setPendingReset(null)
-  }
-
-  const handleCompleteAllModules = () => {
-    completeAllModules()
-    toast('All visible modules are now marked complete.', {
-      toasterId: NOTIFICATION_TOASTER_ID,
-    })
   }
 
   const handleMarkAllBasePoisDiscovered = async () => {
@@ -376,18 +412,6 @@ export function DisplayTesting() {
     }
   }
 
-  const handleProgressAllNextCheckpoints = () => {
-    const progressed = progressAllNextCheckpoints()
-    toast(
-      progressed > 0
-        ? progressed === 1
-          ? 'Advanced one expedition by one checkpoint.'
-          : `Advanced ${progressed} expeditions by one checkpoint.`
-        : 'All visible expeditions are already complete.',
-      { toasterId: NOTIFICATION_TOASTER_ID },
-    )
-  }
-
   const handleCompleteBaseCampTutorial = () => {
     finishBaseCampTutorial()
     markBaseCampTutorialCompleted()
@@ -396,14 +420,53 @@ export function DisplayTesting() {
     })
   }
 
-  const handleStartAllExpeditions = () => {
-    startAllExpeditions()
-    toast('All visible expeditions are now started.', {
-      toasterId: NOTIFICATION_TOASTER_ID,
+  const performanceLabel = `Performance: ${PERFORMANCE_LABELS[performanceMode]}`
+  const openMenuAbove = toolPosition.y > window.innerHeight / 2
+  const alignMenuRight =
+    toolPosition.x + DEV_TOOLS_SIZE + 288 > window.innerWidth
+  const handleToolPointerDown = (
+    event: ReactPointerEvent<HTMLButtonElement>,
+  ) => {
+    if (event.button !== 0) return
+    draggedRef.current = false
+    dragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      originX: toolPosition.x,
+      originY: toolPosition.y,
+    }
+    event.currentTarget.setPointerCapture(event.pointerId)
+  }
+  const handleToolPointerMove = (
+    event: ReactPointerEvent<HTMLButtonElement>,
+  ) => {
+    const drag = dragRef.current
+    if (!drag || drag.pointerId !== event.pointerId) return
+    const deltaX = event.clientX - drag.startX
+    const deltaY = event.clientY - drag.startY
+    if (Math.abs(deltaX) + Math.abs(deltaY) > 4) draggedRef.current = true
+    setToolPosition({
+      x: Math.max(
+        DEV_TOOLS_MARGIN,
+        Math.min(
+          drag.originX + deltaX,
+          window.innerWidth - DEV_TOOLS_SIZE - DEV_TOOLS_MARGIN,
+        ),
+      ),
+      y: Math.max(
+        DEV_TOOLS_MARGIN,
+        Math.min(
+          drag.originY + deltaY,
+          window.innerHeight - DEV_TOOLS_SIZE - DEV_TOOLS_MARGIN,
+        ),
+      ),
     })
   }
-
-  const performanceLabel = `Performance: ${PERFORMANCE_LABELS[performanceMode]}`
+  const finishToolDrag = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (dragRef.current?.pointerId !== event.pointerId) return
+    dragRef.current = null
+  }
 
   const tools = (
     <>
@@ -413,7 +476,12 @@ export function DisplayTesting() {
           onClose={() => setPerformanceMode('off')}
         />
       )}
-      <div className="pointer-events-auto fixed top-4 right-4 z-(--z-dev-tools) flex flex-col items-end gap-2">
+      <div
+        className={`pointer-events-auto fixed z-(--z-dev-tools) flex flex-col gap-2 ${
+          alignMenuRight ? 'items-end' : 'items-start'
+        }`}
+        style={{ left: toolPosition.x, top: toolPosition.y }}
+      >
         <button
           type="button"
           aria-label={
@@ -425,8 +493,18 @@ export function DisplayTesting() {
             menuOpen || activePanel !== null || pendingReset !== null
           }
           aria-haspopup="true"
-          className="dev-tools-surface flex size-12 items-center justify-center rounded-full border border-line text-xl shadow-lg transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:transition-none"
-          onClick={toggleTools}
+          className="dev-tools-surface flex size-12 cursor-pointer touch-none items-center justify-center rounded-full border border-line text-xl shadow-lg transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:cursor-grabbing motion-reduce:transition-none"
+          onPointerDown={handleToolPointerDown}
+          onPointerMove={handleToolPointerMove}
+          onPointerUp={finishToolDrag}
+          onPointerCancel={finishToolDrag}
+          onClick={() => {
+            if (draggedRef.current) {
+              draggedRef.current = false
+              return
+            }
+            toggleTools()
+          }}
         >
           <span aria-hidden="true">
             {menuOpen || activePanel || pendingReset ? '×' : '⚙'}
@@ -435,7 +513,19 @@ export function DisplayTesting() {
         {menuOpen && (
           <nav
             aria-label="Developer Tools"
-            className="dev-tools-surface max-h-[calc(100dvh-6rem)] w-72 max-w-[calc(100vw-2rem)] origin-top-right animate-[development-menu-enter_180ms_ease-out_both] space-y-2 overflow-y-auto rounded-2xl border border-line p-3 shadow-xl motion-reduce:animate-none"
+            className={`dev-tools-surface w-72 max-w-[calc(100vw-2rem)] animate-[development-menu-enter_180ms_ease-out_both] space-y-2 overflow-y-auto rounded-2xl border border-line p-3 shadow-xl motion-reduce:animate-none ${
+              openMenuAbove
+                ? 'absolute bottom-[calc(100%+0.5rem)] origin-bottom-right'
+                : 'absolute top-[calc(100%+0.5rem)] origin-top-right'
+            } ${alignMenuRight ? 'right-0' : 'left-0'}`}
+            style={{
+              maxHeight: openMenuAbove
+                ? `calc(${Math.max(toolPosition.y, 160)}px - 2rem)`
+                : `calc(100dvh - ${Math.max(
+                    toolPosition.y + DEV_TOOLS_SIZE,
+                    80,
+                  )}px - 2rem)`,
+            }}
           >
             <p className="px-2 pb-1 text-sm font-semibold text-muted">
               Developer Tools
@@ -654,9 +744,6 @@ export function DisplayTesting() {
               onResetSite={() => askToReset('site')}
               onResetJournal={() => askToReset('journal')}
               onResetBaseMap={() => askToReset('baseMap')}
-              onStartAllExpeditions={handleStartAllExpeditions}
-              onProgressAllNextCheckpoints={handleProgressAllNextCheckpoints}
-              onCompleteAllModules={handleCompleteAllModules}
               onMarkAllBasePoisDiscovered={handleMarkAllBasePoisDiscovered}
             />
           )}

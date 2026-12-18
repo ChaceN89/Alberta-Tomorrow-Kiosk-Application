@@ -23,7 +23,6 @@ import { useTranslation } from 'react-i18next'
 // Application code
 import { Loading } from '@/components/app-states/Loading'
 import { ModuleNotFound } from '@/components/modules/ModuleNotFound'
-import { ModuleSectionLinks } from '@/components/modules/ModuleSectionLinks'
 import { useModulePreload } from '@/modules/useModulePreload'
 import { ExpeditionActivity } from './ExpeditionActivity'
 import type { ModuleActivityProps } from './types'
@@ -63,7 +62,6 @@ export function ModuleActivity({ module }: ModuleActivityProps) {
 
   return (
     <div className="space-y-6">
-      <ModuleSectionLinks module={module} current="activity" />
       <ExpeditionActivity module={module} Activity={Activity} />
     </div>
   )

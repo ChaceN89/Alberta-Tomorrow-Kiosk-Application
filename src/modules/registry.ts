@@ -17,6 +17,7 @@
 // Application code
 import { testingModule } from './expeditions/testing-module-1/module'
 import { orderedTestingModule } from './expeditions/testing-module-2-ordered/module'
+import { openTestingModule } from './expeditions/testing-module-3-open/module'
 import type { LearningModule } from './types'
 
 const isDevelopment = import.meta.env.VITE_ENVIRONMENT === 'development'
@@ -30,6 +31,7 @@ export const modules: readonly LearningModule[] = [
           id: 'testing-module-2-ordered',
           ...orderedTestingModule,
         },
+        { visible: true, id: 'testing-module-3-open', ...openTestingModule },
       ]
     : []),
 ]

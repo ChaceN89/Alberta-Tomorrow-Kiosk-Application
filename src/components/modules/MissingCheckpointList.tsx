@@ -1,7 +1,7 @@
 /**
   File: MissingCheckpointList.tsx | Author: Chace Nielson
   Date Created: Dec 16, 2026
-  Date Updated: Dec 16, 2026
+  Date Updated: Dec 18, 2026
 
   Description:
   - List the checkpoints a locked destination still needs, by readable name.
@@ -11,6 +11,7 @@
 
   Notes:
   - Names come from the module's journal copy through useCheckpointLabels.
+  - Locked destination pages use the full list; launcher cards use the compact list.
  */
 
 // Application code
@@ -22,24 +23,50 @@ import { useCheckpointLabels } from './useCheckpointLabels'
 type MissingCheckpointListProps = {
   module: LearningModule
   checkpointIds: readonly string[]
+  display?: 'compact' | 'full'
 }
 
 export function MissingCheckpointList({
   module,
   checkpointIds,
+  display = 'compact',
 }: MissingCheckpointListProps) {
   const getLabel = useCheckpointLabels(module)
-  const { t } = useTranslation('global')
+  const { t, i18n } = useTranslation('global')
   const [isExpanded, setIsExpanded] = useState(false)
-  const showAll = checkpointIds.length <= 5
+  const showAll = display === 'full' || checkpointIds.length <= 5
   const shownIds =
     showAll || isExpanded ? checkpointIds : checkpointIds.slice(0, 4)
+  const sectionLabels = {
+    map: t('launcher.requirementSections.map'),
+    activity: t('launcher.requirementSections.activity'),
+    fieldwork: t('launcher.requirementSections.fieldwork'),
+    quiz: t('launcher.requirementSections.quiz'),
+  }
 
   return (
     <ul className="list-disc space-y-1 pl-5 text-sm text-muted">
-      {shownIds.map((id) => (
-        <li key={id}>{getLabel(id)}</li>
-      ))}
+      {shownIds.map((id) => {
+        const action = module.checkpointActions?.[id]
+
+        return (
+          <li key={id}>
+            {action ? (
+              <>
+                <strong className="font-semibold text-ink">
+                  {sectionLabels[action.section]}:
+                </strong>{' '}
+                {i18n.t(action.instructionKey, {
+                  ns: module.translationNamespace,
+                  defaultValue: getLabel(id),
+                })}
+              </>
+            ) : (
+              getLabel(id)
+            )}
+          </li>
+        )
+      })}
       {!showAll && (
         <li className="list-none -ms-5">
           <button

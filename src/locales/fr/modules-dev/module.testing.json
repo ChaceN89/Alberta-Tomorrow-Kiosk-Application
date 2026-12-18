@@ -4,6 +4,21 @@
   "overviewDescription": "Essayez les outils multimédias, une page d’activité, une session de travail sur le terrain fictive et deux questionnaires. Tout ce qui se trouve ici est un exemple de données pour les tests.",
   "category": "Essai",
   "backToOverview": "Retour aux détails de l’expédition",
+  "checkpointActions": {
+    "visitTestingPoint": "Visitez le point d’essai",
+    "inspectByronCreek": "Trouvez les chutes Byron Creek",
+    "inspectStarCreek": "Trouvez les chutes Star Creek",
+    "findHiddenFalls": "Trouvez les chutes cachées",
+    "openFieldNoteHotspot": "Ouvrez la note de terrain sur la carte",
+    "inspectOilBarrelHotspot": "Examinez le baril de pétrole sur la carte",
+    "showSampleLayer": "Affichez la couche des sentiers d’exemple",
+    "inspectSampleLayer": "Examinez la couche des sentiers d’exemple",
+    "visitNorthernFlightPoint": "Visitez le point de vol du nord",
+    "visitSouthernFlightPoint": "Visitez le point de vol du sud",
+    "completeActivity": "Terminez l’activité d’essai",
+    "completeFirstFieldwork": "Terminez la première session de travail sur le terrain",
+    "completeSecondFieldwork": "Terminez la deuxième session de travail sur le terrain"
+  },
   "journal": {
     "entries": [
       {
@@ -222,6 +237,10 @@
     }
   },
   "quizzes": {
+    "hints": {
+      "readFieldNote": "Lisez la note de terrain pour obtenir cet indice.",
+      "viewFamily": "Consultez l’image de la famille de renards pour obtenir cet indice."
+    },
     "basics": {
       "title": "Questionnaire de base",
       "description": "Répondez au questionnaire pour tester vos connaissances sur l’habitat, l’alimentation et les signes de présence des renards.",
@@ -266,6 +285,11 @@
           },
           "correct": "C’est exact ! Une tanière comprend des entrées et une chambre à provisions.",
           "tryAgain": "Pas tout à fait. Pensez à ce dont une tanière a besoin pour s’abriter et garder de la nourriture."
+        },
+        "fox-active-time": {
+          "prompt": "Vrai ou faux : les renards sont souvent actifs au crépuscule.",
+          "correct": "Exact. Le crépuscule est un moment courant d’activité pour les renards.",
+          "tryAgain": "Cette réponse n’était pas correcte."
         }
       }
     },
@@ -291,6 +315,37 @@
           "acceptedAnswers": ["blanc", "blanche"],
           "correct": "C’est exact ! Le renard roux a le bout de la queue blanc.",
           "tryAgain": "Pas tout à fait. Pensez au contraire du noir."
+        },
+        "observation-order": {
+          "prompt": "Placez ces étapes d’observation sur le terrain dans un ordre utile.",
+          "items": {
+            "look": "Observer attentivement",
+            "record": "Noter ce qui a été trouvé",
+            "share": "Partager la conclusion"
+          },
+          "correct": "Exact. Observez, notez, puis partagez.",
+          "tryAgain": "Cet ordre ne correspond pas à la séquence attendue."
+        },
+        "fox-match": {
+          "prompt": "Associez chaque caractéristique du renard à sa fonction principale.",
+          "leftItems": {
+            "tail": "Queue",
+            "ears": "Oreilles",
+            "den": "Tanière"
+          },
+          "rightItems": {
+            "balance": "Équilibre et chaleur",
+            "hearing": "Entendre les sons à proximité",
+            "shelter": "Abri et repos"
+          },
+          "correct": "Exact. Chaque caractéristique est associée à sa fonction.",
+          "tryAgain": "Une ou plusieurs associations sont incorrectes."
+        },
+        "swift-fox-location": {
+          "prompt": "Placez le repère dans l’aire du renard véloce, dans le sud-est de l’Alberta.",
+          "mapLabel": "Placez un repère sur la carte.",
+          "correct": "Exact. Votre repère se trouve dans l’aire acceptée du renard véloce.",
+          "tryAgain": "Votre repère était à l’extérieur de l’aire acceptée du renard véloce."
         }
       }
     }

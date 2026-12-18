@@ -28,6 +28,15 @@ import {
 } from '@/app/language/languagePreference'
 import { resetTutorialProgress } from '@/save-data/tutorial-progress/resetTutorialProgress'
 import { useTutorial } from '@/tutorials/useTutorial'
+import {
+  clearObjectiveGuidePosition,
+  isObjectiveGuidePositionSavingEnabled,
+  setObjectiveGuidePositionSavingEnabled,
+} from '@/save-data/objective-guide-position/objectiveGuidePositionStorage'
+import {
+  getObjectivesVisible,
+  setObjectivesVisible,
+} from '@/save-data/objective-preferences/objectivePreferencesStorage'
 
 export function ProfilePreferencesSection() {
   const { t, i18n } = useTranslation('account')
@@ -36,6 +45,12 @@ export function ProfilePreferencesSection() {
     ? i18n.resolvedLanguage
     : 'en'
   const [isDarkMode, setIsDarkMode] = useState(getSavedDarkMode)
+  const [areObjectivesVisible, setAreObjectivesVisible] =
+    useState(getObjectivesVisible)
+  const [
+    isObjectivePositionSavingEnabled,
+    setIsObjectivePositionSavingEnabled,
+  ] = useState(isObjectiveGuidePositionSavingEnabled)
   const [preferenceError, setPreferenceError] = useState('')
   const [resetMessage, setResetMessage] = useState('')
   const [isResetDialogOpen, setIsResetDialogOpen] = useState(false)
@@ -81,6 +96,27 @@ export function ProfilePreferencesSection() {
     )
   }
 
+  const handleObjectivePositionSavingChange = (isEnabled: boolean) => {
+    const saved = setObjectiveGuidePositionSavingEnabled(isEnabled)
+    setIsObjectivePositionSavingEnabled(isEnabled)
+    setResetMessage('')
+    setPreferenceError(saved ? '' : t('profile.preferenceSaveError'))
+  }
+
+  const resetObjectivePositions = () => {
+    const saved =
+      clearObjectiveGuidePosition('app') && clearObjectiveGuidePosition('map')
+    setResetMessage('')
+    setPreferenceError(saved ? '' : t('profile.preferenceSaveError'))
+  }
+
+  const handleObjectivesVisibleChange = (isVisible: boolean) => {
+    const saved = setObjectivesVisible(isVisible)
+    setAreObjectivesVisible(isVisible)
+    setResetMessage('')
+    setPreferenceError(saved ? '' : t('profile.preferenceSaveError'))
+  }
+
   const handleTutorialReset = () => {
     resetTutorialProgress()
     const preferenceSaved = resetAutoStartPreference()
@@ -97,75 +133,139 @@ export function ProfilePreferencesSection() {
 
   return (
     <section
+      id="profile-preferences"
       aria-labelledby="profile-preferences-heading"
-      className="panel space-y-4"
+      className="panel scroll-mt-24 space-y-4"
     >
       <h2 id="profile-preferences-heading">{t('profile.preferences')}</h2>
-      <label className="flex min-h-12 items-center justify-between gap-4">
-        <span>
-          <span className="block font-semibold">{t('profile.language')}</span>
-          <span className="block text-sm text-muted">
-            {t('profile.languageDescription')}
-          </span>
-        </span>
-        <select
-          value={currentLanguage}
-          onChange={(event) => handleLanguageChange(event.target.value)}
-          className="form-control w-auto"
-        >
-          {supportedLanguages.map((language) => (
-            <option key={language} value={language}>
-              {tGlobal(`language.${language}`)}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="flex min-h-12 items-center justify-between gap-4">
-        <span>
-          <span className="block font-semibold">{t('profile.darkMode')}</span>
-          <span className="block text-sm text-muted">
-            {t('profile.darkModeDescription')}
-          </span>
-        </span>
-        <input
-          type="checkbox"
-          checked={isDarkMode}
-          onChange={(event) => handleDarkModeChange(event.target.checked)}
-          className="size-6 accent-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-        />
-      </label>
-      <label className="flex min-h-12 items-center justify-between gap-4">
-        <span>
-          <span className="block font-semibold">
-            {t('profile.autoStartTutorials')}
-          </span>
-          <span className="block text-sm text-muted">
-            {t('profile.autoStartTutorialsDescription')}
-          </span>
-        </span>
-        <input
-          type="checkbox"
-          checked={isAutoStartEnabled}
-          onChange={(event) => handleAutoStartChange(event.target.checked)}
-          className="size-6 accent-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-        />
-      </label>
-      <button
-        type="button"
-        className="button-secondary"
-        aria-haspopup="dialog"
-        aria-controls={resetDialogId}
-        onClick={() => {
-          setPreferenceError('')
-          setResetMessage('')
-          setIsResetDialogOpen(true)
-        }}
+      <fieldset
+        id="profile-appearance"
+        className="profile-preference-group mt-5 space-y-3 border-t border-line scroll-mt-24"
       >
-        {t('profile.resetTutorialPopups')}
-      </button>
-      <p className="text-sm text-muted">
-        {t('profile.resetTutorialPopupsDescription')}
-      </p>
+        <legend className="text-lg font-bold">{t('profile.appearance')}</legend>
+        <label className="flex min-h-12 items-center justify-between gap-4">
+          <span>
+            <span className="block font-semibold">{t('profile.language')}</span>
+            <span className="block text-sm text-muted">
+              {t('profile.languageDescription')}
+            </span>
+          </span>
+          <select
+            value={currentLanguage}
+            onChange={(event) => handleLanguageChange(event.target.value)}
+            className="form-control w-auto"
+          >
+            {supportedLanguages.map((language) => (
+              <option key={language} value={language}>
+                {tGlobal(`language.${language}`)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="flex min-h-12 items-center justify-between gap-4">
+          <span>
+            <span className="block font-semibold">{t('profile.darkMode')}</span>
+            <span className="block text-sm text-muted">
+              {t('profile.darkModeDescription')}
+            </span>
+          </span>
+          <input
+            type="checkbox"
+            checked={isDarkMode}
+            onChange={(event) => handleDarkModeChange(event.target.checked)}
+            className="size-6 accent-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          />
+        </label>
+      </fieldset>
+      <fieldset
+        id="profile-tutorials"
+        className="profile-preference-group mt-5 space-y-3 border-t border-line scroll-mt-24"
+      >
+        <legend className="text-lg font-bold">{t('profile.tutorials')}</legend>
+        <label className="flex min-h-12 items-center justify-between gap-4">
+          <span>
+            <span className="block font-semibold">
+              {t('profile.autoStartTutorials')}
+            </span>
+            <span className="block text-sm text-muted">
+              {t('profile.autoStartTutorialsDescription')}
+            </span>
+          </span>
+          <input
+            type="checkbox"
+            checked={isAutoStartEnabled}
+            onChange={(event) => handleAutoStartChange(event.target.checked)}
+            className="size-6 accent-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          />
+        </label>
+        <button
+          type="button"
+          className="button-secondary"
+          aria-haspopup="dialog"
+          aria-controls={resetDialogId}
+          onClick={() => {
+            setPreferenceError('')
+            setResetMessage('')
+            setIsResetDialogOpen(true)
+          }}
+        >
+          {t('profile.resetTutorialPopups')}
+        </button>
+        <p className="text-sm text-muted">
+          {t('profile.resetTutorialPopupsDescription')}
+        </p>
+      </fieldset>
+      <fieldset
+        id="profile-objectives"
+        className="profile-preference-group mt-5 space-y-3 border-t border-line scroll-mt-24"
+      >
+        <legend className="text-lg font-bold">{t('profile.objectives')}</legend>
+        <label className="flex min-h-12 items-center justify-between gap-4">
+          <span>
+            <span className="block font-semibold">
+              {t('profile.showObjectives')}
+            </span>
+            <span className="block text-sm text-muted">
+              {t('profile.showObjectivesDescription')}
+            </span>
+          </span>
+          <input
+            type="checkbox"
+            checked={areObjectivesVisible}
+            onChange={(event) =>
+              handleObjectivesVisibleChange(event.currentTarget.checked)
+            }
+            className="size-6 accent-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          />
+        </label>
+        <label className="flex min-h-12 items-center justify-between gap-4">
+          <span>
+            <span className="block font-semibold">
+              {t('profile.saveObjectiveMarkerPosition')}
+            </span>
+            <span className="block text-sm text-muted">
+              {t('profile.saveObjectiveMarkerPositionDescription')}
+            </span>
+          </span>
+          <input
+            type="checkbox"
+            checked={isObjectivePositionSavingEnabled}
+            disabled={!areObjectivesVisible}
+            onChange={(event) =>
+              handleObjectivePositionSavingChange(event.currentTarget.checked)
+            }
+            className="size-6 accent-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          />
+        </label>
+        <button
+          type="button"
+          className="button-secondary mt-2"
+          disabled={!areObjectivesVisible}
+          onClick={resetObjectivePositions}
+        >
+          {t('profile.resetObjectiveMarkerPosition')}
+        </button>
+      </fieldset>
       {resetMessage && (
         <p role="status" className="text-sm text-muted">
           {resetMessage}

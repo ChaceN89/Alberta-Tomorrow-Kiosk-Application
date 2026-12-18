@@ -1,7 +1,7 @@
 /**
   File: types.ts | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Dec 16, 2026
+  Date Updated: Dec 18, 2026
 
   Description:
   - Define module metadata, launch settings, map POIs, and activity contracts.
@@ -33,7 +33,8 @@ import type { QuizDefinition } from '@/module-tools/quiz-system/quizDefinition'
 import type { ModuleObjectives } from '@/objectives/types'
 import type { StudyArea } from '@/mapping/study-areas/types'
 
-export type ModuleTranslationNamespace = 'testing' | 'testingOrdered'
+export type ModuleTranslationNamespace =
+  'testing' | 'testingOrdered' | 'testingThree'
 
 export type MapPoiTranslationNamespace = 'mapping' | ModuleTranslationNamespace
 
@@ -213,6 +214,11 @@ export type ModuleActivityInfo = ModuleSectionInfo & {
   progressCheckpoints?: readonly string[]
 }
 
+export type ModuleCheckpointAction = {
+  section: 'map' | 'activity' | 'fieldwork' | 'quiz'
+  instructionKey: string
+}
+
 export type ModuleMap = {
   settings: ModuleMapSettings
   studyAreas: readonly [StudyArea, ...StudyArea[]] // The first is where the map opens.
@@ -231,6 +237,7 @@ export interface LearningModule {
   journalImage: ModuleSettings['journalImage']
   // section for journal entry initia limge here - descriptionIMg can get set
   checkpoints: readonly string[] // Every checkpoint id this module accepts, required or optional.
+  checkpointActions?: Readonly<Record<string, ModuleCheckpointAction>> // Learner-facing instructions for locked requirements.
   map?: ModuleMap
   activityPage?: LazyExoticComponent<ModuleActivityComponent>
   activityInfo?: ModuleActivityInfo // Names the activity on the launcher; give every activity a name.

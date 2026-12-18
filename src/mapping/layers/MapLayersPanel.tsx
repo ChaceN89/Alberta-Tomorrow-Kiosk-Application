@@ -34,6 +34,7 @@ import { useMapSettings } from '@/save-data/map-settings'
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
 import { ObjectiveControlAttention } from '@/objectives/components/ObjectiveControlAttention'
 import { useObjectiveGuideContext } from '@/objectives/ObjectiveGuideContext'
+import { useObjectivesVisible } from '@/save-data/objective-preferences/useObjectivesVisible'
 import { useMapControls } from '../components/MapControlsContext'
 import { useStudyAreaContext } from '../study-areas/StudyAreaContext'
 import { getLayerGroupTitle, getLayerTitle } from './getLayerTitle'
@@ -50,6 +51,7 @@ export function MapLayersPanel() {
   const controls = useMapControls()
   const { reachCheckpoint } = useExpeditionProgress()
   const objectiveGuide = useObjectiveGuideContext()
+  const areObjectivesVisible = useObjectivesVisible()
   const [isOpen, setIsOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -87,7 +89,8 @@ export function MapLayersPanel() {
           onClick={() => setIsOpen((open) => !open)}
         >
           <LayersIcon />
-          {objectiveGuide?.controlHint === 'layers' &&
+          {areObjectivesVisible &&
+            objectiveGuide?.controlHint === 'layers' &&
             (!objectiveGuide.studyArea ||
               objectiveGuide.studyArea.id === activeArea.id) && (
               <ObjectiveControlAttention />

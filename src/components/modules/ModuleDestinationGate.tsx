@@ -1,7 +1,7 @@
 /**
   File: ModuleDestinationGate.tsx | Author: Chace Nielson
   Date Created: Dec 16, 2026
-  Date Updated: Dec 16, 2026
+  Date Updated: Dec 18, 2026
 
   Description:
   - Show a destination only when its required checkpoints are reached; otherwise explain what is missing.
@@ -21,12 +21,12 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 // Application code
+import { LockIcon } from '@/components/icons/LockIcon'
 import type { ModuleDestination } from '@/modules/destination'
 import { getMissingCheckpoints } from '@/modules/destinationRequirements'
 import type { LearningModule } from '@/modules/types'
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
 import { MissingCheckpointList } from './MissingCheckpointList'
-import { ModuleSectionLinks } from './ModuleSectionLinks'
 
 type ModuleDestinationGateProps = {
   module?: LearningModule // Without a module there is nothing to lock, so the children always render.
@@ -54,23 +54,28 @@ export function ModuleDestinationGate({
   const lockedPanel = (
     <section
       aria-labelledby="locked-title"
-      className="panel max-w-2xl space-y-4"
+      className="panel w-full max-w-2xl space-y-5"
     >
-      <h1 id="locked-title">{t('launcher.lockedTitle')}</h1>
+      <div className="space-y-4 text-center">
+        <span className="mx-auto grid size-20 place-items-center rounded-full bg-canvas text-pine">
+          <LockIcon className="size-11" />
+        </span>
+        <h1 id="locked-title">{t('launcher.lockedTitle')}</h1>
+      </div>
       <p className="text-muted">{t('launcher.lockedDescription')}</p>
-      <MissingCheckpointList module={module} checkpointIds={missing} />
-      <ModuleSectionLinks
+      <MissingCheckpointList
         module={module}
-        current={destination.type === 'quiz' ? 'quizzes' : destination.type}
+        checkpointIds={missing}
+        display="full"
       />
     </section>
   )
 
   return isFullScreen ? (
-    <main className="grid min-h-dvh place-items-center bg-canvas p-6">
+    <main className="grid h-full min-h-0 place-items-center overflow-y-auto bg-canvas p-6">
       {lockedPanel}
     </main>
   ) : (
-    lockedPanel
+    <div className="grid min-h-80 place-items-center p-6">{lockedPanel}</div>
   )
 }

@@ -1,17 +1,17 @@
 /**
   File: ContinueExpedition.tsx | Author: Chace Nielson
   Date Created: Dec 16, 2026
-  Date Updated: Dec 16, 2026
+  Date Updated: Dec 18, 2026
 
   Description:
-  - Offer to resume the active expedition at the last place the learner visited, or to abandon it.
+  - Offer to resume the active expedition at the last place the learner visited, or stop tracking it.
 
   Usage:
   - Rendered at the top of Base Camp.
 
   Notes:
   - Hidden when there is nothing to continue or the learner dismisses it for now.
-  - Abandoning asks for confirmation and only forgets the saved place; journal progress is kept.
+  - Stopping tracking asks for confirmation and only forgets the saved place; journal progress is kept.
  */
 
 // React
@@ -27,14 +27,14 @@ import { Link } from 'react-router-dom'
 import { getDestinationPath } from '@/modules/routes'
 import { useContinuableExpedition } from '@/modules/useContinuableExpedition'
 import { useExpeditionSession } from '@/save-data/expedition-session'
-import { AbandonExpeditionDialog } from './AbandonExpeditionDialog'
+import { StopTrackingExpeditionDialog } from './StopTrackingExpeditionDialog'
 
 export function ContinueExpedition() {
   const { t, i18n } = useTranslation('home')
-  const { abandonExpedition } = useExpeditionSession()
+  const { stopTrackingExpedition } = useExpeditionSession()
   const continuable = useContinuableExpedition()
   const [isDismissed, setIsDismissed] = useState(false)
-  const [isAbandonOpen, setIsAbandonOpen] = useState(false)
+  const [isStopTrackingOpen, setIsStopTrackingOpen] = useState(false)
 
   if (!continuable || isDismissed) return null
 
@@ -93,18 +93,18 @@ export function ContinueExpedition() {
         <button
           type="button"
           className="button-secondary"
-          onClick={() => setIsAbandonOpen(true)}
+          onClick={() => setIsStopTrackingOpen(true)}
         >
-          {t('continue.abandon')}
+          {t('continue.stopTracking')}
         </button>
       </div>
-      <AbandonExpeditionDialog
+      <StopTrackingExpeditionDialog
         expeditionTitle={moduleTitle}
-        isOpen={isAbandonOpen}
-        onCancel={() => setIsAbandonOpen(false)}
+        isOpen={isStopTrackingOpen}
+        onCancel={() => setIsStopTrackingOpen(false)}
         onConfirm={() => {
-          setIsAbandonOpen(false)
-          abandonExpedition(module.id)
+          setIsStopTrackingOpen(false)
+          stopTrackingExpedition(module.id)
         }}
       />
     </section>

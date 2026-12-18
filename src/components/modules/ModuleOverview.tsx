@@ -30,6 +30,7 @@ import { useExpeditionProgress } from '@/save-data/expedition-progress'
 import { useModulePreload } from '@/modules/useModulePreload'
 import type { LearningModule } from '@/modules/types'
 import { ObjectiveChecklist } from '@/objectives/components/ObjectiveChecklist'
+import { useObjectivesVisible } from '@/save-data/objective-preferences/useObjectivesVisible'
 import { ExpeditionPeak, ExpeditionStatusText } from './ExpeditionPeak'
 import { ModuleLauncherSections } from './ModuleLauncherSections'
 
@@ -38,6 +39,7 @@ type ModuleOverviewProps = {
 }
 
 export function ModuleOverview({ module }: ModuleOverviewProps) {
+  const areObjectivesVisible = useObjectivesVisible()
   const { t } = useTranslation(module.translationNamespace)
   const { t: tHome } = useTranslation('home')
   const { t: tGlobal } = useTranslation('global')
@@ -156,9 +158,15 @@ export function ModuleOverview({ module }: ModuleOverviewProps) {
           </button>
         </div>
       )}
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(22rem,0.8fr)]">
+      <div
+        className={`grid items-start gap-6 ${
+          areObjectivesVisible
+            ? 'xl:grid-cols-[minmax(0,1fr)_minmax(22rem,0.8fr)]'
+            : ''
+        }`}
+      >
         <ModuleLauncherSections module={module} isReady={isReady} />
-        <ObjectiveChecklist module={module} />
+        {areObjectivesVisible && <ObjectiveChecklist module={module} />}
       </div>
     </section>
   )

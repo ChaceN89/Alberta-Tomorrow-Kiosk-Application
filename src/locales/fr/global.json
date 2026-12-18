@@ -15,6 +15,8 @@
     "flyoverMap": "Survoler l’Alberta",
     "returnHome": "Retour au camp de base",
     "startTutorial": "Démarrer le tutoriel du camp de base",
+    "openMenu": "Ouvrir la navigation principale",
+    "closeMenu": "Fermer la navigation principale",
     "skip": "Aller au contenu principal",
     "label": "Navigation principale"
   },
@@ -22,13 +24,22 @@
     "locked": "Verrouillé",
     "complete": "Terminé",
     "progress": "{{done}} sur {{total}} terminé",
-    "label": "Sections de l’expédition",
-    "menu": "Expédition",
+    "label": "Sections de l’expédition actuelle",
+    "menu": "Expédition actuelle",
     "overview": "Aperçu de l’expédition",
     "explore": "Explorer la carte",
     "activity": "Activité",
     "fieldwork": "Travail sur le terrain",
     "quizzes": "Questionnaires"
+  },
+  "activeModuleNav": {
+    "openMenu": "Ouvrir la navigation du module",
+    "closeMenu": "Fermer la navigation du module",
+    "overview": "Aperçu de l’expédition",
+    "explore": "Explorer la carte de l’expédition",
+    "activity": "Activité de l’expédition",
+    "fieldwork": "Travail de l’expédition",
+    "quizzes": "Questionnaires de l’expédition"
   },
   "objectives": {
     "title": "Objectifs de l’expédition",
@@ -47,7 +58,8 @@
     "close": "Masquer les conseils d’objectif",
     "open": "Afficher l’objectif : {{title}}",
     "exploreHere": "Explorez {{section}} pour travailler sur cet objectif.",
-    "nextDestination": "Utilisez le menu Expédition pour trouver la section de cet objectif."
+    "nextDestination": "Utilisez le menu Expédition pour trouver la section de cet objectif.",
+    "sectionTarget": "{{section}} - destination de l’objectif actuel"
   },
   "launcher": {
     "empty": "Rien dans cette expédition n’est encore prêt à être ouvert.",
@@ -66,8 +78,14 @@
     },
     "requires": "À atteindre d’abord :",
     "lockedItem": "{{label}} (verrouillé)",
-    "lockedTitle": "Cette partie n’est pas encore ouverte",
-    "lockedDescription": "Atteignez ces points de contrôle dans l’expédition pour l’ouvrir :",
+    "lockedTitle": "Cette partie de l’expédition est verrouillée",
+    "lockedDescription": "Terminez les étapes suivantes pour déverrouiller cette section :",
+    "requirementSections": {
+      "map": "Carte",
+      "activity": "Activité",
+      "fieldwork": "Travail sur le terrain",
+      "quiz": "Questionnaire"
+    },
     "moreRequirements": "{{count}} de plus",
     "fewerRequirements": "Afficher moins",
     "quizListTitle": "Questionnaires",

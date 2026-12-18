@@ -1,9 +1,21 @@
 {
-  "title": "Ordered Testing Module 2",
+  "title": "Testing Module 2",
   "description": "A development-only expedition where each part unlocks the next.",
   "overviewDescription": "Start with the map. Complete both study areas to unlock the activity, then continue through the gate quiz, fieldwork, and final quiz.",
   "category": "Testing",
   "backToOverview": "Back to expedition details",
+  "checkpointActions": {
+    "visitFirstPoint": "Find the first ordered point",
+    "visitSecondPoint": "Find the second ordered point",
+    "visitNorthernPoint": "Find the Northern Alberta point",
+    "inspectSwiftFoxRange": "Inspect the Swift Fox range",
+    "showPipelines": "Show the pipelines layer",
+    "inspectPipelines": "Inspect the pipelines layer",
+    "readFieldNote": "Read the field note",
+    "inspectFoxFamily": "Inspect the fox family image",
+    "passGateQuiz": "Pass the Gate quiz",
+    "completeFieldwork": "Complete the ordered fieldwork"
+  },
   "journal": {
     "entries": [
       {
@@ -110,6 +122,10 @@
     }
   },
   "quizzes": {
+    "hints": {
+      "readFieldNote": "Read the activity field note to unlock this hint.",
+      "viewFamily": "Open the fox family image to unlock this hint."
+    },
     "gate": {
       "title": "Gate quiz",
       "description": "Take the quiz to test what you found in the activity.",
@@ -133,6 +149,36 @@
           },
           "correct": "That's right! Red foxes eat a varied diet of small animals and plants.",
           "tryAgain": "Not quite. Red foxes eat both animal and plant foods."
+        },
+        "fox-night": {
+          "prompt": "True or false: foxes are often active near dusk.",
+          "correct": "Correct. Fox activity often increases around dusk.",
+          "tryAgain": "That answer was not correct."
+        },
+        "observation-order": {
+          "prompt": "Put the expedition sections in the intended learning order.",
+          "items": {
+            "map": "Map discoveries",
+            "activity": "Activity",
+            "fieldwork": "Fieldwork"
+          },
+          "correct": "Correct. Map, then activity, then fieldwork.",
+          "tryAgain": "That sequence does not match the expedition."
+        },
+        "fox-match": {
+          "prompt": "Match each expedition tool with what it helps you do.",
+          "leftItems": {
+            "note": "Field note",
+            "image": "Image viewer",
+            "quiz": "Quiz"
+          },
+          "rightItems": {
+            "read": "Read information",
+            "inspect": "Inspect visual detail",
+            "answer": "Test knowledge"
+          },
+          "correct": "Correct. Each tool is matched to its main purpose.",
+          "tryAgain": "One or more pairs were not correct."
         }
       }
     },
@@ -155,6 +201,42 @@
           "acceptedAnswers": ["kit", "kits", "pup", "pups", "cub", "cubs"],
           "correct": "That's right! A baby fox is called a kit.",
           "tryAgain": "Not quite. Try a different word for a young fox."
+        },
+        "den-shelter": {
+          "prompt": "True or false: a den provides shelter for foxes.",
+          "correct": "Correct. A den provides shelter and a place to raise kits.",
+          "tryAgain": "That answer was not correct."
+        },
+        "fieldwork-order": {
+          "prompt": "Put these late expedition steps in order.",
+          "items": {
+            "activity": "Complete the activity",
+            "quiz": "Pass the gate quiz",
+            "fieldwork": "Visit fieldwork"
+          },
+          "correct": "Correct. Activity, quiz, then fieldwork.",
+          "tryAgain": "That order does not match the expedition."
+        },
+        "fox-equipment-match": {
+          "prompt": "Match each expedition feature with its use.",
+          "leftItems": {
+            "map": "Map",
+            "viewer": "Media viewer",
+            "journal": "Journal"
+          },
+          "rightItems": {
+            "location": "Explore locations",
+            "details": "Inspect details",
+            "progress": "Review progress"
+          },
+          "correct": "Correct. Each feature is paired correctly.",
+          "tryAgain": "One or more pairs were not correct."
+        },
+        "fieldwork-location": {
+          "prompt": "Place the marker in the Southern Prairie study area.",
+          "mapLabel": "Place one marker on the map.",
+          "correct": "Correct. Your marker is within the accepted study area.",
+          "tryAgain": "Your marker was outside the accepted study area."
         }
       }
     }

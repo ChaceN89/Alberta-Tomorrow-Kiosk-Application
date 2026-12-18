@@ -25,6 +25,7 @@ import { useExpeditionProgress } from '@/save-data/expedition-progress/provider/
 import { useMapSettings } from '@/save-data/map-settings'
 import { resetTutorialProgress } from '@/save-data/tutorial-progress/resetTutorialProgress'
 import { useTutorial } from '@/tutorials/useTutorial'
+import { clearObjectiveGuidePosition } from '@/save-data/objective-guide-position/objectiveGuidePositionStorage'
 
 export function LocalExpeditionDataSection() {
   const { t } = useTranslation('account')
@@ -51,8 +52,15 @@ export function LocalExpeditionDataSection() {
           resetMapSettings(),
         ])
       resetTutorialProgress()
+      const objectivePositionCleared =
+        clearObjectiveGuidePosition('app') && clearObjectiveGuidePosition('map')
 
-      if (!progressCleared || !discoveriesCleared || !mapSettingsCleared) {
+      if (
+        !progressCleared ||
+        !discoveriesCleared ||
+        !mapSettingsCleared ||
+        !objectivePositionCleared
+      ) {
         setResetFailed(true)
         setResetMessage(t('profile.resetError'))
         return
@@ -70,7 +78,11 @@ export function LocalExpeditionDataSection() {
   }
 
   return (
-    <section aria-labelledby="profile-data-heading" className="panel space-y-4">
+    <section
+      id="profile-reset-data"
+      aria-labelledby="profile-data-heading"
+      className="panel scroll-mt-24 space-y-4"
+    >
       <h2 id="profile-data-heading">{t('profile.localData')}</h2>
       <p className="text-muted">{t('profile.localDataDescription')}</p>
       <button

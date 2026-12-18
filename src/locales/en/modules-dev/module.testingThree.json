@@ -1,0 +1,167 @@
+{
+  "title": "Testing Module 3",
+  "description": "An open-flow testing expedition: explore the map or take the quiz in any order.",
+  "overviewDescription": "Start anywhere. Find the two map points for checkpoint hints, then test your knowledge when you are ready.",
+  "category": "Testing",
+  "backToOverview": "Back to expedition details",
+  "journal": {
+    "entries": [
+      {
+        "id": "poi-one",
+        "section": "Map",
+        "title": "Prairie marker found",
+        "summary": "You found the first open-flow map point."
+      },
+      {
+        "id": "poi-two",
+        "section": "Map",
+        "title": "Forest marker found",
+        "summary": "You found the second open-flow map point."
+      },
+      {
+        "id": "quiz",
+        "section": "Quiz",
+        "title": "Open quiz completed",
+        "summary": "You passed the open-flow knowledge quiz."
+      },
+      {
+        "id": "activity",
+        "section": "Activity",
+        "title": "Video activity completed",
+        "summary": "You watched the open-flow field video to the end."
+      }
+    ]
+  },
+  "explore": {
+    "title": "Open exploration map",
+    "description": "Find both map markers whenever you choose."
+  },
+  "activity": {
+    "title": "Open video activity",
+    "description": "Watch the sample video to complete this activity in any order."
+  },
+  "poi": {
+    "one": {
+      "title": "Prairie marker",
+      "description": "Use this discovery when answering the track question."
+    },
+    "two": {
+      "title": "Forest marker",
+      "description": "Use this discovery when answering the landscape question."
+    }
+  },
+  "objectives": {
+    "findMap": {
+      "title": "Find the map discoveries",
+      "description": "Find both markers. Each one unlocks a quiz hint."
+    },
+    "findMapOne": {
+      "title": "Find the prairie marker"
+    },
+    "findMapTwo": {
+      "title": "Find the forest marker"
+    },
+    "testKnowledge": {
+      "title": "Pass the open quiz",
+      "description": "Start now or come back after finding map hints."
+    },
+    "watchVideo": {
+      "title": "Watch the activity video",
+      "description": "Open the activity and watch the video to its end."
+    }
+  },
+  "quiz": {
+    "title": "Open knowledge quiz",
+    "description": "Try the quiz immediately, or first find the two map markers to unlock hints.",
+    "hints": {
+      "poiOneUnavailable": "Visit the prairie marker to unlock an image hint.",
+      "poiTwoUnavailable": "Visit the forest marker to unlock a field-note hint."
+    },
+    "questions": {
+      "tracks": {
+        "prompt": "Which animal matches the visible tracks?",
+        "options": {
+          "fox": "Fox",
+          "moose": "Moose",
+          "owl": "Owl"
+        },
+        "correct": "Correct. The sample tracks match a fox.",
+        "tryAgain": "That selection was not correct."
+      },
+      "landscape": {
+        "prompt": "What landscape word is described in the field note?",
+        "acceptedAnswers": ["prairie", "open prairie"],
+        "correct": "Correct. The note describes prairie.",
+        "tryAgain": "That answer was not accepted."
+      },
+      "map-location": {
+        "prompt": "Place the marker near Calgary in Alberta.",
+        "mapLabel": "Place one marker on the map.",
+        "correct": "Correct. Your marker is within the accepted area.",
+        "tryAgain": "Your marker was outside the accepted area."
+      }
+    }
+  },
+  "quizzes": {
+    "open-knowledge": {
+      "title": "Open knowledge quiz",
+      "description": "Try the quiz immediately, or first find the two map markers to unlock hints.",
+      "questions": {
+        "tracks": {
+          "prompt": "Which animal matches the visible tracks?",
+          "options": {
+            "fox": "Fox",
+            "moose": "Moose",
+            "owl": "Owl"
+          },
+          "correct": "Correct. The sample tracks match a fox.",
+          "tryAgain": "That selection was not correct."
+        },
+        "landscape": {
+          "prompt": "What landscape word is described in the field note?",
+          "acceptedAnswers": ["prairie", "open prairie"],
+          "correct": "Correct. The note describes prairie.",
+          "tryAgain": "That answer was not accepted."
+        },
+        "map-location": {
+          "prompt": "Place the marker near Calgary in Alberta.",
+          "mapLabel": "Place one marker on the map.",
+          "correct": "Correct. Your marker is within the accepted area.",
+          "tryAgain": "Your marker was outside the accepted area."
+        },
+        "fox-range-layer": {
+          "prompt": "Which layer shows the test Swift Fox range?",
+          "options": {
+            "layer-one": "Layer 1",
+            "layer-two": "Layer 2",
+            "layer-three": "Layer 3"
+          },
+          "mapLabel": "Preview the layers, then select every matching answer below.",
+          "correct": "Correct. You selected the test Swift Fox range layer.",
+          "tryAgain": "The selected layer or layers do not match the test Swift Fox range."
+        }
+      }
+    }
+  },
+  "media": {
+    "poiOneHint": {
+      "title": "Track evidence",
+      "description": "Look carefully at the small paired tracks.",
+      "alt": "Dark fox tracks on a light background."
+    },
+    "poiTwoHint": {
+      "title": "Landscape field note",
+      "subtitle": "A clue from the second marker",
+      "body": "The broad, open land has short grasses, few trees, and long views toward the horizon: this is prairie."
+    },
+    "video": {
+      "title": "Alberta field sample"
+    }
+  },
+  "studyAreas": {
+    "alberta": {
+      "title": "Alberta",
+      "description": "The open map with both discovery markers."
+    }
+  }
+}

@@ -1,7 +1,7 @@
 /**
   File: i18n.ts | Author: Chace Nielson
   Date Created: Oct 23, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 18, 2026
 
   Description:
   - Register bundled English and French resources with typed keys.
@@ -29,8 +29,9 @@ import enHome from '@/locales/en/home.json'
 import enAcknowledgements from '@/locales/en/acknowledgements.json'
 import enTutorials from '@/locales/en/tutorials.json'
 import enJournal from '@/locales/en/journal.json'
-import enTesting from '@/locales/en/module.testing.json'
-import enTestingOrdered from '@/locales/en/module.testingOrdered.json'
+import enTesting from '@/locales/en/modules-dev/module.testing.json'
+import enTestingOrdered from '@/locales/en/modules-dev/module.testingOrdered.json'
+import enTestingThree from '@/locales/en/modules-dev/module.testingThree.json'
 import enModuleTools from '@/locales/en/moduleTools.json'
 import enMapping from '@/locales/en/mapping.json'
 
@@ -43,8 +44,9 @@ import frHome from '@/locales/fr/home.json'
 import frAcknowledgements from '@/locales/fr/acknowledgements.json'
 import frTutorials from '@/locales/fr/tutorials.json'
 import frJournal from '@/locales/fr/journal.json'
-import frTesting from '@/locales/fr/module.testing.json'
-import frTestingOrdered from '@/locales/fr/module.testingOrdered.json'
+import frTesting from '@/locales/fr/modules-dev/module.testing.json'
+import frTestingOrdered from '@/locales/fr/modules-dev/module.testingOrdered.json'
+import frTestingThree from '@/locales/fr/modules-dev/module.testingThree.json'
 import frModuleTools from '@/locales/fr/moduleTools.json'
 import frMapping from '@/locales/fr/mapping.json'
 
@@ -65,6 +67,7 @@ declare module 'i18next' {
       moduleTools: typeof enModuleTools // English shared module tool resources
       testing: typeof enTesting // English testing module resources
       testingOrdered: typeof enTestingOrdered // English ordered testing module resources
+      testingThree: typeof enTestingThree
     }
   }
 }
@@ -85,6 +88,7 @@ void i18n.use(initReactI18next).init({
       moduleTools: enModuleTools,
       testing: enTesting,
       testingOrdered: enTestingOrdered,
+      testingThree: enTestingThree,
     },
     fr: {
       development: frDevelopment,
@@ -99,6 +103,7 @@ void i18n.use(initReactI18next).init({
       moduleTools: frModuleTools,
       testing: frTesting,
       testingOrdered: frTestingOrdered,
+      testingThree: frTestingThree,
     },
   },
   ns: [
@@ -114,6 +119,7 @@ void i18n.use(initReactI18next).init({
     'funfacts',
     'testing',
     'testingOrdered',
+    'testingThree',
   ],
   defaultNS: 'home',
   lng: getSavedLanguage(),

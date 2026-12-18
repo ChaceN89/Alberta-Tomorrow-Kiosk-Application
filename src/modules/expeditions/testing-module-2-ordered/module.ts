@@ -1,7 +1,7 @@
 /**
   File: module.ts | Author: Chace Nielson
   Date Created: Dec 16, 2026
-  Date Updated: Dec 16, 2026
+  Date Updated: Dec 18, 2026
 
   Description:
   - Assemble the ordered testing module: map study areas, activity, gate quiz, fieldwork, and final quiz.
@@ -30,6 +30,7 @@ import {
   mapPoiNorthVisitedCheckpoint,
   mapPoiOneVisitedCheckpoint,
   mapPoiTwoVisitedCheckpoint,
+  orderedCheckpointActions,
   orderedCheckpoints,
   pipelinesInspectedCheckpoint,
   pipelinesShownCheckpoint,
@@ -45,6 +46,7 @@ const loadActivityPage = () => import('./activity-page/ActivityPage')
 export const orderedTestingModule: ModuleDefinition = {
   ...orderedModuleSettings,
   checkpoints: orderedCheckpoints,
+  checkpointActions: orderedCheckpointActions,
   map: {
     settings: orderedMapSettings,
     studyAreas: orderedStudyAreas,

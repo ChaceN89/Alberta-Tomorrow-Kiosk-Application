@@ -127,6 +127,19 @@ export function useExpeditionProgressDevToolsActions({
       ),
     [commitProgress, notifyChange, progressRef],
   )
+  const setCheckpointReached = useCallback(
+    (moduleId: string, checkpointId: string, reached: boolean) =>
+      developmentActions.setCheckpointReached(
+        moduleId,
+        checkpointId,
+        reached,
+        progressRef.current,
+        commitProgress,
+        notifyChange,
+        reachCheckpoint,
+      ),
+    [commitProgress, notifyChange, progressRef, reachCheckpoint],
+  )
 
   return useMemo<ExpeditionProgressDevToolsContextValue>(
     () => ({
@@ -139,6 +152,7 @@ export function useExpeditionProgressDevToolsActions({
       restartModule,
       completeAllModules,
       setModuleDiscovered,
+      setCheckpointReached,
     }),
     [
       resetExpeditionProgress,
@@ -150,6 +164,7 @@ export function useExpeditionProgressDevToolsActions({
       restartModule,
       completeAllModules,
       setModuleDiscovered,
+      setCheckpointReached,
     ],
   )
 }

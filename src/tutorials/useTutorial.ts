@@ -10,7 +10,7 @@
   - Call inside TutorialProvider descendants.
 
   Notes:
-  - The provider currently enables only the Base Camp tutorial.
+  - The provider evaluates every enabled tutorial for its configured route.
  */
 
 // React

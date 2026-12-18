@@ -23,7 +23,7 @@ import type { ExpeditionSession } from '../types'
 export type ExpeditionSessionContextValue = {
   session: ExpeditionSession
   reportDestination: (moduleId: string, destination: ModuleDestination) => void // Make the module active and remember the destination.
-  abandonExpedition: (moduleId: string) => void // Stop offering to continue this expedition; its progress is kept.
+  stopTrackingExpedition: (moduleId: string) => void // Stop offering to continue this expedition; its progress is kept.
   clearSession: () => Promise<boolean> // Forget the active expedition and every saved destination.
 }
 

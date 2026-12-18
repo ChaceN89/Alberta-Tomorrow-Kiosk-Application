@@ -14,7 +14,13 @@
  */
 
 // React
-import { useEffect, useRef, useState, type RefObject } from 'react'
+import {
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+  type RefObject,
+} from 'react'
 
 // Localization
 import { useTranslation } from 'react-i18next'
@@ -30,8 +36,15 @@ import {
   getDistanceMeters,
   shortestAngleDelta,
 } from '@/mapping/flyover/utils/flightMath'
+import {
+  loadObjectiveGuidePosition,
+  saveObjectiveGuidePosition,
+} from '@/save-data/objective-guide-position/objectiveGuidePositionStorage'
+import { useObjectivesVisible } from '@/save-data/objective-preferences/useObjectivesVisible'
 
 type Direction = 'ahead' | 'left' | 'right' | 'behind'
+const MARKER_SIZE = 48
+const MARKER_MARGIN = 16
 
 type ObjectiveGuidanceCardProps = {
   guide: ObjectiveGuide
@@ -55,12 +68,28 @@ export function ObjectiveGuidanceCard({
   const { t, i18n } = useTranslation('mapping')
   const { t: tGlobal } = useTranslation('global')
   const { activeArea } = useStudyAreaContext()
+  const areObjectivesVisible = useObjectivesVisible()
   const arrowRef = useRef<HTMLDivElement>(null)
   const [reading, setReading] = useState<{
     distance: number
     direction: Direction
   } | null>(null)
   const [isOpen, setIsOpen] = useState(true)
+  const [markerPosition, setMarkerPosition] = useState(() =>
+    loadObjectiveGuidePosition('map'),
+  )
+  const [viewport, setViewport] = useState(() => ({
+    width: window.innerWidth,
+    height: window.innerHeight,
+  }))
+  const markerDragRef = useRef<{
+    pointerId: number
+    startX: number
+    startY: number
+    originX: number
+    originY: number
+  } | null>(null)
+  const markerDraggedRef = useRef(false)
   const target = guide.mapTarget
   const isTargetInActiveArea =
     Boolean(target) &&
@@ -109,6 +138,80 @@ export function ObjectiveGuidanceCard({
     return () => cancelAnimationFrame(frame)
   }, [flightPositionRef, hasBearing, isVisible, target])
 
+  useEffect(() => {
+    const updateViewport = () =>
+      setViewport({ width: window.innerWidth, height: window.innerHeight })
+    window.addEventListener('resize', updateViewport)
+    return () => window.removeEventListener('resize', updateViewport)
+  }, [])
+
+  const markerAvailableWidth = Math.max(
+    1,
+    viewport.width - MARKER_SIZE - MARKER_MARGIN * 2,
+  )
+  const markerAvailableHeight = Math.max(
+    1,
+    viewport.height - MARKER_SIZE - MARKER_MARGIN * 2,
+  )
+  const markerPixelPosition = markerPosition
+    ? {
+        x: MARKER_MARGIN + markerPosition.x * markerAvailableWidth,
+        y: MARKER_MARGIN + markerPosition.y * markerAvailableHeight,
+      }
+    : {
+        x: viewport.width / 2 - MARKER_SIZE / 2,
+        y: MARKER_MARGIN,
+      }
+
+  const handleMarkerPointerDown = (
+    event: ReactPointerEvent<HTMLButtonElement>,
+  ) => {
+    if (event.button !== 0) return
+    markerDraggedRef.current = false
+    markerDragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      originX: markerPixelPosition.x,
+      originY: markerPixelPosition.y,
+    }
+    event.currentTarget.setPointerCapture(event.pointerId)
+  }
+  const handleMarkerPointerMove = (
+    event: ReactPointerEvent<HTMLButtonElement>,
+  ) => {
+    const drag = markerDragRef.current
+    if (!drag || drag.pointerId !== event.pointerId) return
+    const deltaX = event.clientX - drag.startX
+    const deltaY = event.clientY - drag.startY
+    if (Math.abs(deltaX) + Math.abs(deltaY) > 4) {
+      markerDraggedRef.current = true
+    }
+    const x = Math.max(
+      MARKER_MARGIN,
+      Math.min(
+        drag.originX + deltaX,
+        viewport.width - MARKER_SIZE - MARKER_MARGIN,
+      ),
+    )
+    const y = Math.max(
+      MARKER_MARGIN,
+      Math.min(
+        drag.originY + deltaY,
+        viewport.height - MARKER_SIZE - MARKER_MARGIN,
+      ),
+    )
+    setMarkerPosition({
+      x: (x - MARKER_MARGIN) / markerAvailableWidth,
+      y: (y - MARKER_MARGIN) / markerAvailableHeight,
+    })
+  }
+  const finishMarkerDrag = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (markerDragRef.current?.pointerId !== event.pointerId) return
+    markerDragRef.current = null
+    if (markerPosition) saveObjectiveGuidePosition('map', markerPosition)
+  }
+
   const desiredStudyAreaId = target?.studyAreaId ?? guide.studyArea?.id
   const switchArea = desiredStudyAreaId && desiredStudyAreaId !== activeArea.id
   const controlInstruction = switchArea
@@ -131,15 +234,29 @@ export function ObjectiveGuidanceCard({
           ? t('objectives.openExpeditionMenu')
           : undefined
 
-  if (!isVisible) return null
+  if (!isVisible || !areObjectivesVisible) return null
 
   if (!isOpen) {
     return (
       <button
         type="button"
         className="objective-guidance-reopen"
+        style={{
+          left: markerPixelPosition.x,
+          top: markerPixelPosition.y,
+        }}
         aria-label={tGlobal('objectiveGuide.open', { title: guide.title })}
-        onClick={() => setIsOpen(true)}
+        onPointerDown={handleMarkerPointerDown}
+        onPointerMove={handleMarkerPointerMove}
+        onPointerUp={finishMarkerDrag}
+        onPointerCancel={finishMarkerDrag}
+        onClick={() => {
+          if (markerDraggedRef.current) {
+            markerDraggedRef.current = false
+            return
+          }
+          setIsOpen(true)
+        }}
       >
         <span aria-hidden="true">!</span>
       </button>

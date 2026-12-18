@@ -345,6 +345,7 @@
   position: fixed;
   top: 4.75rem;
   left: 4.5rem;
+  z-index: var(--z-map-poi-selector);
   display: flex;
   width: 24rem;
   max-width: calc(100vw - 5.5rem);

@@ -1,31 +1,66 @@
 /**
   File: quizDefinition.ts | Author: Chace Nielson
-  Date Created: Dec 16, 2026
-  Date Updated: Dec 16, 2026
+  Date Created: Dec 18, 2026
+  Date Updated: Dec 18, 2026
 
   Description:
-  - Define the quiz data a module supplies: ids, correct answers, and the pass checkpoint.
+  - Define module-owned quiz questions, checkpoint gates, hints, and passing rules.
 
   Usage:
-  - Modules list quizzes; question wording and option text come from module locales.
+  - Modules list quizzes; localized learner copy stays in each module locale.
 
   Notes:
-  - Add a question type by adding one member to QuizQuestionSetup.
-  - Short-answer accepted answers are localized, so they live in the locale file.
-  - Passing a quiz reaches its passCheckpointId; scores are saved separately per quiz.
+  - Correct locations for map questions are never written into saved quiz results.
  */
 
+// Application code
+import type { QuizHintDefinition, QuizMapLayerDefinition } from './types'
+
+type QuestionSetupBase = {
+  id: string
+  hint?: QuizHintDefinition
+}
+
 export type QuizQuestionSetup =
-  | { id: string; type: 'multipleChoice'; correctOptionId: string }
-  | { id: string; type: 'selectAll'; correctOptionIds: readonly string[] }
-  | { id: string; type: 'shortAnswer' }
+  | (QuestionSetupBase & {
+      type: 'multipleChoice'
+      correctOptionId: string
+    })
+  | (QuestionSetupBase & { type: 'trueFalse'; correctValue: boolean })
+  | (QuestionSetupBase & {
+      type: 'selectAll'
+      correctOptionIds: readonly string[]
+    })
+  | (QuestionSetupBase & { type: 'shortAnswer' })
+  | (QuestionSetupBase & {
+      type: 'ordering'
+      correctOrderIds: readonly string[]
+    })
+  | (QuestionSetupBase & {
+      type: 'matching'
+      correctPairs: Readonly<Record<string, string>>
+    })
+  | (QuestionSetupBase & {
+      type: 'mapPlacement'
+      view: { center: [number, number]; zoom: number }
+      acceptedCenter: [number, number]
+      acceptedRadiusMeters: number
+      acceptedPolygon?: readonly (readonly [number, number])[]
+    })
+  | (QuestionSetupBase & {
+      type: 'mapLayerSelect'
+      view: { center: [number, number]; zoom: number }
+      maxBounds: readonly [number, number, number, number]
+      layers: readonly QuizMapLayerDefinition[]
+      correctOptionIds: readonly string[]
+    })
 
 export type QuizDefinition = {
   id: string
   titleKey: string
   descriptionKey?: string
-  passingScore: number // Fraction of questions answered correctly, from 0 to 1.
-  passCheckpointId: string // Checkpoint reached once the quiz is passed.
-  requiresCheckpoints?: readonly string[] // Checkpoints that must be reached before the quiz opens.
+  passingScore: number
+  passCheckpointId: string
+  requiresCheckpoints?: readonly string[]
   questions: readonly QuizQuestionSetup[]
 }

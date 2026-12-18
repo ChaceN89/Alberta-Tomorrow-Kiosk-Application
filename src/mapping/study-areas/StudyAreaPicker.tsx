@@ -26,6 +26,7 @@ import { StudyAreaIcon } from '@/components/icons/StudyAreaIcon'
 import { Tooltip } from '@/components/shared/Tooltip'
 import { ObjectiveControlAttention } from '@/objectives/components/ObjectiveControlAttention'
 import { useObjectiveGuideContext } from '@/objectives/ObjectiveGuideContext'
+import { useObjectivesVisible } from '@/save-data/objective-preferences/useObjectivesVisible'
 import { RailPanel } from '../components/RailPanel'
 import { useDismissiblePanel } from '../components/useDismissiblePanel'
 import { useMapControls } from '../components/MapControlsContext'
@@ -37,6 +38,7 @@ export function StudyAreaPicker() {
   const { areas, activeArea, namespace, selectArea } = useStudyAreaContext()
   const { isMapReady, isStyleLoading, isResettingMap } = useMapControls()
   const objectiveGuide = useObjectiveGuideContext()
+  const areObjectivesVisible = useObjectivesVisible()
   const [isOpen, setIsOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -47,6 +49,7 @@ export function StudyAreaPicker() {
 
   const isDisabled = !isMapReady || isStyleLoading || isResettingMap
   const shouldCallAttention =
+    areObjectivesVisible &&
     objectiveGuide?.studyArea !== undefined &&
     objectiveGuide.studyArea?.id !== activeArea.id
   const translate = (key: string) =>
@@ -79,7 +82,9 @@ export function StudyAreaPicker() {
             {areas.map((area) => {
               const isActive = area.id === activeArea.id
               const isObjectiveArea =
-                !isActive && objectiveGuide?.studyArea?.id === area.id
+                areObjectivesVisible &&
+                !isActive &&
+                objectiveGuide?.studyArea?.id === area.id
 
               return (
                 <li key={area.id}>

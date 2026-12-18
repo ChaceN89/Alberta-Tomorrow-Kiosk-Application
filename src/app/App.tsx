@@ -25,6 +25,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 // Application code
 import { Layout } from '@/components/layout/Layout'
 import { FullscreenLayout } from '@/components/layout/FullscreenLayout'
+import { FullscreenNavbarLayout } from '@/components/layout/FullscreenNavbarLayout'
 import { NotFound } from '@/components/app-states/NotFound'
 import { ErrorBoundary } from '@/components/app-states/ErrorBoundary'
 import { Loading } from '@/components/app-states/Loading'
@@ -48,6 +49,7 @@ import { JournalProvider } from '@/journal/context/JournalProvider'
 import { AlbertaDiscoveriesProvider } from '@/save-data/alberta-discoveries/AlbertaDiscoveriesProvider'
 import { useJournal } from '@/journal/context/useJournal'
 import { ExpeditionProgressProvider } from '@/save-data/expedition-progress'
+import { QuizResultsProvider } from '@/save-data/quiz-results'
 import { MapSettingsProvider } from '@/save-data/map-settings'
 import { ExpeditionSessionProvider } from '@/save-data/expedition-session'
 import { TutorialProvider } from '@/tutorials/TutorialProvider'
@@ -94,140 +96,149 @@ export function App() {
         <ExpeditionProgressProvider
           fallback={<SplashScreen isExiting={false} />}
         >
-          {/* The saved session remembers where the learner left off; it is separate from progress. */}
-          <ExpeditionSessionProvider
-            fallback={<SplashScreen isExiting={false} />}
-          >
-            {/* Base-map discoveries are stored separately from expedition progress. */}
-            <AlbertaDiscoveriesProvider
+          <QuizResultsProvider fallback={<SplashScreen isExiting={false} />}>
+            {/* The saved session remembers where the learner left off; it is separate from progress. */}
+            <ExpeditionSessionProvider
               fallback={<SplashScreen isExiting={false} />}
             >
-              {/* Saved map choices are separate from progress and can be turned off. */}
-              <MapSettingsProvider
+              {/* Base-map discoveries are stored separately from expedition progress. */}
+              <AlbertaDiscoveriesProvider
                 fallback={<SplashScreen isExiting={false} />}
               >
-                <JournalProvider>
-                  <TutorialProvider>
-                    <ModulePreloadProvider>
-                      {/* Keep playback state alive while learners move between routes. */}
-                      <AudioPlayerProvider>
-                        <MediaViewerProvider>
-                          {/* Contain rendering errors within the application shell. */}
-                          <ErrorBoundary>
-                            <MapInfoPanelProvider>
-                              <AccountProfileProvider>
-                                <AppStartup
-                                  overlays={
-                                    // Mount persistent overlays only after app startup is ready.
-                                    <GlobalOverlayLayer
-                                      mediaPlayer={<AudioPlayerPanel />}
-                                    />
-                                  }
-                                >
-                                  <AppRouteContent>
-                                    <Routes>
-                                      <Route element={<Layout />}>
+                {/* Saved map choices are separate from progress and can be turned off. */}
+                <MapSettingsProvider
+                  fallback={<SplashScreen isExiting={false} />}
+                >
+                  <JournalProvider>
+                    <TutorialProvider>
+                      <ModulePreloadProvider>
+                        {/* Keep playback state alive while learners move between routes. */}
+                        <AudioPlayerProvider>
+                          <MediaViewerProvider>
+                            {/* Contain rendering errors within the application shell. */}
+                            <ErrorBoundary>
+                              <MapInfoPanelProvider>
+                                <AccountProfileProvider>
+                                  <AppStartup
+                                    overlays={
+                                      // Mount persistent overlays only after app startup is ready.
+                                      <GlobalOverlayLayer
+                                        mediaPlayer={<AudioPlayerPanel />}
+                                      />
+                                    }
+                                  >
+                                    <AppRouteContent>
+                                      <Routes>
+                                        <Route element={<Layout />}>
+                                          <Route
+                                            index
+                                            element={<ExperienceHomePage />}
+                                          />
+                                          <Route
+                                            path="login"
+                                            element={<LoginPage />}
+                                          />
+                                          <Route
+                                            path="register"
+                                            element={<RegisterPage />}
+                                          />
+                                          <Route
+                                            path="profile"
+                                            element={<ProfilePage />}
+                                          />
+                                          <Route
+                                            path="base-camp"
+                                            element={<HomePage />}
+                                          />
+                                          <Route
+                                            path="credits"
+                                            element={<AcknowledgementsPage />}
+                                          />
+                                        </Route>
+                                        <Route element={<FullscreenLayout />}>
+                                          <Route
+                                            path="explore"
+                                            element={<ExploreMap />}
+                                          />
+                                          <Route
+                                            path="expeditions/:moduleId/explore"
+                                            element={<ExploreMap />}
+                                          />
+                                        </Route>
                                         <Route
-                                          index
-                                          element={<ExperienceHomePage />}
-                                        />
-                                        <Route
-                                          path="login"
-                                          element={<LoginPage />}
-                                        />
-                                        <Route
-                                          path="register"
-                                          element={<RegisterPage />}
-                                        />
-                                        <Route
-                                          path="profile"
-                                          element={<ProfilePage />}
-                                        />
-                                        <Route
-                                          path="base-camp"
-                                          element={<HomePage />}
-                                        />
-                                        <Route
-                                          path="credits"
-                                          element={<AcknowledgementsPage />}
-                                        />
-                                      </Route>
-                                      <Route element={<FullscreenLayout />}>
-                                        <Route
-                                          path="explore"
-                                          element={<ExploreMap />}
-                                        />
-                                        <Route
-                                          path="expeditions/:moduleId/explore"
-                                          element={<ExploreMap />}
-                                        />
-                                        <Route
-                                          path="expeditions/:moduleId/field-work/:fieldworkId"
-                                          element={<ModuleFieldworkPage />}
-                                        />
-                                      </Route>
-                                      <Route element={<Layout />}>
-                                        <Route
-                                          path="development"
-                                          element={
-                                            import.meta.env.VITE_ENVIRONMENT ===
-                                            'development' ? (
-                                              <Suspense fallback={<Loading />}>
-                                                <DeveloperPage />
-                                              </Suspense>
-                                            ) : (
-                                              <NotFound />
-                                            )
-                                          }
-                                        />
-                                        <Route
-                                          path="expeditions/modules/*"
-                                          element={<NotFound />}
-                                        />
-                                        <Route
-                                          path="expeditions/:moduleId"
-                                          element={<ModulePage />}
-                                        />
-                                        <Route
-                                          path="expeditions/:moduleId/activity"
-                                          element={<ModuleActivityPage />}
-                                        />
-                                        <Route
-                                          path="expeditions/:moduleId/quizzes"
-                                          element={
-                                            <ModuleSectionIndexPage kind="quiz" />
-                                          }
-                                        />
-                                        <Route
-                                          path="expeditions/:moduleId/quizzes/:quizId"
-                                          element={<ModuleQuizPage />}
-                                        />
-                                        <Route
-                                          path="expeditions/:moduleId/field-work"
-                                          element={
-                                            <ModuleSectionIndexPage kind="fieldwork" />
-                                          }
-                                        />
-                                        <Route
-                                          path="*"
-                                          element={<NotFound />}
-                                        />
-                                      </Route>
-                                    </Routes>
-                                  </AppRouteContent>
-                                </AppStartup>
-                              </AccountProfileProvider>
-                            </MapInfoPanelProvider>
-                          </ErrorBoundary>
-                          <JournalModal />
-                        </MediaViewerProvider>
-                      </AudioPlayerProvider>
-                    </ModulePreloadProvider>
-                  </TutorialProvider>
-                </JournalProvider>
-              </MapSettingsProvider>
-            </AlbertaDiscoveriesProvider>
-          </ExpeditionSessionProvider>
+                                          element={<FullscreenNavbarLayout />}
+                                        >
+                                          <Route
+                                            path="expeditions/:moduleId/field-work/:fieldworkId"
+                                            element={<ModuleFieldworkPage />}
+                                          />
+                                          <Route
+                                            path="expeditions/:moduleId/quizzes/:quizId"
+                                            element={<ModuleQuizPage />}
+                                          />
+                                        </Route>
+                                        <Route element={<Layout />}>
+                                          <Route
+                                            path="development"
+                                            element={
+                                              import.meta.env
+                                                .VITE_ENVIRONMENT ===
+                                              'development' ? (
+                                                <Suspense
+                                                  fallback={<Loading />}
+                                                >
+                                                  <DeveloperPage />
+                                                </Suspense>
+                                              ) : (
+                                                <NotFound />
+                                              )
+                                            }
+                                          />
+                                          <Route
+                                            path="expeditions/modules/*"
+                                            element={<NotFound />}
+                                          />
+                                          <Route
+                                            path="expeditions/:moduleId"
+                                            element={<ModulePage />}
+                                          />
+                                          <Route
+                                            path="expeditions/:moduleId/activity"
+                                            element={<ModuleActivityPage />}
+                                          />
+                                          <Route
+                                            path="expeditions/:moduleId/quizzes"
+                                            element={
+                                              <ModuleSectionIndexPage kind="quiz" />
+                                            }
+                                          />
+                                          <Route
+                                            path="expeditions/:moduleId/field-work"
+                                            element={
+                                              <ModuleSectionIndexPage kind="fieldwork" />
+                                            }
+                                          />
+                                          <Route
+                                            path="*"
+                                            element={<NotFound />}
+                                          />
+                                        </Route>
+                                      </Routes>
+                                    </AppRouteContent>
+                                  </AppStartup>
+                                </AccountProfileProvider>
+                              </MapInfoPanelProvider>
+                            </ErrorBoundary>
+                            <JournalModal />
+                          </MediaViewerProvider>
+                        </AudioPlayerProvider>
+                      </ModulePreloadProvider>
+                    </TutorialProvider>
+                  </JournalProvider>
+                </MapSettingsProvider>
+              </AlbertaDiscoveriesProvider>
+            </ExpeditionSessionProvider>
+          </QuizResultsProvider>
         </ExpeditionProgressProvider>
       </AuthProvider>
     </BrowserRouter>

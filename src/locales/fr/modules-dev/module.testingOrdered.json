@@ -1,9 +1,21 @@
 {
-  "title": "Module d’essai ordonné 2",
+  "title": "Module d’essai 2",
   "description": "Une expédition réservée au développement où chaque partie ouvre la suivante.",
   "overviewDescription": "Commencez par la carte. Terminez les deux zones d’étude pour ouvrir l’activité, puis poursuivez avec le questionnaire d’accès, le travail sur le terrain et le questionnaire final.",
   "category": "Essai",
   "backToOverview": "Retour aux détails de l’expédition",
+  "checkpointActions": {
+    "visitFirstPoint": "Trouvez le premier point ordonné",
+    "visitSecondPoint": "Trouvez le deuxième point ordonné",
+    "visitNorthernPoint": "Trouvez le point du nord de l’Alberta",
+    "inspectSwiftFoxRange": "Examinez l’aire du renard véloce",
+    "showPipelines": "Affichez la couche des pipelines",
+    "inspectPipelines": "Examinez la couche des pipelines",
+    "readFieldNote": "Lisez la note de terrain",
+    "inspectFoxFamily": "Examinez l’image de la famille de renards",
+    "passGateQuiz": "Réussissez le questionnaire d’accès",
+    "completeFieldwork": "Terminez le travail sur le terrain ordonné"
+  },
   "journal": {
     "entries": [
       {
@@ -110,6 +122,10 @@
     }
   },
   "quizzes": {
+    "hints": {
+      "readFieldNote": "Lisez la note de terrain de l’activité pour obtenir cet indice.",
+      "viewFamily": "Ouvrez l’image de la famille de renards pour obtenir cet indice."
+    },
     "gate": {
       "title": "Questionnaire d’accès",
       "description": "Répondez au questionnaire pour tester ce que vous avez trouvé dans l’activité.",
@@ -133,6 +149,36 @@
           },
           "correct": "C’est exact ! Les renards roux ont une alimentation variée de petits animaux et de plantes.",
           "tryAgain": "Pas tout à fait. Les renards roux mangent des aliments d’origine animale et végétale."
+        },
+        "fox-night": {
+          "prompt": "Vrai ou faux : les renards sont souvent actifs au crépuscule.",
+          "correct": "Exact. L’activité des renards augmente souvent au crépuscule.",
+          "tryAgain": "Cette réponse n’était pas correcte."
+        },
+        "observation-order": {
+          "prompt": "Placez les sections de l’expédition dans l’ordre d’apprentissage prévu.",
+          "items": {
+            "map": "Découvertes sur la carte",
+            "activity": "Activité",
+            "fieldwork": "Travail sur le terrain"
+          },
+          "correct": "Exact. Carte, activité, puis travail sur le terrain.",
+          "tryAgain": "Cette séquence ne correspond pas à l’expédition."
+        },
+        "fox-match": {
+          "prompt": "Associez chaque outil de l’expédition à son usage.",
+          "leftItems": {
+            "note": "Note de terrain",
+            "image": "Visualiseur d’images",
+            "quiz": "Questionnaire"
+          },
+          "rightItems": {
+            "read": "Lire des informations",
+            "inspect": "Observer les détails visuels",
+            "answer": "Tester ses connaissances"
+          },
+          "correct": "Exact. Chaque outil est associé à son usage principal.",
+          "tryAgain": "Une ou plusieurs associations sont incorrectes."
         }
       }
     },
@@ -162,6 +208,42 @@
           ],
           "correct": "C’est exact ! Un bébé renard s’appelle un renardeau.",
           "tryAgain": "Pas tout à fait. Essayez un autre mot pour désigner un jeune renard."
+        },
+        "den-shelter": {
+          "prompt": "Vrai ou faux : une tanière offre un abri aux renards.",
+          "correct": "Exact. Une tanière sert d’abri et permet d’élever les renardeaux.",
+          "tryAgain": "Cette réponse n’était pas correcte."
+        },
+        "fieldwork-order": {
+          "prompt": "Placez ces dernières étapes de l’expédition dans le bon ordre.",
+          "items": {
+            "activity": "Terminer l’activité",
+            "quiz": "Réussir le questionnaire d’accès",
+            "fieldwork": "Visiter le travail sur le terrain"
+          },
+          "correct": "Exact. Activité, questionnaire, puis travail sur le terrain.",
+          "tryAgain": "Cet ordre ne correspond pas à l’expédition."
+        },
+        "fox-equipment-match": {
+          "prompt": "Associez chaque fonction de l’expédition à son usage.",
+          "leftItems": {
+            "map": "Carte",
+            "viewer": "Visualiseur multimédia",
+            "journal": "Journal"
+          },
+          "rightItems": {
+            "location": "Explorer les lieux",
+            "details": "Examiner les détails",
+            "progress": "Consulter la progression"
+          },
+          "correct": "Exact. Chaque fonction est correctement associée.",
+          "tryAgain": "Une ou plusieurs associations sont incorrectes."
+        },
+        "fieldwork-location": {
+          "prompt": "Placez le repère dans la zone d’étude de la prairie du Sud.",
+          "mapLabel": "Placez un repère sur la carte.",
+          "correct": "Exact. Votre repère se trouve dans la zone acceptée.",
+          "tryAgain": "Votre repère était à l’extérieur de la zone acceptée."
         }
       }
     }

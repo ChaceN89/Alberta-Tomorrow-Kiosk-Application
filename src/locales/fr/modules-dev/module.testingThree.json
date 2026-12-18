@@ -1,0 +1,167 @@
+{
+  "title": "Module d’essai 3",
+  "description": "Une expédition d’essai ouverte : explorez la carte ou répondez au questionnaire dans l’ordre de votre choix.",
+  "overviewDescription": "Commencez où vous voulez. Trouvez les deux points de carte pour obtenir des indices, puis testez vos connaissances.",
+  "category": "Essai",
+  "backToOverview": "Retour aux détails de l’expédition",
+  "journal": {
+    "entries": [
+      {
+        "id": "poi-one",
+        "section": "Carte",
+        "title": "Repère de prairie trouvé",
+        "summary": "Vous avez trouvé le premier point de carte."
+      },
+      {
+        "id": "poi-two",
+        "section": "Carte",
+        "title": "Repère forestier trouvé",
+        "summary": "Vous avez trouvé le deuxième point de carte."
+      },
+      {
+        "id": "quiz",
+        "section": "Questionnaire",
+        "title": "Questionnaire ouvert terminé",
+        "summary": "Vous avez réussi le questionnaire libre."
+      },
+      {
+        "id": "activity",
+        "section": "Activité",
+        "title": "Activité vidéo terminée",
+        "summary": "Vous avez regardé la vidéo de terrain jusqu’à la fin."
+      }
+    ]
+  },
+  "explore": {
+    "title": "Carte d’exploration libre",
+    "description": "Trouvez les deux repères quand vous le souhaitez."
+  },
+  "activity": {
+    "title": "Activité vidéo ouverte",
+    "description": "Regardez l’exemple vidéo pour terminer cette activité dans l’ordre de votre choix."
+  },
+  "poi": {
+    "one": {
+      "title": "Repère de prairie",
+      "description": "Utilisez cette découverte pour répondre à la question sur les traces."
+    },
+    "two": {
+      "title": "Repère forestier",
+      "description": "Utilisez cette découverte pour répondre à la question sur le paysage."
+    }
+  },
+  "objectives": {
+    "findMap": {
+      "title": "Trouver les découvertes sur la carte",
+      "description": "Trouvez les deux repères. Chacun débloque un indice de questionnaire."
+    },
+    "findMapOne": {
+      "title": "Trouver le repère de prairie"
+    },
+    "findMapTwo": {
+      "title": "Trouver le repère forestier"
+    },
+    "testKnowledge": {
+      "title": "Réussir le questionnaire libre",
+      "description": "Commencez maintenant ou revenez après avoir trouvé les indices."
+    },
+    "watchVideo": {
+      "title": "Regarder la vidéo de l’activité",
+      "description": "Ouvrez l’activité et regardez la vidéo jusqu’à la fin."
+    }
+  },
+  "quiz": {
+    "title": "Questionnaire de connaissances libre",
+    "description": "Essayez le questionnaire immédiatement ou trouvez d’abord les deux repères pour obtenir des indices.",
+    "hints": {
+      "poiOneUnavailable": "Visitez le repère de prairie pour obtenir un indice visuel.",
+      "poiTwoUnavailable": "Visitez le repère forestier pour obtenir une note de terrain."
+    },
+    "questions": {
+      "tracks": {
+        "prompt": "À quel animal correspondent les traces visibles?",
+        "options": {
+          "fox": "Renard",
+          "moose": "Orignal",
+          "owl": "Hibou"
+        },
+        "correct": "Exact. Les traces d’exemple correspondent à un renard.",
+        "tryAgain": "Ce choix n’était pas correct."
+      },
+      "landscape": {
+        "prompt": "Quel mot désigne le paysage décrit dans la note de terrain?",
+        "acceptedAnswers": ["prairie", "prairie ouverte"],
+        "correct": "Exact. La note décrit une prairie.",
+        "tryAgain": "Cette réponse n’a pas été acceptée."
+      },
+      "map-location": {
+        "prompt": "Placez le repère près de Calgary en Alberta.",
+        "mapLabel": "Placez un repère sur la carte.",
+        "correct": "Exact. Votre repère se trouve dans la zone acceptée.",
+        "tryAgain": "Votre repère était à l’extérieur de la zone acceptée."
+      }
+    }
+  },
+  "quizzes": {
+    "open-knowledge": {
+      "title": "Questionnaire de connaissances libre",
+      "description": "Essayez le questionnaire immédiatement ou trouvez d’abord les deux repères pour obtenir des indices.",
+      "questions": {
+        "tracks": {
+          "prompt": "À quel animal correspondent les traces visibles?",
+          "options": {
+            "fox": "Renard",
+            "moose": "Orignal",
+            "owl": "Hibou"
+          },
+          "correct": "Exact. Les traces d’exemple correspondent à un renard.",
+          "tryAgain": "Ce choix n’était pas correct."
+        },
+        "landscape": {
+          "prompt": "Quel mot désigne le paysage décrit dans la note de terrain?",
+          "acceptedAnswers": ["prairie", "prairie ouverte"],
+          "correct": "Exact. La note décrit une prairie.",
+          "tryAgain": "Cette réponse n’a pas été acceptée."
+        },
+        "map-location": {
+          "prompt": "Placez le repère près de Calgary en Alberta.",
+          "mapLabel": "Placez un repère sur la carte.",
+          "correct": "Exact. Votre repère se trouve dans la zone acceptée.",
+          "tryAgain": "Votre repère était à l’extérieur de la zone acceptée."
+        },
+        "fox-range-layer": {
+          "prompt": "Quelle couche montre l’aire de répartition du renard véloce de l’exercice?",
+          "options": {
+            "layer-one": "Couche 1",
+            "layer-two": "Couche 2",
+            "layer-three": "Couche 3"
+          },
+          "mapLabel": "Apercevez les couches, puis sélectionnez toutes les réponses correspondantes ci-dessous.",
+          "correct": "Exact. Vous avez sélectionné la couche de l’aire de répartition du renard véloce.",
+          "tryAgain": "La ou les couches sélectionnées ne correspondent pas à l’aire de répartition du renard véloce."
+        }
+      }
+    }
+  },
+  "media": {
+    "poiOneHint": {
+      "title": "Indices de traces",
+      "description": "Observez attentivement les petites traces jumelées.",
+      "alt": "Traces sombres de renard sur un fond clair."
+    },
+    "poiTwoHint": {
+      "title": "Note de terrain sur le paysage",
+      "subtitle": "Un indice du deuxième repère",
+      "body": "Le vaste terrain découvert est couvert d’herbes courtes, compte peu d’arbres et offre de longues vues vers l’horizon : c’est une prairie."
+    },
+    "video": {
+      "title": "Exemple de terrain de l’Alberta"
+    }
+  },
+  "studyAreas": {
+    "alberta": {
+      "title": "Alberta",
+      "description": "La carte libre contenant les deux repères."
+    }
+  }
+}

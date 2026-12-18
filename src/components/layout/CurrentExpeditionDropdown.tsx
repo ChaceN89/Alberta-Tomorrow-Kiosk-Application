@@ -1,7 +1,7 @@
 /**
-  File: ExpeditionNavMenu.tsx | Author: Chace Nielson
+  File: CurrentExpeditionDropdown.tsx | Author: Chace Nielson
   Date Created: Dec 16, 2026
-  Date Updated: Dec 16, 2026
+  Date Updated: Dec 18, 2026
 
   Description:
   - Show a navbar menu with the current expedition's icon and name above links to each of its parts.
@@ -36,34 +36,71 @@ import { useContinuableExpedition } from '@/modules/useContinuableExpedition'
 import { RailPanel } from '@/mapping/components/RailPanel'
 import { useExpeditionProgress } from '@/save-data/expedition-progress'
 import { ObjectiveControlAttention } from '@/objectives/components/ObjectiveControlAttention'
-import { useObjectiveGuideContext } from '@/objectives/ObjectiveGuideContext'
 import { useModuleObjectiveGuide } from '@/objectives/useModuleObjectiveGuide'
+import { useObjectivesVisible } from '@/save-data/objective-preferences/useObjectivesVisible'
 
-type ExpeditionNavMenuProps = {
-  variant?: 'navbar' | 'rail'
+type MenuAlignment = 'left' | 'right'
+
+type CurrentExpeditionDropdownProps = {
+  variant?: 'navbar' | 'rail' | 'drawer'
 }
 
-export function ExpeditionNavMenu({
+function getMenuAlignment(trigger: HTMLElement): MenuAlignment {
+  const rect = trigger.getBoundingClientRect()
+  const menuWidth = Math.min(320, window.innerWidth - 32)
+  const spaceOnRight = window.innerWidth - rect.left - 16
+  const spaceOnLeft = rect.right - 16
+
+  if (spaceOnRight >= menuWidth) return 'left'
+  if (spaceOnLeft >= menuWidth) return 'right'
+  return spaceOnRight >= spaceOnLeft ? 'left' : 'right'
+}
+
+export function CurrentExpeditionDropdown({
   variant = 'navbar',
-}: ExpeditionNavMenuProps) {
+}: CurrentExpeditionDropdownProps) {
   const { t, i18n } = useTranslation('global')
   const { pathname } = useLocation()
   const continuable = useContinuableExpedition()
-  const { isCheckpointReached } = useExpeditionProgress()
-  const objectiveGuide = useObjectiveGuideContext()
+  const { getExpeditionProgress, isCheckpointReached } = useExpeditionProgress()
   const [isOpen, setIsOpen] = useState(false)
+  const [menuAlignment, setMenuAlignment] = useState<MenuAlignment>('right')
   const rootRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const menuId = useId()
   const routeModuleId = pathname.match(/^\/expeditions\/([^/]+)/)?.[1]
   const module =
     visibleModules.find((entry) => entry.id === routeModuleId) ??
-    (variant === 'navbar' ? continuable?.module : undefined)
+    (variant !== 'rail' ? continuable?.module : undefined)
   const moduleObjectiveGuide = useModuleObjectiveGuide(module)
+  const moduleProgress = module ? getExpeditionProgress(module) : null
+  const progressPercentage =
+    moduleProgress && moduleProgress.total > 0
+      ? Math.round((moduleProgress.completed / moduleProgress.total) * 100)
+      : 0
+  const areObjectivesVisible = useObjectivesVisible()
   const objectiveSection =
-    moduleObjectiveGuide?.destination?.type === 'quiz'
+    areObjectivesVisible && moduleObjectiveGuide?.destination?.type === 'quiz'
       ? 'quizzes'
-      : moduleObjectiveGuide?.destination?.type
+      : areObjectivesVisible
+        ? moduleObjectiveGuide?.destination?.type
+        : undefined
+  const isObjectiveDestinationCurrent = Boolean(
+    module &&
+    objectiveSection &&
+    getModuleSections(module).some((section) => {
+      const isCurrentSection =
+        section.id === 'overview'
+          ? pathname === section.path
+          : pathname.startsWith(section.path)
+      return section.id === objectiveSection && isCurrentSection
+    }),
+  )
+  const showObjectiveAttention = Boolean(
+    areObjectivesVisible &&
+    moduleObjectiveGuide &&
+    !isObjectiveDestinationCurrent,
+  )
 
   useEffect(() => {
     if (!isOpen) return
@@ -76,13 +113,20 @@ export function ExpeditionNavMenu({
       setIsOpen(false)
       triggerRef.current?.focus()
     }
+    const updateMenuAlignment = () => {
+      if (triggerRef.current) {
+        setMenuAlignment(getMenuAlignment(triggerRef.current))
+      }
+    }
 
     document.addEventListener('pointerdown', closeOnOutsidePress)
     document.addEventListener('keydown', closeOnEscape)
+    window.addEventListener('resize', updateMenuAlignment)
 
     return () => {
       document.removeEventListener('pointerdown', closeOnOutsidePress)
       document.removeEventListener('keydown', closeOnEscape)
+      window.removeEventListener('resize', updateMenuAlignment)
     }
   }, [isOpen])
 
@@ -159,25 +203,33 @@ export function ExpeditionNavMenu({
   )
 
   return (
-    <div ref={rootRef} className="relative">
+    <div ref={rootRef} className="current-expedition-dropdown relative">
       <button
+        key={`${module.id}:${moduleObjectiveGuide?.id ?? 'no-objective'}`}
         ref={triggerRef}
         type="button"
         aria-expanded={isOpen}
         aria-controls={menuId}
         aria-label={t('sections.label')}
-        className={
+        className={`${showObjectiveAttention ? 'current-expedition-dropdown--attention' : ''} ${
           variant === 'rail'
             ? 'relative flex size-12 items-center justify-center rounded-full border border-line bg-surface text-pine shadow-lg hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus'
-            : 'inline-flex min-h-12 items-center gap-2 rounded-lg border border-line bg-surface px-3 font-semibold text-ink hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus'
-        }
-        onClick={() => setIsOpen((open) => !open)}
+            : variant === 'drawer'
+              ? 'button-secondary relative w-full justify-start gap-3'
+              : 'button-secondary current-expedition-dropdown__trigger relative inline-flex h-12 min-h-12 items-center gap-2 px-3 py-0'
+        }`}
+        onClick={() => {
+          if (!isOpen && triggerRef.current) {
+            setMenuAlignment(getMenuAlignment(triggerRef.current))
+          }
+          setIsOpen((open) => !open)
+        }}
       >
-        <ModuleIcon className="size-6 shrink-0 text-pine" />
-        {variant === 'rail' && objectiveGuide?.controlHint === 'expedition' && (
-          <ObjectiveControlAttention />
-        )}
-        {variant === 'navbar' && (
+        <ModuleIcon
+          className={`size-6 shrink-0 ${variant === 'rail' ? 'text-pine' : ''}`}
+        />
+        {showObjectiveAttention && <ObjectiveControlAttention />}
+        {variant !== 'rail' && (
           <>
             {t('sections.menu')}
             <span aria-hidden="true" className="text-xs">
@@ -201,13 +253,24 @@ export function ExpeditionNavMenu({
           <nav
             id={menuId}
             aria-label={t('sections.label')}
-            className="absolute top-full left-0 z-(--z-content-popover) mt-2 w-80 max-w-[calc(100vw-2rem)] space-y-2 rounded-2xl border border-line bg-surface p-3 shadow-xl"
+            className={`current-expedition-dropdown__menu absolute z-(--z-content-popover) mt-2 space-y-2 rounded-2xl border border-line bg-surface p-3 shadow-xl ${
+              variant === 'drawer'
+                ? 'top-full left-0 w-full'
+                : `top-full w-80 max-w-[calc(100vw-2rem)] ${
+                    menuAlignment === 'right' ? 'right-0' : 'left-0'
+                  }`
+            }`}
           >
             <div className="flex min-w-0 items-center gap-3 border-b border-line px-2 pb-3">
               <ModuleIcon className="size-8 shrink-0 text-pine" />
-              <span className="min-w-0 font-semibold wrap-anywhere">
-                {moduleTitle}
-              </span>
+              <div className="flex min-w-0 flex-1 items-center justify-between gap-3">
+                <span className="min-w-0 font-semibold wrap-anywhere">
+                  {moduleTitle}
+                </span>
+                <span className="shrink-0 text-sm font-semibold text-muted">
+                  {progressPercentage}%
+                </span>
+              </div>
             </div>
             {sectionList}
           </nav>

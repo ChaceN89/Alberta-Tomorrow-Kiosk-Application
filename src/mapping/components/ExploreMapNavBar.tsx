@@ -23,7 +23,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 // Application code
-import { ExpeditionNavMenu } from '@/components/layout/ExpeditionNavMenu'
+import { CurrentExpeditionDropdown } from '@/components/layout/CurrentExpeditionDropdown'
 import { ModuleSectionIcon } from '@/components/modules/ModuleSectionIcon'
 import { TentIcon } from '@/components/icons/TentIcon'
 import { JournalIcon } from '@/components/icons/JournalIcon'
@@ -296,7 +296,7 @@ export function ExploreMapNavBar({ moduleId }: ExploreMapNavigationProps) {
             </button>
           </Tooltip>
           <MapModeButtons />
-          {moduleId && <ExpeditionNavMenu variant="rail" />}
+          {moduleId && <CurrentExpeditionDropdown variant="rail" />}
         </div>
         <MapGlobalSettings />
         <MapErrorPanel />

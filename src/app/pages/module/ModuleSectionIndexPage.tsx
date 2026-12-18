@@ -24,7 +24,7 @@ import { Navigate, useParams } from 'react-router-dom'
 // Application code
 import { LauncherItem, LauncherList } from '@/components/modules/LauncherItem'
 import { ModuleNotFound } from '@/components/modules/ModuleNotFound'
-import { ModuleSectionLinks } from '@/components/modules/ModuleSectionLinks'
+import { ModuleSectionNav } from '@/components/modules/ModuleSectionNav'
 import { visibleModules } from '@/modules/registry'
 import { getDestinationPath } from '@/modules/routes'
 import type { ModuleDestination } from '@/modules/destination'
@@ -78,7 +78,7 @@ export function ModuleSectionIndexPage({ kind }: ModuleSectionIndexPageProps) {
 
   return (
     <section aria-labelledby="section-index-title" className="space-y-6">
-      <ModuleSectionLinks
+      <ModuleSectionNav
         module={module}
         current={kind === 'quiz' ? 'quizzes' : 'fieldwork'}
       />

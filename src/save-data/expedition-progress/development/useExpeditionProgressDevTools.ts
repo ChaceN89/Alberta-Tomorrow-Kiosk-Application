@@ -25,6 +25,11 @@ export type ExpeditionProgressDevToolsContextValue = {
   randomizeModuleCheckpoints: (moduleId: string) => boolean
   restartModule: (moduleId: string) => boolean
   setModuleDiscovered: (moduleId: string, discovered: boolean) => boolean
+  setCheckpointReached: (
+    moduleId: string,
+    checkpointId: string,
+    reached: boolean,
+  ) => boolean
   completeAllModules: () => void
 }
 
