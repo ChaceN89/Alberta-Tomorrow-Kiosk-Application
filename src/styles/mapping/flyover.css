@@ -259,9 +259,9 @@
 
 .flight-layer-probe-card {
   position: absolute;
-  bottom: 1rem;
-  inset-inline-start: 13.25rem;
-  z-index: 20;
+  right: 1rem;
+  bottom: 4rem;
+  z-index: var(--z-content-popover);
   isolation: isolate;
   width: min(18rem, calc(100vw - 15rem));
   max-height: min(22rem, calc(100dvh - 8rem));
@@ -335,7 +335,8 @@
   padding: 0.625rem 0.75rem;
   color: var(--color-ink);
   box-shadow: 0 0.5rem 1.25rem rgb(23 46 41 / 18%);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
+  line-height: 1.25;
 }
 
 .plane-hud__flight-readings p {
@@ -403,6 +404,28 @@
   font-weight: 700;
 }
 
+@media (max-width: 63.999rem) {
+  .flight-layer-probe-card {
+    right: 1rem;
+    bottom: 1rem;
+    left: auto;
+    width: 8.5rem;
+    max-height: 8rem;
+    padding: 0.625rem;
+    font-size: 0.6875rem;
+    line-height: 1.25;
+    transform: translateZ(0);
+  }
+
+  .flight-objective-navigation {
+    bottom: calc(1rem + 2.625rem + 0.5rem + 2rem + 0.5rem);
+  }
+
+  .plane-hud__coordinates {
+    bottom: calc(1rem + 2.625rem + 0.5rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .objective-guidance,
   .flight-mini-map,
@@ -423,14 +446,14 @@
 
   .flight-objective-navigation {
     right: auto;
-    bottom: 8.5rem;
+    bottom: calc(1rem + 2.875rem + 0.5rem + 2rem + 0.5rem);
     left: 50%;
     width: min(14rem, calc(100vw - 2rem));
     transform: translateX(-50%);
   }
 
   .flight-mini-map {
-    bottom: 1rem;
+    bottom: 4.75rem;
     width: 8.5rem;
   }
 
@@ -440,16 +463,13 @@
   }
 
   .flight-layer-probe-card {
-    bottom: 21rem;
-    inset-inline-start: 1rem;
-    width: 8.5rem;
-    max-height: 8rem;
-    padding: 0.625rem;
-    font-size: 0.75rem;
+    right: 1rem;
+    bottom: 4.75rem;
+    transform: translateZ(0);
   }
 
   .plane-hud__coordinates {
-    bottom: 4.75rem;
+    bottom: calc(1rem + 2.875rem + 0.5rem);
     width: 16.5rem;
   }
 
@@ -461,5 +481,24 @@
   .plane-hud__free-look {
     bottom: 4.75rem;
     left: 5.25rem;
+  }
+}
+
+@media (max-width: 28rem) {
+  .plane-hud__flight-readings,
+  .flight-mini-map,
+  .flight-layer-probe-card {
+    display: none;
+  }
+
+  .flight-objective-navigation {
+    bottom: calc(1rem + 2.875rem + 0.5rem + 2rem + 0.5rem);
+    width: min(13rem, calc(100vw - 2rem));
+  }
+
+  .plane-hud__coordinates {
+    bottom: calc(1rem + 2.875rem + 0.5rem);
+    width: min(16.5rem, calc(100vw - 2rem));
+    font-size: 0.6875rem;
   }
 }
