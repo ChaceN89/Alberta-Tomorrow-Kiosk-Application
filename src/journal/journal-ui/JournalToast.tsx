@@ -1,7 +1,7 @@
 /**
   File: JournalToast.tsx | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Dec 14, 2026
+  Date Updated: Dec 18, 2026
 
   Description:
   - Show a journal update with its progress mountain and a journal icon action.
@@ -42,24 +42,27 @@ export function JournalToast({
   const ModuleIcon = moduleIcon
 
   return (
-    <div className="flex w-max min-w-[min(16rem,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] items-center gap-3">
-      <div className="flex min-w-0 grow items-center gap-2">
-        <span aria-hidden="true">
-          <ModuleIcon className="size-9 shrink-0" />
+    <div className="flex w-[min(24rem,calc(100vw-5.5rem))] min-w-0 items-center gap-3">
+      <div className="flex min-w-0 grow items-center gap-3">
+        <span
+          className="grid size-10 shrink-0 place-items-center rounded-xl bg-canvas text-pine"
+          aria-hidden="true"
+        >
+          <ModuleIcon className="size-7" />
         </span>
         <div className="min-w-0">
-          <p className="font-semibold">{title}</p>
-          <p className="text-sm text-muted">{message}</p>
+          <p className="truncate font-semibold">{title}</p>
+          <p className="text-sm leading-snug text-muted">{message}</p>
         </div>
       </div>
-      <ExpeditionPeak progress={progress} className="size-10 shrink-0" />
+      <ExpeditionPeak progress={progress} className="size-9 shrink-0" />
       <button
         type="button"
-        className="button-secondary size-12 shrink-0 rounded-full p-0"
+        className="button-secondary size-11 shrink-0 rounded-full p-0"
         aria-label={t('viewJournalFor', { title })}
         onClick={onViewJournal}
       >
-        <JournalIcon className="size-10" />
+        <JournalIcon className="size-6" />
       </button>
     </div>
   )

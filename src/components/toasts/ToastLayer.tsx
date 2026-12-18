@@ -1,7 +1,7 @@
 /**
   File: ToastLayer.tsx | Author: Chace Nielson
   Date Created: Oct 29, 2026
-  Date Updated: Nov 6, 2026
+  Date Updated: Dec 18, 2026
 
   Description:
   - Render one stable toast container: status or notification.
@@ -15,6 +15,9 @@
 
 // Notifications
 import { Toaster } from 'react-hot-toast'
+
+// Routing
+import { useLocation } from 'react-router-dom'
 
 // Application code
 import { NOTIFICATION_TOASTER_ID, STATUS_TOASTER_ID } from './toasterIds'
@@ -52,6 +55,11 @@ const notificationToastOptions = {
 }
 
 export function ToastLayer({ layer }: ToastLayerProps) {
+  const { pathname } = useLocation()
+  const isMapRoute =
+    pathname === '/explore' ||
+    /^\/expeditions\/[^/]+\/explore(?:\/|$)/.test(pathname)
+
   return layer === 'status' ? (
     <Toaster
       toasterId={STATUS_TOASTER_ID}
@@ -63,7 +71,12 @@ export function ToastLayer({ layer }: ToastLayerProps) {
     <Toaster
       toasterId={NOTIFICATION_TOASTER_ID}
       position="top-left"
-      containerStyle={{ top: 40, zIndex: 'var(--z-notification-toast)' }}
+      containerStyle={{
+        top: isMapRoute ? 64 : 40,
+        left: isMapRoute ? 50 : 16,
+        right: isMapRoute ? 16 : undefined,
+        zIndex: 'var(--z-notification-toast)',
+      }}
       toastOptions={notificationToastOptions}
     />
   )
