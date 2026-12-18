@@ -1,7 +1,7 @@
 /**
   File: ObjectiveGuidanceCard.tsx | Author: Chace Nielson
   Date Created: Dec 17, 2026
-  Date Updated: Dec 17, 2026
+  Date Updated: Dec 18, 2026
 
   Description:
   - Show the current objective and, when useful, a direction or action.
@@ -27,7 +27,6 @@ import { useTranslation } from 'react-i18next'
 
 // Application code
 import { CompassArrowIcon } from '@/components/icons/CompassArrowIcon'
-import { CloseButton } from '@/components/shared/CloseButton'
 import type { ObjectiveGuide } from '@/objectives'
 import { useStudyAreaContext } from '@/mapping/study-areas/StudyAreaContext'
 import type { FlightState } from '@/mapping/flyover/types'
@@ -41,6 +40,8 @@ import {
   saveObjectiveGuidePosition,
 } from '@/save-data/objective-guide-position/objectiveGuidePositionStorage'
 import { useObjectivesVisible } from '@/save-data/objective-preferences/useObjectivesVisible'
+import { ObjectiveGuideSummary } from './ObjectiveGuideSummary'
+import { ObjectiveMarker } from './ObjectiveMarker'
 
 type Direction = 'ahead' | 'left' | 'right' | 'behind'
 const MARKER_SIZE = 48
@@ -90,6 +91,7 @@ export function ObjectiveGuidanceCard({
     originY: number
   } | null>(null)
   const markerDraggedRef = useRef(false)
+  const autoCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const target = guide.mapTarget
   const isTargetInActiveArea =
     Boolean(target) &&
@@ -139,6 +141,13 @@ export function ObjectiveGuidanceCard({
   }, [flightPositionRef, hasBearing, isVisible, target])
 
   useEffect(() => {
+    autoCloseTimerRef.current = setTimeout(() => setIsOpen(false), 5_000)
+    return () => {
+      if (autoCloseTimerRef.current) clearTimeout(autoCloseTimerRef.current)
+    }
+  }, [guide.id])
+
+  useEffect(() => {
     const updateViewport = () =>
       setViewport({ width: window.innerWidth, height: window.innerHeight })
     window.addEventListener('resize', updateViewport)
@@ -159,8 +168,8 @@ export function ObjectiveGuidanceCard({
         y: MARKER_MARGIN + markerPosition.y * markerAvailableHeight,
       }
     : {
-        x: viewport.width / 2 - MARKER_SIZE / 2,
-        y: MARKER_MARGIN,
+        x: viewport.width - MARKER_SIZE - MARKER_MARGIN,
+        y: 80,
       }
 
   const handleMarkerPointerDown = (
@@ -236,91 +245,82 @@ export function ObjectiveGuidanceCard({
 
   if (!isVisible || !areObjectivesVisible) return null
 
-  if (!isOpen) {
-    return (
-      <button
-        type="button"
-        className="objective-guidance-reopen"
-        style={{
-          left: markerPixelPosition.x,
-          top: markerPixelPosition.y,
-        }}
-        aria-label={tGlobal('objectiveGuide.open', { title: guide.title })}
-        onPointerDown={handleMarkerPointerDown}
-        onPointerMove={handleMarkerPointerMove}
-        onPointerUp={finishMarkerDrag}
-        onPointerCancel={finishMarkerDrag}
-        onClick={() => {
-          if (markerDraggedRef.current) {
-            markerDraggedRef.current = false
-            return
-          }
-          setIsOpen(true)
-        }}
-      >
-        <span aria-hidden="true">!</span>
-      </button>
-    )
+  const instruction =
+    controlInstruction ??
+    (target && !switchArea && !hasBearing
+      ? t('objectives.findTarget', { title: target.title })
+      : guide.description)
+  const closeGuide = () => {
+    if (autoCloseTimerRef.current) clearTimeout(autoCloseTimerRef.current)
+    setIsOpen(false)
   }
 
   return (
-    <section
-      className="objective-guidance objective-guidance--visible"
-      aria-label={t('objectives.guidanceLabel')}
-      aria-live="polite"
-    >
-      <span className="objective-guidance__symbol" aria-hidden="true">
-        !
-      </span>
-      <div className="min-w-0 flex-1">
-        {guide.parentTitle && (
-          <p className="objective-guidance__eyebrow">{guide.parentTitle}</p>
-        )}
-        <h2 className="objective-guidance__title">{guide.title}</h2>
-        {guide.description && (
-          <p className="objective-guidance__description">{guide.description}</p>
-        )}
-        {target && !switchArea && !hasBearing && (
-          <p className="objective-guidance__instruction">
-            {t('objectives.findTarget', { title: target.title })}
-          </p>
-        )}
-        {controlInstruction && (
-          <p className="objective-guidance__instruction">
-            {controlInstruction}
-          </p>
-        )}
-        {hasBearing && reading && (
-          <p className="objective-guidance__reading">
-            <strong>{t(`flyover.compass.${reading.direction}`)}</strong>
-            <span>
-              {new Intl.NumberFormat(i18n.resolvedLanguage, {
-                style: 'unit',
-                unit: reading.distance >= 1000 ? 'kilometer' : 'meter',
-                maximumFractionDigits: reading.distance >= 1000 ? 1 : 0,
-              }).format(
-                reading.distance >= 1000
-                  ? reading.distance / 1000
-                  : reading.distance,
-              )}
-            </span>
-            <span>{target?.title}</span>
-          </p>
-        )}
-      </div>
-      {hasBearing && (
-        <div className="objective-guidance__dial" aria-hidden="true">
-          <div ref={arrowRef} className="objective-guidance__arrow">
-            <CompassArrowIcon />
-          </div>
-        </div>
-      )}
-      <div className="pointer-events-auto absolute top-1 right-1">
-        <CloseButton
-          label={tGlobal('objectiveGuide.close')}
-          onClick={() => setIsOpen(false)}
+    <>
+      {isOpen ? (
+        <ObjectiveGuideSummary
+          guide={guide}
+          instruction={instruction}
+          className="objective-guidance objective-guidance--visible"
+          onClose={closeGuide}
         />
-      </div>
-    </section>
+      ) : (
+        <ObjectiveMarker
+          as="button"
+          type="button"
+          className="objective-guidance-reopen"
+          style={{
+            left: markerPixelPosition.x,
+            top: markerPixelPosition.y,
+          }}
+          aria-label={tGlobal('objectiveGuide.open', { title: guide.title })}
+          onPointerDown={handleMarkerPointerDown}
+          onPointerMove={handleMarkerPointerMove}
+          onPointerUp={finishMarkerDrag}
+          onPointerCancel={finishMarkerDrag}
+          onClick={() => {
+            if (markerDraggedRef.current) {
+              markerDraggedRef.current = false
+              return
+            }
+            if (autoCloseTimerRef.current)
+              clearTimeout(autoCloseTimerRef.current)
+            setIsOpen(true)
+          }}
+        />
+      )}
+      {hasBearing && reading && target && (
+        <section
+          className="flight-objective-navigation"
+          aria-label={t('objectives.guidanceLabel')}
+          aria-live="polite"
+        >
+          <div className="flight-objective-navigation__dial" aria-hidden="true">
+            <div ref={arrowRef} className="objective-guidance__arrow">
+              <CompassArrowIcon />
+            </div>
+          </div>
+          <div className="flight-objective-navigation__copy">
+            <p className="flight-objective-navigation__reading">
+              <strong>{t(`flyover.compass.${reading.direction}`)}</strong>
+              <span>
+                {new Intl.NumberFormat(i18n.resolvedLanguage, {
+                  style: 'unit',
+                  unit: reading.distance >= 1000 ? 'kilometer' : 'meter',
+                  maximumFractionDigits: 0,
+                }).format(
+                  reading.distance >= 1000
+                    ? reading.distance / 1000
+                    : reading.distance,
+                )}
+              </span>
+            </p>
+            <p className="flight-objective-navigation__destination">
+              {target.title}
+            </p>
+          </div>
+        </section>
+      )}
+    </>
   )
 }

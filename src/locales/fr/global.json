@@ -57,8 +57,6 @@
     "current": "Objectif actuel",
     "close": "Masquer les conseils d’objectif",
     "open": "Afficher l’objectif : {{title}}",
-    "exploreHere": "Explorez {{section}} pour travailler sur cet objectif.",
-    "nextDestination": "Utilisez le menu Expédition pour trouver la section de cet objectif.",
     "sectionTarget": "{{section}} - destination de l’objectif actuel"
   },
   "launcher": {

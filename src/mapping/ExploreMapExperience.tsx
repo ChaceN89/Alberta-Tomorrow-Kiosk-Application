@@ -33,7 +33,6 @@ import type { MapPoi } from './components/MapPoiMarker'
 import { AlbertaMap } from './AlbertaMap'
 import { MapActionControls } from './components/MapActionControls'
 import { ExploreMapNavBar } from './components/ExploreMapNavBar'
-import { ModuleTitleBar } from './components/ModuleTitleBar'
 import { MapHotspotLayer } from './hotspots/MapHotspotLayer'
 import { MapObjectLayer } from './objects/MapObjectLayer'
 import { LayerInspector } from './layers/LayerInspector'
@@ -55,12 +54,8 @@ export function ExploreMapExperience({ module }: ExploreMapExperienceProps) {
     module?.translationNamespace ?? 'mapping',
   )
   const [searchParams] = useSearchParams()
-  const {
-    startExpedition,
-    reachCheckpoint,
-    getReachedCheckpoints,
-    getExpeditionProgress,
-  } = useExpeditionProgress()
+  const { startExpedition, reachCheckpoint, getReachedCheckpoints } =
+    useExpeditionProgress()
   const moduleName = module ? tModule(module.titleKey) : ''
   const objectiveGuide = useModuleObjectiveGuide(module)
   const moduleMap = module?.map
@@ -190,14 +185,6 @@ export function ExploreMapExperience({ module }: ExploreMapExperienceProps) {
                 </>
               }
             >
-              {module && (
-                <ModuleTitleBar
-                  key={module.id}
-                  title={moduleName}
-                  description={tModule('description')}
-                  progress={getExpeditionProgress(module)}
-                />
-              )}
               <MapActionControls />
               <ExploreMapNavBar moduleId={module?.id} />
             </AlbertaMap>

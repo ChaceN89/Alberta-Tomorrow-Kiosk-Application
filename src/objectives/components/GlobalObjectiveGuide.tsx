@@ -29,7 +29,6 @@ import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 
 // Application code
-import { CloseButton } from '@/components/shared/CloseButton'
 import type { ModuleDestination } from '@/modules/destination'
 import { visibleModules } from '@/modules/registry'
 import type { LearningModule } from '@/modules/types'
@@ -39,6 +38,8 @@ import {
 } from '@/save-data/objective-guide-position/objectiveGuidePositionStorage'
 import { useModuleObjectiveGuide } from '../useModuleObjectiveGuide'
 import { useObjectivesVisible } from '@/save-data/objective-preferences/useObjectivesVisible'
+import { ObjectiveGuideSummary } from './ObjectiveGuideSummary'
+import { ObjectiveMarker } from './ObjectiveMarker'
 
 type RouteObjectiveContext = {
   module: LearningModule
@@ -90,10 +91,8 @@ function getRouteObjectiveContext(
 }
 
 function ObjectiveGuidePopup({
-  destination,
   guide,
 }: {
-  destination: ModuleDestination
   guide: NonNullable<ReturnType<typeof useModuleObjectiveGuide>>
 }) {
   const { t } = useTranslation('global')
@@ -196,64 +195,23 @@ function ObjectiveGuidePopup({
     if (markerPosition) saveObjectiveGuidePosition('app', markerPosition)
   }
 
-  const destinationLabel =
-    destination.type === 'quiz'
-      ? t('sections.quizzes')
-      : destination.type === 'fieldwork'
-        ? t('sections.fieldwork')
-        : t('sections.activity')
+  const closeGuide = () => {
+    if (autoCloseTimerRef.current) clearTimeout(autoCloseTimerRef.current)
+    setIsOpen(false)
+  }
 
   return isOpen ? (
-    <div className="pointer-events-auto fixed top-20 right-4 z-(--z-content-popover) w-md max-w-[calc(100vw-2rem)]">
-      <aside
-        aria-labelledby="global-objective-guide-title"
-        className="panel relative space-y-3 rounded-2xl border-line bg-surface/95 p-4 shadow-xl backdrop-blur"
-      >
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-2">
-            <span
-              className="grid size-8 shrink-0 place-items-center rounded-full bg-focus font-bold text-surface"
-              aria-hidden="true"
-            >
-              !
-            </span>
-            <div className="min-w-0">
-              <p className="text-xs font-bold tracking-wide text-pine uppercase">
-                {t('objectiveGuide.current')}
-              </p>
-              <h2 id="global-objective-guide-title" className="text-lg">
-                {guide.title}
-              </h2>
-            </div>
-          </div>
-        </div>
-        <div className="absolute top-1 right-1">
-          <CloseButton
-            label={t('objectiveGuide.close')}
-            onClick={() => {
-              if (autoCloseTimerRef.current)
-                clearTimeout(autoCloseTimerRef.current)
-              setIsOpen(false)
-            }}
-          />
-        </div>
-        {guide.parentTitle && (
-          <p className="text-sm font-semibold text-pine">{guide.parentTitle}</p>
-        )}
-        {guide.description && (
-          <p className="text-sm text-muted">{guide.description}</p>
-        )}
-        <p className="text-sm font-medium text-ink">
-          {guide.isDestinationActive
-            ? t('objectiveGuide.exploreHere', { section: destinationLabel })
-            : t('objectiveGuide.nextDestination')}
-        </p>
-      </aside>
+    <div className="pointer-events-auto fixed top-20 right-4 z-(--z-content-popover) w-104 max-w-[calc(100vw-2rem)]">
+      <ObjectiveGuideSummary
+        guide={guide}
+        instruction={guide.description}
+        onClose={closeGuide}
+      />
     </div>
   ) : (
-    <button
+    <ObjectiveMarker
+      as="button"
       type="button"
-      className="pointer-events-auto fixed z-(calc(var(--z-content-popover)-1)) flex size-12 cursor-pointer touch-none items-center justify-center rounded-full border-2 border-surface bg-focus text-xl font-bold text-surface shadow-lg hover:brightness-110 active:cursor-grabbing"
       style={{
         left: markerPixelPosition.x,
         top: markerPixelPosition.y,
@@ -272,9 +230,7 @@ function ObjectiveGuidePopup({
         if (autoCloseTimerRef.current) clearTimeout(autoCloseTimerRef.current)
         setIsOpen(true)
       }}
-    >
-      <span aria-hidden="true">!</span>
-    </button>
+    />
   )
 }
 
@@ -285,10 +241,6 @@ export function GlobalObjectiveGuide() {
   const guide = useModuleObjectiveGuide(context?.module, context?.destination)
 
   return areObjectivesVisible && context && guide ? (
-    <ObjectiveGuidePopup
-      key={`${context.key}:${guide.id}`}
-      destination={context.destination}
-      guide={guide}
-    />
+    <ObjectiveGuidePopup key={`${context.key}:${guide.id}`} guide={guide} />
   ) : null
 }

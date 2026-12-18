@@ -42,7 +42,7 @@ import { useObjectivesVisible } from '@/save-data/objective-preferences/useObjec
 type MenuAlignment = 'left' | 'right'
 
 type CurrentExpeditionDropdownProps = {
-  variant?: 'navbar' | 'rail' | 'drawer'
+  variant?: 'navbar' | 'rail' | 'map' | 'drawer'
 }
 
 function getMenuAlignment(trigger: HTMLElement): MenuAlignment {
@@ -71,7 +71,7 @@ export function CurrentExpeditionDropdown({
   const routeModuleId = pathname.match(/^\/expeditions\/([^/]+)/)?.[1]
   const module =
     visibleModules.find((entry) => entry.id === routeModuleId) ??
-    (variant !== 'rail' ? continuable?.module : undefined)
+    (variant !== 'rail' && variant !== 'map' ? continuable?.module : undefined)
   const moduleObjectiveGuide = useModuleObjectiveGuide(module)
   const moduleProgress = module ? getExpeditionProgress(module) : null
   const progressPercentage =
@@ -239,7 +239,7 @@ export function CurrentExpeditionDropdown({
         )}
       </button>
       {isOpen &&
-        (variant === 'rail' ? (
+        (variant === 'rail' || variant === 'map' ? (
           <RailPanel
             as="nav"
             id={menuId}

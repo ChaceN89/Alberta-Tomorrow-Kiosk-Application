@@ -1,17 +1,16 @@
 /**
   File: FlyoverTelemetry.tsx | Author: Chace Nielson
   Date Created: Nov 5, 2026
-  Date Updated: Nov 9, 2026
+  Date Updated: Dec 18, 2026
 
   Description:
-  - Show the map center coordinates and, during flyover, altitude and speed.
+  - Show map coordinates and a compact flight instrument stack.
 
   Usage:
   - Rendered by PlaneHud whenever the map is displayed.
 
   Notes:
-  - Coordinates are shown in latitude, longitude order at five-decimal precision.
-  - Both map and flight readings share the same bottom-centered layout.
+  - Coordinates use the same centered bottom position in map and flight modes.
  */
 
 // Localization
@@ -19,6 +18,7 @@ import { useTranslation } from 'react-i18next'
 
 // Application code
 import { FreeLookIcon } from '@/components/icons/FreeLookIcon'
+import { flightMotionSettings } from '@/mapping/map-settings/globalMapSettings'
 
 type FlyoverTelemetryProps = {
   isFlightActive: boolean
@@ -41,60 +41,76 @@ export function FlyoverTelemetry({
   const formatNumber = (value: number) =>
     value.toLocaleString(i18n.resolvedLanguage)
   const formatCoordinate = (value: number) => value.toFixed(5)
+  const throttle = Math.max(
+    0,
+    Math.min(
+      1,
+      speedMetersPerSecond / flightMotionSettings.maxSpeedMetersPerSecond,
+    ),
+  )
 
   return (
     <>
+      {isFlightActive && (
+        <section
+          className="plane-hud__flight-readings"
+          aria-label={t('flyover.telemetryLabel')}
+          aria-live="off"
+        >
+          <p>
+            <span>{t('flyover.altitudeLabel')}</span>
+            <strong>
+              {t('flyover.metersValue', {
+                value: formatNumber(altitudeMeters),
+              })}
+            </strong>
+          </p>
+          <div className="flight-throttle">
+            <span>{t('flyover.throttleLabel')}</span>
+            <div
+              className="flight-throttle__track"
+              role="meter"
+              aria-label={t('flyover.throttleLabel')}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(throttle * 100)}
+            >
+              <span
+                className="flight-throttle__marker"
+                style={{ left: `${throttle * 100}%` }}
+                aria-hidden="true"
+              />
+            </div>
+            <strong>{Math.round(throttle * 100)}%</strong>
+          </div>
+        </section>
+      )}
+      {isFlightActive && isFreeLooking && (
+        <div
+          className="plane-hud__free-look"
+          role="status"
+          aria-label={t('flyover.freeLookActive')}
+        >
+          <FreeLookIcon />
+          <span>{t('flyover.freeLookActive')}</span>
+        </div>
+      )}
       <section
-        className="plane-hud__telemetry"
-        data-flight-active={isFlightActive}
-        aria-label={t(
-          isFlightActive
-            ? 'flyover.telemetryLabel'
-            : 'flyover.mapCoordinatesLabel',
-        )}
+        className="plane-hud__coordinates"
+        aria-label={t('flyover.mapCoordinatesLabel')}
         aria-live="off"
       >
-        {isFlightActive && isFreeLooking && (
-          <div
-            className="plane-hud__free-look"
-            role="status"
-            aria-label={t('flyover.freeLookActive')}
-          >
-            <FreeLookIcon />
-            <span>{t('flyover.freeLookActive')}</span>
-          </div>
-        )}
-        <div className="plane-hud__readings">
-          <div
-            className="plane-hud__flight-readings"
-            aria-hidden={!isFlightActive}
-          >
-            <p>
-              <span>{t('flyover.altitudeLabel')}: </span>
-              <strong>
-                {t('flyover.metersValue', {
-                  value: formatNumber(altitudeMeters),
-                })}
-              </strong>
-            </p>
-            <p>
-              <span>{t('flyover.speedLabel')}: </span>
-              <strong>
-                {t('flyover.speedValue', {
-                  value: formatNumber(speedMetersPerSecond),
-                })}
-              </strong>
-            </p>
-          </div>
-          <p>
-            <span>{t('flyover.latitudeLabel')}: </span>
-            <strong>{formatCoordinate(latitude)}°</strong>
-          </p>
-          <p>
-            <span>{t('flyover.longitudeLabel')}: </span>
-            <strong>{formatCoordinate(longitude)}°</strong>
-          </p>
-        </div>
+        <span>
+          {t('flyover.latitudeShort')}:{' '}
+          <strong>{formatCoordinate(latitude)}°</strong>
+        </span>
+        <span className="plane-hud__coordinate-divider" aria-hidden="true">
+          |
+        </span>
+        <span>
+          {t('flyover.longitudeShort')}:{' '}
+          <strong>{formatCoordinate(longitude)}°</strong>
+        </span>
       </section>
     </>
   )

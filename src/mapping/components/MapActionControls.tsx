@@ -28,7 +28,7 @@ export function MapActionControls() {
   return (
     <section className="mapping-actions" aria-label={t('view.actions')}>
       <div className="mapping-actions__pause" role="status">
-        <strong className="mapping-flyover-panel__badge">
+        <strong className="mapping-actions__badge">
           {t('flyover.paused')}
         </strong>
       </div>

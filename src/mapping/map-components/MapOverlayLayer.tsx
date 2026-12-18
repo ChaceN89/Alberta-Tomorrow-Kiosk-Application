@@ -76,6 +76,7 @@ export function MapOverlayLayer({
       />
       {objectiveGuide && (
         <ObjectiveGuidanceCard
+          key={objectiveGuide.id}
           guide={objectiveGuide}
           isVisible={isInteractive && infoPoiId === null}
           isFlying={isFlyoverActive}

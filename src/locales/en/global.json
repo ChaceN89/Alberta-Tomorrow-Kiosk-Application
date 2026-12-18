@@ -57,8 +57,6 @@
     "current": "Current objective",
     "close": "Hide objective guidance",
     "open": "Show objective: {{title}}",
-    "exploreHere": "Explore {{section}} to work on this objective.",
-    "nextDestination": "Use the Expedition menu to find the section for this objective.",
     "sectionTarget": "{{section}} - current objective destination"
   },
   "launcher": {

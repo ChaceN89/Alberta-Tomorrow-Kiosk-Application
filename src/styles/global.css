@@ -356,6 +356,84 @@ html.dark .button-secondary:active:not(:disabled) {
 }
 
 @layer components {
+  .objective-guide-summary {
+    position: relative;
+    display: grid;
+    gap: 0.375rem;
+    width: 100%;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background: color-mix(
+      in srgb,
+      var(--color-focus) 9%,
+      color-mix(in srgb, var(--color-surface) 96%, transparent)
+    );
+    padding: 1rem 3.25rem 1rem 1rem;
+    color: var(--color-ink);
+    box-shadow: 0 0.5rem 1.25rem rgb(23 46 41 / 18%);
+    backdrop-filter: blur(0.5rem);
+  }
+
+  .objective-guide-summary__header {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .objective-marker {
+    display: grid;
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 2px solid var(--color-surface);
+    border-radius: 9999px;
+    background: var(--color-focus);
+    color: var(--color-surface);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: 0 0.125rem 0.375rem rgb(23 46 41 / 28%);
+  }
+
+  .objective-marker--button {
+    position: fixed;
+    z-index: calc(var(--z-content-popover) - 1);
+    width: 3rem;
+    height: 3rem;
+    cursor: pointer;
+    touch-action: none;
+    font-size: 1.25rem;
+    pointer-events: auto;
+  }
+
+  .objective-guide-summary__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin: 0;
+    color: var(--color-pine);
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .objective-guide-summary__title {
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-size: 1.125rem;
+    line-height: 1.25;
+  }
+
+  .objective-guide-summary__instruction {
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .current-expedition-dropdown--attention {
       animation: none;

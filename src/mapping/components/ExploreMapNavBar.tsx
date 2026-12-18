@@ -45,6 +45,7 @@ import { useDismissiblePanel } from './useDismissiblePanel'
 import { MapGlobalSettings } from './MapGlobalSettings'
 import { MapErrorPanel } from './MapErrorPanel'
 import { useMapControls } from './MapControlsContext'
+import { FlyoverControlPanel } from '../flyover/components/FlyoverControlPanel'
 
 type ExploreMapNavigationProps = {
   moduleId?: string
@@ -60,6 +61,7 @@ export function ExploreMapNavBar({ moduleId }: ExploreMapNavigationProps) {
     isStyleLoading,
     isTerrainTransitioning,
     isResettingMap,
+    isFlyoverEnabled,
     onResetMapView,
   } = useMapControls()
   const { getExpeditionProgress, isCheckpointReached } = useExpeditionProgress()
@@ -101,7 +103,7 @@ export function ExploreMapNavBar({ moduleId }: ExploreMapNavigationProps) {
   return (
     <>
       <div className="absolute top-4 left-4 z-(--z-content-popover) flex flex-col items-start gap-2">
-        <div className="flex items-center gap-2">
+        <div className="flex max-w-[calc(100vw-2rem)] flex-wrap items-center gap-2">
           <div ref={rootRef} className="relative">
             <Tooltip
               text={isOpen ? t('navigation.close') : t('navigation.open')}
@@ -296,7 +298,8 @@ export function ExploreMapNavBar({ moduleId }: ExploreMapNavigationProps) {
             </button>
           </Tooltip>
           <MapModeButtons />
-          {moduleId && <CurrentExpeditionDropdown variant="rail" />}
+          {isFlyoverEnabled && <FlyoverControlPanel />}
+          {moduleId && <CurrentExpeditionDropdown variant="map" />}
         </div>
         <MapGlobalSettings />
         <MapErrorPanel />

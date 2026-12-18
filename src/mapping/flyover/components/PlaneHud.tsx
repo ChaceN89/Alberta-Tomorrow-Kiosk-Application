@@ -14,7 +14,6 @@
  */
 
 // Application code
-import { FlyoverControlPanel } from './FlyoverControlPanel'
 import { FlyoverTelemetry } from './FlyoverTelemetry'
 import { FlightMiniMap } from './FlightMiniMap'
 import { FlightLayerProbe } from '@/mapping/layers/FlightLayerProbe'
@@ -72,13 +71,6 @@ export function PlaneHud({
         latitude={latitude}
         longitude={longitude}
       />
-      <div
-        className={`plane-hud ${isActive ? 'plane-hud--active' : ''}`}
-        aria-hidden={!isActive}
-        inert={!isActive}
-      >
-        <FlyoverControlPanel />
-      </div>
     </>
   )
 }

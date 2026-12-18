@@ -1,26 +1,29 @@
 /**
   File: FlyoverControlPanel.tsx | Author: Chace Nielson
   Date Created: Oct 30, 2026
-  Date Updated: Dec 9, 2026
+  Date Updated: Dec 18, 2026
 
   Description:
-  - Show flight controls in a vertically centered, collapsible map panel.
+  - Show flight controls from a compact button in the Explore map top row.
 
   Usage:
-  - Rendered by PlaneHud while flyover mode is active.
+  - Rendered by ExploreMapNavBar while flyover mode is active.
 
   Notes:
-  - The controls stay mounted while collapsed so they can slide in and out.
+  - Uses the shared map rail-panel layout and dismissal behavior.
  */
 
 // React
-import { useId, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 
 // Localization
 import { useTranslation } from 'react-i18next'
 
 // Application code
 import { GloveIcon } from '@/components/icons/GloveIcon'
+import { Tooltip } from '@/components/shared/Tooltip'
+import { RailPanel } from '@/mapping/components/RailPanel'
+import { useDismissiblePanel } from '@/mapping/components/useDismissiblePanel'
 
 const CONTROLS = [
   { key: 'W', labelKey: 'flyover.controls.descend' },
@@ -39,8 +42,10 @@ const CONTROLS = [
 export function FlyoverControlPanel() {
   const { t } = useTranslation('mapping')
   const controlsId = useId()
-  const [isManuallyExpanded, setIsManuallyExpanded] = useState(false)
-  const isExpanded = isManuallyExpanded
+  const [isOpen, setIsOpen] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  useDismissiblePanel(isOpen, setIsOpen, rootRef, triggerRef)
 
   const getKeyLabel = (key: (typeof CONTROLS)[number]['key']) => {
     switch (key) {
@@ -66,57 +71,44 @@ export function FlyoverControlPanel() {
   }
 
   return (
-    <section
-      className={`mapping-flyover-panel ${
-        isExpanded ? '' : 'mapping-flyover-panel--collapsed'
-      }`}
-      aria-label={t('flyover.panelLabel')}
-    >
-      <button
-        type="button"
-        className="mapping-flyover-panel__toggle"
-        aria-label={t(
-          isExpanded ? 'flyover.hideControls' : 'flyover.showControls',
-        )}
-        aria-expanded={isExpanded}
-        aria-controls={controlsId}
-        title={t('flyover.controlsTooltip')}
-        onClick={() => setIsManuallyExpanded((expanded) => !expanded)}
+    <div ref={rootRef} className="relative">
+      <Tooltip
+        text={t(isOpen ? 'flyover.hideControls' : 'flyover.showControls')}
       >
-        <span className="mapping-flyover-panel__tooltip" aria-hidden="true">
-          {t('flyover.controlsTooltip')}
-        </span>
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          className="mapping-actions__icon"
+        <button
+          ref={triggerRef}
+          type="button"
+          className="flex size-12 items-center justify-center rounded-xl border border-line bg-surface text-pine shadow-lg hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          aria-label={t(
+            isOpen ? 'flyover.hideControls' : 'flyover.showControls',
+          )}
+          aria-expanded={isOpen}
+          aria-controls={controlsId}
+          onClick={() => setIsOpen((open) => !open)}
         >
-          <path d={isExpanded ? 'm15 18-6-6 6-6' : 'm9 18 6-6-6-6'} />
-        </svg>
-      </button>
-      <div
-        id={controlsId}
-        className="mapping-flyover-panel__content panel bg-surface/95 shadow-xl backdrop-blur"
-        aria-hidden={!isExpanded}
-        inert={!isExpanded}
-      >
-        <header className="mapping-flyover-panel__header">
-          <h2 className="mapping-flyover-panel__title">{t('flyover.title')}</h2>
-        </header>
-        <ul className="mapping-flyover-panel__controls">
-          {CONTROLS.map(({ key, labelKey }) => (
-            <li key={key} className="mapping-flyover-panel__control">
-              <kbd className="mapping-flyover-panel__key">
-                {getKeyLabel(key)}
-              </kbd>
-              <span>{t(labelKey)}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+          <GloveIcon className="size-6" />
+        </button>
+      </Tooltip>
+      {isOpen && (
+        <RailPanel
+          id={controlsId}
+          titleId={`${controlsId}-title`}
+          title={t('flyover.title')}
+          description={t('flyover.controlsTooltip')}
+          icon={<GloveIcon className="size-7 shrink-0 text-pine" />}
+        >
+          <ul className="mapping-flyover-panel__controls">
+            {CONTROLS.map(({ key, labelKey }) => (
+              <li key={key} className="mapping-flyover-panel__control">
+                <kbd className="mapping-flyover-panel__key">
+                  {getKeyLabel(key)}
+                </kbd>
+                <span>{t(labelKey)}</span>
+              </li>
+            ))}
+          </ul>
+        </RailPanel>
+      )}
+    </div>
   )
 }
